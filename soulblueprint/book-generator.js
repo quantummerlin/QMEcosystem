@@ -409,7 +409,7 @@ function collectBookData() {
                 items: [
                     { planet: '\u260A North Node', sign: astro.northNode ? astro.northNode.name : '\u2014' },
                     { planet: '\uD83C\uDF19 Moon Phase', sign: astro.moonPhase ? astro.moonPhase.name : '\u2014' },
-                    { planet: '\uD83D\uDC09 Chinese Zodiac', sign: astro.chineseZodiac ? astro.chineseZodiac.animal : '\u2014' },
+                    { planet: '\uD83D\uDC09 Chinese Zodiac', sign: astro.chineseZodiac ? [astro.chineseZodiac.element, astro.chineseZodiac.name || astro.chineseZodiac.animal].filter(Boolean).join(' ') : '\u2014' },
                     { planet: '\uD83D\uDD22 Life Path', sign: String(numr.lifePath || '\u2014') },
                     { planet: '\u2728 Destiny', sign: String(numr.destiny || '\u2014') },
                     { planet: '\uD83D\uDC9C Soul Urge', sign: String(numr.soulUrge || '\u2014') }
@@ -498,7 +498,7 @@ function collectReadingSections() {
             let content = '';
             if (contentEl) {
                 const clone = contentEl.cloneNode(true);
-                clone.querySelectorAll('.mark-read-btn, .read-badge, .expand-icon, button, script, .keyword-tag, .keywords, .strengths-challenges').forEach(el => el.remove());
+                clone.querySelectorAll('.mark-read-btn, .read-badge, .expand-icon, button, script, .keyword-tag, .keywords, .strengths-challenges, .section-reading-count, .card-actions').forEach(el => el.remove());
                 content = clone.innerHTML.trim();
             }
 
@@ -512,7 +512,7 @@ function collectReadingSections() {
             const sc = card.querySelector('.strengths-challenges');
             if (sc) {
                 sc.querySelectorAll('.strengths li').forEach(li => strengths.push(li.textContent.trim()));
-                sc.querySelectorAll('.challenges li').forEach(li => challenges.push(li.textContent.trim()));
+                sc.querySelectorAll('.challenges li, .growth-areas li').forEach(li => challenges.push(li.textContent.trim()));
             }
 
             if (title && (content || resultValue)) {
@@ -526,7 +526,7 @@ function collectReadingSections() {
             const subBody = sub.querySelector('.sub-section-body');
             if (subBody && subTitle) {
                 const clone = subBody.cloneNode(true);
-                clone.querySelectorAll('button, script, .sub-section-arrow').forEach(el => el.remove());
+                clone.querySelectorAll('button, script, .sub-section-arrow, .reading-card, .section-reading-count, .card-actions').forEach(el => el.remove());
                 const subContent = clone.innerHTML.trim();
                 if (subContent) {
                     cards.push({ title: subTitle, resultValue: '', icon: '', content: subContent, keywords: [], strengths: [], challenges: [] });
