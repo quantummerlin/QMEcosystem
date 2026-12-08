@@ -311,98 +311,91 @@ function calculateMaturityNumber(lifePath, destiny) {
     return reduceToSingleDigit(lifePath + destiny, true);
 }
 
-function calculatePersonalYear(birthDate, referenceDate = new Date()) {
-    const { day, month } = parseBirthDate(birthDate);
-    
-    // Personal Year runs from birthday to birthday, not calendar year
-    // Formula: Birth Month + Birth Day + Current Year (all reduced to single digits)
-    let currentYear, currentMonth, currentDay;
-    
+// Temporal calculations use civil dates and explicitly selected conventions.
+// Master numbers are retained in natal numbers and Personal Year; month/day
+// cycles are reduced to 1–9. Feb 29 anniversaries use Feb 28 in non-leap years.
+function civilDateString(date) {
+    return String(date.getFullYear()).padStart(4,'0') + '-' +
+        String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
+}
+function readingCivilDate(reference = new Date(), timeZone) {
+    if (typeof reference === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(reference)) {
+        parseBirthDate(reference);
+        return reference;
+    }
+    if (!(reference instanceof Date) || !Number.isFinite(reference.getTime())) throw new RangeError('A valid target date is required.');
+    if (!timeZone) return civilDateString(reference);
+    const parts = new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(reference);
+    const part = key => parts.find(p=>p.type===key).value;
+    return part('year')+'-'+part('month')+'-'+part('day');
+}
+function birthdayInYear(birthDate, year) {
+    const {month,day} = parseBirthDate(birthDate);
+    const last = new Date(0);
+    last.setUTCFullYear(year,month,0);
+    return String(year).padStart(4,'0')+'-'+String(month).padStart(2,'0')+'-'+String(Math.min(day,last.getUTCDate())).padStart(2,'0');
+}
+function shiftCivilDate(date, days) {
+    const {year,month,day}=parseBirthDate(date);
+    const d=new Date(0); d.setUTCFullYear(year,month-1,day+days);
+    return d.toISOString().slice(0,10);
+}
+function calculateTemporalCycles(birthDate, reference = new Date(), options = {}) {
+    const convention = options.convention || 'birthday';
+    if (!['birthday','calendar'].includes(convention)) throw new RangeError('Unknown numerology convention.');
+    const timeZone = options.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+    // Validate even when the caller supplies a civil date rather than an instant.
+    new Intl.DateTimeFormat('en',{timeZone});
+    const targetDate = readingCivilDate(reference,timeZone);
+    const birth = parseBirthDate(birthDate), target = parseBirthDate(targetDate);
+    if (targetDate < birthDate) throw new RangeError('Reading date precedes birth.');
+    const anniversary = birthdayInYear(birthDate,target.year);
+    const birthdayYear = targetDate < anniversary ? target.year-1 : target.year;
+    const cycleYear = convention === 'birthday' ? birthdayYear : target.year;
+    const cycleStart = convention === 'birthday' ? birthdayInYear(birthDate,cycleYear) : cycleYear+'-01-01';
+    const nextCycleStart = convention === 'birthday' ? birthdayInYear(birthDate,cycleYear+1) : (cycleYear+1)+'-01-01';
+    const m=reduceToSingleDigit(birth.month,false), d=reduceToSingleDigit(birth.day,false), y=reduceToSingleDigit(cycleYear,false);
+    const sum=m+d+y, personalYear=reduceToSingleDigit(sum,true);
+    const personalMonth=reduceToSingleDigit(personalYear+target.month,false);
+    const personalDay=reduceToSingleDigit(personalMonth+target.day,false);
+    const universalYear=reduceToSingleDigit(target.year,false);
+    const universalMonth=reduceToSingleDigit(universalYear+target.month,false);
+    const universalDay=reduceToSingleDigit(universalMonth+target.day,false);
+    const age=birthdayYear-birth.year;
+    const lifePath=calculateLifePath(birthDate);
+    const firstEnd=36-reduceToSingleDigit(lifePath,false);
+    const activePeriod=age<=firstEnd?'first':age<=firstEnd+9?'second':age<=firstEnd+18?'third':'fourth';
+    return {targetDate,timeZone,convention,cycleYear,cycleStart,cycleEnd:shiftCivilDate(nextCycleStart,-1),nextCycleStart,
+      mostRecentBirthday:birthdayInYear(birthDate,birthdayYear),age,personalYear,personalMonth,personalDay,universalYear,universalMonth,universalDay,
+      activePeriod,activePinnacle:calculatePinnacles(birthDate)[activePeriod],activeChallenge:calculateChallenges(birthDate)[activePeriod],
+      calculation:{month:{original:birth.month,reduced:m},day:{original:birth.day,reduced:d},year:{original:cycleYear,reduced:y},sum,
+      formula:m+' (birth month) + '+d+' (birth day) + '+y+' (effective year '+cycleYear+') = '+sum+' → '+personalYear,
+      monthFormula:personalYear+' + '+target.month+' → '+personalMonth,dayFormula:personalMonth+' + '+target.day+' → '+personalDay},
+      limitations:['Numerology is symbolic, not scientifically predictive.','February 29 anniversaries use February 28 in non-leap years.','Master numbers 11, 22 and 33 are retained in Personal Year; monthly, daily and universal cycles reduce to 1–9.','Astronomical transits are not independently verified by this engine.']};
+}
+function calculatePersonalYear(birthDate, referenceDate = new Date(), options = {}) {
     if (typeof referenceDate === 'number') {
-        // Legacy support: if a year number is passed, use current date logic
-        currentYear = referenceDate;
-        currentMonth = new Date().getMonth() + 1;
-        currentDay = new Date().getDate();
-    } else {
-        currentYear = referenceDate.getFullYear();
-        currentMonth = referenceDate.getMonth() + 1;
-        currentDay = referenceDate.getDate();
+        // Legacy year-only calls are explicitly calendar-year calculations.
+        return calculateTemporalCycles(birthDate,referenceDate+'-12-31',{...options,convention:'calendar'}).personalYear;
     }
-    
-    // Determine which Personal Year cycle we're in
-    // If birthday hasn't occurred yet this year, still in previous year's cycle
-    let cycleYear = currentYear;
-    if (currentMonth < month || (currentMonth === month && currentDay < day)) {
-        cycleYear = currentYear - 1;
-    }
-    
-    // CORRECT METHOD: Reduce each component separately, then add
-    // Birth Month + Birth Day + Year (reduced) = Personal Year
-    const reducedMonth = reduceToSingleDigit(month, false);
-    const reducedDay = reduceToSingleDigit(day, false);
-    const reducedYear = reduceToSingleDigit(cycleYear, false);
-    
-    const sum = reducedMonth + reducedDay + reducedYear;
-    return reduceToSingleDigit(sum, true);
+    return calculateTemporalCycles(birthDate,referenceDate,options).personalYear;
 }
-
-// Enhanced calculation showing methodology for transparency
-function calculatePersonalYearWithDetails(birthDate, referenceDate = new Date()) {
-    const { day, month } = parseBirthDate(birthDate);
-    
-    let currentYear;
-    let currentMonth, currentDay;
-    
-    if (typeof referenceDate === 'number') {
-        currentYear = referenceDate;
-        currentMonth = new Date().getMonth() + 1;
-        currentDay = new Date().getDate();
-    } else {
-        currentYear = referenceDate.getFullYear();
-        currentMonth = referenceDate.getMonth() + 1;
-        currentDay = referenceDate.getDate();
-    }
-    
-    let cycleYear = currentYear;
-    if (currentMonth < month || (currentMonth === month && currentDay < day)) {
-        cycleYear = currentYear - 1;
-    }
-    
-    const reducedMonth = reduceToSingleDigit(month, false);
-    const reducedDay = reduceToSingleDigit(day, false);
-    const reducedYear = reduceToSingleDigit(cycleYear, false);
-    const sum = reducedMonth + reducedDay + reducedYear;
-    const personalYear = reduceToSingleDigit(sum, true);
-    
-    return {
-        personalYear,
-        cycleYear,
-        calculation: {
-            month: { original: month, reduced: reducedMonth },
-            day: { original: day, reduced: reducedDay },
-            year: { original: cycleYear, reduced: reducedYear },
-            sum: sum,
-            formula: `${reducedMonth} (month) + ${reducedDay} (day) + ${reducedYear} (${cycleYear}) = ${sum} = ${personalYear}`
-        }
-    };
+function calculatePersonalYearWithDetails(birthDate, referenceDate = new Date(), options = {}) {
+    return calculateTemporalCycles(birthDate,referenceDate,options);
 }
-
-function calculatePersonalMonth(birthDate, currentYear, currentMonth) {
-    const personalYear = calculatePersonalYear(birthDate, currentYear);
-    return reduceToSingleDigit(personalYear + currentMonth, true);
+function calculatePersonalMonth(birthDate, reference = new Date(), legacyMonth, options = {}) {
+    if (typeof reference === 'number') {
+        // Legacy callers supply no day; use the first day of the requested month.
+        reference=reference+'-'+String(legacyMonth).padStart(2,'0')+'-01';
+    } else if (legacyMonth && typeof legacyMonth === 'object') options=legacyMonth;
+    return calculateTemporalCycles(birthDate,reference,options).personalMonth;
 }
-
-function calculatePersonalDay(birthDate, currentDate = new Date()) {
-    const personalMonth = calculatePersonalMonth(
-        birthDate, 
-        currentDate.getFullYear(), 
-        currentDate.getMonth() + 1
-    );
-    return reduceToSingleDigit(personalMonth + currentDate.getDate(), true);
+function calculatePersonalDay(birthDate, reference = new Date(), options = {}) {
+    return calculateTemporalCycles(birthDate,reference,options).personalDay;
 }
 
 function calculatePinnacles(birthDate) {
-    const lifePath = calculateLifePath(birthDate);
+    const lifePath = reduceToSingleDigit(calculateLifePath(birthDate), false);
     const { day, month, year } = parseBirthDate(birthDate);
     
     const d = reduceToSingleDigit(day);
@@ -1458,9 +1451,8 @@ function calculateAge(birthDate, referenceDate = new Date()) {
     return { years, months, days };
 }
 
-function calculateNextBirthday(birthDate) {
+function calculateNextBirthday(birthDate, today = new Date()) {
     const birth = parseBirthDate(birthDate).date;
-    const today = new Date();
     
     let nextBirthday = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
     
@@ -1474,8 +1466,8 @@ function calculateNextBirthday(birthDate) {
     return { date: nextBirthday, daysUntil: days };
 }
 
-function calculateLifeStage(birthDate) {
-    const age = calculateAge(birthDate);
+function calculateLifeStage(birthDate, referenceDate = new Date()) {
+    const age = calculateAge(birthDate, referenceDate);
     
     if (age.years < 1) return { stage: 'Infant', description: 'First year of life - rapid development and bonding' };
     if (age.years < 3) return { stage: 'Toddler', description: 'Learning to walk, talk, and explore the world' };
@@ -1606,7 +1598,7 @@ function calculateAllAspects(astrology) {
 // MASTER CALCULATION FUNCTION
 // ============================================
 
-function calculateAllReadings(userData) {
+function calculateAllReadings(userData, temporalOptions = {}) {
     const { name, birthDate, birthTime, birthPlace } = userData;
     
     // Normalize location for lookup
@@ -1620,9 +1612,8 @@ function calculateAllReadings(userData) {
     const birthday = calculateBirthdayNumber(birthDate);
     const expression = calculateExpressionNumber(name);
     const maturity = calculateMaturityNumber(lifePath, destiny);
-    const personalYear = calculatePersonalYear(birthDate);
-    const personalMonth = calculatePersonalMonth(birthDate, new Date().getFullYear(), new Date().getMonth() + 1);
-    const personalDay = calculatePersonalDay(birthDate);
+    const temporal = calculateTemporalCycles(birthDate, temporalOptions.targetDate || new Date(), temporalOptions);
+    const { personalYear, personalMonth, personalDay } = temporal;
     const pinnacles = calculatePinnacles(birthDate);
     const challenges = calculateChallenges(birthDate);
     const hiddenPassion = calculateHiddenPassion(name);
@@ -1708,11 +1699,12 @@ function calculateAllReadings(userData) {
     }
     
     // Life cycles
-    const age = calculateAge(birthDate);
-    const nextBirthday = calculateNextBirthday(birthDate);
-    const lifeStage = calculateLifeStage(birthDate);
+    const age = calculateAge(birthDate, parseBirthDate(temporal.targetDate).date);
+    const nextBirthday = calculateNextBirthday(birthDate, parseBirthDate(temporal.targetDate).date);
+    const lifeStage = calculateLifeStage(birthDate, parseBirthDate(temporal.targetDate).date);
     
     return {
+        temporal,
         // Input data
         input: { name, birthDate, birthTime, birthPlace },
         
@@ -1790,6 +1782,10 @@ function calculateAllReadings(userData) {
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         calculateAllReadings,
+        calculateTemporalCycles,
+        calculatePersonalYear,
+        calculatePersonalMonth,
+        calculatePersonalDay,
         calculateLifePath,
         calculateDestinyNumber,
         calculateSoulUrge,
