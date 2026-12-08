@@ -42,13 +42,18 @@ function getConsonants(name) {
 }
 
 function parseBirthDate(dateStr) {
-    const date = new Date(dateStr);
-    return {
-        day: date.getDate(),
-        month: date.getMonth() + 1,
-        year: date.getFullYear(),
-        date: date
-    };
+    // A birth date is a civil calendar date, not a UTC timestamp.
+    if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        throw new RangeError('Birth date must be YYYY-MM-DD.');
+    }
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const date = new Date(0);
+    date.setFullYear(year, month - 1, day);
+    date.setHours(12, 0, 0, 0);
+    if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+        throw new RangeError('Invalid birth date.');
+    }
+    return { day, month, year, date };
 }
 
 // ============================================
@@ -1432,9 +1437,9 @@ function calculateCurrentTransits(birthDate) {
 // LIFE CYCLE CALCULATIONS
 // ============================================
 
-function calculateAge(birthDate) {
-    const birth = new Date(birthDate);
-    const today = new Date();
+function calculateAge(birthDate, referenceDate = new Date()) {
+    const birth = parseBirthDate(birthDate).date;
+    const today = referenceDate;
     
     let years = today.getFullYear() - birth.getFullYear();
     let months = today.getMonth() - birth.getMonth();
@@ -1454,7 +1459,7 @@ function calculateAge(birthDate) {
 }
 
 function calculateNextBirthday(birthDate) {
-    const birth = new Date(birthDate);
+    const birth = parseBirthDate(birthDate).date;
     const today = new Date();
     
     let nextBirthday = new Date(today.getFullYear(), birth.getMonth(), birth.getDate());
