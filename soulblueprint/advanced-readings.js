@@ -242,7 +242,7 @@ if (typeof module !== 'undefined' && module.exports) {
 var HOUSE_STELLIUM_READINGS = {
  1: {
  title: "1st House Concentration - The Radiant Self",
- rarity: "Rare (~1 in 50 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Self-Expression", "Identity", "Personal Power", "Visibility"],
  archetype: "The Authentic Beacon",
  reading: `An extraordinary concentration of planets in the 1st House creates a soul whose very presence commands attention. This is not mere ego - it's a cosmic mandate to be visible, authentic, and to lead by example.
@@ -256,7 +256,7 @@ This concentration creates someone who MUST be yourself fully to feel alive. Sup
  },
  2: {
  title: "2nd House Concentration - The Wealth Architect",
- rarity: "Uncommon (~1 in 60 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Resources", "Values", "Abundance", "Self-Worth", "Material Mastery"],
  archetype: "The Value Translator",
  reading: `An extraordinary concentration of planets in the 2nd House creates a soul with a profound, multi-layered relationship to value, resources, and material reality. This is the chart of someone born to understand and master the material plane at the deepest level.
@@ -284,7 +284,7 @@ THE SELF-WORTH CONNECTION: Multiple planets here create someone whose self-worth
  },
  3: {
  title: "3rd House Concentration - The Master Communicator",
- rarity: "Uncommon (~1 in 55 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Communication", "Learning", "Connections", "Information", "Mental Agility"],
  archetype: "The Bridge Builder",
  reading: `An extraordinary concentration of planets in the 3rd House creates a soul whose life revolves around communication, learning, and connecting ideas and people. Your mind is your primary instrument.
@@ -298,7 +298,7 @@ Siblings, neighbors, and early education play significant roles in your developm
  },
  4: {
  title: "4th House Concentration - The Root Creator",
- rarity: "Uncommon (~1 in 55 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Home", "Family", "Roots", "Emotional Foundation", "Ancestry"],
  archetype: "The Sanctuary Builder",
  reading: `An extraordinary concentration of planets in the 4th House creates a soul whose power base is home, family, and emotional foundation. Your roots run impossibly deep.
@@ -312,7 +312,7 @@ You're here to create sanctuaries - not just physical homes, but emotional safe 
  },
  5: {
  title: "5th House Concentration - The Creative Supernova",
- rarity: "Uncommon (~1 in 60 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Creativity", "Joy", "Self-Expression", "Romance", "Children"],
  archetype: "The Radiant Creator",
  reading: `An extraordinary concentration of planets in the 5th House creates a soul whose very purpose is creative expression, joy, and celebration of life. You're here to PLAY on the cosmic stage.
@@ -326,7 +326,7 @@ Children, romance, and creative projects are major life themes. You may have com
  },
  6: {
  title: "6th House Concentration - The Sacred Servant",
- rarity: "Uncommon (~1 in 65 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Service", "Health", "Work", "Improvement", "Daily Rituals"],
  archetype: "The Practical Healer",
  reading: `An extraordinary concentration of planets in the 6th House creates a soul whose life path is centered on service, health, and the sacred nature of daily work. You find meaning through being useful.
@@ -340,7 +340,7 @@ Health - physical, mental, and environmental - is a major life theme. Your own w
  },
  7: {
  title: "7th House Concentration - The Partnership Soul",
- rarity: "Uncommon (~1 in 60 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Partnership", "Relationships", "Others", "Balance", "Justice"],
  archetype: "The Sacred Partner",
  reading: `An extraordinary concentration of planets in the 7th House creates a soul who discovers yourself primarily through relationship with others. "I am" becomes "we are."
@@ -354,7 +354,7 @@ You may attract intense partners who mirror hidden aspects of yourself. Relation
  },
  8: {
  title: "8th House Concentration - The Depth Navigator",
- rarity: "Rare (~1 in 70 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Transformation", "Shared Resources", "Psychology", "Death/Rebirth", "Intimacy"],
  archetype: "The Shadow Worker",
  reading: `An extraordinary concentration of planets in the 8th House creates a soul destined for profound transformation and intimate understanding of life's mysteries. You live in the depths.
@@ -368,13 +368,13 @@ Shared resources, inheritances, and other people's money may be significant them
  },
  9: {
  title: "9th House Concentration - The Wisdom Seeker",
- rarity: "Very Rare (~1 in 80 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Philosophy", "Higher Learning", "Travel", "Truth", "Expansion"],
  archetype: "The Eternal Explorer",
  paradox: "The Immovable Visionary - craving adventure while needing stability",
- reading: `An extraordinary concentration of planets in the 9th House creates a soul whose life purpose is the pursuit and sharing of wisdom. You're born philosophers, travelers, and seekers of meaning.
+ reading: `An extraordinary concentration of planets in the 9th House creates a soul whose life purpose is the pursuit and sharing of wisdom. You may recognise an interest in philosophy, travel or the search for meaning.
 
-This concentration is EXTREMELY RARE - having 3+ planets, let alone 5 personal planets here represents perhaps 1 in 15,000 or rarer births. This marks someone with an unusual cosmic mandate for expanding consciousness.
+Several planets in this house invite reflection on learning, meaning and sharing knowledge. The pattern does not establish statistical rarity or a predetermined mission.
 
 Higher education, travel, publishing, teaching, and spiritual quest are major life themes. You process life by seeking its deeper meaning and sharing what you discover.
 
@@ -385,7 +385,7 @@ THE VISIONARY PARADOX: When combined with grounded signs like Taurus, this creat
  },
  10: {
  title: "10th House Concentration - The Legacy Builder",
- rarity: "Uncommon (~1 in 55 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Career", "Public Life", "Achievement", "Authority", "Legacy"],
  archetype: "The Destined Leader",
  reading: `An extraordinary concentration of planets in the 10th House creates a soul destined for public recognition and worldly achievement. Your light is meant to shine in the world.
@@ -399,7 +399,7 @@ Career isn't just a job - it's a calling. Your reputation and what you build in 
  },
  11: {
  title: "11th House Concentration - The Future Architect",
- rarity: "Uncommon (~1 in 60 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Community", "Future", "Innovation", "Friendship", "Humanitarian"],
  archetype: "The Collective Visionary",
  reading: `An extraordinary concentration of planets in the 11th House creates a soul whose life purpose unfolds through community, friendship, and vision for collective future. You're here to build new paradigms.
@@ -413,7 +413,7 @@ Friendship isn't casual - it's central to your path. You find yourself through g
  },
  12: {
  title: "12th House Concentration - The Mystic Soul",
- rarity: "Rare (~1 in 70 charts)",
+ rarity: "Concentrated house emphasis",
  keywords: ["Spirituality", "Dreams", "Hidden Realms", "Sacrifice", "Transcendence"],
  archetype: "The Sacred Dreamer",
  reading: `An extraordinary concentration of planets in the 12th House creates a soul with unusual access to spiritual dimensions, dreams, and the collective unconscious. You live between worlds.
@@ -677,65 +677,16 @@ This is the philosopher-farmer, the dreaming builder, the traveler who always co
 // STATISTICAL RARITY CONTEXT
 // ============================================
 
+// Compatibility name retained for existing consumers. No population odds are inferred.
 var RARITY_CALCULATIONS = {
- // Calculate approximate rarity of stellium configurations
  calculateStelliumRarity: function(stellium) {
- if (!stellium) return null;
- 
- const base = 1/12; // Base chance of any planet in any sign
- 
- if (stellium.count >= 5) {
- // 5+ planets in one sign is extremely rare
- return {
- odds: "1 in 10,000-15,000",
- description: "Extremely Rare - Cosmic Mandate Configuration",
- significance: "This concentration is so unusual that it represents a specific cosmic purpose."
- };
- } else if (stellium.count === 4) {
- return {
- odds: "1 in 500-1,000",
- description: "Very Rare - Power Focus Configuration",
- significance: "Strong concentration suggesting major life themes in this area."
- };
- } else if (stellium.count === 3) {
- return {
- odds: "1 in 50-100",
- description: "Uncommon - Significant Emphasis",
- significance: "Notable concentration creating particular strengths here."
- };
- }
- return null;
+  if (!stellium || stellium.count < 3) return null;
+  return { odds: '', description: 'Concentrated sign emphasis', significance: 'Explore the recurring symbolic themes of these placements.' };
  },
- 
- // Calculate rarity of Sun-Moon same sign
- sunMoonSameSign: {
- odds: "1 in 144",
- description: "Having both luminaries in the same sign creates unusual emotional-identity coherence",
- significance: "When Sun and Moon share a sign, there's powerful alignment between conscious will and emotional needs."
- },
- 
- // House concentration rarity
+ sunMoonSameSign: { odds: '', description: 'The Sun and Moon share a sign. This is a sign-level pattern, not necessarily a degree-based conjunction.', significance: 'Identity and emotional needs may share symbolic themes.' },
  houseConcentrationRarity: function(count, house) {
- const descriptions = {
- 9: "9th House concentration of personal planets is exceptionally rare, indicating a philosophical/expansive life purpose",
- 2: "2nd House concentration indicates strong wealth/value themes",
- 8: "8th House concentration suggests deep transformation as life path"
- };
- 
- if (count >= 5) {
- return {
- odds: "1 in 15,000+",
- description: descriptions[house] || "Exceptional concentration in this life area",
- significance: "This represents an almost unprecedented focus of cosmic energy."
- };
- } else if (count >= 3) {
- return {
- odds: "1 in 200-500",
- description: descriptions[house] || "Significant concentration in this life area",
- significance: "This represents strong cosmic emphasis in this area."
- };
- }
- return null;
+  if (count < 3) return null;
+  return { odds: '', description: 'Concentrated house emphasis', significance: 'Several placements invite reflection on the themes of this house.' };
  }
 };
 
@@ -1578,12 +1529,12 @@ Legacy takes its final form during this phase. Not just material legacy — thou
  }
 };
 
-function generateAgeTimeline(readings, birthDate) {
+function generateAgeTimeline(readings, birthDate, referenceDate = new Date()) {
  if (!readings || !birthDate) return null;
  
- const birth = new Date(birthDate);
- const now = new Date();
- const currentAge = Math.floor((now - birth) / (365.25 * 24 * 60 * 60 * 1000));
+ const [year, month, day] = birthDate.split('-').map(Number);
+ const now = referenceDate;
+ const currentAge = now.getFullYear() - year - ((now.getMonth()+1 < month || (now.getMonth()+1 === month && now.getDate() < day)) ? 1 : 0);
  
  const timeline = [];
  const phases = [
@@ -1606,7 +1557,7 @@ function generateAgeTimeline(readings, birthDate) {
  if (!data) return;
  
  let status = 'future';
- if (currentAge >= phase.endAge) status = 'completed';
+ if (currentAge > phase.endAge) status = 'completed';
  else if (currentAge >= phase.startAge) status = 'current';
  
  // Add Personal Year context for current phase
@@ -1648,8 +1599,8 @@ function generateAgeTimeline(readings, birthDate) {
  status,
  personalYearNote,
  signContext,
- startYear: birth.getFullYear() + phase.startAge,
- endYear: birth.getFullYear() + phase.endAge
+ startYear: year + phase.startAge,
+ endYear: year + phase.endAge
  });
  });
  
