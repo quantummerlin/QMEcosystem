@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v57';
+const CACHE_NAME = 'soul-blueprint-v58';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -38,13 +38,13 @@ self.addEventListener('install', (event) => {
     );
 });
 
-// Activate event - clean ALL old caches aggressively
+// Activate event - clean only outdated Soul Blueprint asset caches
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames
-                    .filter((name) => name !== CACHE_NAME && name !== READINGS_CACHE)
+                    .filter((name) => name.startsWith('soul-blueprint-') && name !== CACHE_NAME)
                     .map((name) => {
                         console.log('Deleting old cache:', name);
                         return caches.delete(name);
