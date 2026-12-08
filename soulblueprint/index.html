@@ -5000,6 +5000,19 @@
                     <p class="helper-text" id="birthPlaceHelper">Included in your reading for reference</p>
                 </div>
                 
+                <div class="form-group">
+                    <label for="targetReadingDate">Reading date (optional)</label>
+                    <input type="date" id="targetReadingDate">
+                    <p class="helper-text">Leave blank for today. Your birth chart stays the same; personal cycles are recalculated.</p>
+                </div>
+                <div class="form-group">
+                    <label for="numerologyConvention">Personal Year convention</label>
+                    <select id="numerologyConvention" style="width:100%;padding:12px;border-radius:8px;color:inherit;background:var(--card-bg,#fff)">
+                        <option value="birthday">Birthday to birthday (Quantum Merlin)</option>
+                        <option value="calendar">Calendar year (January to December)</option>
+                    </select>
+                    <p class="helper-text">Birthday cycles change on your anniversary; calendar cycles change on January 1.</p>
+                </div>
                 <button type="submit" class="submit-btn" id="submitBtn">Generate Your Reading</button>
             </form>
             
@@ -5662,7 +5675,7 @@
     <!-- Scripts with cache bust -->
     <script>window.SB_PRO = true; // All features are free.</script>
     <script src="config.js?v=52"></script>
-    <script src="calculations.js?v=51"></script>
+    <script src="calculations.js?v=52"></script>
     <script src="readings.js?v=50"></script>
     <script src="house-readings.js?v=50"></script>
     <script src="deep-house-readings.js?v=50"></script>
@@ -5876,7 +5889,9 @@
             localStorage.setItem('lastReading', JSON.stringify(reading.userData));
             
             // Display the reading
-            displayResults(reading.userData, reading.readings);
+            const refreshed = calculateAllReadings(reading.userData, { convention: reading.userData.numerologyConvention || 'birthday' });
+            window.lastGeneratedReadings = refreshed;
+            displayResults(reading.userData, refreshed);
             
             // Restore progress after display
             setTimeout(() => {
@@ -6072,13 +6087,14 @@
                 name: document.getElementById('nameInput').value.trim(),
                 birthDate: document.getElementById('birthDateInput').value,
                 birthTime: document.getElementById('birthTimeInput').value || null,
-                birthPlace: document.getElementById('birthPlaceInput').value.trim() || null
+                birthPlace: document.getElementById('birthPlaceInput').value.trim() || null,
+                numerologyConvention: document.getElementById('numerologyConvention').value
             };
             
 
             
             sbTrack('reading_started', { theme: document.getElementById('genderInput').value });
-            await generateReading(userData);
+            await generateReading(userData, document.getElementById('targetReadingDate').value || undefined);
         });
 
         // ============================================
@@ -6113,7 +6129,7 @@
         // READING GENERATION
         // ============================================
         
-        async function generateReading(userData) {
+        async function generateReading(userData, targetDate) {
             if (window.QRC_ANALYTICS) QRC_ANALYTICS.trackTool('Soul Blueprint Reading', 'generate_reading');
             try { if (typeof gtag === 'function') gtag('event', 'reading_generate', { tool_name: 'soulblueprint', user_name: (userData && userData.name) ? 'provided' : 'anonymous' }); } catch(e) {}
             // Show loading
@@ -6158,7 +6174,7 @@
             
             try {
                 // Calculate all readings
-                const readings = calculateAllReadings(userData);
+                const readings = calculateAllReadings(userData, { targetDate, convention: userData.numerologyConvention || 'birthday' });
                 
                 // Complete progress
                 clearInterval(progressInterval);
@@ -6237,7 +6253,7 @@
             document.getElementById('subjectName').textContent = userData.name;
             document.getElementById('openingName').textContent = userData.name;
             
-            const birthDate = new Date(userData.birthDate);
+            const birthDate = parseBirthDate(userData.birthDate).date;
             let birthInfo = `Born ${birthDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
             if (userData.birthTime) {
                 birthInfo += ` at ${userData.birthTime}`;
@@ -8246,9 +8262,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             const personalYearEnhancements = getReadingEnhancements('personalYear', personalYear);
             
             // Calculate Personal Year with details for transparency
-            const personalYearDetails = (typeof calculatePersonalYearWithDetails === 'function') 
-                ? calculatePersonalYearWithDetails(userData.birthDate, new Date())
-                : null;
+            const personalYearDetails = readings.temporal;
             
             // Get timing granularity if available
             const timingDetails = (typeof TIMING_READINGS !== 'undefined' && TIMING_READINGS.personalYearDetailed) 
@@ -8261,21 +8275,17 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                 
                 // Add calculation methodology with birthday-to-birthday timing
                 if (personalYearDetails) {
-                    // Calculate the birthday-to-birthday cycle dates
-                    const birthParts = userData.birthDate.split('-');
-                    const birthMonth = parseInt(birthParts[1]);
-                    const birthDay = parseInt(birthParts[2]);
-                    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-                    const cycleStart = `${monthNames[birthMonth-1]} ${birthDay}, ${personalYearDetails.cycleYear}`;
-                    const cycleEnd = `${monthNames[birthMonth-1]} ${birthDay - 1 > 0 ? birthDay - 1 : birthDay}, ${personalYearDetails.cycleYear + 1}`;
-                    
+                    const {cycleStart, cycleEnd} = personalYearDetails;
+
                     personalYearContent += `
 <div class="calc-methodology">
 <p><strong>Calculation Method:</strong></p>
 <p><em>${personalYearDetails.calculation.formula}</em></p>
-<p class="calc-note">Personal Year = Birth Month + Birth Day + Current Year (each reduced)</p>
+<p class="calc-note">Personal Year = reduced birth month + reduced birth day + reduced effective Universal Year.</p>
 <p><strong>Your Cycle Period:</strong> ${cycleStart} through ${cycleEnd}</p>
-<p class="calc-note">Personal Year cycles run from birthday to birthday, not January to January. This year's energy began on your last birthday and shifts on your next one.</p>
+<p class="calc-note">Convention: ${personalYearDetails.convention === 'birthday' ? 'Birthday to birthday' : 'Calendar year'}. Target date: ${personalYearDetails.targetDate}. Time zone: ${personalYearDetails.timeZone}.</p>
+<p>Personal Month: ${personalYearDetails.calculation.monthFormula}. Personal Day: ${personalYearDetails.calculation.dayFormula}.</p>
+<p class="calc-note">Symbolic numerological interpretation, not a prediction of events.</p>
 </div>`;
                 }
                 
@@ -8313,7 +8323,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                 
                 numbersSection.appendChild(createReadingCard(
                     deepPersonalYear.title,
-                    `Year ${personalYear} (2026)`,
+                    `Year ${personalYear} (${personalYearDetails.cycleStart} – ${personalYearDetails.cycleEnd})`,
                     ['Annual Theme', 'This Year\'s Focus', 'Timing', 'Cycles'],
                     personalYearContent,
                     [],
@@ -8330,6 +8340,9 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                 if (personalYearDetails) {
                     basicContent = `<div class="calc-methodology">
 <p><strong>Calculation:</strong> <em>${personalYearDetails.calculation.formula}</em></p>
+<p>Target: ${personalYearDetails.targetDate} · ${personalYearDetails.timeZone} · ${personalYearDetails.convention}</p>
+<p>Cycle: ${personalYearDetails.cycleStart} through ${personalYearDetails.cycleEnd}</p>
+<p>Personal Month: ${personalYearDetails.calculation.monthFormula}. Personal Day: ${personalYearDetails.calculation.dayFormula}.</p>
 </div>` + basicContent;
                 }
                 
@@ -8834,7 +8847,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             // SECTION: AGE-SPECIFIC LIFE TIMELINE
             // ============================================
             if (typeof generateAgeTimeline === 'function') {
-                const ageTimeline = generateAgeTimeline(readings, userData.birthDate);
+                const ageTimeline = generateAgeTimeline(readings, userData.birthDate, parseBirthDate(readings.temporal.targetDate).date);
                 
                 if (ageTimeline && ageTimeline.length > 0) {
                     const timelineSectionWrapper = document.createElement('div');
