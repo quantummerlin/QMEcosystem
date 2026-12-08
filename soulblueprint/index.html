@@ -4906,6 +4906,9 @@
             .reading-nav-panel { width: 260px; }
         }
     </style>
+<style>
+.ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
+</style>
 </head>
 <body>
     <!-- Welcome modal removed � Phase 2: users land directly on input form -->
@@ -5020,7 +5023,7 @@
                     <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Chinese Zodiac</div><div style="font-size:0.75rem;opacity:0.6;">Animal + Element</div></div>
                     <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Love Blueprint</div><div style="font-size:0.75rem;opacity:0.6;">Venus + Mars</div></div>
                     <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Life Pattern Matrix</div><div style="font-size:0.75rem;opacity:0.6;">Saturn Return + Nodes</div></div>
-                    <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Keepsake Book</div><div style="font-size:0.75rem;opacity:0.6;">11 premium templates</div></div>
+                    <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Keepsake Book</div><div style="font-size:0.75rem;opacity:0.6;">11 free templates</div></div>
                 </div>
                 <!-- Anti-positioning -->
                 <p style="text-align:center;font-size:0.78rem;opacity:0.5;margin-top:14px;line-height:1.5;">This is not a horoscope. No vague predictions. No generic personality quiz.<br>Real astronomical calculations � numerological analysis � multi-system synthesis.</p>
@@ -5318,8 +5321,8 @@
                 <!-- Bottom CTA -->
                 <div style="text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid rgba(102,126,234,0.1);">
                     <p style="font-size:0.92rem;opacity:0.7;margin-bottom:14px;">Convinced? Your unique reading is just a click away.</p>
-                    <a href="https://www.etsy.com/shop/QuantumMerlin" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('generator_upgrade_clicked',{source:'examples_bottom_cta'});" style="display:inline-block;padding:14px 40px;background:linear-gradient(135deg,#ffd700,#e6ac00);color:#1a0a2e;border-radius:30px;font-weight:700;font-size:1.02rem;text-decoration:none;box-shadow:0 4px 20px rgba(255,215,0,0.25);">Get Your Reading � $12.99 ?</a>
-                    <p style="font-size:0.72rem;opacity:0.4;margin-top:8px;">1 reading $12.99 � 2 for $19.99 � 3 for $24.99</p>
+                    <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="display:inline-block;padding:14px 40px;background:linear-gradient(135deg,#ffd700,#e6ac00);color:#1a0a2e;border-radius:30px;font-weight:700;font-size:1.02rem;text-decoration:none;box-shadow:0 4px 20px rgba(255,215,0,0.25);">Create a Free Reading</a>
+                    
                 </div>
             </div>
 
@@ -5349,10 +5352,10 @@
             <h1 id="resultTitle">Soul Blueprint<span class="title-dots"><span class="dot dot1">.</span><span class="dot dot2">.</span><span class="dot dot3">.</span></span></h1>
             <p class="subject-name" id="subjectName"></p>
             <p class="birth-info" id="birthInfo"></p>
-            <!-- Action buttons available in pro version only -->
+            <!-- Free reading actions -->
             <div id="sampleReadingBanner" style="display:none;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(118,75,162,0.06));border:1px solid rgba(255,215,0,0.2);border-radius:12px;font-size:0.88rem;text-align:center;">
                 <span> This is a sample reading.</span>
-                <a href="https://www.etsy.com/shop/QuantumMerlin" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('generator_upgrade_clicked',{source:'sample_banner'});" style="color:#ffd700;font-weight:600;text-decoration:none;margin-left:6px;">Generate your own ?</a>
+                <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="color:#ffd700;font-weight:600;text-decoration:none;margin-left:6px;">Create a Free Reading</a>
             </div>
         </div>
         
@@ -5442,7 +5445,7 @@
                 <div class="example-banner-text">
                     You're viewing an <strong>example reading</strong>. Want your own unique blueprint?
                 </div>
-                <a href="https://www.etsy.com/shop/QuantumMerlin" target="_blank" rel="noopener" class="example-banner-btn" onclick="if(typeof sbTrack==='function')sbTrack('generator_upgrade_clicked',{source:'example_banner'});">Get Yours on Etsy ?</a>
+                <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}" class="example-banner-btn" >Create a Free Reading</a>
             </div>
 
             <!-- Reading Sections -->
@@ -5458,8 +5461,8 @@
                 <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(118,75,162,0.06)); border-radius: 16px; border: 1px solid rgba(255,215,0,0.2); text-align:center;">
                     <p style="font-size: 1rem; margin-bottom: 12px;"><strong> Want Your Own Personalised Reading?</strong></p>
                     <p style="font-size: 0.95rem; margin-bottom: 16px;">Generate readings for yourself, friends & family with printable books, copy & share features, gift cards, and more.</p>
-                    <a href="https://www.etsy.com/shop/QuantumMerlin" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('generator_upgrade_clicked',{source:'completion_cta'});" style="display:inline-block;padding:13px 36px;background:linear-gradient(135deg,#ffd700,#e6ac00);color:#1a0a2e;border:none;border-radius:25px;font-weight:700;font-size:0.98rem;cursor:pointer;text-decoration:none;box-shadow:0 4px 20px rgba(255,215,0,0.25);">Get Your Reading � $12.99 ?</a>
-                    <div style="font-size:0.72rem;opacity:0.5;margin-top:8px;">1 reading $12.99 � 2 for $19.99 � 3 for $24.99</div>
+                    <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="display:inline-block;padding:13px 36px;background:linear-gradient(135deg,#ffd700,#e6ac00);color:#1a0a2e;border:none;border-radius:25px;font-weight:700;font-size:0.98rem;cursor:pointer;text-decoration:none;box-shadow:0 4px 20px rgba(255,215,0,0.25);">Create a Free Reading</a>
+                    
                 </div>
 
                 <!-- Discover More Section -->
@@ -5495,7 +5498,7 @@
                 </div>
             </div>
             
-            <!-- Copy/export features available in pro version -->
+            <div class="action-buttons" id="action-buttons" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0;"><button class="action-btn primary" type="button" onclick="exportPDFBook()">Create Free Keepsake Book</button><button class="action-btn" type="button" onclick="copyAllReadings()">Copy Complete Blueprint</button><button class="action-btn" type="button" onclick="shareReading()">Share Reading</button><button class="action-btn" type="button" onclick="startNewReading()">New Reading</button></div>
 
             <!-- Quick Transform Section -->
             <div class="quick-transform-section" id="quickTransformSection">
@@ -5628,11 +5631,11 @@
                 <p class="generated-by" id="generatedBy">Generated by Quantum Merlin</p>
                 <p class="timestamp" id="timestamp"></p>
                 <div class="footer-actions">
-                    <a href="https://www.etsy.com/shop/QuantumMerlin" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('generator_upgrade_clicked',{source:'footer_cta'});" class="action-btn primary" style="text-decoration:none;"> Get Your Own Reading</a>
+                    <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}" class="action-btn primary" style="text-decoration:none;">Create a Free Reading</a>
                     <button class="new-reading-btn" onclick="document.getElementById('exampleProfiles')?.scrollIntoView({behavior:'smooth'});">? Explore More Examples</button>
                 </div>
                 <div style="text-align:center;margin:16px 0;">
-                    <p style="font-size:0.9rem;opacity:0.65;">Want to explore your reading in a different format? <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" style="color:#667eea;text-decoration:none;" target="_blank">Try the Prompt Builder ?</a></p>
+                    <p style="font-size:0.9rem;opacity:0.65;">Optional creative tools: use an external AI service only if you choose. Avoid sharing private birth details. <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" style="color:#667eea;text-decoration:none;" target="_blank">Try the Prompt Builder ?</a></p>
                 </div>
                 <div class="footer-links">
                     <a href="/soulblueprint/examples/">Examples</a>
@@ -5657,7 +5660,8 @@
     </section>
     
     <!-- Scripts with cache bust -->
-    <script src="config.js?v=51"></script>
+    <script>window.SB_PRO = true; // All features are free.</script>
+    <script src="config.js?v=52"></script>
     <script src="calculations.js?v=50"></script>
     <script src="readings.js?v=50"></script>
     <script src="house-readings.js?v=50"></script>
@@ -5679,7 +5683,7 @@
     <script src="age-language.js?v=50"></script>
     <script src="life-pattern-readings.js?v=50"></script>
     <script src="save-share.js?v=50"></script>
-    <script src="book-generator.js?v=50"></script>
+    <script src="book-generator.js?v=51"></script>
     <script>
         // ============================================
         // MULTI-READING STORAGE SYSTEM
@@ -6071,84 +6075,12 @@
                 birthPlace: document.getElementById('birthPlaceInput').value.trim() || null
             };
             
-            // Gate: show upgrade modal instead of generating
-            if (!window.SB_PRO) {
-                sbTrack('generator_upgrade_shown', { source: 'form_submit' });
-                showGeneratorUpgradeModal();
-                return;
-            }
+
             
             sbTrack('reading_started', { theme: document.getElementById('genderInput').value });
             await generateReading(userData);
         });
 
-        // ============================================
-        // GENERATOR UPGRADE MODAL (public page gate)
-        // ============================================
-        
-        function showGeneratorUpgradeModal() {
-            const existing = document.getElementById('generatorUpgradeOverlay');
-            if (existing) existing.remove();
-
-            const overlay = document.createElement('div');
-            overlay.id = 'generatorUpgradeOverlay';
-            overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(10,5,20,0.88);display:flex;align-items:flex-start;justify-content:center;backdrop-filter:blur(10px);padding:12px;overflow-y:auto;-webkit-overflow-scrolling:touch;';
-
-            // Close when clicking overlay background
-            overlay.addEventListener('click', function(e) {
-                if (e.target === overlay) overlay.remove();
-            });
-
-            overlay.innerHTML = `
-            <div style="background:linear-gradient(145deg,#1e1035,#12082a);border:1.5px solid rgba(255,215,0,0.25);border-radius:20px;padding:24px 20px;max-width:440px;width:100%;color:#e8d5ff;font-family:'Inter','Segoe UI',system-ui,sans-serif;position:relative;text-align:center;margin:auto;">
-                <button onclick="document.getElementById('generatorUpgradeOverlay').remove()" style="position:absolute;top:10px;right:14px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#e8d5ff;font-size:1.2rem;cursor:pointer;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1;transition:background 0.2s;" aria-label="Close">&times;</button>
-
-                <div style="font-size:1.8rem;margin-bottom:8px;"></div>
-                <h2 style="color:#ffd700;font-size:1.15rem;font-family:'Playfair Display','Georgia',serif;margin:0 0 8px;">Unlock Your Personal Reading</h2>
-                <p style="font-size:0.84rem;line-height:1.55;opacity:0.85;margin-bottom:6px;">Your birth data produces a <strong>unique, mathematically calculated</strong> analysis across <strong>4 systems</strong> � not a generic horoscope.</p>
-                <p style="font-size:0.78rem;line-height:1.45;opacity:0.6;margin-bottom:16px;">135+ personalised readings � astrology, numerology, Chinese zodiac, love, career & life patterns � 11 printable book templates.</p>
-
-                <div style="background:rgba(255,215,0,0.08);border:1px solid rgba(255,215,0,0.2);border-radius:14px;padding:12px;margin-bottom:16px;">
-                    <div style="font-size:1.8rem;font-weight:700;color:#ffd700;margin-bottom:2px;">$12.99</div>
-                    <div style="font-size:0.72rem;opacity:0.55;">1 reading $12.99 � 2 for $19.99 � 3 for $24.99</div>
-                </div>
-
-                <div style="text-align:left;padding:0 4px;margin-bottom:18px;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;">
-                    <div style="display:flex;align-items:start;gap:6px;font-size:0.8rem;">
-                        <span style="color:#ffd700;flex-shrink:0;"></span>
-                        <span>135+ personalised readings</span>
-                    </div>
-                    <div style="display:flex;align-items:start;gap:6px;font-size:0.8rem;">
-                        <span style="color:#ffd700;flex-shrink:0;"></span>
-                        <span>11 printable book templates</span>
-                    </div>
-                    <div style="display:flex;align-items:start;gap:6px;font-size:0.8rem;">
-                        <span style="color:#ffd700;flex-shrink:0;"></span>
-                        <span>Readings for friends & family</span>
-                    </div>
-                    <div style="display:flex;align-items:start;gap:6px;font-size:0.8rem;">
-                        <span style="color:#ffd700;flex-shrink:0;"></span>
-                        <span>Copy, share & gift cards</span>
-                    </div>
-                    <div style="display:flex;align-items:start;gap:6px;font-size:0.8rem;grid-column:1/-1;justify-content:center;">
-                        <span style="color:#ffd700;flex-shrink:0;"></span>
-                        <span>100% private � data never leaves your device</span>
-                    </div>
-                </div>
-
-                <a href="https://www.etsy.com/shop/QuantumMerlin" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('generator_upgrade_clicked',{source:'form_modal'});" style="display:inline-block;background:linear-gradient(135deg,#ffd700,#e6ac00);color:#1a0a2e;border:none;padding:13px 36px;border-radius:30px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;box-shadow:0 4px 20px rgba(255,215,0,0.3);letter-spacing:0.02em;transition:all 0.2s;">
-                    Get Your Reading � $12.99 ?
-                </a>
-
-                <button onclick="document.getElementById('generatorUpgradeOverlay').remove();document.getElementById('exampleProfiles').scrollIntoView({behavior:'smooth'});" style="display:block;margin:14px auto 0;background:none;border:1px solid rgba(255,215,0,0.2);color:#c9a0ff;padding:9px 24px;border-radius:20px;font-size:0.82rem;cursor:pointer;transition:all 0.2s;opacity:0.75;">
-                    Explore 12 Example Readings First ?
-                </button>
-            </div>
-            `;
-
-            document.body.appendChild(overlay);
-        }
-        
         // ============================================
         // EMAIL CAPTURE
         // ============================================
