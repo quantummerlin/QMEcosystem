@@ -5662,12 +5662,12 @@
     <!-- Scripts with cache bust -->
     <script>window.SB_PRO = true; // All features are free.</script>
     <script src="config.js?v=52"></script>
-    <script src="calculations.js?v=50"></script>
+    <script src="calculations.js?v=51"></script>
     <script src="readings.js?v=50"></script>
     <script src="house-readings.js?v=50"></script>
     <script src="deep-house-readings.js?v=50"></script>
     <script src="aspect-readings.js?v=50"></script>
-    <script src="advanced-readings.js?v=50"></script>
+    <script src="advanced-readings.js?v=51"></script>
     <script src="deep-readings.js?v=50"></script>
     <script src="deep-planet-readings.js?v=50"></script>
     <script src="deep-planet-readings-outer.js?v=50"></script>
@@ -5683,7 +5683,7 @@
     <script src="age-language.js?v=50"></script>
     <script src="life-pattern-readings.js?v=50"></script>
     <script src="save-share.js?v=50"></script>
-    <script src="book-generator.js?v=51"></script>
+    <script src="book-generator.js?v=52"></script>
     <script>
         // ============================================
         // MULTI-READING STORAGE SYSTEM
@@ -7467,8 +7467,7 @@ Growth doesn't come from eliminating this tension � it comes from using it con
                         if (concentration.reading) {
                             let concentrationContent = `<p><strong>${concentration.reading.archetype}</strong></p>`;
                             
-                            if (concentration.rarity) {
-                                concentrationContent += `<div class="rarity-badge"><span class="rarity-label">Rarity:</span> ${concentration.rarity.odds}</div>`;
+                            if (concentration.rarity?.significance) {
                                 concentrationContent += `<p><em>${concentration.rarity.significance}</em></p>`;
                             }
                             
@@ -7665,13 +7664,13 @@ Growth doesn't come from eliminating this tension � it comes from using it con
                 if (sunMoonSame) {
                     const rarityHeader = document.createElement('div');
                     rarityHeader.className = 'section-divider';
-                    rarityHeader.innerHTML = '<h3>Statistical Rarity</h3><p>Unusual patterns that make this chart unique</p>';
+                    rarityHeader.innerHTML = '<h3>Shared Luminary Themes</h3><p>Symbolic patterns within your chart</p>';
                     celestialSection.appendChild(rarityHeader);
                     
                     celestialSection.appendChild(createReadingCard(
-                        'Sun-Moon Conjunction by Sign',
-                        `Both in ${sunMoonSame.sign} (${sunMoonSame.odds})`,
-                        ['Rare', 'Unified Identity', 'Emotional Coherence'],
+                        'Sun and Moon in the Same Sign',
+                        `Both in ${sunMoonSame.sign}`,
+                        ['Shared sign', 'Identity', 'Emotional needs'],
                         `<p>${sunMoonSame.description}</p><p><strong>What This Means:</strong> ${sunMoonSame.synthesis}</p>`,
                         ['Powerful internal alignment', 'Clear sense of self'],
                         []
@@ -8844,7 +8843,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                         'age-timeline',
                         '',
                         'Life Timeline',
-                        `Key cosmic milestones and phases across ${userData.name}'s lifetime`
+                        `Illustrative age-based phases for ${userData.name}; these are not calculated transit dates`
                     );
                     
                     ageTimeline.forEach(phase => {
