@@ -5297,7 +5297,7 @@
             <h1 id="resultTitle">Soul Blueprint<span class="title-dots"><span class="dot dot1">.</span><span class="dot dot2">.</span><span class="dot dot3">.</span></span></h1>
             <p class="subject-name" id="subjectName"></p>
             <p class="birth-info" id="birthInfo"></p>
-            <p><a href="/soulblueprint/today/" style="color:inherit;text-decoration:underline">Open A Moment Today</a></p>
+            <p id="readingTodayLink"><a href="/soulblueprint/today/" style="color:inherit;text-decoration:underline">Open A Moment Today</a></p>
             <!-- Free reading actions -->
             <div id="sampleReadingBanner" style="display:none;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(118,75,162,0.06));border:1px solid rgba(255,215,0,0.2);border-radius:12px;font-size:0.88rem;text-align:center;">
                 <span> This is a sample reading.</span>
@@ -5637,6 +5637,7 @@
         
         const READINGS_STORAGE_KEY = 'sb-saved-readings';
         let currentReadingId = null;
+        let isExampleReading = false;
         
         // Generate unique reading ID
         function generateReadingId(userData) {
@@ -5813,45 +5814,19 @@
             }
             
             currentReadingId = readingId;
-            
-            // Restore the theme this reading was generated with
-            if (reading.theme) {
-                setGender(reading.theme);
-            }
-            
-            // Store for legacy compatibility
+            isExampleReading = false;
+            readSectionIds = Object.keys(reading.progress || {}).filter(id => reading.progress[id]);
+            localStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(reading.progress || {}));
+            localStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(reading.sectionCollapseState || {}));
+            localStorage.setItem(SCROLL_POSITION_KEY, String(reading.scrollPosition || 0));
+            localStorage.removeItem(SCROLL_SECTION_KEY);
+
+            if (reading.theme) setGender(reading.theme);
             window.lastUserData = reading.userData;
             localStorage.setItem('lastReading', JSON.stringify(reading.userData));
-            
-            // Display the reading
+
             const refreshed = calculateAllReadings(reading.userData, { convention: 'birthday' });
-            window.lastGeneratedReadings = refreshed;
             displayResults(reading.userData, refreshed);
-            
-            // Restore progress after display
-            setTimeout(() => {
-                // Restore read sections from the reading's progress
-                if (reading.progress) {
-                    readSectionIds = Object.keys(reading.progress).filter(k => reading.progress[k]);
-                    localStorage.setItem('sb-read-sections', JSON.stringify(readSectionIds));
-                }
-                
-                // Restore collapse states
-                if (reading.sectionCollapseState) {
-                    localStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(reading.sectionCollapseState));
-                    updateSectionArrows();
-                }
-                
-                // Update progress display
-                updateProgressDisplay();
-                updateReadButtons();
-                updateSectionCounts();
-                
-                // Restore scroll position
-                if (reading.scrollPosition > 0) {
-                    window.scrollTo(0, reading.scrollPosition);
-                }
-            }, 100);
         }
         
         // ============================================
@@ -5865,7 +5840,7 @@
             selectedGender = gender;
             selectedGiftColor = gender;
             document.getElementById('genderInput').value = gender;
-            localStorage.setItem('sb-gender', gender);
+            if (!isExampleReading) localStorage.setItem('sb-gender', gender);
             
             // Update form button states
             document.querySelectorAll('.gender-btn').forEach(btn => {
@@ -6063,7 +6038,7 @@
         // READING GENERATION
         // ============================================
         
-        async function generateReading(userData) {
+        async function generateReading(userData, { example = false } = {}) {
             const generatedAt = new Date();
             if (window.QRC_ANALYTICS) QRC_ANALYTICS.trackTool('Soul Blueprint Reading', 'generate_reading');
             try { if (typeof gtag === 'function') gtag('event', 'reading_generate', { tool_name: 'soulblueprint', user_name: (userData && userData.name) ? 'provided' : 'anonymous' }); } catch(e) {}
@@ -6128,22 +6103,17 @@
                 // Reset for next time
                 setTimeout(() => { progressBar.style.width = '0%'; }, 500);
                 
-                // Generate reading ID and save to multi-reading storage
-                const readingId = generateReadingId(userData);
-                currentReadingId = readingId;
-                saveReading(readingId, userData, readings);
-                
-                // Store userData for gift functionality (legacy)
+                isExampleReading = example;
+                currentReadingId = null;
                 window.lastUserData = userData;
-                localStorage.setItem('lastReading', JSON.stringify(userData));
-                
-                // Clear legacy progress for new reading
-                localStorage.removeItem(READ_PROGRESS_KEY);
-                localStorage.removeItem(SECTION_COLLAPSE_KEY);
-                localStorage.removeItem(SCROLL_POSITION_KEY);
-                localStorage.removeItem(SCROLL_SECTION_KEY);
-                localStorage.removeItem('sb-read-sections');
                 readSectionIds = [];
+
+                if (!isExampleReading) {
+                    currentReadingId = generateReadingId(userData);
+                    saveReading(currentReadingId, userData, readings);
+                    localStorage.setItem('lastReading', JSON.stringify(userData));
+                    clearReadingSessionProgress();
+                }
                 
                 // Display results
                 displayResults(userData, readings);
@@ -6183,6 +6153,9 @@
             const resultsEl = document.getElementById('resultsSection');
             resultsEl.style.display = '';  // Clear any inline display style
             resultsEl.classList.add('active');
+            document.getElementById('exampleBanner').style.display = isExampleReading ? 'flex' : 'none';
+            document.getElementById('sampleReadingBanner').style.display = isExampleReading ? 'block' : 'none';
+            document.getElementById('readingTodayLink').hidden = isExampleReading;
             
             // Set header info
             document.getElementById('subjectName').textContent = userData.name;
@@ -6216,8 +6189,6 @@
             const postActions = document.getElementById('postReadingActions');
             if (postActions) postActions.style.display = 'grid';
             
-            // Sync read progress from any pre-ticked cards
-            syncCardReadProgressFromDom();
             updateProgressDisplay();
             
             // Init progress buttons and restore last position
@@ -6225,7 +6196,7 @@
             initSectionToggles();
             initScrollPersistence();
             updateReadingMeter();
-            restoreReadingPosition();
+            if (!isExampleReading) restoreReadingPosition();
         }
         
         function buildTableOfContents(readings) {
@@ -6263,9 +6234,7 @@
             // Gate parent-specific content � only show for baby/child/teen
             const _showParentContent = typeof shouldShowParentGuidance !== 'function' || shouldShowParentGuidance();
             
-            // Reset section counter and load saved progress
             totalSectionCount = 0;
-            loadSavedProgress();
             
             // Populate sticky header name
             document.getElementById('stickyName').textContent = userData.name;
@@ -9442,7 +9411,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             document.querySelectorAll('.section-content').forEach(section => {
                 const cards = section.querySelectorAll('.reading-card');
                 const totalCount = cards.length;
-                const readCount = section.querySelectorAll('.reading-card .read-badge.is-read').length;
+                const readCount = section.querySelectorAll('.reading-card.is-read').length;
                 
                 if (totalCount > 0) {
                     const h2 = section.querySelector('.section-header h2');
@@ -10112,6 +10081,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
         let scrollSaveRaf = null;
 
         function getReadProgress() {
+            if (isExampleReading) return {};
             try {
                 return JSON.parse(localStorage.getItem(READ_PROGRESS_KEY)) || {};
             } catch (e) {
@@ -10120,6 +10090,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
         }
 
         function saveReadProgress(progress) {
+            if (isExampleReading) return;
             localStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(progress));
             // Also save to current reading if exists
             if (currentReadingId) {
@@ -10153,6 +10124,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
         }
 
         function getSectionCollapseState() {
+            if (isExampleReading) return {};
             try {
                 return JSON.parse(localStorage.getItem(SECTION_COLLAPSE_KEY)) || {};
             } catch (e) {
@@ -10161,6 +10133,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
         }
 
         function saveSectionCollapseState(state) {
+            if (isExampleReading) return;
             localStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(state));
             // Also save to current reading if exists
             if (currentReadingId) {
@@ -10234,7 +10207,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
 
         function saveScrollPosition() {
             const resultsActive = document.getElementById('resultsSection').classList.contains('active');
-            if (!resultsActive) return;
+            if (!resultsActive || isExampleReading) return;
 
             const y = window.scrollY || window.pageYOffset || 0;
             localStorage.setItem(SCROLL_POSITION_KEY, String(y));
@@ -10437,7 +10410,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                             <button type="button" class="transform-btn" onclick="showTransformOptions(event, '${cardId}')">
                                  Transform This
                             </button>
-                            <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" onclick="markCardAsRead(event, '${cardId}')">
+                            <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" aria-pressed="${isRead}" onclick="markCardAsRead(event)">
                                 ${isRead ? ' Read' : 'Mark as Read'}
                             </button>
                         </div>
@@ -10486,7 +10459,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                             <button type="button" class="transform-btn" onclick="showTransformOptions(event, '${cardId}')">
                                  Transform This
                             </button>
-                            <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" onclick="markCardAsRead(event, '${cardId}')">
+                            <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" aria-pressed="${isRead}" onclick="markCardAsRead(event)">
                                 ${isRead ? ' Read' : 'Mark as Read'}
                             </button>
                         </div>
@@ -10839,88 +10812,35 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy Prompt \\u2014 Then Pa
             }
         }
         
-        function markCardAsRead(event, cardId) {
+        function markCardAsRead(event) {
             event.stopPropagation();
-            const card = document.getElementById(cardId);
+            const button = event.currentTarget;
+            const card = button.closest('.reading-card[data-card-id]');
             if (!card) return;
-            
-            const badge = card.querySelector('.read-badge');
-            const btn = card.querySelector('.mark-read-btn');
-            const isRead = badge ? badge.classList.contains('is-read') : card.classList.contains('is-read');
-            
-            if (isRead) {
-                // Unmark as read
-                card.classList.remove('is-read');
-                if (badge) {
-                    badge.classList.remove('is-read');
-                    badge.textContent = '';
-                }
-                if (btn) {
-                    btn.classList.remove('is-read');
-                    btn.textContent = 'Mark as Read';
-                }
-                readSectionIds = readSectionIds.filter(id => id !== cardId);
-            } else {
-                // Mark as read
-                card.classList.add('is-read');
-                if (badge) {
-                    badge.classList.add('is-read');
-                    badge.textContent = '';
-                }
-                if (btn) {
-                    btn.classList.add('is-read');
-                    btn.textContent = ' Read';
-                }
-                if (!readSectionIds.includes(cardId)) {
-                    readSectionIds.push(cardId);
-                }
-            }
-            
-            // Save to localStorage
-            try {
-                localStorage.setItem('sb-read-sections', JSON.stringify(readSectionIds));
-            } catch(e) {}
-            
-            // Save to current reading progress if exists
-            if (currentReadingId) {
-                const progressObj = {};
-                readSectionIds.forEach(id => progressObj[id] = true);
-                updateReadingProgress(currentReadingId, progressObj);
-                // Also update totalSectionCount in reading
+
+            const id = card.dataset.cardId;
+            const isRead = !card.classList.contains('is-read');
+            card.classList.toggle('is-read', isRead);
+            card.querySelector('.read-badge')?.classList.toggle('is-read', isRead);
+            button.classList.toggle('is-read', isRead);
+            button.setAttribute('aria-pressed', String(isRead));
+            button.textContent = isRead ? 'Read' : 'Mark as Read';
+            readSectionIds = isRead ? [...new Set([...readSectionIds, id])] : readSectionIds.filter(value => value !== id);
+
+            if (currentReadingId && !isExampleReading) {
+                updateReadingProgress(currentReadingId, Object.fromEntries(readSectionIds.map(value => [value, true])));
                 updateReadingTotalCount(currentReadingId, totalSectionCount);
+                renderDashboard();
             }
-            
-            // Auto-collapse the card when marked as read (not when unmarking)
-            if (!isRead) {
-                card.classList.remove('expanded');
-                // Scroll so the just-read card is at the top of the screen
-                // This positions the user to naturally read the next card
-                setTimeout(() => {
-                    const headerOffset = 80; // Account for sticky header
-                    const cardTop = card.getBoundingClientRect().top + window.scrollY;
-                    window.scrollTo({
-                        top: cardTop - headerOffset,
-                        behavior: 'smooth'
-                    });
-                }, 100);
-            }
-            
-            // Update progress
+
+            if (isRead) card.classList.remove('expanded');
             updateProgressDisplay();
-            
-            // Update section counts (read/total badges)
             updateSectionCounts();
-            
-            // Check for completion
             checkCompletion();
         }
-        
+
         function updateProgressDisplay() {
-            const domReadCount = document.querySelectorAll('.reading-card .read-badge.is-read').length;
-            if (domReadCount !== readSectionIds.length) {
-                syncCardReadProgressFromDom();
-            }
-            const readCount = domReadCount;
+            const readCount = document.querySelectorAll('#readingsContainer .reading-card.is-read').length;
             const percent = totalSectionCount > 0 ? Math.round((readCount / totalSectionCount) * 100) : 0;
             const remaining = totalSectionCount - readCount;
             
@@ -10956,32 +10876,14 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy Prompt \\u2014 Then Pa
             }
         }
         
-        function loadSavedProgress() {
-            try {
-                const saved = localStorage.getItem('sb-read-sections');
-                if (saved) {
-                    readSectionIds = JSON.parse(saved);
-                }
-            } catch(e) {
-                readSectionIds = [];
-            }
+        function clearReadingSessionProgress() {
+            localStorage.removeItem(READ_PROGRESS_KEY);
+            localStorage.removeItem(SECTION_COLLAPSE_KEY);
+            localStorage.removeItem(SCROLL_POSITION_KEY);
+            localStorage.removeItem(SCROLL_SECTION_KEY);
+            localStorage.removeItem('sb-read-sections');
         }
 
-        function syncCardReadProgressFromDom() {
-            const ids = [];
-            document.querySelectorAll('.reading-card[data-card-id]').forEach(card => {
-                const id = card.getAttribute('data-card-id');
-                const isRead = card.classList.contains('is-read') || !!card.querySelector('.read-badge.is-read');
-                if (isRead && id) {
-                    ids.push(id);
-                }
-            });
-            readSectionIds = ids;
-            try {
-                localStorage.setItem('sb-read-sections', JSON.stringify(readSectionIds));
-            } catch (e) {}
-        }
-        
         // ============================================
         // UTILITY FUNCTIONS
         // ============================================
@@ -10991,13 +10893,13 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy Prompt \\u2014 Then Pa
             // Clear current reading ID (but keep saved readings)
             currentReadingId = null;
             
-            // Clear legacy storage for new reading
-            localStorage.removeItem('lastReading');
-            localStorage.removeItem(READ_PROGRESS_KEY);
-            localStorage.removeItem(SECTION_COLLAPSE_KEY);
-            localStorage.removeItem(SCROLL_POSITION_KEY);
-            localStorage.removeItem(SCROLL_SECTION_KEY);
-            localStorage.removeItem('sb-read-sections');
+            if (!isExampleReading) {
+                localStorage.removeItem('lastReading');
+                clearReadingSessionProgress();
+            }
+            isExampleReading = false;
+            window.lastUserData = null;
+            window.lastGeneratedReadings = null;
             readSectionIds = [];
             
             // Hide results and show input form
@@ -11663,32 +11565,13 @@ Together, these three create a soul signature that is entirely unique to ${name}
             const paramPlace = urlParams.get('place');
             
             if (paramName && paramDate) {
-                // Auto-fill form fields
-                document.getElementById('nameInput').value = paramName;
-                document.getElementById('birthDateInput').value = paramDate;
-                if (paramTime) document.getElementById('birthTimeInput').value = paramTime;
-                if (paramPlace) document.getElementById('birthPlaceInput').value = paramPlace;
-                
-                // Build userData and auto-generate
-                const userData = {
+                generateReading({
                     name: paramName,
                     birthDate: paramDate,
                     birthTime: paramTime || null,
                     birthPlace: paramPlace || null
-                };
-                
-                // Show example banner after generation
-                window._isExampleReading = true;
-                generateReading(userData).then(() => {
-                    const banner = document.getElementById('exampleBanner');
-                    if (banner) banner.style.display = 'flex';
-                    // On public page, show the sample reading upsell banner
-                    if (!window.SB_PRO) {
-                        const sampleBanner = document.getElementById('sampleReadingBanner');
-                        if (sampleBanner) sampleBanner.style.display = 'block';
-                    }
-                });
-                
+                }, { example: true });
+
                 // Clean URL without reload
                 window.history.replaceState({}, '', window.location.pathname);
                 return; // Skip normal restore logic
