@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
     <title id="page-title">Free Soul Blueprint Reading � Personalized Cosmic Insights</title>
     <meta name="description" id="meta-description" content="100% free Soul Blueprint reading � 50-200 personalized astrology & numerology insights based on your chart complexity. No signup, no payment, no data collection.">
     <meta name="keywords" content="soul blueprint, cosmic reading, birth chart, astrology, numerology, spiritual insights, zodiac, quantum merlin">
@@ -579,68 +579,6 @@
             padding: 20px;
         }
         
-        /* Site Navigation � always visible for unified navigation */
-        .site-nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(255,255,255,0.95);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0,0,0,0.06);
-            padding: 0 16px;
-        }
-        .site-nav-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 48px;
-            gap: 8px;
-        }
-        .site-nav-brand {
-            font-weight: 700;
-            font-size: 1rem;
-            color: var(--text);
-            text-decoration: none;
-            white-space: nowrap;
-        }
-        .site-nav-links {
-            display: flex;
-            gap: 4px;
-            align-items: center;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-        }
-        .site-nav-links a {
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.82rem;
-            font-weight: 500;
-            color: #555;
-            text-decoration: none;
-            white-space: nowrap;
-            transition: background .15s, color .15s;
-        }
-        .site-nav-links a:hover,
-        .site-nav-links a.active {
-            background: rgba(102,126,234,0.1);
-            color: #667eea;
-        }
-        body.dark-theme .site-nav {
-            background: rgba(26,10,46,0.95);
-            border-bottom-color: rgba(255,255,255,0.08);
-        }
-        body.dark-theme .site-nav-brand { color: var(--primary); }
-        body.dark-theme .site-nav-links a { color: #aaa; }
-        body.dark-theme .site-nav-links a:hover,
-        body.dark-theme .site-nav-links a.active { background: rgba(102,126,234,0.2); color: #a0b4ff; }
-        @media (max-width: 600px) {
-            .site-nav-links a { padding: 6px 8px; font-size: 0.78rem; }
-            .site-nav-brand { font-size: 0.9rem; }
-        }
-
         /* Example reading banner */
         .example-banner {
             background: linear-gradient(135deg, rgba(102,126,234,.1), rgba(118,75,162,.1));
@@ -4909,24 +4847,12 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
-    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=1">
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=2">
+    <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 </head>
-<body>
+<body class="qm-has-bottom-nav">
     <!-- Welcome modal removed � Phase 2: users land directly on input form -->
 
-    <!-- Theme Bar -->
-    <div class="theme-bar" id="themeBar">
-        <button class="theme-bar-btn" data-theme="girl" onclick="setGender('girl')">
-            Rose
-        </button>
-        <button class="theme-bar-btn" data-theme="purple" onclick="setGender('purple')">
-            Celestial
-        </button>
-        <button class="theme-bar-btn" data-theme="boy" onclick="setGender('boy')">
-            Sky
-        </button>
-    </div>
-    
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
         <div class="loading-spinner"></div>
@@ -4936,19 +4862,34 @@
         </div>
     </div>
     
-    <!-- Site Navigation -->
-    <nav class="site-nav" id="siteNav">
-        <div class="site-nav-inner">
-            <a href="/soulblueprint/" class="site-nav-brand"> Soul Blueprint</a>
-            <div class="site-nav-links">
-                <a href="/soulblueprint/" class="active">Generator</a>
-                <a href="/soulblueprint/today/">A Moment Today</a>
-                <a href="/soulblueprint/examples/">Examples</a>
-                <a href="/soulblueprint/articles/">Guides</a>
-                <a href="/soulblueprint/playbooks/">Playbooks</a>
-                <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html">Prompt Builder</a>
-                <a href="#myReadingsSection" onclick="document.getElementById('myReadingsSection').style.display='block';document.getElementById('myReadingsSection').scrollIntoView({behavior:'smooth'});return false;">My Readings</a>
-            </div>
+    <nav class="qm-bottom-nav" aria-label="Soul Blueprint navigation">
+        <div class="qm-tab-bar">
+            <a class="qm-tab" href="/soulblueprint/#readingForm" aria-label="Read: Soul Blueprint generator" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.8-2-5.8-2.4-9-1v14c3.2-1.4 6.2-1 9 1 2.8-2 5.8-2.4 9-1V5c-3.2-1.4-6.2-1-9 1Zm0 0v14"/></svg><span>Read</span></a>
+            <a class="qm-tab" href="/soulblueprint/today/" aria-label="Today: A Moment Today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Today</span></a>
+            <a class="qm-tab" href="/soulblueprint/#myReadingsSection" aria-label="My Readings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>My Readings</span></a>
+            <details class="qm-more">
+                <summary class="qm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
+                <div class="qm-more-panel">
+                    <a href="/soulblueprint/examples/">Examples</a>
+                    <a href="/soulblueprint/articles/">Guides</a>
+                    <a href="/soulblueprint/playbooks/">Playbooks</a>
+                    <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html">Prompt Builder</a>
+                    <div class="qm-menu-divider" role="group" aria-label="Reading theme">
+                        <p>Reading theme</p>
+                        <div class="theme-bar" id="themeBar">
+                            <button class="theme-bar-btn" data-theme="girl" onclick="setGender('girl')">
+                                Rose
+                            </button>
+                            <button class="theme-bar-btn" data-theme="purple" onclick="setGender('purple')">
+                                Celestial
+                            </button>
+                            <button class="theme-bar-btn" data-theme="boy" onclick="setGender('boy')">
+                                Sky
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </details>
         </div>
     </nav>
 
@@ -4976,7 +4917,7 @@
                 <span style="font-size:0.83rem;opacity:0.75;"> 12 complete example readings available below the form</span>
                 <button onclick="document.getElementById('exampleProfiles').scrollIntoView({behavior:'smooth'});" style="padding:6px 14px;border:1px solid rgba(102,126,234,0.3);border-radius:20px;background:none;color:#667eea;font-size:0.78rem;cursor:pointer;font-family:inherit;white-space:nowrap;">See examples ?</button>
             </div>
-            <form class="input-form" id="readingForm">
+            <form class="input-form" id="readingForm" tabindex="-1">
                 <div class="form-group">
                     <label id="nameLabel">Name</label>
                     <input type="text" id="nameInput" required placeholder="Enter name">
@@ -5007,10 +4948,11 @@
             </form>
             
             <!-- My Readings Dashboard (below Generate button) -->
-            <div class="my-readings-section" id="myReadingsSection" style="display: none;">
+            <div class="my-readings-section" id="myReadingsSection" tabindex="-1" style="display: none;">
                 <div class="my-readings-header">
                     <h2>My Readings <span class="reading-count" id="readingCount">0</span></h2>
                 </div>
+                <p id="readingsEmpty" hidden>Your saved readings will appear here after you generate one.</p>
                 <div class="readings-list" id="readingsList">
                     <!-- Populated by JavaScript -->
                 </div>
@@ -5807,8 +5749,10 @@
             const readingsArray = Object.values(allReadings).sort((a, b) => b.updatedAt - a.updatedAt);
             
             readingCount.textContent = readingsArray.length;
+            document.getElementById('readingsEmpty').hidden = readingsArray.length > 0;
             
             if (readingsArray.length === 0) {
+                readingsList.replaceChildren();
                 myReadingsSection.style.display = 'none';
                 return;
             }

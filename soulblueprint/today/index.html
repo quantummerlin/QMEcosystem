@@ -2,20 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0B0B0E">
 <meta name="description" content="A date-specific Soul Blueprint reading with personal numerology, lunar phase and natal transits.">
 <title>A Moment Today | Quantum Merlin</title>
 <link rel="stylesheet" href="today.css">
+<link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=2">
+<script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 <script src="/soulblueprint/calculations.js?v=52" defer></script>
 <script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
 <script src="/soulblueprint/ephemeris.js" defer></script>
 <script src="/js/qm-profiles.js" defer></script>
 <script src="today.js" defer></script>
 </head>
-<body>
+<body class="qm-has-bottom-nav">
 <main>
-    <a href="/soulblueprint/">← Soul Blueprint</a>
     <header>
         <p class="brand">Quantum Merlin</p>
         <h1>A Moment Today</h1>
@@ -71,5 +72,21 @@
     </div>
     <noscript><p>Enable JavaScript to calculate your reading on this device.</p></noscript>
 </main>
+    <nav class="qm-bottom-nav" aria-label="Soul Blueprint navigation">
+        <div class="qm-tab-bar">
+            <a class="qm-tab" href="/soulblueprint/#readingForm" aria-label="Read: Soul Blueprint generator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.8-2-5.8-2.4-9-1v14c3.2-1.4 6.2-1 9 1 2.8-2 5.8-2.4 9-1V5c-3.2-1.4-6.2-1-9 1Zm0 0v14"/></svg><span>Read</span></a>
+            <a class="qm-tab" href="/soulblueprint/today/" aria-label="Today: A Moment Today" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Today</span></a>
+            <a class="qm-tab" href="/soulblueprint/#myReadingsSection" aria-label="My Readings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>My Readings</span></a>
+            <details class="qm-more">
+                <summary class="qm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
+                <div class="qm-more-panel">
+                    <a href="/soulblueprint/examples/">Examples</a>
+                    <a href="/soulblueprint/articles/">Guides</a>
+                    <a href="/soulblueprint/playbooks/">Playbooks</a>
+                    <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html">Prompt Builder</a>
+                </div>
+            </details>
+        </div>
+    </nav>
 </body>
 </html>
