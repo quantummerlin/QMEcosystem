@@ -4502,6 +4502,11 @@
  <p class="helper-text" id="birthPlaceHelper">Location of birth</p>
  </div>
  
+ <div class="form-group">
+     <label for="birthZoneInput">Birth time zone <span class="optional-badge">Optional</span></label>
+     <input type="text" id="birthZoneInput" placeholder="e.g. Australia/Melbourne" spellcheck="false" aria-describedby="birthZoneHelper">
+     <p class="helper-text" id="birthZoneHelper">Known cities fill in the time zone automatically. Enter it here if needed.</p>
+ </div>
  <button type="submit" class="submit-btn" id="submitBtn">Generate Your Reading</button>
  </form>
  
@@ -4535,6 +4540,7 @@
  <h1 id="resultTitle">A Moment in Time<span class="title-dots"><span class="dot dot1">.</span><span class="dot dot2">.</span><span class="dot dot3">.</span></span></h1>
  <p class="subject-name" id="subjectName" style="color: #2d1b4e!important;"></p>
  <p class="birth-info" id="birthInfo" style="color: #3d2b5e!important;"></p>
+            <p class="birth-info" id="natalTimingNote"></p>
  <p><a href="/soulblueprint/today/" style="color:inherit;text-decoration:underline">Open A Moment Today</a></p>
  <div class="action-buttons">
  <button class="action-btn" onclick="startNewReading()">New Reading</button>
@@ -4670,7 +4676,9 @@
  
  <!-- Scripts with cache bust -->
  <script src="config.js?v=39"></script>
- <script src="calculations.js?v=39"></script>
+ <script src="/soulblueprint/vendor/astronomy.browser.min.js"></script>
+    <script src="/soulblueprint/ephemeris.js?v=2"></script>
+    <script src="calculations.js?v=40"></script>
  <script src="readings.js?v=39"></script>
  <script src="house-readings.js?v=39"></script>
  <script src="deep-house-readings.js?v=39"></script>
@@ -5158,9 +5166,19 @@
  name: document.getElementById('nameInput').value.trim(),
  birthDate: document.getElementById('birthDateInput').value,
  birthTime: document.getElementById('birthTimeInput').value || null,
- birthPlace: document.getElementById('birthPlaceInput').value.trim() || null
+ birthPlace: document.getElementById('birthPlaceInput').value.trim() || null,
+ birthZone: document.getElementById('birthZoneInput').value.trim() || null
  };
  
+ const issue = window.QMEphemeris?.birthInputIssue(userData);
+ if (issue) {
+     const input = document.getElementById(issue.field);
+     input.setCustomValidity(issue.message);
+     input.reportValidity();
+     input.addEventListener('input', () => input.setCustomValidity(''), { once: true });
+     return;
+ }
+ userData.birthZone = window.QMEphemeris?.birthZoneFor(userData) || userData.birthZone;
  await generateReading(userData);
  });
  
@@ -5298,6 +5316,11 @@
  birthInfo += ` in ${userData.birthPlace}`;
  }
  document.getElementById('birthInfo').textContent = birthInfo;
+            const timing = readings.astrology.natalTiming;
+            document.getElementById('natalTimingNote').textContent = timing
+                ? (timing.exact ? 'Natal planets calculated for your birth time in ' + timing.zone + '.'
+                    : 'Planet signs use a date-only estimate at noon in ' + timing.zone + '. Signs near a boundary can vary.')
+                : 'Planet signs use legacy estimates in this reading.';
  
  // Set timestamp
  document.getElementById('timestamp').textContent = `Generated on ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`;

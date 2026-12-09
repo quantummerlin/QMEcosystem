@@ -9,11 +9,11 @@
 <link rel="stylesheet" href="today.css">
 <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=2">
 <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
-<script src="/soulblueprint/calculations.js?v=52" defer></script>
+<script src="/soulblueprint/calculations.js?v=53" defer></script>
 <script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
-<script src="/soulblueprint/ephemeris.js" defer></script>
+<script src="/soulblueprint/ephemeris.js?v=2" defer></script>
 <script src="/js/qm-profiles.js" defer></script>
-<script src="today.js" defer></script>
+<script src="today.js?v=2" defer></script>
 </head>
 <body class="qm-has-bottom-nav">
 <main>
@@ -65,6 +65,10 @@
             <h2 id="astronomy-heading">Astronomical observations</h2>
             <p id="sky-time"></p>
             <p id="phase"></p>
+            <details id="natal-details" hidden>
+                <summary>Your natal placements</summary>
+                <ul id="natal-placements"></ul>
+            </details>
             <h3>Transits to natal planets</h3>
             <p id="sky-status"></p>
             <ul id="transits" hidden></ul>
@@ -80,6 +84,7 @@
             <details class="qm-more">
                 <summary class="qm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
                 <div class="qm-more-panel">
+                    <a href="/soulblueprint/?sample=avery">Try a sample reading</a>
                     <a href="/soulblueprint/examples/">Examples</a>
                     <a href="/soulblueprint/articles/">Guides</a>
                     <a href="/soulblueprint/playbooks/">Playbooks</a>

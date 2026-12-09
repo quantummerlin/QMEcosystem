@@ -1,11 +1,14 @@
 // A Moment in Time - Service Worker
-const CACHE_NAME = 'moment-in-time-v49';
+const CACHE_NAME = 'moment-in-time-v50';
 const ASSETS_TO_CACHE = [
     '/amomentintime/',
     '/amomentintime/index.html',
     '/amomentintime/view.html',
     '/amomentintime/config.js',
     '/amomentintime/calculations.js',
+    '/amomentintime/calculations.js?v=40',
+    '/soulblueprint/vendor/astronomy.browser.min.js',
+    '/soulblueprint/ephemeris.js?v=2',
     '/amomentintime/readings.js',
     '/amomentintime/house-readings.js',
     '/amomentintime/aspect-readings.js',
@@ -35,13 +38,13 @@ self.addEventListener('install', (event) => {
     );
 });
 
-// Activate event - clean ALL old caches aggressively
+// Activate event - clean outdated A Moment in Time asset caches
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((cacheNames) => {
             return Promise.all(
                 cacheNames
-                    .filter((name) => name !== CACHE_NAME && name !== READINGS_CACHE)
+                    .filter((name) => name.startsWith('moment-in-time-') && name !== CACHE_NAME)
                     .map((name) => {
                         console.log('Deleting old cache:', name);
                         return caches.delete(name);
@@ -70,6 +73,14 @@ self.addEventListener('fetch', (event) => {
         return;
     }
     
+    if (event.request.mode === 'navigate' && ['/amomentintime/', '/amomentintime/index.html'].includes(url.pathname)) {
+        event.respondWith(fetch(event.request, { cache: 'no-cache' }).catch(async () => {
+            const cache = await caches.open(CACHE_NAME);
+            return (await cache.match(event.request)) || (await cache.match('/amomentintime/index.html')) || Response.error();
+        }));
+        return;
+    }
+
     // Special handling for shared reading pages /amomentintime/r/*
     if (url.pathname.match(/\/amomentintime\/r\//)) {
         event.respondWith(

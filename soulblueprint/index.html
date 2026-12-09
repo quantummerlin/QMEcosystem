@@ -4870,6 +4870,7 @@
             <details class="qm-more">
                 <summary class="qm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
                 <div class="qm-more-panel">
+                    <a href="/soulblueprint/?sample=avery">Try a sample reading</a>
                     <a href="/soulblueprint/examples/">Examples</a>
                     <a href="/soulblueprint/articles/">Guides</a>
                     <a href="/soulblueprint/playbooks/">Playbooks</a>
@@ -4944,6 +4945,11 @@
                     <p class="helper-text" id="birthPlaceHelper">Included in your reading for reference</p>
                 </div>
                 
+                <div class="form-group">
+                    <label for="birthZoneInput">Birth time zone <span class="optional-badge">Optional</span></label>
+                    <input type="text" id="birthZoneInput" placeholder="e.g. Australia/Melbourne" spellcheck="false" aria-describedby="birthZoneHelper">
+                    <p class="helper-text" id="birthZoneHelper">Known cities fill in the time zone automatically. Enter it here if needed.</p>
+                </div>
                 <button type="submit" class="submit-btn" id="submitBtn">Generate Your Reading</button>
             </form>
             
@@ -5297,10 +5303,11 @@
             <h1 id="resultTitle">Soul Blueprint<span class="title-dots"><span class="dot dot1">.</span><span class="dot dot2">.</span><span class="dot dot3">.</span></span></h1>
             <p class="subject-name" id="subjectName"></p>
             <p class="birth-info" id="birthInfo"></p>
+            <p class="birth-info" id="natalTimingNote"></p>
             <p id="readingTodayLink"><a href="/soulblueprint/today/" style="color:inherit;text-decoration:underline">Open A Moment Today</a></p>
             <!-- Free reading actions -->
             <div id="sampleReadingBanner" style="display:none;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(118,75,162,0.06));border:1px solid rgba(255,215,0,0.2);border-radius:12px;font-size:0.88rem;text-align:center;">
-                <span> This is a sample reading.</span>
+                <span> Fictional sample reading.</span>
                 <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="color:#ffd700;font-weight:600;text-decoration:none;margin-left:6px;">Create a Free Reading</a>
             </div>
         </div>
@@ -5608,7 +5615,9 @@
     <!-- Scripts with cache bust -->
     <script>window.SB_PRO = true; // All features are free.</script>
     <script src="config.js?v=53"></script>
-    <script src="calculations.js?v=52"></script>
+    <script src="/soulblueprint/vendor/astronomy.browser.min.js"></script>
+    <script src="/soulblueprint/ephemeris.js?v=2"></script>
+    <script src="calculations.js?v=53"></script>
     <script src="readings.js?v=50"></script>
     <script src="house-readings.js?v=50"></script>
     <script src="deep-house-readings.js?v=50"></script>
@@ -5997,12 +6006,22 @@
                 name: document.getElementById('nameInput').value.trim(),
                 birthDate: document.getElementById('birthDateInput').value,
                 birthTime: document.getElementById('birthTimeInput').value || null,
-                birthPlace: document.getElementById('birthPlaceInput').value.trim() || null
+                birthPlace: document.getElementById('birthPlaceInput').value.trim() || null,
+                birthZone: document.getElementById('birthZoneInput').value.trim() || null
             };
             
 
             
             sbTrack('reading_started', { theme: document.getElementById('genderInput').value });
+            const issue = window.QMEphemeris?.birthInputIssue(userData);
+            if (issue) {
+                const input = document.getElementById(issue.field);
+                input.setCustomValidity(issue.message);
+                input.reportValidity();
+                input.addEventListener('input', () => input.setCustomValidity(''), { once: true });
+                return;
+            }
+            userData.birthZone = window.QMEphemeris?.birthZoneFor(userData) || userData.birthZone;
             await generateReading(userData);
         });
 
@@ -6170,6 +6189,11 @@
                 birthInfo += ` in ${userData.birthPlace}`;
             }
             document.getElementById('birthInfo').textContent = birthInfo;
+            const timing = readings.astrology.natalTiming;
+            document.getElementById('natalTimingNote').textContent = timing
+                ? (timing.exact ? 'Natal planets calculated for your birth time in ' + timing.zone + '.'
+                    : 'Planet signs use a date-only estimate at noon in ' + timing.zone + '. Signs near a boundary can vary.')
+                : 'Planet signs use legacy estimates in this reading.';
             
             // Set timestamp
             document.getElementById('timestamp').textContent = `Generated on ${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' })}`;
@@ -11564,6 +11588,17 @@ Together, these three create a soul signature that is entirely unique to ${name}
             const paramTime = urlParams.get('time');
             const paramPlace = urlParams.get('place');
             
+            if (urlParams.get('sample') === 'avery') {
+                generateReading({
+                    name: 'Avery Vale',
+                    birthDate: '2000-05-04',
+                    birthTime: '14:15',
+                    birthPlace: 'Melbourne, Australia',
+                    birthZone: 'Australia/Melbourne'
+                }, { example: true });
+                return;
+            }
+
             if (paramName && paramDate) {
                 generateReading({
                     name: paramName,

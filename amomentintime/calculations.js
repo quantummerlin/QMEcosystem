@@ -650,20 +650,20 @@ function calculateMoonSign(birthDate, birthTime, location = 'default') {
  return ZODIAC_SIGNS[signIndex];
 }
 
-function calculateRisingSign(birthDate, birthTime, location = 'default') {
+function calculateRisingSign(birthDate, birthTime, location = 'default', birthOffset) {
  // Rising sign (Ascendant) calculation using RAMC method
  // More accurate than direct atan2 approach
  if (!birthTime) {
  return { name: 'Unknown', note: 'Birth time required for accurate Rising Sign' };
  }
  
- const locationData = findLocation(location);
+ const locationData = typeof location === 'object' ? location : findLocation(location);
  const [hours, minutes] = birthTime.split(':').map(Number);
  const { day, month, year } = parseBirthDate(birthDate);
  
  // Convert local time to UT (Universal Time)
  const localTimeDecimal = hours + minutes / 60;
- let utHours = localTimeDecimal - locationData.tz;
+ let utHours = localTimeDecimal - (birthOffset ?? locationData.tz);
  
  // Handle day rollover
  let utDay = day;
@@ -1126,20 +1126,20 @@ function calculateLilith(birthDate) {
  return ZODIAC_SIGNS[signIndex];
 }
 
-function calculateMidheaven(birthDate, birthTime, location = 'default') {
+function calculateMidheaven(birthDate, birthTime, location = 'default', birthOffset) {
  if (!birthTime) {
  return { name: 'Unknown', note: 'Birth time required' };
  }
  
  // MC calculation using RAMC (Right Ascension of Midheaven)
  // MC = atan(tan(RAMC) / cos(obliquity))
- const locationData = findLocation(location);
+ const locationData = typeof location === 'object' ? location : findLocation(location);
  const [hours, minutes] = birthTime.split(':').map(Number);
  const { day, month, year } = parseBirthDate(birthDate);
  
  // Convert local time to UT (Universal Time)
  const localTimeDecimal = hours + minutes / 60;
- let utHours = localTimeDecimal - locationData.tz;
+ let utHours = localTimeDecimal - (birthOffset ?? locationData.tz);
  
  // Handle day rollover
  let utDay = day;
@@ -1211,8 +1211,7 @@ function calculateElement(sunSign) {
  return sunSign.element;
 }
 
-function calculateModality(birthDate) {
- const sunSign = calculateSunSign(birthDate);
+function calculateModality(birthDate, sunSign = calculateSunSign(birthDate)) {
  const cardinalSigns = ['Aries', 'Cancer', 'Libra', 'Capricorn'];
  const fixedSigns = ['Taurus', 'Leo', 'Scorpio', 'Aquarius'];
  const mutableSigns = ['Gemini', 'Virgo', 'Sagittarius', 'Pisces'];
@@ -1243,7 +1242,7 @@ function calculatePartOfFortune(sunSign, moonSign, risingSign) {
  return ZODIAC_SIGNS[fortuneIndex];
 }
 
-function calculateVertex(birthDate, birthTime, location = 'default') {
+function calculateVertex(birthDate, birthTime, location = 'default', birthOffset) {
  // The Vertex is the intersection of the prime vertical and ecliptic in the western hemisphere
  // It's always in the western half of the chart (houses 5-8), and is associated with fated encounters
  // The Vertex is roughly opposite to the Ascendant + 6 houses, adjusted by co-latitude
@@ -1253,7 +1252,7 @@ function calculateVertex(birthDate, birthTime, location = 'default') {
  }
  
  // Get the Ascendant first
- const risingSign = calculateRisingSign(birthDate, birthTime, location);
+ const risingSign = calculateRisingSign(birthDate, birthTime, location, birthOffset);
  if (!risingSign || risingSign.name === 'Unknown') {
  return { name: 'Unknown', note: 'Unable to calculate' };
  }
@@ -1263,7 +1262,7 @@ function calculateVertex(birthDate, birthTime, location = 'default') {
  const risingIndex = ZODIAC_SIGNS.findIndex(s => s.name === risingSign.name);
  
  // Get latitude for adjustment
- const coords = findLocation(location);
+ const coords = typeof location === 'object' ? location : findLocation(location);
  const latitudeAdjust = Math.round((coords.lat || 40) / 15); // Adjust based on latitude
  
  // Vertex formula: approximately Descendant + latitude adjustment
@@ -1536,7 +1535,9 @@ function calculateAspect(planet1Sign, planet2Sign, planet1Name, planet2Name) {
  const sign1Index = ZODIAC_SIGNS.findIndex(s => s.name === planet1Sign.name);
  const sign2Index = ZODIAC_SIGNS.findIndex(s => s.name === planet2Sign.name);
  
- const angle = calculateAspectAngle(sign1Index, sign2Index);
+ const angle = Number.isFinite(planet1Sign.longitude) && Number.isFinite(planet2Sign.longitude)
+        ? Math.abs(((planet1Sign.longitude - planet2Sign.longitude + 540) % 360) - 180)
+        : calculateAspectAngle(sign1Index, sign2Index);
  const orb = 8; // degrees of allowed orb
  
  // Major aspects
@@ -1624,32 +1625,37 @@ function calculateAllReadings(userData) {
  const karmicDebt = calculateKarmicDebt(birthDate, name);
  const masterNumbers = calculateMasterNumber(lifePath, destiny, soulUrge);
  
- // Astrology - now with location awareness
- const sunSign = calculateSunSign(birthDate);
- const moonSign = calculateMoonSign(birthDate, birthTime, location);
- const risingSign = calculateRisingSign(birthDate, birthTime, location);
- const mercurySign = calculatePlanetSign(birthDate, 'mercury');
- const venusSign = calculatePlanetSign(birthDate, 'venus');
- const marsSign = calculatePlanetSign(birthDate, 'mars');
- const jupiterSign = calculatePlanetSign(birthDate, 'jupiter');
- const saturnSign = calculatePlanetSign(birthDate, 'saturn');
- const uranusSign = calculatePlanetSign(birthDate, 'uranus');
- const neptuneSign = calculatePlanetSign(birthDate, 'neptune');
- const plutoSign = calculatePlanetSign(birthDate, 'pluto');
+ const ephemeris = globalThis.QMEphemeris;
+ const natal = ephemeris?.readingNatal(userData, ZODIAC_SIGNS, MOON_PHASES);
+ const placements = natal?.placements;
+ const angleLocation = natal?.location || location;
+ const angleTime = !natal || (natal.exact && natal.location) ? birthTime : null;
+ const birthOffset = natal?.offsetHours;
+ const sunSign = placements?.sun || calculateSunSign(birthDate);
+ const moonSign = placements?.moon || calculateMoonSign(birthDate, birthTime, location);
+ const risingSign = calculateRisingSign(birthDate, angleTime, angleLocation, birthOffset);
+ const mercurySign = placements?.mercury || calculatePlanetSign(birthDate, 'mercury');
+ const venusSign = placements?.venus || calculatePlanetSign(birthDate, 'venus');
+ const marsSign = placements?.mars || calculatePlanetSign(birthDate, 'mars');
+ const jupiterSign = placements?.jupiter || calculatePlanetSign(birthDate, 'jupiter');
+ const saturnSign = placements?.saturn || calculatePlanetSign(birthDate, 'saturn');
+ const uranusSign = placements?.uranus || calculatePlanetSign(birthDate, 'uranus');
+ const neptuneSign = placements?.neptune || calculatePlanetSign(birthDate, 'neptune');
+ const plutoSign = placements?.pluto || calculatePlanetSign(birthDate, 'pluto');
  const chineseZodiac = calculateChineseZodiac(birthDate);
- const moonPhase = calculateMoonPhase(birthDate);
+ const moonPhase = natal?.moonPhase || calculateMoonPhase(birthDate);
  const northNode = calculateNorthNode(birthDate);
  const southNode = calculateSouthNode(northNode);
  const chiron = calculateChiron(birthDate);
  const lilith = calculateLilith(birthDate);
- const midheaven = calculateMidheaven(birthDate, birthTime, location);
- const descendant = calculateDescendant(risingSign.name? risingSign: sunSign);
+ const midheaven = calculateMidheaven(birthDate, angleTime, angleLocation, birthOffset);
+ const descendant = risingSign.name === 'Unknown' ? risingSign : calculateDescendant(risingSign);
  const element = calculateElement(sunSign);
- const modality = calculateModality(birthDate);
+ const modality = calculateModality(birthDate, sunSign);
  
  // Houses and Aspects
  const houses = calculateHouses(birthDate, birthTime, risingSign, location);
- const aspects = houses? calculateAllAspects({
+ const aspects = (natal ? natal.exact : houses) ? calculateAllAspects({
  sunSign, moonSign, mercurySign, venusSign, marsSign, jupiterSign, saturnSign
  }): [];
  
@@ -1666,7 +1672,7 @@ function calculateAllReadings(userData) {
  
  // Advanced points
  const partOfFortune = calculatePartOfFortune(sunSign, moonSign, risingSign);
- const vertex = calculateVertex(birthDate, birthTime, location);
+ const vertex = calculateVertex(birthDate, angleTime, angleLocation, birthOffset);
  const currentTransits = calculateCurrentTransits(birthDate);
  
  // Angular Houses (1st, 4th, 7th, 10th)
@@ -1709,7 +1715,7 @@ function calculateAllReadings(userData) {
  
  return {
  // Input data
- input: { name, birthDate, birthTime, birthPlace },
+ input: { name, birthDate, birthTime, birthPlace, birthZone: userData.birthZone },
  
  // Numerology
  numerology: {
@@ -1732,6 +1738,7 @@ function calculateAllReadings(userData) {
  
  // Astrology
  astrology: {
+ natalTiming: natal ? { timestamp: natal.timestamp, zone: natal.zone, exact: natal.exact } : null,
  sunSign,
  moonSign,
  risingSign,

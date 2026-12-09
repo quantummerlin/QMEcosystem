@@ -25,7 +25,7 @@
                 return {
                     birthDate: lastReading.birthDate,
                     birthTime: lastReading.birthTime,
-                    birthZone: lastReading.birthZone || lastReading.birthTimezone,
+                    birthZone: window.QMEphemeris.birthZoneFor(lastReading),
                     source: 'Birth details loaded from your most recent Soul Blueprint on this device.'
                 };
             }
@@ -37,7 +37,7 @@
                 return {
                     birthDate: active.dob,
                     birthTime: active.tob,
-                    birthZone: active.timezone,
+                    birthZone: window.QMEphemeris.birthZoneFor({ birthZone: active.timezone, birthPlace: active.pob }),
                     source: 'Birth details loaded from your active Quantum Merlin profile.'
                 };
             }
@@ -66,6 +66,8 @@
         set('phase', '');
         set('sky-status', '');
         setList('transits', []);
+        setList('natal-placements', []);
+        byId('natal-details').hidden = true;
         byId('transits').hidden = true;
 
         let sky;
@@ -83,16 +85,16 @@
             return;
         }
 
-        let natalTime;
-        try {
-            natalTime = window.QMEphemeris.instant(profile.birthDate, profile.birthTime, profile.birthZone);
-        } catch {
-            set('sky-status', 'That local birth time is ambiguous or unavailable in the birth time zone. Check your birth details.');
+        const issue = window.QMEphemeris.birthInputIssue(profile);
+        if (issue) {
+            set('sky-status', issue.message);
             return;
         }
 
         try {
-            const natal = window.QMEphemeris.chart(natalTime);
+            const natal = window.QMEphemeris.natal(profile).current;
+            setList('natal-placements', natal.map(planet => planet.body + ' · ' + planet.sign + ' ' + planet.degree.toFixed(2) + '°'));
+            byId('natal-details').hidden = false;
             const aspects = window.QMEphemeris.transits(natal, sky.current);
             if (!aspects.length) {
                 set('sky-status', 'No major planet-to-planet aspects within 2° at the selected time.');
