@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0B0B0E">
+<meta name="description" content="A date-specific Soul Blueprint reading with personal numerology, lunar phase and natal transits.">
+<title>A Moment Today | Quantum Merlin</title>
+<link rel="stylesheet" href="today.css">
+<script src="/soulblueprint/calculations.js?v=52" defer></script>
+<script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
+<script src="/soulblueprint/ephemeris.js" defer></script>
+<script src="/js/qm-profiles.js" defer></script>
+<script src="today.js" defer></script>
+</head>
+<body>
+<main>
+    <a href="/soulblueprint/">← Soul Blueprint</a>
+    <header>
+        <p class="brand">Quantum Merlin</p>
+        <h1>A Moment Today</h1>
+        <p>Your daily numerology, the sky for your chosen date, and a prompt for reflection.</p>
+    </header>
+    <form id="daily-form">
+        <p id="profile-source" hidden></p>
+        <div class="fields">
+            <label>Reading date <input name="readingDate" type="date" required></label>
+            <label>Birth date <input name="birthDate" type="date" required></label>
+        </div>
+        <details id="settings">
+            <summary>Birth time, time zones and numerology</summary>
+            <div class="fields">
+                <label>Birth time <input name="birthTime" type="time"></label>
+                <label>Birth time zone <input name="birthZone" list="zones" placeholder="e.g. Asia/Dubai" aria-describedby="birth-zone-note"></label>
+                <label>Reading time zone <input name="readingZone" list="zones" aria-describedby="reading-zone-note"></label>
+                <label>Personal Year convention
+                    <select name="convention">
+                        <option value="birthday">Birthday to birthday</option>
+                        <option value="calendar">Calendar year</option>
+                    </select>
+                </label>
+            </div>
+            <p id="birth-zone-note">Use the time zone of your birthplace. Birth time and birth time zone enable natal transits.</p>
+            <p id="reading-zone-note">The sky is calculated at noon in your reading time zone. Use a name such as Australia/Melbourne, Asia/Dubai or UTC.</p>
+            <datalist id="zones">
+                <option value="Australia/Melbourne"></option>
+                <option value="Asia/Dubai"></option>
+                <option value="Europe/London"></option>
+                <option value="America/New_York"></option>
+                <option value="UTC"></option>
+            </datalist>
+        </details>
+        <button type="submit">Show daily reading</button>
+        <p id="form-status" role="status"></p>
+    </form>
+    <div id="reading" hidden>
+        <section aria-labelledby="theme">
+            <h2 id="theme" tabindex="-1"></h2>
+            <p id="reflection"></p>
+        </section>
+        <section aria-labelledby="numerology-heading">
+            <h2 id="numerology-heading">Numerology</h2>
+            <p id="personal"></p>
+            <p id="universal"></p>
+            <details>
+                <summary>How these numbers were calculated</summary>
+                <p id="cycle"></p>
+                <ul id="formulas"></ul>
+            </details>
+        </section>
+        <section aria-labelledby="astronomy-heading">
+            <h2 id="astronomy-heading">Astronomical observations</h2>
+            <p id="sky-time"></p>
+            <p id="phase"></p>
+            <h3>Transits to natal planets</h3>
+            <p id="sky-status"></p>
+            <ul id="transits" hidden></ul>
+        </section>
+    </div>
+    <noscript><p>Enable JavaScript to calculate your reading on this device.</p></noscript>
+</main>
+</body>
+</html>
