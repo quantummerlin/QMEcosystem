@@ -1,0 +1,69 @@
+:root {
+    --qm-obsidian: #0b0b0e;
+    --qm-graphite: #3a4248;
+    --qm-crimson: #9e0f1e;
+    --qm-gold: #d4a65b;
+    --qm-cyan: #4c7f8e;
+    --qm-champagne: #f5eadd;
+}
+
+#siteNav,
+body.dark-theme #siteNav {
+    background: var(--qm-obsidian);
+    border-bottom: 1px solid var(--qm-graphite);
+}
+
+#siteNav .site-nav-brand,
+body.dark-theme #siteNav .site-nav-brand {
+    color: var(--qm-gold);
+}
+
+#siteNav .site-nav-links a,
+body.dark-theme #siteNav .site-nav-links a {
+    color: var(--qm-champagne);
+}
+
+#siteNav .site-nav-links a.active,
+#siteNav .site-nav-links a:hover,
+body.dark-theme #siteNav .site-nav-links a.active,
+body.dark-theme #siteNav .site-nav-links a:hover {
+    background: var(--qm-graphite);
+    color: var(--qm-champagne);
+}
+
+#inputSection > .header {
+    background: linear-gradient(145deg, var(--qm-graphite), var(--qm-obsidian) 70%);
+    border-bottom: 2px solid var(--qm-crimson);
+    color: var(--qm-champagne);
+}
+
+#inputSection #brandName {
+    font-family: Georgia, serif;
+    color: var(--qm-champagne);
+}
+
+#inputSection .header .tagline,
+#inputSection .header .sub-tagline {
+    color: var(--qm-champagne);
+}
+
+#inputSection .header .qm-brand-name {
+    color: var(--qm-gold);
+    margin: 0 0 .5rem;
+}
+
+#inputSection .header .qm-free-reading {
+    font-size: .9rem;
+    margin-top: .5rem;
+}
+
+#inputSection #submitBtn {
+    background: var(--qm-gold);
+    color: var(--qm-obsidian);
+}
+
+#siteNav a:focus-visible,
+#inputSection #submitBtn:focus-visible {
+    outline: 2px solid var(--qm-cyan);
+    outline-offset: 3px;
+}

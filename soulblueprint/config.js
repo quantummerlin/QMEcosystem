@@ -158,20 +158,6 @@ var BRAND_CONFIG = {
     },
     
     // ============================================
-    // PREMIUM FEATURES
-    // ============================================
-    premium: {
-        enabled: false,
-        price: "$12.99",
-        features: [
-            "PDF Download",
-            "No Ads",
-            "Printable Format",
-            "Yearly Updates"
-        ]
-    },
-    
-    // ============================================
     // FOUNDER
     // ============================================
     founder: {

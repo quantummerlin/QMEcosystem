@@ -24,13 +24,13 @@
     <script id="adsense-script" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous" data-cookie-consent="required"></script>
     
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#FF69B4">
+    <meta name="theme-color" content="#0B0B0E">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="Soul Blueprint">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Soul Blueprint">
-    <meta name="msapplication-TileColor" content="#FF69B4">
+    <meta name="msapplication-TileColor" content="#0B0B0E">
     <meta name="format-detection" content="telephone=no">
     
     <!-- Canonical URL -->
@@ -4909,6 +4909,7 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=1">
 </head>
 <body>
     <!-- Welcome modal removed � Phase 2: users land directly on input form -->
@@ -4941,6 +4942,7 @@
             <a href="/soulblueprint/" class="site-nav-brand"> Soul Blueprint</a>
             <div class="site-nav-links">
                 <a href="/soulblueprint/" class="active">Generator</a>
+                <a href="/soulblueprint/today/">A Moment Today</a>
                 <a href="/soulblueprint/examples/">Examples</a>
                 <a href="/soulblueprint/articles/">Guides</a>
                 <a href="/soulblueprint/playbooks/">Playbooks</a>
@@ -4953,10 +4955,11 @@
     <!-- Input Section -->
     <section class="input-section" id="inputSection">
         <header class="header">
+            <p class="qm-brand-name">Quantum Merlin</p>
             <h1 id="brandName">Soul Blueprint<span class="title-dots"><span class="dot dot1">.</span><span class="dot dot2">.</span><span class="dot dot3">.</span></span></h1>
             <p class="tagline" id="tagline">Your Cosmic DNA � Decoded in 60 Seconds</p>
             <p class="sub-tagline" id="subTagline">5 ancient systems. 50-200 readings. One birth moment. Zero fluff.</p>
-            <p class="sub-tagline" style="font-size:0.88rem;opacity:0.7;margin-top:4px;">100% private � all calculations happen on your device</p>
+            <p class="qm-free-reading">Free reading. No account needed. Calculated on your device.</p>
         </header>
         
         <!-- Inline welcome tip for first-time visitors (non-blocking) -->
@@ -5662,7 +5665,7 @@
     
     <!-- Scripts with cache bust -->
     <script>window.SB_PRO = true; // All features are free.</script>
-    <script src="config.js?v=52"></script>
+    <script src="config.js?v=53"></script>
     <script src="calculations.js?v=52"></script>
     <script src="readings.js?v=50"></script>
     <script src="house-readings.js?v=50"></script>
