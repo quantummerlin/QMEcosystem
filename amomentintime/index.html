@@ -4970,8 +4970,8 @@
  window.lastUserData = reading.userData;
  localStorage.setItem('lastReading', JSON.stringify(reading.userData));
  
- // Display the reading
- displayResults(reading.userData, reading.readings);
+ // Recalculate older readings with the same ephemeris as a new reading.
+ displayResults(reading.userData, calculateAllReadings(reading.userData));
  
  // Restore progress after display
  setTimeout(() => {
