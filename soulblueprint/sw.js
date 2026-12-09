@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v62';
+const CACHE_NAME = 'soul-blueprint-v63';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -78,18 +78,30 @@ self.addEventListener('fetch', (event) => {
         return;
     }
     
-    // Pro generator & view.html: always network-first (never serve stale)
-    if (url.pathname.includes('/soulblueprint/s/') || url.pathname.endsWith('/view.html')) {
+    const readingPage = event.request.mode === 'navigate' && [
+        '/soulblueprint/',
+        '/soulblueprint/index.html',
+        '/soulblueprint/today/',
+        '/soulblueprint/today/index.html'
+    ].includes(url.pathname);
+
+    // Fetch reading pages from the network so returning visitors receive updates.
+    if (readingPage || url.pathname.includes('/soulblueprint/s/') || url.pathname.endsWith('/view.html')) {
         event.respondWith(
-            fetch(event.request)
+            fetch(event.request, { cache: 'no-cache' })
                 .then((response) => {
-                    if (response && response.status === 200) {
+                    if (response.ok) {
                         const clone = response.clone();
-                        caches.open(CACHE_NAME).then(c => c.put(event.request, clone));
+                        event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone)).catch(() => {}));
                     }
                     return response;
                 })
-                .catch(() => caches.match(event.request))
+                .catch(async () => {
+                    const cache = await caches.open(CACHE_NAME);
+                    return (await cache.match(event.request)) ||
+                        (readingPage && await cache.match('/soulblueprint/index.html')) ||
+                        Response.error();
+                })
         );
         return;
     }
