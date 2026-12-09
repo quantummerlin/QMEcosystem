@@ -26,7 +26,6 @@
                     birthDate: lastReading.birthDate,
                     birthTime: lastReading.birthTime,
                     birthZone: lastReading.birthZone || lastReading.birthTimezone,
-                    convention: lastReading.numerologyConvention,
                     source: 'Birth details loaded from your most recent Soul Blueprint on this device.'
                 };
             }
@@ -110,11 +109,10 @@
         }
     }
 
-    function renderReading(focusResult) {
+    function renderReading(generatedAt) {
         byId('reading').hidden = true;
         set('form-status', '');
         const birthDate = fields.birthDate.value;
-        const date = fields.readingDate.value;
         const zone = fields.readingZone.value.trim();
         const birthZone = fields.birthZone.value.trim();
         const invalidZone = !validZone(zone) ? fields.readingZone : birthZone && !validZone(birthZone) ? fields.birthZone : null;
@@ -124,25 +122,26 @@
             invalidZone.focus();
             return;
         }
+        const date = readingCivilDate(generatedAt, zone);
         if (date < birthDate) {
-            set('form-status', 'Choose a reading date on or after your birth date.');
-            fields.readingDate.focus();
+            set('form-status', 'Enter a birth date on or before today.');
+            fields.birthDate.focus();
             return;
         }
         let cycles;
         try {
-            cycles = calculateTemporalCycles(birthDate, date, { convention: fields.convention.value, timeZone: zone });
+            cycles = calculateTemporalCycles(birthDate, date, { convention: 'birthday', timeZone: zone });
         } catch {
             set('form-status', 'The reading could not be calculated. Check the dates and try again.');
             return;
         }
         const [title, prompt] = themes[cycles.personalDay - 1];
         set('theme', title);
+        set('reading-date', cycles.targetDate);
         set('reflection', prompt);
         set('personal', 'Personal Year ' + cycles.personalYear + ' · Month ' + cycles.personalMonth + ' · Day ' + cycles.personalDay);
         set('universal', 'Universal Year ' + cycles.universalYear + ' · Month ' + cycles.universalMonth + ' · Day ' + cycles.universalDay);
-        const conventionLabel = cycles.convention === 'birthday' ? 'Birthday to birthday' : 'Calendar year';
-        set('cycle', conventionLabel + ' · ' + cycles.cycleStart + ' to ' + cycles.cycleEnd);
+        set('cycle', 'Birthday to birthday · ' + cycles.cycleStart + ' to ' + cycles.cycleEnd);
         setList('formulas', [
             'Personal Year · ' + cycles.calculation.formula,
             'Personal Month · ' + cycles.calculation.monthFormula,
@@ -150,16 +149,14 @@
         ]);
         showSky({ birthDate, birthTime: fields.birthTime.value, birthZone }, date, zone);
         byId('reading').hidden = false;
-        if (focusResult) byId('theme').focus();
+        byId('theme').focus();
     }
 
     const profile = savedProfile();
     fields.birthDate.value = profile.birthDate || '';
     fields.birthTime.value = profile.birthTime || '';
     fields.birthZone.value = profile.birthZone || '';
-    fields.convention.value = profile.convention === 'calendar' ? 'calendar' : 'birthday';
     fields.readingZone.value = deviceZone;
-    fields.readingDate.value = readingCivilDate(new Date(), deviceZone);
     if (profile.source) {
         set('profile-source', profile.source);
         byId('profile-source').hidden = false;
@@ -167,7 +164,6 @@
     fields.birthDate.addEventListener('input', () => { byId('profile-source').hidden = true; });
     form.addEventListener('submit', event => {
         event.preventDefault();
-        renderReading(true);
+        renderReading(new Date());
     });
-    if (fields.birthDate.value) renderReading(false);
 })();

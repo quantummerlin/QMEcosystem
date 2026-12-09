@@ -5000,19 +5000,6 @@
                     <p class="helper-text" id="birthPlaceHelper">Included in your reading for reference</p>
                 </div>
                 
-                <div class="form-group">
-                    <label for="targetReadingDate">Reading date (optional)</label>
-                    <input type="date" id="targetReadingDate">
-                    <p class="helper-text">Leave blank for today. Your birth chart stays the same; personal cycles are recalculated.</p>
-                </div>
-                <div class="form-group">
-                    <label for="numerologyConvention">Personal Year convention</label>
-                    <select id="numerologyConvention" style="width:100%;padding:12px;border-radius:8px;color:inherit;background:var(--card-bg,#fff)">
-                        <option value="birthday">Birthday to birthday (Quantum Merlin)</option>
-                        <option value="calendar">Calendar year (January to December)</option>
-                    </select>
-                    <p class="helper-text">Birthday cycles change on your anniversary; calendar cycles change on January 1.</p>
-                </div>
                 <button type="submit" class="submit-btn" id="submitBtn">Generate Your Reading</button>
             </form>
             
@@ -5890,7 +5877,7 @@
             localStorage.setItem('lastReading', JSON.stringify(reading.userData));
             
             // Display the reading
-            const refreshed = calculateAllReadings(reading.userData, { convention: reading.userData.numerologyConvention || 'birthday' });
+            const refreshed = calculateAllReadings(reading.userData, { convention: 'birthday' });
             window.lastGeneratedReadings = refreshed;
             displayResults(reading.userData, refreshed);
             
@@ -6088,14 +6075,13 @@
                 name: document.getElementById('nameInput').value.trim(),
                 birthDate: document.getElementById('birthDateInput').value,
                 birthTime: document.getElementById('birthTimeInput').value || null,
-                birthPlace: document.getElementById('birthPlaceInput').value.trim() || null,
-                numerologyConvention: document.getElementById('numerologyConvention').value
+                birthPlace: document.getElementById('birthPlaceInput').value.trim() || null
             };
             
 
             
             sbTrack('reading_started', { theme: document.getElementById('genderInput').value });
-            await generateReading(userData, document.getElementById('targetReadingDate').value || undefined);
+            await generateReading(userData);
         });
 
         // ============================================
@@ -6130,7 +6116,8 @@
         // READING GENERATION
         // ============================================
         
-        async function generateReading(userData, targetDate) {
+        async function generateReading(userData) {
+            const generatedAt = new Date();
             if (window.QRC_ANALYTICS) QRC_ANALYTICS.trackTool('Soul Blueprint Reading', 'generate_reading');
             try { if (typeof gtag === 'function') gtag('event', 'reading_generate', { tool_name: 'soulblueprint', user_name: (userData && userData.name) ? 'provided' : 'anonymous' }); } catch(e) {}
             // Show loading
@@ -6175,7 +6162,7 @@
             
             try {
                 // Calculate all readings
-                const readings = calculateAllReadings(userData, { targetDate, convention: userData.numerologyConvention || 'birthday' });
+                const readings = calculateAllReadings(userData, { targetDate: generatedAt, convention: 'birthday' });
                 
                 // Complete progress
                 clearInterval(progressInterval);

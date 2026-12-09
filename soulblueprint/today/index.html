@@ -23,22 +23,13 @@
     </header>
     <form id="daily-form">
         <p id="profile-source" hidden></p>
-        <div class="fields">
-            <label>Reading date <input name="readingDate" type="date" required></label>
-            <label>Birth date <input name="birthDate" type="date" required></label>
-        </div>
+        <label>Birth date <input name="birthDate" type="date" required></label>
         <details id="settings">
-            <summary>Birth time, time zones and numerology</summary>
+            <summary>Birth time and time zones</summary>
             <div class="fields">
                 <label>Birth time <input name="birthTime" type="time"></label>
                 <label>Birth time zone <input name="birthZone" list="zones" placeholder="e.g. Asia/Dubai" aria-describedby="birth-zone-note"></label>
                 <label>Reading time zone <input name="readingZone" list="zones" aria-describedby="reading-zone-note"></label>
-                <label>Personal Year convention
-                    <select name="convention">
-                        <option value="birthday">Birthday to birthday</option>
-                        <option value="calendar">Calendar year</option>
-                    </select>
-                </label>
             </div>
             <p id="birth-zone-note">Use the time zone of your birthplace. Birth time and birth time zone enable natal transits.</p>
             <p id="reading-zone-note">The sky is calculated at noon in your reading time zone. Use a name such as Australia/Melbourne, Asia/Dubai or UTC.</p>
@@ -50,12 +41,13 @@
                 <option value="UTC"></option>
             </datalist>
         </details>
-        <button type="submit">Show daily reading</button>
+        <button type="submit">Generate daily reading</button>
         <p id="form-status" role="status"></p>
     </form>
     <div id="reading" hidden>
         <section aria-labelledby="theme">
             <h2 id="theme" tabindex="-1"></h2>
+            <p id="reading-date"></p>
             <p id="reflection"></p>
         </section>
         <section aria-labelledby="numerology-heading">
