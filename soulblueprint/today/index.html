@@ -8,7 +8,7 @@
 <title>A Moment Today | Quantum Merlin</title>
 <link rel="icon" type="image/png" href="/soulblueprint/brand-favicon.png">
 <link rel="stylesheet" href="today.css?v=2">
-<link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=6">
+<link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=7">
 <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 <script src="/soulblueprint/calculations.js?v=54" defer></script>
 <script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
@@ -17,8 +17,7 @@
 <script src="/soulblueprint/reading-storage.js?v=1" defer></script>
 <script src="today.js?v=4" defer></script>
 </head>
-<body class="qm-has-bottom-nav">
-<main>
+<body class="qm-has-bottom-nav qm-today">
     <header class="qm-art-hero">
         <div class="qm-art-copy">
             <img class="qm-brand-emblem" src="/soulblueprint/brand-emblem.png" width="72" height="72" alt="">
@@ -26,8 +25,9 @@
             <h1>A Moment Today</h1>
             <p>Your daily numerology, today’s sky, and a prompt for reflection.</p>
         </div>
-        <div class="qm-art-scene qm-art-today" aria-hidden="true"></div>
+        <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-today"></div></div>
     </header>
+<main>
     <a id="return-to-reading" href="/soulblueprint/" hidden>Back to Soul Blueprint</a>
     <form id="daily-form">
         <p id="profile-source" hidden></p>
@@ -61,7 +61,10 @@
             </details>
         </section>
         <section aria-labelledby="astronomy-heading">
-            <h2 id="astronomy-heading">Astronomical observations</h2>
+            <div class="qm-art-chapter">
+                <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
+                <div class="qm-chapter-copy"><h2 id="astronomy-heading">Astronomical observations</h2></div>
+            </div>
             <p id="sky-time"></p>
             <p id="phase"></p>
             <details id="natal-details" hidden>

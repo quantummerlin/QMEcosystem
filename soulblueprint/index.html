@@ -4847,7 +4847,7 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
-    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=6">
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=7">
     <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint">
@@ -4892,10 +4892,10 @@
                 <p class="sub-tagline" id="subTagline">5 ancient systems. 50-200 readings. One birth moment. Zero fluff.</p>
                 <p class="qm-free-reading">Free reading. No account needed. Calculated on your device.</p>
             </div>
-            <div class="qm-art-scene qm-art-entrance" aria-hidden="true"></div>
+            <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-entrance"></div></div>
         </header>
         
-        <div class="container">
+        <div class="container qm-entry-content">
             <div class="qm-start-actions">
                 <a href="#myReadingsSection">My Readings</a>
                 <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
@@ -4984,7 +4984,7 @@
                     <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="color:#ffd700;font-weight:600;text-decoration:none;margin-left:6px;">Create a Free Reading</a>
                 </div>
             </div>
-            <div class="qm-art-scene qm-art-lifetime" aria-hidden="true"></div>
+            <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div></div>
         </div>
         
         <div class="container">
@@ -5003,9 +5003,12 @@
             
             <!-- Opening Letter -->
             <div class="opening-letter">
-                <div class="opening-letter-header">
-                    <h1>Your Complete Soul Blueprint</h1>
-                    <p class="reading-subtitle">Reading for <strong id="openingName">...</strong></p>
+                <div class="opening-letter-header qm-art-chapter">
+                    <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-book"></div></div>
+                    <div class="qm-chapter-copy">
+                        <h1>Your Complete Soul Blueprint</h1>
+                        <p class="reading-subtitle">Reading for <strong id="openingName">...</strong></p>
+                    </div>
                 </div>
                 <div class="opening-letter-body" id="openingLetterBody">
                     <p>At the exact moment you were born, the cosmos arranged itself in a pattern that has never existed before and will never exist again. This reading captures that unique configuration · a map of your gifts, challenges, and potential.</p>
@@ -5025,9 +5028,12 @@
             
             <!-- Cosmic Snapshot - Big Three -->
             <div class="cosmic-snapshot" id="cosmicSnapshot">
-                <div class="cosmic-snapshot-header">
-                    <h2>Your Cosmic Snapshot</h2>
-                    <p>The Big Three · your core celestial identity</p>
+                <div class="cosmic-snapshot-header qm-art-chapter">
+                    <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-compass"></div></div>
+                    <div class="qm-chapter-copy">
+                        <h2>Your Cosmic Snapshot</h2>
+                        <p>The Big Three · your core celestial identity</p>
+                    </div>
                 </div>
                 <div class="big-three-grid">
                     <div class="big-three-item">
@@ -10838,7 +10844,10 @@ Together, these three create a soul signature that is entirely unique to ${name}
             
             closingContainer.innerHTML = `
                 <div class="closing-card">
-                    <h3>${userData.name}'s Complete Portrait</h3>
+                    <div class="qm-art-chapter">
+                        <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
+                        <div class="qm-chapter-copy"><h3>${userData.name}'s Complete Portrait</h3></div>
+                    </div>
                     <p>You've just explored ${userData.name}'s complete Soul Blueprint · a unique constellation of energies that has never existed before and will never exist again.</p>
                     <p>At their core, ${userData.name} is a <strong>${sunSign} Sun</strong> with a <strong>${moonSign} Moon</strong> · carrying ${elementNote}. Life Path <strong>${lifePath}</strong> guides the soul's journey, while Soul Urge <strong>${soulUrge}</strong> reveals the heart's deepest desire.</p>
                     ${risingLine}
