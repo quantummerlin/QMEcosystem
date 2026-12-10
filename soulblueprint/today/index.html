@@ -8,7 +8,7 @@
 <title>A Moment Today | Quantum Merlin</title>
 <link rel="icon" type="image/png" href="/soulblueprint/brand-favicon.png">
 <link rel="stylesheet" href="today.css?v=2">
-<link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=7">
+<link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=8">
 <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 <script src="/soulblueprint/calculations.js?v=54" defer></script>
 <script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
@@ -29,7 +29,7 @@
     </header>
 <main>
     <a id="return-to-reading" href="/soulblueprint/" hidden>Back to Soul Blueprint</a>
-    <form id="daily-form">
+    <form id="daily-form" class="qm-ornate-panel">
         <p id="profile-source" hidden></p>
         <label>Birth date <input name="birthDate" type="date" required></label>
         <details id="settings">
@@ -41,16 +41,16 @@
             <datalist id="dailyBirthplaces"></datalist>
             <p id="birth-place-note">Birth time and a recognised birthplace enable natal transits.</p>
         </details>
-        <button type="submit">Generate daily reading</button>
+        <button type="submit" class="qm-gold-button">Generate daily reading</button>
         <p id="form-status" role="status"></p>
     </form>
     <div id="reading" hidden>
-        <section aria-labelledby="theme">
+        <section class="qm-ornate-panel" aria-labelledby="theme">
             <h2 id="theme" tabindex="-1"></h2>
             <p id="reading-date"></p>
             <p id="reflection"></p>
         </section>
-        <section aria-labelledby="numerology-heading">
+        <section class="qm-ornate-panel" aria-labelledby="numerology-heading">
             <h2 id="numerology-heading">Numerology</h2>
             <p id="personal"></p>
             <p id="universal"></p>
@@ -60,7 +60,7 @@
                 <ul id="formulas"></ul>
             </details>
         </section>
-        <section aria-labelledby="astronomy-heading">
+        <section class="qm-ornate-panel" aria-labelledby="astronomy-heading">
             <div class="qm-art-chapter">
                 <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
                 <div class="qm-chapter-copy"><h2 id="astronomy-heading">Astronomical observations</h2></div>

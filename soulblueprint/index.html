@@ -4847,10 +4847,10 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
-    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=7">
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=8">
     <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 </head>
-<body class="qm-has-bottom-nav qm-soul-blueprint">
+<body class="qm-has-bottom-nav qm-soul-blueprint dark-theme">
     <!-- Welcome modal removed · Phase 2: users land directly on input form -->
 
     <!-- Loading Overlay -->
@@ -4900,7 +4900,7 @@
                 <a href="#myReadingsSection">My Readings</a>
                 <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
             </div>
-            <form class="input-form" id="readingForm" tabindex="-1">
+            <form class="input-form qm-ornate-panel" id="readingForm" tabindex="-1">
                 <div class="form-group">
                     <label id="nameLabel" for="nameInput">Name</label>
                     <input type="text" id="nameInput" required placeholder="Enter name">
@@ -4928,13 +4928,13 @@
                     <p class="helper-text" id="birthPlaceHelper">Choose a suggested city or enter its full name. We use it to find your birth time zone.</p>
                 </div>
                 
-                <button type="submit" class="submit-btn" id="submitBtn">Generate Your Reading</button>
+                <button type="submit" class="submit-btn qm-gold-button" id="submitBtn">Generate Your Reading</button>
                 <p class="qm-form-note">Birth details and readings are saved in this browser.</p>
                 <p class="qm-form-note" id="draftStatus" role="status"></p>
             </form>
             
             <!-- My Readings Dashboard (below Generate button) -->
-            <div class="my-readings-section" id="myReadingsSection" tabindex="-1">
+            <div class="my-readings-section qm-ornate-panel" id="myReadingsSection" tabindex="-1">
                 <div class="my-readings-header">
                     <h2>My Readings <span class="reading-count" id="readingCount">0</span></h2>
                 </div>
@@ -5002,7 +5002,7 @@
             </div>
             
             <!-- Opening Letter -->
-            <div class="opening-letter">
+            <div class="opening-letter qm-ornate-panel">
                 <div class="opening-letter-header qm-art-chapter">
                     <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-book"></div></div>
                     <div class="qm-chapter-copy">
@@ -5027,7 +5027,7 @@
             </div>
             
             <!-- Cosmic Snapshot - Big Three -->
-            <div class="cosmic-snapshot" id="cosmicSnapshot">
+            <div class="cosmic-snapshot qm-ornate-panel" id="cosmicSnapshot">
                 <div class="cosmic-snapshot-header qm-art-chapter">
                     <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-compass"></div></div>
                     <div class="qm-chapter-copy">
@@ -5129,7 +5129,7 @@
                 </div>
             </div>
             
-            <div class="action-buttons" id="action-buttons" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0;"><button class="action-btn primary" type="button" onclick="exportPDFBook()">Create Free Keepsake Book</button><button class="action-btn" type="button" onclick="copyAllReadings()">Copy Complete Blueprint</button><button class="action-btn" type="button" onclick="shareReading()">Share Reading</button><button class="action-btn" type="button" onclick="startNewReading()">New Reading</button></div>
+            <div class="action-buttons" id="action-buttons" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0;"><button class="action-btn primary qm-gold-button" type="button" onclick="exportPDFBook()">Create Free Keepsake Book</button><button class="action-btn" type="button" onclick="copyAllReadings()">Copy Complete Blueprint</button><button class="action-btn" type="button" onclick="shareReading()">Share Reading</button><button class="action-btn" type="button" onclick="startNewReading()">New Reading</button></div>
 
             <!-- Quick Transform Section -->
             <div class="quick-transform-section" id="quickTransformSection">
@@ -5660,7 +5660,7 @@
                     button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
                 }
             }
-            apply(stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches);
+            apply(stored !== 'light');
             for (const button of buttons) {
                 button.addEventListener('click', () => {
                     const dark = !document.body.classList.contains('dark-theme');
@@ -10843,7 +10843,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
             const chineseLine = chineseZodiac ? `<p>In Chinese astrology, ${userData.name} carries the spirit of the ${chineseZodiac} · adding another dimension of ancient wisdom to this already rich portrait.</p>` : '';
             
             closingContainer.innerHTML = `
-                <div class="closing-card">
+                <div class="closing-card qm-ornate-panel">
                     <div class="qm-art-chapter">
                         <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
                         <div class="qm-chapter-copy"><h3>${userData.name}'s Complete Portrait</h3></div>
