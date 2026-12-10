@@ -18,9 +18,24 @@
         ['Bring something to a close', 'What can you finish, give away or stop carrying into tomorrow?']
     ];
 
+    const fromBlueprint = location.hash === '#from-blueprint';
+    const { readJSON, todayHandoff } = window.QMReadingStorage;
+    const handoff = fromBlueprint ? todayHandoff() : null;
+
     function savedProfile() {
+        const selected = handoff?.userData;
+        if (selected?.birthDate) {
+            return {
+                birthDate: selected.birthDate,
+                birthTime: selected.birthTime,
+                birthPlace: selected.birthPlace || '',
+                birthZone: window.QMEphemeris.birthZoneFor(selected),
+                source: selected.name ? 'Using the Soul Blueprint for ' + selected.name + '.' : 'Using the selected Soul Blueprint.'
+            };
+        }
+
         try {
-            const lastReading = JSON.parse(localStorage.getItem('lastReading') || 'null');
+            const lastReading = readJSON('lastReading');
             if (lastReading?.birthDate) {
                 return {
                     birthDate: lastReading.birthDate,
@@ -153,6 +168,12 @@
         byId('profile-source').hidden = false;
     }
     form.addEventListener('input', () => { byId('profile-source').hidden = true; });
+    const returnLink = byId('return-to-reading');
+    if (handoff?.readingId) {
+        returnLink.href = '/soulblueprint/#resume-reading';
+        returnLink.hidden = false;
+    }
+    if (fromBlueprint && profile.birthDate) renderReading(new Date());
     form.addEventListener('submit', event => {
         event.preventDefault();
         renderReading(new Date());

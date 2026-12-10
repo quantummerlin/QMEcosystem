@@ -40,3 +40,13 @@ ul { padding-left: 1.35rem; }
     .fields { grid-template-columns: minmax(0, 1fr); }
     button { width: 100%; }
 }
+
+#daily-form input {
+    box-sizing: border-box;
+    display: block;
+    max-width: 100%;
+    border-color: var(--graphite);
+    accent-color: var(--gold);
+}
+#daily-form input::-webkit-date-and-time-value { min-width: 0; text-align: start; }
+#daily-form input::-webkit-datetime-edit { min-width: 0; padding: 0; }

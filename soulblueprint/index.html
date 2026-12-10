@@ -4847,7 +4847,7 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
-    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=4">
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=5">
     <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint">
@@ -4870,8 +4870,7 @@
             <details class="qm-more">
                 <summary class="qm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
                 <div class="qm-more-panel">
-                    <a href="/soulblueprint/?sample=avery">Try a sample reading</a>
-                    <a href="/soulblueprint/examples/">Examples</a>
+                    <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
                     <a href="/soulblueprint/articles/">Guides</a>
                     <a href="/soulblueprint/playbooks/">Playbooks</a>
                     <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html">Prompt Builder</a>
@@ -4893,30 +4892,21 @@
             <p class="qm-free-reading">Free reading. No account needed. Calculated on your device.</p>
         </header>
         
-        <!-- Inline welcome tip for first-time visitors (non-blocking) -->
-        <div id="welcomeTip" style="display:none;max-width:500px;margin:0 auto 18px;padding:14px 18px;background:linear-gradient(135deg,rgba(255,105,180,0.08),rgba(135,206,235,0.08));border-radius:14px;border:1px solid rgba(255,105,180,0.15);position:relative;text-align:center;font-size:0.92rem;line-height:1.6;color:#444;">
-            <button onclick="dismissWelcomeTip()" style="position:absolute;top:6px;right:10px;background:none;border:none;font-size:1.2rem;cursor:pointer;color:#999;padding:2px 6px;" aria-label="Dismiss">&times;</button>
-            <strong style="color:#2d1b4e;">Welcome!</strong> Enter a name &amp; birthdate to generate <strong>personalized readings (50-200 based on your chart)</strong>. 
-            Readings auto-save so you can create them for friends too. 
-            After your reading, look for the <strong> Transform</strong> buttons to create AI art, stories &amp; more.
-        </div>
-
         <div class="container">
-            <!-- Quick proof teaser · full profiles further below -->
-            <div style="margin-bottom:18px;padding:12px 16px;background:rgba(102,126,234,0.06);border:1px solid rgba(102,126,234,0.12);border-radius:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-                <span style="font-size:0.83rem;opacity:0.75;"> 12 complete example readings available below the form</span>
-                <button onclick="document.getElementById('exampleProfiles').scrollIntoView({behavior:'smooth'});" style="padding:6px 14px;border:1px solid rgba(102,126,234,0.3);border-radius:20px;background:none;color:#667eea;font-size:0.78rem;cursor:pointer;font-family:inherit;white-space:nowrap;">See examples</button>
+            <div class="qm-start-actions">
+                <a href="#myReadingsSection">My Readings</a>
+                <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
             </div>
             <form class="input-form" id="readingForm" tabindex="-1">
                 <div class="form-group">
-                    <label id="nameLabel">Name</label>
+                    <label id="nameLabel" for="nameInput">Name</label>
                     <input type="text" id="nameInput" required placeholder="Enter name">
                     <p class="helper-text" id="nameHelper">The name to use for this reading</p>
                 </div>
                 
                 <div class="form-group">
-                    <label id="birthDateLabel">Date of Birth</label>
-                    <input type="date" id="birthDateInput" required>
+                    <label id="birthDateLabel" for="birthDateInput">Date of Birth</label>
+                    <div class="qm-native-field"><input type="date" id="birthDateInput" required></div>
                     <p class="helper-text" id="birthDateHelper">Used for astrology & numerology calculations</p>
                 </div>
                 
@@ -4924,7 +4914,7 @@
                 
                 <div class="form-group" id="birthTimeGroup">
                     <label id="birthTimeLabel" for="birthTimeInput">Time of Birth <span class="optional-badge">Optional</span></label>
-                    <input type="time" id="birthTimeInput">
+                    <div class="qm-native-field"><input type="time" id="birthTimeInput"></div>
                     <p class="helper-text" id="birthTimeHelper">For accurate Rising Sign calculation</p>
                 </div>
                 
@@ -4936,10 +4926,12 @@
                 </div>
                 
                 <button type="submit" class="submit-btn" id="submitBtn">Generate Your Reading</button>
+                <p class="qm-form-note">Birth details and readings are saved in this browser.</p>
+                <p class="qm-form-note" id="draftStatus" role="status"></p>
             </form>
             
             <!-- My Readings Dashboard (below Generate button) -->
-            <div class="my-readings-section" id="myReadingsSection" tabindex="-1" style="display: none;">
+            <div class="my-readings-section" id="myReadingsSection" tabindex="-1">
                 <div class="my-readings-header">
                     <h2>My Readings <span class="reading-count" id="readingCount">0</span></h2>
                 </div>
@@ -4949,321 +4941,7 @@
                 </div>
             </div>
             
-            <!-- What's Inside Preview -->
-            <div style="margin-top:32px;padding:24px;background:linear-gradient(135deg,rgba(102,126,234,0.06),rgba(118,75,162,0.06));border-radius:16px;border:1px solid rgba(102,126,234,0.12);">
-                <p style="text-align:center;font-weight:700;font-size:1.05rem;margin-bottom:6px;color:#2d1b4e;">What's Inside Your Birth Moment Analysis</p>
-                <p style="text-align:center;font-size:0.82rem;opacity:0.6;margin-bottom:16px;">Not a generic horoscope · every reading is mathematically calculated from your exact birth data</p>
-                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;text-align:center;">
-                    <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Celestial Gifts</div><div style="font-size:0.75rem;opacity:0.6;">10 planetary readings</div></div>
-                    <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Soul Codes</div><div style="font-size:0.75rem;opacity:0.6;">8 numerology readings</div></div>
-                    <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Chinese Zodiac</div><div style="font-size:0.75rem;opacity:0.6;">Animal + Element</div></div>
-                    <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Love Blueprint</div><div style="font-size:0.75rem;opacity:0.6;">Venus + Mars</div></div>
-                    <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Life Pattern Matrix</div><div style="font-size:0.75rem;opacity:0.6;">Saturn Return + Nodes</div></div>
-                    <div style="padding:12px 8px;background:rgba(255,255,255,0.7);border-radius:12px;"><span style="font-size:1.3rem;"></span><div style="font-weight:600;font-size:0.85rem;margin-top:4px;">Keepsake Book</div><div style="font-size:0.75rem;opacity:0.6;">11 free templates</div></div>
-                </div>
-                <!-- Anti-positioning -->
-                <p style="text-align:center;font-size:0.78rem;opacity:0.5;margin-top:14px;line-height:1.5;">This is not a horoscope. No vague predictions. No generic personality quiz.<br>Real astronomical calculations · numerological analysis · multi-system synthesis.</p>
-            </div>
-
-            <!-- Real Proof Bar · every number verified from codebase -->
-            <div style="margin-top:18px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:0.78rem;opacity:0.55;text-align:center;line-height:1.6;">
-                <span>48 calculation functions</span>
-                <span class="qm-divider" aria-hidden="true">·</span>
-                <span>4 systems (Western Astrology, Numerology, Chinese Zodiac, Life Patterns)</span>
-                <span class="qm-divider" aria-hidden="true">·</span>
-                <span>73 guides</span>
-                <span class="qm-divider" aria-hidden="true">·</span>
-                <span>12 example profiles</span>
-                <span class="qm-divider" aria-hidden="true">·</span>
-                <span>No account needed</span>
-                <span class="qm-divider" aria-hidden="true">·</span>
-                <span>Your data never leaves your device</span>
-            </div>
-
-            <!-- ============================================ -->
-            <!-- EXAMPLE PROFILES · explore before you buy -->
-            <!-- ============================================ -->
-            <div id="exampleProfiles" style="margin-top:40px;padding:32px 20px;background:linear-gradient(135deg,rgba(102,126,234,0.04),rgba(118,75,162,0.04));border-radius:20px;border:1px solid rgba(102,126,234,0.1);">
-                <div style="text-align:center;margin-bottom:8px;">
-                    <h2 style="font-size:1.3rem;margin:0 0 10px;font-family:'Playfair Display','Georgia',serif;">Not sure yet? Explore real readings first</h2>
-                    <p style="font-size:0.93rem;opacity:0.75;max-width:560px;margin:0 auto 20px;line-height:1.6;">We've pre-loaded 12 complete readings so you can see the depth and detail before you commit. Click any profile below · it's the same analysis you'd get for your own birth data.</p>
-                </div>
-
-                <!-- Element Filters -->
-                <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:24px;" id="exProfileFilters">
-                    <button class="ep-filter active" data-filter="all" style="padding:7px 16px;border:1px solid rgba(102,126,234,0.2);border-radius:20px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;font-size:.83rem;cursor:pointer;font-weight:500;">All</button>
-                    <button class="ep-filter" data-filter="fire" style="padding:7px 16px;border:1px solid rgba(102,126,234,0.2);border-radius:20px;background:transparent;color:inherit;font-size:.83rem;cursor:pointer;font-weight:500;"> Fire</button>
-                    <button class="ep-filter" data-filter="earth" style="padding:7px 16px;border:1px solid rgba(102,126,234,0.2);border-radius:20px;background:transparent;color:inherit;font-size:.83rem;cursor:pointer;font-weight:500;"> Earth</button>
-                    <button class="ep-filter" data-filter="air" style="padding:7px 16px;border:1px solid rgba(102,126,234,0.2);border-radius:20px;background:transparent;color:inherit;font-size:.83rem;cursor:pointer;font-weight:500;"> Air</button>
-                    <button class="ep-filter" data-filter="water" style="padding:7px 16px;border:1px solid rgba(102,126,234,0.2);border-radius:20px;background:transparent;color:inherit;font-size:.83rem;cursor:pointer;font-weight:500;"> Water</button>
-                </div>
-
-                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;" id="exProfileGrid">
-
-                    <!-- 1. Luna Reyes · Scorpio -->
-                    <div class="ep-card" data-element="water" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#2d1b69,#6b2fa0);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Luna Reyes</div>
-                                <div style="font-size:.8rem;opacity:.65;">Nov 8, 1995 · 2:15 AM · Mexico City</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Scorpio Sun</span><span> Pisces Moon</span>
-                            <span> Virgo Rising</span><span> Life Path 7</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Water Dominant</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Wood Pig </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Deep Intuition</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Luna+Reyes&date=1995-11-08&time=02:15&place=Mexico+City,+Mexico" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 2. Kai Nakamura · Leo -->
-                    <div class="ep-card" data-element="fire" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#f5a623,#e85d04);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Kai Nakamura</div>
-                                <div style="font-size:.8rem;opacity:.65;">Aug 3, 2001 · 11:30 AM · Tokyo</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Leo Sun</span><span> Aquarius Moon</span>
-                            <span> Libra Rising</span><span> Life Path 6</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Fire Leader</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Metal Snake </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Creative Visionary</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Kai+Nakamura&date=2001-08-03&time=11:30&place=Tokyo,+Japan" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 3. Ava Mitchell · Virgo -->
-                    <div class="ep-card" data-element="earth" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#4a7c59,#2d5016);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Ava Mitchell</div>
-                                <div style="font-size:.8rem;opacity:.65;">Sep 14, 1988 · 6:45 PM · London</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Virgo Sun</span><span> Cancer Moon</span>
-                            <span> Pisces Rising</span><span> Life Path 4</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Earth Grounded</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Earth Dragon </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Healer Energy</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Ava+Mitchell&date=1988-09-14&time=18:45&place=London,+UK" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 4. Marcus Thompson · Aries -->
-                    <div class="ep-card" data-element="fire" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#e74c3c,#c0392b);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Marcus Thompson</div>
-                                <div style="font-size:.8rem;opacity:.65;">Mar 29, 1992 · 9:00 AM · Atlanta</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Aries Sun</span><span> Sagittarius Moon</span>
-                            <span> Gemini Rising</span><span> Life Path 8</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Double Fire</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Water Monkey </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Natural Leader</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Marcus+Thompson&date=1992-03-29&time=09:00&place=Atlanta,+USA" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 5. Sofia Hernandez · Capricorn -->
-                    <div class="ep-card" data-element="earth" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#4a5568,#2d3748);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Sofia Hernandez</div>
-                                <div style="font-size:.8rem;opacity:.65;">Jan 2, 2003 · 4:20 PM · Buenos Aires</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Capricorn Sun</span><span> Libra Moon</span>
-                            <span> Cancer Rising</span><span> Life Path 8</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Cardinal Power</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Water Horse </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Ambitious Builder</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Sofia+Hernandez&date=2003-01-02&time=16:20&place=Buenos+Aires,+Argentina" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 6. Ethan Park · Gemini -->
-                    <div class="ep-card" data-element="air" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#f6d365,#fda085);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Ethan Park</div>
-                                <div style="font-size:.8rem;opacity:.65;">Jun 15, 1997 · 7:30 AM · Seoul</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Gemini Sun</span><span> Scorpio Moon</span>
-                            <span> Cancer Rising</span><span> Life Path 11</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Master Number 11</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Fire Ox </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Quick Mind</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Ethan+Park&date=1997-06-15&time=07:30&place=Seoul,+South+Korea" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 7. Zara Ahmed · Taurus -->
-                    <div class="ep-card" data-element="earth" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#2ecc71,#27ae60);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Zara Ahmed</div>
-                                <div style="font-size:.8rem;opacity:.65;">May 5, 1990 · 10:00 PM · Dubai</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Taurus Sun</span><span> Leo Moon</span>
-                            <span> Sagittarius Rising</span><span> Life Path 3</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Fixed Powerhouse</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Metal Horse </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Creative Luxury</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Zara+Ahmed&date=1990-05-05&time=22:00&place=Dubai,+UAE" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 8. Jordan Rivera · Aquarius -->
-                    <div class="ep-card" data-element="air" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#00b4d8,#0077b6);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Jordan Rivera</div>
-                                <div style="font-size:.8rem;opacity:.65;">Feb 14, 1999 · No birth time · San Juan</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Aquarius Sun</span><span> Aries Moon</span>
-                            <span> Unknown Rising</span><span> Life Path 9</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">No Birth Time</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Earth Rabbit </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Humanitarian</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Jordan+Rivera&date=1999-02-14&place=San+Juan,+Puerto+Rico" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 9. Mia Chen · Cancer -->
-                    <div class="ep-card" data-element="water" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#b8c6db,#6c8ebd);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Mia Chen</div>
-                                <div style="font-size:.8rem;opacity:.65;">Jul 4, 1985 · 3:33 AM · Taipei</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Cancer Sun</span><span> Virgo Moon</span>
-                            <span> Taurus Rising</span><span> Life Path 1</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Earth-Water Blend</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Wood Ox </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Nurturing Leader</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Mia+Chen&date=1985-07-04&time=03:33&place=Taipei,+Taiwan" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 10. Leo Dubois · Pisces -->
-                    <div class="ep-card" data-element="water" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#a18cd1,#fbc2eb);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Leo Dubois</div>
-                                <div style="font-size:.8rem;opacity:.65;">Mar 12, 2010 · 12:00 PM · Paris</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Pisces Sun</span><span> Gemini Moon</span>
-                            <span> Cancer Rising</span><span> Life Path 9</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Mutable Energy</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Metal Tiger </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Young Soul</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Leo+Dubois&date=2010-03-12&time=12:00&place=Paris,+France" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 11. Priya Sharma · Sagittarius -->
-                    <div class="ep-card" data-element="fire" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#9b59b6,#8e44ad);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Priya Sharma</div>
-                                <div style="font-size:.8rem;opacity:.65;">Dec 1, 1993 · 5:15 AM · Mumbai</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Sagittarius Sun</span><span> Taurus Moon</span>
-                            <span> Scorpio Rising</span><span> Life Path 1</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Fire-Earth Mix</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Water Rooster </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Philosophical Explorer</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Priya+Sharma&date=1993-12-01&time=05:15&place=Mumbai,+India" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                    <!-- 12. Noah Williams · Libra -->
-                    <div class="ep-card" data-element="air" style="background:rgba(255,255,255,0.6);border:1px solid rgba(102,126,234,0.12);border-radius:16px;padding:20px;transition:all .3s ease;">
-                        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-                            <div style="width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;background:linear-gradient(135deg,#fd79a8,#e84393);"></div>
-                            <div>
-                                <div style="font-weight:700;font-size:1.05rem;">Noah Williams</div>
-                                <div style="font-size:.8rem;opacity:.65;">Oct 10, 2000 · 8:45 PM · Sydney</div>
-                            </div>
-                        </div>
-                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.84rem;margin-bottom:12px;">
-                            <span> Libra Sun</span><span> Capricorn Moon</span>
-                            <span> Gemini Rising</span><span> Life Path 5</span>
-                        </div>
-                        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;">
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Air-Earth Balance</span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Metal Dragon </span>
-                            <span style="background:rgba(102,126,234,0.08);padding:3px 9px;border-radius:14px;font-size:.75rem;">Social Strategist</span>
-                        </div>
-                        <a href="/soulblueprint/?name=Noah+Williams&date=2000-10-10&time=20:45&place=Sydney,+Australia" style="display:block;text-align:center;padding:10px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:10px;text-decoration:none;font-weight:600;font-size:.88rem;">View Full Reading</a>
-                    </div>
-
-                </div>
-
-                <!-- Bottom CTA -->
-                <div style="text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid rgba(102,126,234,0.1);">
-                    <p style="font-size:0.92rem;opacity:0.7;margin-bottom:14px;">Convinced? Your unique reading is just a click away.</p>
-                    <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="display:inline-block;padding:14px 40px;background:linear-gradient(135deg,#ffd700,#e6ac00);color:#1a0a2e;border-radius:30px;font-weight:700;font-size:1.02rem;text-decoration:none;box-shadow:0 4px 20px rgba(255,215,0,0.25);">Create a Free Reading</a>
-                    
-                </div>
-            </div>
-
             <div class="footer-links" aria-label="Legal links">
-                <a href="/soulblueprint/examples/">Examples</a>
                 <span class="qm-divider" aria-hidden="true">·</span>
                 <a href="/soulblueprint/articles/">Guides</a>
                 <span class="qm-divider" aria-hidden="true">·</span>
@@ -5292,9 +4970,10 @@
             <p class="birth-info" id="birthInfo"></p>
             <p class="birth-info" id="natalTimingNote"></p>
             <div class="qm-reading-actions">
-                <a id="readingTodayLink" href="/soulblueprint/today/">Open A Moment Today</a>
+                <a id="readingTodayLink" href="/soulblueprint/today/#from-blueprint">A Moment Today</a>
                 <button type="button" id="editBirthDetails" onclick="editBirthDetails()">Edit birth details</button>
             </div>
+            <p id="readingSaveStatus" role="status" class="qm-save-status" hidden></p>
             <!-- Free reading actions -->
             <div id="sampleReadingBanner" style="display:none;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(118,75,162,0.06));border:1px solid rgba(255,215,0,0.2);border-radius:12px;font-size:0.88rem;text-align:center;">
                 <span> Fictional sample reading.</span>
@@ -5429,10 +5108,7 @@
                             <span class="discover-link-icon"></span>
                             <span>AI Journaling Guide</span>
                         </a>
-                        <a href="/soulblueprint/examples/" class="discover-link">
-                            <span class="discover-link-icon"></span>
-                            <span>Browse Example Readings</span>
-                        </a>
+                        
                         <a href="/soulblueprint/articles/" class="discover-link">
                             <span class="discover-link-icon"></span>
                             <span>All 70+ Guides</span>
@@ -5584,7 +5260,6 @@
                     <p style="font-size:0.9rem;opacity:0.65;">Optional creative tools: use an external AI service only if you choose. Avoid sharing private birth details. <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" style="color:#667eea;text-decoration:none;" target="_blank">Try the Prompt Builder</a></p>
                 </div>
                 <div class="footer-links">
-                    <a href="/soulblueprint/examples/">Examples</a>
                     <span class="qm-divider" aria-hidden="true">·</span>
                     <a href="/soulblueprint/articles/">Guides</a>
                     <span class="qm-divider" aria-hidden="true">·</span>
@@ -5630,6 +5305,7 @@
     <script src="tone-variations.js?v=50"></script>
     <script src="age-language.js?v=50"></script>
     <script src="life-pattern-readings.js?v=50"></script>
+    <script src="/soulblueprint/reading-storage.js?v=1"></script>
     <script src="save-share.js?v=50"></script>
     <script src="book-generator.js?v=52"></script>
     <script>
@@ -5637,46 +5313,57 @@
         // MULTI-READING STORAGE SYSTEM
         // ============================================
         
+        const { storage: readingStorage, readJSON, passToToday, todayHandoff } = window.QMReadingStorage;
         const READINGS_STORAGE_KEY = 'sb-saved-readings';
+        const ACTIVE_READING_KEY = 'sb-active-reading';
+        const DRAFT_KEY = 'sb-birth-draft';
+        const birthFields = { name: 'nameInput', birthDate: 'birthDateInput', birthTime: 'birthTimeInput', birthPlace: 'birthPlaceInput' };
         let currentReadingId = null;
         let isExampleReading = false;
         
-        // Generate unique reading ID
-        function generateReadingId(userData) {
-            const namePart = (userData.name || 'reading').toLowerCase().replace(/[^a-z0-9]/g, '').substring(0, 20);
-            const datePart = userData.birthDate.replace(/-/g, '');
-            const timePart = Date.now().toString(36);
-            return `${namePart}-${datePart}-${timePart}`;
-        }
-        
-        // Get all saved readings
         function getAllReadings() {
-            try {
-                return JSON.parse(localStorage.getItem(READINGS_STORAGE_KEY)) || {};
-            } catch (e) {
-                return {};
-            }
+            const stored = readJSON(READINGS_STORAGE_KEY) || {};
+            return Object.fromEntries(Object.entries(stored)
+                .filter(([, reading]) => reading?.userData?.birthDate)
+                .map(([id, record]) => [id, { ...record, id }]));
         }
-        
-        // Save a reading
-        function saveReading(readingId, userData, readings) {
+
+        function saveReading(readingId, userData, readings, generatedAt, resetProgress) {
             const allReadings = getAllReadings();
+            const previous = resetProgress ? null : allReadings[readingId];
             allReadings[readingId] = {
                 id: readingId,
-                userData: userData,
-                readings: readings,
-                theme: selectedGender || 'girl',
-                createdAt: Date.now(),
+                userData,
+                readings,
+                theme: selectedGender,
+                createdAt: generatedAt.getTime(),
                 updatedAt: Date.now(),
-                progress: {},
-                sectionCollapseState: {},
-                scrollPosition: 0,
-                totalSectionCount: 0
+                progress: previous?.progress || {},
+                sectionCollapseState: previous?.sectionCollapseState || {},
+                scrollPosition: previous?.scrollPosition || 0,
+                totalSectionCount: previous?.totalSectionCount || 0
             };
-            localStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
-            return readingId;
+            return readingStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
         }
-        
+
+        function activateReading(reading) {
+            readingStorage.setItem(ACTIVE_READING_KEY, reading.id);
+            readingStorage.setItem('lastReading', JSON.stringify(reading.userData));
+        }
+
+        function showSaveStatus(saved) {
+            const status = document.getElementById('readingSaveStatus');
+            status.hidden = isExampleReading;
+            status.textContent = saved ? 'Saved in My Readings on this browser.' : 'This browser couldn’t save your reading. Keep this tab open to view it.';
+        }
+
+        function openToday(userData, readingId) {
+            if (!userData?.birthDate) return;
+            if (!passToToday(userData, readingId) && readingId) {
+                activateReading({ id: readingId, userData });
+            }
+        }
+
         // Get a specific reading
         function getReading(readingId) {
             const allReadings = getAllReadings();
@@ -5689,7 +5376,7 @@
             if (allReadings[readingId]) {
                 allReadings[readingId].progress = progressData;
                 allReadings[readingId].updatedAt = Date.now();
-                localStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
+                readingStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
             }
         }
         
@@ -5698,7 +5385,7 @@
             const allReadings = getAllReadings();
             if (allReadings[readingId]) {
                 allReadings[readingId].sectionCollapseState = collapseState;
-                localStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
+                readingStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
             }
         }
         
@@ -5707,7 +5394,7 @@
             const allReadings = getAllReadings();
             if (allReadings[readingId]) {
                 allReadings[readingId].totalSectionCount = count;
-                localStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
+                readingStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
             }
         }
         
@@ -5716,7 +5403,7 @@
             const allReadings = getAllReadings();
             if (allReadings[readingId]) {
                 allReadings[readingId].scrollPosition = scrollY;
-                localStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
+                readingStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
             }
         }
         
@@ -5724,7 +5411,11 @@
         function deleteReading(readingId) {
             const allReadings = getAllReadings();
             delete allReadings[readingId];
-            localStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
+            readingStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
+            if (readingStorage.getItem(ACTIVE_READING_KEY) === readingId) {
+                readingStorage.removeItem(ACTIVE_READING_KEY);
+                readingStorage.removeItem('lastReading');
+            }
             // Clear current if it was the deleted one
             if (currentReadingId === readingId) {
                 currentReadingId = null;
@@ -5742,63 +5433,47 @@
             return { read: readCount, total: total > 0 ? total : readCount };
         }
         
-        // Render the dashboard
         function renderDashboard() {
-            const allReadings = getAllReadings();
-            const readingsList = document.getElementById('readingsList');
-            const readingCount = document.getElementById('readingCount');
-            const myReadingsSection = document.getElementById('myReadingsSection');
-            
-            const readingsArray = Object.values(allReadings).sort((a, b) => b.updatedAt - a.updatedAt);
-            
-            readingCount.textContent = readingsArray.length;
-            document.getElementById('readingsEmpty').hidden = readingsArray.length > 0;
-            
-            if (readingsArray.length === 0) {
-                readingsList.replaceChildren();
-                myReadingsSection.style.display = 'none';
-                return;
-            }
-            
-            myReadingsSection.style.display = 'block';
-            
-            // Theme color map for per-card coloring
-            const cardThemeMap = {
-                girl: { primary: '#FF69B4', secondary: '#FFB6C1', border: '#FFE4EC' },
-                boy: { primary: '#6BA3D6', secondary: '#87CEEB', border: '#B0E0E6' },
-                purple: { primary: '#D8B5FF', secondary: '#B19CD9', border: '#E6D5F7' }
-            };
-            
-            readingsList.innerHTML = readingsArray.map(reading => {
+            const readings = Object.values(getAllReadings()).sort((a, b) => b.updatedAt - a.updatedAt);
+            const list = document.getElementById('readingsList');
+            document.getElementById('readingCount').textContent = readings.length;
+            document.getElementById('readingsEmpty').hidden = readings.length > 0;
+            list.replaceChildren();
+
+            for (const reading of readings) {
+                const name = reading.userData.name || 'Unnamed reading';
                 const progress = getReadingProgressCount(reading.id);
-                const progressPercent = progress.total > 0 ? Math.round((progress.read / progress.total) * 100) : 0;
-                const birthDate = new Date(reading.userData.birthDate);
-                const formattedDate = birthDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-                const initial = (reading.userData.name || 'R').charAt(0).toUpperCase();
-                const isActive = currentReadingId === reading.id ? 'active' : '';
-                
-                // Use stored theme, fallback to current for old readings
-                const cardTheme = cardThemeMap[reading.theme] || cardThemeMap[selectedGender] || cardThemeMap.girl;
-                
-                return `
-                    <div class="saved-reading-card ${isActive}" onclick="loadSavedReading('${reading.id}')" data-reading-id="${reading.id}" style="border-color: ${isActive ? cardTheme.primary : cardTheme.border}; ${isActive ? 'background: linear-gradient(135deg, ' + cardTheme.primary + '10 0%, ' + cardTheme.secondary + '10 100%)' : ''}">
-                        <div class="saved-reading-avatar" style="background: linear-gradient(135deg, ${cardTheme.primary} 0%, ${cardTheme.secondary} 100%)">${initial}</div>
-                        <div class="saved-reading-info">
-                            <div class="saved-reading-name">${reading.userData.name || 'Unnamed Reading'}</div>
-                            <div class="saved-reading-meta">Born ${formattedDate}</div>
-                        </div>
-                        <div class="saved-reading-progress">
-                            <div class="saved-reading-progress-bar">
-                                <div class="saved-reading-progress-fill" style="width: ${progressPercent}%; background: ${cardTheme.primary}"></div>
-                            </div>
-                            <span class="saved-reading-progress-text" style="color: ${cardTheme.primary}">${progressPercent}%</span>
-                        </div>
-                        <button class="saved-reading-delete" onclick="event.stopPropagation(); confirmDeleteReading('${reading.id}', '${(reading.userData.name || 'this reading').replace(/'/g, "\\'")}')" title="Delete reading">&times;</button>
-                    </div>
-                `;
-            }).join('');
+                const percent = progress.total ? Math.round(100 * progress.read / progress.total) : 0;
+                const date = new Date(reading.userData.birthDate + 'T12:00:00Z');
+                const card = document.createElement('div');
+                card.className = 'saved-reading-card';
+                card.classList.toggle('active', currentReadingId === reading.id);
+                const details = document.createElement('button');
+                details.type = 'button';
+                details.className = 'qm-saved-open';
+                const label = document.createElement('strong');
+                label.textContent = name;
+                const meta = document.createElement('span');
+                meta.textContent = date.toLocaleDateString('en-AU', { dateStyle: 'medium', timeZone: 'UTC' }) + ' · ' + percent + '% explored';
+                details.append(label, meta);
+                details.addEventListener('click', () => loadSavedReading(reading.id));
+                const today = document.createElement('a');
+                today.className = 'qm-saved-today';
+                today.href = '/soulblueprint/today/#from-blueprint';
+                today.textContent = 'Today';
+                today.setAttribute('aria-label', 'A Moment Today for ' + name);
+                today.addEventListener('click', () => openToday(reading.userData, reading.id));
+                const remove = document.createElement('button');
+                remove.type = 'button';
+                remove.className = 'saved-reading-delete';
+                remove.textContent = '×';
+                remove.setAttribute('aria-label', 'Delete reading for ' + name);
+                remove.addEventListener('click', () => confirmDeleteReading(reading.id, name));
+                card.append(details, today, remove);
+                list.append(card);
+            }
         }
-        
+
         // Confirm delete reading
         function confirmDeleteReading(readingId, name) {
             if (confirm(`Delete reading for "${name}"? This cannot be undone.`)) {
@@ -5818,17 +5493,21 @@
             currentReadingId = readingId;
             isExampleReading = false;
             readSectionIds = Object.keys(reading.progress || {}).filter(id => reading.progress[id]);
-            localStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(reading.progress || {}));
-            localStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(reading.sectionCollapseState || {}));
-            localStorage.setItem(SCROLL_POSITION_KEY, String(reading.scrollPosition || 0));
-            localStorage.removeItem(SCROLL_SECTION_KEY);
+            readingStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(reading.progress || {}));
+            readingStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(reading.sectionCollapseState || {}));
+            readingStorage.setItem(SCROLL_POSITION_KEY, String(reading.scrollPosition || 0));
+            readingStorage.removeItem(SCROLL_SECTION_KEY);
 
             if (reading.theme) setGender(reading.theme);
             window.lastUserData = reading.userData;
-            localStorage.setItem('lastReading', JSON.stringify(reading.userData));
-
-            const refreshed = calculateAllReadings(reading.userData, { convention: 'birthday' });
+            activateReading(reading);
+            syncReadingUrl();
+            setBirthFields(reading.userData);
+            const targetDate = reading.createdAt ? new Date(reading.createdAt) : new Date();
+            const refreshed = calculateAllReadings(reading.userData, { targetDate, convention: 'birthday' });
+            window.lastGeneratedReadings = refreshed;
             displayResults(reading.userData, refreshed);
+            showSaveStatus(readingStorage.isPersistent(READINGS_STORAGE_KEY));
         }
         
         // ============================================
@@ -5842,7 +5521,7 @@
             selectedGender = gender;
             selectedGiftColor = gender;
             document.getElementById('genderInput').value = gender;
-            if (!isExampleReading) localStorage.setItem('sb-gender', gender);
+            if (!isExampleReading) readingStorage.setItem('sb-gender', gender);
             
             // Update form button states
             document.querySelectorAll('.gender-btn').forEach(btn => {
@@ -5958,7 +5637,7 @@
         // ============================================
 
         function initColorMode() {
-            const stored = localStorage.getItem('sb-display-mode');
+            const stored = readingStorage.getItem('sb-display-mode');
             const buttons = document.querySelectorAll('[data-color-toggle]');
             function apply(dark) {
                 document.body.classList.toggle('dark-theme', dark);
@@ -5973,7 +5652,7 @@
             for (const button of buttons) {
                 button.addEventListener('click', () => {
                     const dark = !document.body.classList.contains('dark-theme');
-                    localStorage.setItem('sb-display-mode', dark ? 'dark' : 'light');
+                    readingStorage.setItem('sb-display-mode', dark ? 'dark' : 'light');
                     apply(dark);
                 });
             }
@@ -5983,20 +5662,44 @@
         // FORM HANDLING
         // ============================================
         
+        let editingReadingId = null;
         let editingProfile = null;
-        window.QMEphemeris?.populateBirthplaces(document.getElementById('birthPlaceOptions'));
-        document.getElementById('readingForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            const userData = {
-                name: document.getElementById('nameInput').value.trim(),
-                birthDate: document.getElementById('birthDateInput').value,
-                birthTime: document.getElementById('birthTimeInput').value || null,
-                birthPlace: document.getElementById('birthPlaceInput').value.trim() || null
-            };
-            
 
-            
+        function birthDetailsFromForm() {
+            return Object.fromEntries(Object.entries(birthFields).map(([key, id]) => [
+                key, document.getElementById(id).value.trim() || null
+            ]));
+        }
+
+        function setBirthFields(profile) {
+            for (const [key, id] of Object.entries(birthFields)) {
+                document.getElementById(id).value = profile?.[key] || '';
+            }
+        }
+
+        function syncReadingUrl(hash = '') {
+            history.replaceState(history.state, '', '/soulblueprint/' + hash);
+        }
+
+        function saveDraft() {
+            const userData = birthDetailsFromForm();
+            if (Object.values(userData).some(Boolean)) {
+                readingStorage.setItem(DRAFT_KEY, JSON.stringify({ userData, readingId: editingReadingId }));
+            } else {
+                readingStorage.removeItem(DRAFT_KEY);
+            }
+            document.getElementById('draftStatus').textContent = '';
+        }
+
+        const readingForm = document.getElementById('readingForm');
+        readingForm.addEventListener('input', saveDraft);
+        document.getElementById('readingTodayLink').addEventListener('click', () => {
+            openToday(window.lastUserData, currentReadingId);
+        });
+        window.QMEphemeris?.populateBirthplaces(document.getElementById('birthPlaceOptions'));
+        readingForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const userData = birthDetailsFromForm();
             const savedZone = editingProfile?.birthPlace === userData.birthPlace ? editingProfile?.birthZone : null;
             userData.birthZone = window.QMEphemeris?.birthZoneFor(userData) || savedZone || null;
             sbTrack('reading_started', { theme: document.getElementById('genderInput').value });
@@ -6008,7 +5711,13 @@
                 input.addEventListener('input', () => input.setCustomValidity(''), { once: true });
                 return;
             }
-            await generateReading(userData);
+            const button = document.getElementById('submitBtn');
+            button.disabled = true;
+            try {
+                await generateReading(userData);
+            } finally {
+                button.disabled = false;
+            }
         });
 
         // ============================================
@@ -6020,7 +5729,7 @@
             const email = document.getElementById('emailCaptureInput').value.trim();
             if (!email) return;
             // Store locally so we don't ask again
-            localStorage.setItem('sb-email-captured', email);
+            readingStorage.setItem('sb-email-captured', email);
             // Track
             if (typeof sbTrack === 'function') sbTrack('email_captured', { source: 'results_panel' });
             // Show success, hide form
@@ -6031,7 +5740,7 @@
 
         // Hide email capture if already subscribed
         (function() {
-            if (localStorage.getItem('sb-email-captured')) {
+            if (readingStorage.getItem('sb-email-captured')) {
                 document.addEventListener('DOMContentLoaded', function() {
                     const p = document.getElementById('emailCapturePanel');
                     if (p) p.style.display = 'none';
@@ -6084,9 +5793,8 @@
                 progressBar.style.width = progress + '%';
             }, 200);
             
-            // Extended generation pause for perceived value
-            await new Promise(resolve => setTimeout(resolve, 3500));
-            
+            await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+
             try {
                 // Calculate all readings
                 const readings = calculateAllReadings(userData, { targetDate: generatedAt, convention: 'birthday' });
@@ -6101,8 +5809,6 @@
                 }, 300);
                 progressBar.style.width = '100%';
                 
-                await new Promise(resolve => setTimeout(resolve, 1200));
-                
                 // Hide loading
                 overlay.classList.remove('active');
                 // Reset for next time
@@ -6113,15 +5819,29 @@
                 window.lastUserData = userData;
                 readSectionIds = [];
 
+                let saved = false;
                 if (!isExampleReading) {
-                    currentReadingId = generateReadingId(userData);
-                    saveReading(currentReadingId, userData, readings);
-                    localStorage.setItem('lastReading', JSON.stringify(userData));
+                    const allReadings = getAllReadings();
+                    const sameDetails = profile => Object.keys(birthFields).every(key => (profile[key] || null) === (userData[key] || null));
+                    const previous = allReadings[editingReadingId] || Object.values(allReadings).find(reading => sameDetails(reading.userData));
+                    currentReadingId = previous?.id || crypto.randomUUID();
+                    const changed = !previous || !sameDetails(previous.userData);
+                    saved = saveReading(currentReadingId, userData, readings, generatedAt, changed);
+                    if (saved) readingStorage.removeItem(DRAFT_KEY);
                     clearReadingSessionProgress();
+                    if (!changed) {
+                        readSectionIds = Object.keys(previous.progress || {}).filter(id => previous.progress[id]);
+                        readingStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(previous.progress || {}));
+                        readingStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(previous.sectionCollapseState || {}));
+                        readingStorage.setItem(SCROLL_POSITION_KEY, String(previous.scrollPosition || 0));
+                    }
+                    activateReading({ id: currentReadingId, userData });
+                    syncReadingUrl();
+                    editingReadingId = null;
                 }
-                
-                // Display results
+
                 displayResults(userData, readings);
+                showSaveStatus(saved);
                 sbTrack('reading_completed', { sections: totalSectionCount, theme: document.getElementById('genderInput').value });
                 
                 
@@ -6160,7 +5880,7 @@
             resultsEl.classList.add('active');
             document.getElementById('exampleBanner').style.display = isExampleReading ? 'flex' : 'none';
             document.getElementById('sampleReadingBanner').style.display = isExampleReading ? 'block' : 'none';
-            document.getElementById('readingTodayLink').hidden = isExampleReading;
+
             
             // Set header info
             document.getElementById('subjectName').textContent = userData.name;
@@ -10109,7 +9829,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
         function getReadProgress() {
             if (isExampleReading) return {};
             try {
-                return JSON.parse(localStorage.getItem(READ_PROGRESS_KEY)) || {};
+                return JSON.parse(readingStorage.getItem(READ_PROGRESS_KEY)) || {};
             } catch (e) {
                 return {};
             }
@@ -10117,7 +9837,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
 
         function saveReadProgress(progress) {
             if (isExampleReading) return;
-            localStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(progress));
+            readingStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(progress));
             // Also save to current reading if exists
             if (currentReadingId) {
                 updateReadingProgress(currentReadingId, progress);
@@ -10152,7 +9872,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
         function getSectionCollapseState() {
             if (isExampleReading) return {};
             try {
-                return JSON.parse(localStorage.getItem(SECTION_COLLAPSE_KEY)) || {};
+                return JSON.parse(readingStorage.getItem(SECTION_COLLAPSE_KEY)) || {};
             } catch (e) {
                 return {};
             }
@@ -10160,7 +9880,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
 
         function saveSectionCollapseState(state) {
             if (isExampleReading) return;
-            localStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(state));
+            readingStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(state));
             // Also save to current reading if exists
             if (currentReadingId) {
                 updateReadingCollapseState(currentReadingId, state);
@@ -10226,7 +9946,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             if (!resultsActive || isExampleReading) return;
 
             const y = window.scrollY || window.pageYOffset || 0;
-            localStorage.setItem(SCROLL_POSITION_KEY, String(y));
+            readingStorage.setItem(SCROLL_POSITION_KEY, String(y));
             
             // Also save to current reading if exists
             if (currentReadingId) {
@@ -10244,7 +9964,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             });
 
             if (nearestId) {
-                localStorage.setItem(SCROLL_SECTION_KEY, nearestId);
+                readingStorage.setItem(SCROLL_SECTION_KEY, nearestId);
             }
         }
 
@@ -10262,8 +9982,8 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
         }
 
         function restoreReadingPosition() {
-            const sectionId = localStorage.getItem(SCROLL_SECTION_KEY);
-            const y = parseInt(localStorage.getItem(SCROLL_POSITION_KEY), 10);
+            const sectionId = readingStorage.getItem(SCROLL_SECTION_KEY);
+            const y = parseInt(readingStorage.getItem(SCROLL_POSITION_KEY), 10);
 
             if (sectionId) {
                 const section = document.getElementById(`section-${sectionId}`);
@@ -10575,8 +10295,8 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             const fullText = (title + (value ? ' · ' + value : '') + '\n\n' + content + extras).trim();
             
             // Store in localStorage so the new tab can read it
-            localStorage.setItem('sb_transform_reading', fullText);
-            localStorage.setItem('sb_transform_title', title);
+            readingStorage.setItem('sb_transform_reading', fullText);
+            readingStorage.setItem('sb_transform_title', title);
             
             // Build a self-contained HTML page and open in new tab
             const transformHTML = `<!DOCTYPE html>
@@ -10917,11 +10637,11 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy Prompt \\u2014 Then Pa
         }
         
         function clearReadingSessionProgress() {
-            localStorage.removeItem(READ_PROGRESS_KEY);
-            localStorage.removeItem(SECTION_COLLAPSE_KEY);
-            localStorage.removeItem(SCROLL_POSITION_KEY);
-            localStorage.removeItem(SCROLL_SECTION_KEY);
-            localStorage.removeItem('sb-read-sections');
+            readingStorage.removeItem(READ_PROGRESS_KEY);
+            readingStorage.removeItem(SECTION_COLLAPSE_KEY);
+            readingStorage.removeItem(SCROLL_POSITION_KEY);
+            readingStorage.removeItem(SCROLL_SECTION_KEY);
+            readingStorage.removeItem('sb-read-sections');
         }
 
         // ============================================
@@ -10931,22 +10651,25 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy Prompt \\u2014 Then Pa
         function editBirthDetails() {
             const profile = window.lastUserData;
             if (!profile) return;
+            const readingId = currentReadingId;
             startNewReading({ editing: true });
+            editingReadingId = readingId;
             editingProfile = profile;
-            for (const [field, key] of [['nameInput', 'name'], ['birthDateInput', 'birthDate'], ['birthTimeInput', 'birthTime'], ['birthPlaceInput', 'birthPlace']]) {
-                document.getElementById(field).value = profile[key] || '';
-            }
+            setBirthFields(profile);
+            saveDraft();
             document.getElementById('birthPlaceInput').focus();
         }
 
         function startNewReading({ editing = false } = {}) {
             editingProfile = null;
+            editingReadingId = null;
+            syncReadingUrl('#readingForm');
+            if (!editing) readingStorage.removeItem(DRAFT_KEY);
             sbTrack('new_reading_clicked');
             // Clear current reading ID (but keep saved readings)
             currentReadingId = null;
             
             if (!isExampleReading) {
-                if (!editing) localStorage.removeItem('lastReading');
                 clearReadingSessionProgress();
             }
             isExampleReading = false;
@@ -11143,7 +10866,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
             sbTrack('gift_reading_started');
             
             // Try multiple sources for userData
-            const userData = window.lastUserData || JSON.parse(localStorage.getItem('lastReading') || '{}');
+            const userData = window.lastUserData || JSON.parse(readingStorage.getItem('lastReading') || '{}');
             const readings = window.lastGeneratedReadings;
             
             // Get the gifted by value
@@ -11331,7 +11054,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
         }
         
         function downloadGiftFromDialog() {
-            const userData = window.lastUserData || JSON.parse(localStorage.getItem('lastReading') || '{}');
+            const userData = window.lastUserData || JSON.parse(readingStorage.getItem('lastReading') || '{}');
             const giftedByInput = document.getElementById('giftedByInput');
             const giftedBy = giftedByInput ? giftedByInput.value.trim() : '';
             const readingsContainer = document.getElementById('readingsContainer');
@@ -11602,7 +11325,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
             removeAdSlots();
             
             // Restore saved gender theme or default to girl
-            const savedGender = localStorage.getItem('sb-gender') || 'girl';
+            const savedGender = readingStorage.getItem('sb-gender') || 'girl';
             setGender(savedGender);
             
             // Render the dashboard (shows saved readings)
@@ -11641,34 +11364,26 @@ Together, these three create a soul signature that is entirely unique to ${name}
                 return; // Skip normal restore logic
             }
 
-            // Check for saved readings - prioritize multi-reading system
-            // On public page (non-pro), skip auto-restore to keep the showcase clean
-            if (!window.SB_PRO) {
-                // Public visitors see the form + examples, no auto-restore
+            const draft = readJSON(DRAFT_KEY);
+            const readings = getAllReadings();
+            const resumeId = location.hash === '#resume-reading' ? todayHandoff()?.readingId : null;
+            const recent = readings[readingStorage.getItem(ACTIVE_READING_KEY)]
+                || Object.values(readings).sort((a, b) => b.updatedAt - a.updatedAt)[0];
+            const legacy = readJSON('lastReading');
+            if (resumeId && readings[resumeId]) {
+                loadSavedReading(resumeId);
+            } else if (draft?.userData) {
+                editingReadingId = draft.readingId;
+                editingProfile = readings[editingReadingId]?.userData || null;
+                setBirthFields(draft.userData);
+                document.getElementById('draftStatus').textContent = 'Your unfinished birth details were restored.';
+            } else if (recent && !['#readingForm', '#myReadingsSection'].includes(location.hash)) {
+                loadSavedReading(recent.id);
             } else {
-            const allReadings = getAllReadings();
-            const readingsArray = Object.values(allReadings).sort((a, b) => b.updatedAt - a.updatedAt);
-            
-            // If we have saved readings in the new system, load the most recent
-            if (readingsArray.length > 0) {
-                const mostRecent = readingsArray[0];
-                loadSavedReading(mostRecent.id);
-            } else {
-                // Fallback: Auto-restore last reading from legacy storage
-                const savedReadingRaw = localStorage.getItem('lastReading');
-                if (savedReadingRaw) {
-                    try {
-                        const savedReading = JSON.parse(savedReadingRaw);
-                        if (savedReading && savedReading.name && savedReading.birthDate) {
-                            generateReading(savedReading);
-                        }
-                    } catch (e) {
-                        // Ignore invalid saved data
-                    }
-                }
+                setBirthFields(recent?.userData || legacy);
+                if (!recent && legacy?.birthDate && legacy?.name && !location.hash) generateReading(legacy);
             }
-            } // end SB_PRO check
-            
+
             // Update theme-color meta tag when gender changes
             const themeColorMeta = document.querySelector('meta[name="theme-color"]');
             if (themeColorMeta) {
@@ -11676,69 +11391,8 @@ Together, these three create a soul signature that is entirely unique to ${name}
                 themeColorMeta.content = '#0b0b0e';
             }
             
-            // Show inline welcome tip for first-time visitors
-            if (!localStorage.getItem('sb-welcome-seen')) {
-                const tip = document.getElementById('welcomeTip');
-                if (tip) tip.style.display = 'block';
-            }
         });
-        
-        function dismissWelcomeTip() {
-            sbTrack('welcome_tip_dismissed');
-            localStorage.setItem('sb-welcome-seen', 'true');
-            const tip = document.getElementById('welcomeTip');
-            if (tip) { tip.style.transition = 'opacity 0.2s'; tip.style.opacity = '0'; setTimeout(() => tip.remove(), 200); }
-        }
-
-        // ============================================
-        // EXAMPLE PROFILE FILTERS (public page)
-        // ============================================
-        (function() {
-            const filterBtns = document.querySelectorAll('.ep-filter');
-            const cards = document.querySelectorAll('.ep-card');
-            if (!filterBtns.length) return;
-
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => {
-                        b.classList.remove('active');
-                        b.style.background = 'transparent';
-                        b.style.color = 'inherit';
-                    });
-                    btn.classList.add('active');
-                    btn.style.background = 'linear-gradient(135deg,#667eea,#764ba2)';
-                    btn.style.color = '#fff';
-                    const filter = btn.dataset.filter;
-                    cards.forEach(card => {
-                        if (filter === 'all' || card.dataset.element === filter) {
-                            card.style.display = '';
-                        } else {
-                            card.style.display = 'none';
-                        }
-                    });
-                    if (typeof sbTrack === 'function') sbTrack('example_filter', { element: filter });
-                });
-            });
-
-            // Scroll-in animation
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.style.opacity = '1';
-                            entry.target.style.transform = 'translateY(0)';
-                        }
-                    });
-                }, { threshold: 0.1 });
-                cards.forEach(card => {
-                    card.style.opacity = '0';
-                    card.style.transform = 'translateY(16px)';
-                    card.style.transition = 'opacity .4s ease, transform .4s ease';
-                    observer.observe(card);
-                });
-            }
-        })();
-    </script>
+  </script>
 
     <!-- Cookie Consent Banner -->
     <div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#1a0a2e;color:#e0d6f0;padding:14px 20px;font-size:0.88rem;line-height:1.5;box-shadow:0 -4px 20px rgba(0,0,0,0.3);font-family:Inter,'Segoe UI',sans-serif;">
@@ -11768,27 +11422,27 @@ Together, these three create a soul signature that is entirely unique to ${name}
     }
     // Auto-init if consent already given
     (function(){
-        if (localStorage.getItem('sb-cookie-consent') === 'accepted') {
+        if (readingStorage.getItem('sb-cookie-consent') === 'accepted') {
             initializeAdSense();
         }
-        if (!localStorage.getItem('sb-cookie-consent')) {
+        if (!readingStorage.getItem('sb-cookie-consent')) {
             document.getElementById('cookieConsent').style.display = 'block';
         }
     })();
     function acceptCookies() {
-        localStorage.setItem('sb-cookie-consent', 'accepted');
+        readingStorage.setItem('sb-cookie-consent', 'accepted');
         document.getElementById('cookieConsent').style.display = 'none';
         // Initialize AdSense after consent
         initializeAdSense();
     }
     function declineCookies() {
-        localStorage.setItem('sb-cookie-consent', 'declined');
+        readingStorage.setItem('sb-cookie-consent', 'declined');
         document.getElementById('cookieConsent').style.display = 'none';
         // Disable GA4 tracking
         window['ga-disable-G-VW4LGE7L1T'] = true;
     }
     // If previously declined, disable GA4
-    if (localStorage.getItem('sb-cookie-consent') === 'declined') {
+    if (readingStorage.getItem('sb-cookie-consent') === 'declined') {
         window['ga-disable-G-VW4LGE7L1T'] = true;
     }
     </script>

@@ -438,15 +438,6 @@ body.qm-soul-blueprint.dark-theme {
     border-color: var(--card-border) !important;
 }
 .qm-soul-blueprint :is(.progress-fill, .hero-progress-fill, .loading-progress-bar) { background: var(--qm-gold) !important; }
-.qm-soul-blueprint .ep-card {
-    background: var(--card-bg) !important;
-    border-color: var(--card-border) !important;
-    color: var(--text) !important;
-}
-.qm-soul-blueprint .ep-card > a {
-    background: var(--qm-graphite) !important;
-    color: var(--qm-champagne) !important;
-}
 @media (prefers-reduced-motion: reduce) {
     .qm-soul-blueprint :is(.section-header, .reading-card-header, .nav-toggle-btn, .section-arrow, .sub-section-arrow, .expand-icon) {
         transition: none;
@@ -486,4 +477,121 @@ body.qm-soul-blueprint.dark-theme {
 .qm-soul-blueprint :is(.copy-reading-btn:hover, .mark-read-btn:hover, .mark-read-btn.is-read) {
     border-color: var(--primary) !important;
     color: var(--primary) !important;
+}
+
+/* Birth details, draft and saved-reading controls */
+.qm-soul-blueprint #readingForm,
+.qm-soul-blueprint #myReadingsSection {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 44rem;
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(.9rem, 4vw, 2rem);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    box-shadow: none;
+}
+.qm-soul-blueprint #readingForm { margin-bottom: 1rem; }
+.qm-soul-blueprint #readingForm .form-group { min-width: 0; }
+.qm-native-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+}
+.qm-soul-blueprint #readingForm .form-group input {
+    box-sizing: border-box;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    min-height: 48px;
+    padding: .56rem .75rem;
+    color: var(--text);
+    background: var(--background) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: .65rem;
+    font: 1rem/1.35 system-ui, sans-serif;
+    accent-color: var(--primary);
+}
+.qm-soul-blueprint #readingForm .form-group input:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+.qm-native-field input::-webkit-date-and-time-value { min-width: 0; text-align: start; }
+.qm-native-field input::-webkit-datetime-edit { min-width: 0; padding: 0; }
+.qm-soul-blueprint #readingForm .optional-badge {
+    color: var(--qm-muted);
+    background: var(--qm-raised);
+    border-color: var(--card-border);
+}
+.qm-soul-blueprint .qm-start-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem .85rem;
+    margin: 0 0 1rem;
+    text-align: center;
+}
+.qm-soul-blueprint :is(.qm-start-actions a, .qm-saved-open, .qm-saved-today) {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+.qm-soul-blueprint :is(.qm-form-note, .qm-save-status, #readingsEmpty) {
+    margin: .65rem auto 0;
+    text-align: center;
+    font-size: .875rem;
+    line-height: 1.45;
+    color: var(--qm-muted) !important;
+}
+.qm-soul-blueprint .qm-form-note:empty { display: none; }
+.qm-soul-blueprint .results-header .qm-save-status { color: var(--qm-champagne) !important; }
+.qm-soul-blueprint .my-readings-header { justify-content: center; }
+.qm-soul-blueprint #myReadingsSection .reading-count {
+    background: var(--qm-raised);
+    color: var(--primary) !important;
+}
+.qm-soul-blueprint .saved-reading-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: .35rem;
+    padding: .3rem;
+    border: 1px solid var(--card-border);
+    border-radius: .65rem;
+    box-shadow: none;
+    background: var(--card-bg);
+    cursor: default;
+}
+.qm-soul-blueprint .saved-reading-card:is(:hover, .active) {
+    background: var(--qm-raised);
+    border-color: var(--primary);
+    transform: none;
+}
+.qm-soul-blueprint .qm-saved-open {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .2rem;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: .45rem;
+    text-align: left;
+    font: inherit;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.qm-soul-blueprint .qm-saved-open span { font-size: .8rem; color: var(--qm-muted); }
+.qm-soul-blueprint .qm-saved-today { padding-inline: .65rem; font-size: .875rem; }
+.qm-soul-blueprint .saved-reading-delete {
+    position: static;
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+    background: transparent;
+    color: var(--qm-muted);
 }
