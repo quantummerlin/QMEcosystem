@@ -595,3 +595,79 @@ body.qm-soul-blueprint.dark-theme {
     background: transparent;
     color: var(--qm-muted);
 }
+
+/* Scenes from the Quantum Merlin concept artwork. The live text stays outside the image. */
+.qm-art-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    column-gap: clamp(1rem, 4vw, 3.2rem);
+}
+.qm-art-hero .qm-art-copy {
+    min-width: 0;
+    width: 100%;
+    text-align: center;
+}
+.qm-soul-blueprint #inputSection > .header.qm-art-hero,
+.qm-soul-blueprint .results-header.qm-art-hero {
+    grid-template-columns: minmax(0, 25rem) minmax(0, 20rem);
+    justify-content: center;
+    padding: clamp(1.25rem, 4vw, 2.75rem) clamp(1rem, 5vw, 2.75rem);
+}
+.qm-art-hero .qm-brand-emblem {
+    width: 64px;
+    height: 64px;
+}
+.qm-art-hero .qm-art-scene {
+    width: 100%;
+    max-width: 20rem;
+    box-sizing: border-box;
+    border: 1px solid #d4a65b70;
+    border-radius: 1rem;
+    background-color: var(--qm-graphite);
+    background-repeat: no-repeat;
+    box-shadow: 0 .6rem 1.75rem #0005;
+}
+.qm-art-entrance {
+    background-image: url('/soulblueprint/art/enchanted-gateway.webp');
+    aspect-ratio: 472 / 364;
+    background-size: 325.42373% 281.31868%;
+    background-position: 98.68421% 1.51515%;
+}
+.qm-art-lifetime, .qm-art-today {
+    background-image: url('/soulblueprint/art/celestial-scenes.webp');
+}
+.qm-art-lifetime {
+    aspect-ratio: 482 / 442;
+    background-size: 318.67220% 231.67421%;
+    background-position: 49.90512% 2.06186%;
+}
+.qm-art-today {
+    aspect-ratio: 482 / 442;
+    background-size: 318.67220% 231.67421%;
+    background-position: 98.29222% 2.06186%;
+}
+.qm-art-hero .qm-art-copy > .brand {
+    margin: 0 0 .4rem;
+    color: var(--qm-gold);
+    font-size: .8rem;
+    font-weight: 650;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.qm-art-hero .qm-art-copy > .brand + h1 {
+    font-size: clamp(2rem, 5.5vw, 3.15rem);
+}
+.qm-art-hero .qm-art-copy > p:last-child { margin-bottom: 0; }
+
+@media (max-width: 36rem) {
+    .qm-art-hero,
+    .qm-soul-blueprint #inputSection > .header.qm-art-hero,
+    .qm-soul-blueprint .results-header.qm-art-hero {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: .9rem;
+    }
+    .qm-art-hero .qm-art-scene { width: min(100%, 12.5rem); }
+    .qm-art-hero .qm-brand-emblem { width: 55px; height: 55px; }
+}

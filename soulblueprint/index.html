@@ -4847,7 +4847,7 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
-    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=5">
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=6">
     <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint">
@@ -4883,13 +4883,16 @@
 
     <!-- Input Section -->
     <section class="input-section" id="inputSection">
-        <header class="header">
-            <img class="qm-brand-emblem" src="/soulblueprint/brand-emblem.png" width="72" height="72" alt="">
-            <p class="qm-brand-name">Quantum Merlin</p>
-            <h1 id="brandName">Soul Blueprint</h1>
-            <p class="tagline" id="tagline">Your lifetime reading</p>
-            <p class="sub-tagline" id="subTagline">5 ancient systems. 50-200 readings. One birth moment. Zero fluff.</p>
-            <p class="qm-free-reading">Free reading. No account needed. Calculated on your device.</p>
+        <header class="header qm-art-hero">
+            <div class="qm-art-copy">
+                <img class="qm-brand-emblem" src="/soulblueprint/brand-emblem.png" width="72" height="72" alt="">
+                <p class="qm-brand-name">Quantum Merlin</p>
+                <h1 id="brandName">Soul Blueprint</h1>
+                <p class="tagline" id="tagline">Your lifetime reading</p>
+                <p class="sub-tagline" id="subTagline">5 ancient systems. 50-200 readings. One birth moment. Zero fluff.</p>
+                <p class="qm-free-reading">Free reading. No account needed. Calculated on your device.</p>
+            </div>
+            <div class="qm-art-scene qm-art-entrance" aria-hidden="true"></div>
         </header>
         
         <div class="container">
@@ -4962,23 +4965,26 @@
     
     <!-- Results Section -->
     <section class="results-section" id="resultsSection">
-        <div class="results-header">
-            <img class="qm-brand-emblem" src="/soulblueprint/brand-emblem.png" width="72" height="72" alt="">
-            <p class="qm-brand-name">Quantum Merlin</p>
-            <h1 id="resultTitle">Soul Blueprint</h1>
-            <p class="subject-name" id="subjectName"></p>
-            <p class="birth-info" id="birthInfo"></p>
-            <p class="birth-info" id="natalTimingNote"></p>
-            <div class="qm-reading-actions">
-                <a id="readingTodayLink" href="/soulblueprint/today/#from-blueprint">A Moment Today</a>
-                <button type="button" id="editBirthDetails" onclick="editBirthDetails()">Edit birth details</button>
+        <div class="results-header qm-art-hero">
+            <div class="qm-art-copy">
+                <img class="qm-brand-emblem" src="/soulblueprint/brand-emblem.png" width="72" height="72" alt="">
+                <p class="qm-brand-name">Quantum Merlin</p>
+                <h1 id="resultTitle">Soul Blueprint</h1>
+                <p class="subject-name" id="subjectName"></p>
+                <p class="birth-info" id="birthInfo"></p>
+                <p class="birth-info" id="natalTimingNote"></p>
+                <div class="qm-reading-actions">
+                    <a id="readingTodayLink" href="/soulblueprint/today/#from-blueprint">A Moment Today</a>
+                    <button type="button" id="editBirthDetails" onclick="editBirthDetails()">Edit birth details</button>
+                </div>
+                <p id="readingSaveStatus" role="status" class="qm-save-status" hidden></p>
+                <!-- Free reading actions -->
+                <div id="sampleReadingBanner" style="display:none;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(118,75,162,0.06));border:1px solid rgba(255,215,0,0.2);border-radius:12px;font-size:0.88rem;text-align:center;">
+                    <span> Fictional sample reading.</span>
+                    <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="color:#ffd700;font-weight:600;text-decoration:none;margin-left:6px;">Create a Free Reading</a>
+                </div>
             </div>
-            <p id="readingSaveStatus" role="status" class="qm-save-status" hidden></p>
-            <!-- Free reading actions -->
-            <div id="sampleReadingBanner" style="display:none;margin-top:12px;padding:10px 18px;background:linear-gradient(135deg,rgba(255,215,0,0.08),rgba(118,75,162,0.06));border:1px solid rgba(255,215,0,0.2);border-radius:12px;font-size:0.88rem;text-align:center;">
-                <span> Fictional sample reading.</span>
-                <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="color:#ffd700;font-weight:600;text-decoration:none;margin-left:6px;">Create a Free Reading</a>
-            </div>
+            <div class="qm-art-scene qm-art-lifetime" aria-hidden="true"></div>
         </div>
         
         <div class="container">
