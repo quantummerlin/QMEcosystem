@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v75';
+const CACHE_NAME = 'soul-blueprint-v76';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -95,7 +95,9 @@ self.addEventListener('fetch', (event) => {
         '/soulblueprint/',
         '/soulblueprint/index.html',
         '/soulblueprint/today/',
-        '/soulblueprint/today/index.html'
+        '/soulblueprint/today/index.html',
+        '/soulblueprint/connections/',
+        '/soulblueprint/connections/index.html'
     ].includes(url.pathname);
 
     // Fetch reading pages from the network so returning visitors receive updates.
@@ -112,7 +114,8 @@ self.addEventListener('fetch', (event) => {
                 .catch(async () => {
                     const cache = await caches.open(CACHE_NAME);
                     return (await cache.match(event.request)) ||
-                        (readingPage && await cache.match('/soulblueprint/index.html')) ||
+                        (readingPage && await cache.match(url.pathname.startsWith('/soulblueprint/connections/')
+                            ? '/soulblueprint/connections/' : '/soulblueprint/index.html')) ||
                         Response.error();
                 })
         );
