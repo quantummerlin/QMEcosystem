@@ -444,14 +444,6 @@ body.qm-soul-blueprint.dark-theme {
     }
 }
 
-.qm-brand-emblem {
-    display: block;
-    width: 72px;
-    height: 72px;
-    margin: 0 auto .65rem;
-    border-radius: 50%;
-    object-fit: cover;
-}
 .qm-soul-blueprint .results-header { text-shadow: none; }
 .qm-soul-blueprint .reading-card .card-icon { background: var(--qm-raised); }
 .qm-soul-blueprint .reading-card .read-badge {
@@ -639,11 +631,6 @@ body.qm-soul-blueprint.dark-theme {
     font-size: clamp(2.15rem, 5vw, 4.15rem);
     line-height: 1.05;
 }
-.qm-art-hero .qm-brand-emblem {
-    width: 64px;
-    height: 64px;
-    margin-bottom: .75rem;
-}
 .qm-art-hero .qm-art-copy > p:last-child { margin-bottom: 0; }
 
 .qm-art-backdrop {
@@ -756,7 +743,6 @@ body.qm-soul-blueprint.dark-theme {
     .qm-art-hero::after {
         background: linear-gradient(0deg, #0b0b0e 3%, #0b0b0ef0 28%, #0b0b0e91 63%, #0b0b0e10 100%);
     }
-    .qm-art-hero .qm-brand-emblem { width: 53px; height: 53px; }
 }
 @media print {
     .qm-art-backdrop, .qm-art-hero::after, .qm-art-chapter::after { display: none; }
@@ -924,5 +910,54 @@ body.qm-soul-blueprint.dark-theme {
     :is(.qm-soul-blueprint, .qm-today) .qm-bottom-nav .qm-tab[aria-current] {
         background: linear-gradient(150deg, #352125, #262327);
         box-shadow: inset 0 0 0 1px var(--qm-inset);
+    }
+}
+
+/* Fine geometric lines echo the artwork around the page titles. */
+@media screen {
+    .qm-art-hero .qm-art-copy { isolation: isolate; }
+    .qm-sacred-geometry {
+        position: absolute;
+        z-index: -1;
+        top: 44%;
+        left: 50%;
+        width: min(110%, 26rem);
+        aspect-ratio: 1;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        color: #d4a65b25;
+        background: radial-gradient(circle closest-side, transparent 74%, currentColor 74.5% 75%, transparent 75.5%),
+            radial-gradient(circle closest-side, transparent 96.5%, currentColor 97% 97.5%, transparent 98%);
+    }
+    .qm-sacred-geometry::before,
+    .qm-sacred-geometry::after {
+        position: absolute;
+        inset: 19%;
+        border: 1px solid currentColor;
+        content: '';
+    }
+    .qm-sacred-geometry::after { transform: rotate(45deg); }
+    .qm-art-copy > h1::after {
+        display: block;
+        width: min(8rem, 55%);
+        height: .68rem;
+        margin: .55rem auto .2rem;
+        content: '';
+        background: linear-gradient(45deg, transparent 42%, #e1bd83 44% 56%, transparent 58%) center / .5rem .5rem no-repeat,
+            linear-gradient(135deg, transparent 42%, #e1bd83 44% 56%, transparent 58%) center / .5rem .5rem no-repeat,
+            linear-gradient(90deg, transparent, #d4a65b92 42%, transparent 42% 58%, #d4a65b92 58%, transparent) center / 100% 1px no-repeat;
+    }
+    .qm-art-chapter .qm-chapter-copy::before {
+        display: block;
+        width: 3.2rem;
+        height: .42rem;
+        margin: 0 auto .48rem;
+        content: '';
+        background: linear-gradient(45deg, transparent 41%, #d4a65bc0 43% 57%, transparent 59%) center / .28rem .28rem no-repeat,
+            linear-gradient(135deg, transparent 41%, #d4a65bc0 43% 57%, transparent 59%) center / .28rem .28rem no-repeat,
+            linear-gradient(90deg, transparent, #d4a65b9c 40%, transparent 40% 60%, #d4a65b9c 60%, transparent) center / 100% 1px no-repeat;
+    }
+    @media (max-width: 46rem) {
+        .qm-sacred-geometry { width: min(92%, 22rem); }
     }
 }
