@@ -108,8 +108,19 @@ function birthZoneFor(profile) {
     if (explicit) return explicit;
     const value = normalizePlace(profile.birthPlace || '');
     const location = birthLocation(value);
-    const city = location || !value.includes(',') ? value.split(',')[0].trim() : '';
+    const city = location ? normalizePlace(location.name).split(',')[0].trim() : !value.includes(',') ? value : '';
     return Object.prototype.hasOwnProperty.call(cityZones, city) ? cityZones[city] : null;
+}
+
+function populateBirthplaces(list) {
+    const locations = Object.entries(root.LOCATIONS || {}).filter(([key]) => key !== 'default');
+    const options = new Set(locations.filter(([key, entry]) => birthZoneFor({ birthPlace: entry.name })).map(([, entry]) => entry.name));
+    options.add('San Juan, Puerto Rico');
+    list.replaceChildren(...[...options].sort((a, b) => a.localeCompare(b)).map(value => {
+        const option = document.createElement('option');
+        option.value = value;
+        return option;
+    }));
 }
 
 function lunarPhase(at) {
@@ -232,5 +243,5 @@ function lunarPoints(at) {
     return { northNode, southNode: normalize(northNode + 180), meanApogee };
 }
 
-root.QMEphemeris = { instant, chart, transits, sky, natal, birthZoneFor, birthLocation, readingNatal, birthInputIssue, chartAngles, lunarPoints };
+root.QMEphemeris = { instant, chart, transits, sky, natal, birthZoneFor, birthLocation, populateBirthplaces, readingNatal, birthInputIssue, chartAngles, lunarPoints };
 })(globalThis);

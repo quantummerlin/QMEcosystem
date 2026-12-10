@@ -25,6 +25,7 @@
                 return {
                     birthDate: lastReading.birthDate,
                     birthTime: lastReading.birthTime,
+                    birthPlace: lastReading.birthPlace || '',
                     birthZone: window.QMEphemeris.birthZoneFor(lastReading),
                     source: 'Birth details loaded from your most recent Soul Blueprint on this device.'
                 };
@@ -37,6 +38,7 @@
                 return {
                     birthDate: active.dob,
                     birthTime: active.tob,
+                    birthPlace: active.pob || '',
                     birthZone: window.QMEphemeris.birthZoneFor({ birthZone: active.timezone, birthPlace: active.pob }),
                     source: 'Birth details loaded from your active Quantum Merlin profile.'
                 };
@@ -51,14 +53,6 @@
             item.textContent = entry;
             return item;
         }));
-    }
-
-    function validZone(value) {
-        try {
-            return Boolean(value) && Boolean(new Intl.DateTimeFormat('en', { timeZone: value }));
-        } catch {
-            return false;
-        }
     }
 
     function showSky(profile, date, zone) {
@@ -81,7 +75,7 @@
         }
 
         if (!profile.birthTime || !profile.birthZone) {
-            set('sky-status', 'Add your birth time and birth time zone to calculate natal transits.');
+            set('sky-status', 'Add your birth time and a recognised birthplace to calculate natal transits.');
             return;
         }
 
@@ -97,10 +91,10 @@
             byId('natal-details').hidden = false;
             const aspects = window.QMEphemeris.transits(natal, sky.current);
             if (!aspects.length) {
-                set('sky-status', 'No major planet-to-planet aspects within 2° at the selected time.');
+                set('sky-status', 'No major planet-to-planet aspects within 2° at local noon.');
                 return;
             }
-            set('sky-status', 'Up to six closest major aspects within 2° at the selected time.');
+            set('sky-status', 'Up to six closest major aspects within 2° at local noon.');
             setList('transits', aspects.slice(0, 6).map(aspect =>
                 aspect.transiting + ' ' + aspect.aspect + ' natal ' + aspect.natal +
                 ' · ' + aspect.orb.toFixed(2) + '° orb'
@@ -115,15 +109,10 @@
         byId('reading').hidden = true;
         set('form-status', '');
         const birthDate = fields.birthDate.value;
-        const zone = fields.readingZone.value.trim();
-        const birthZone = fields.birthZone.value.trim();
-        const invalidZone = !validZone(zone) ? fields.readingZone : birthZone && !validZone(birthZone) ? fields.birthZone : null;
-        if (invalidZone) {
-            set('form-status', 'Use a time zone name such as Australia/Melbourne, Asia/Dubai or UTC.');
-            byId('settings').open = true;
-            invalidZone.focus();
-            return;
-        }
+        const zone = deviceZone;
+        const birthPlace = fields.birthPlace.value.trim();
+        const birthZone = window.QMEphemeris.birthZoneFor({ birthPlace })
+            || (birthPlace === (profile.birthPlace || '') ? profile.birthZone : null);
         const date = readingCivilDate(generatedAt, zone);
         if (date < birthDate) {
             set('form-status', 'Enter a birth date on or before today.');
@@ -157,13 +146,13 @@
     const profile = savedProfile();
     fields.birthDate.value = profile.birthDate || '';
     fields.birthTime.value = profile.birthTime || '';
-    fields.birthZone.value = profile.birthZone || '';
-    fields.readingZone.value = deviceZone;
+    fields.birthPlace.value = profile.birthPlace || '';
+    window.QMEphemeris.populateBirthplaces(byId('dailyBirthplaces'));
     if (profile.source) {
         set('profile-source', profile.source);
         byId('profile-source').hidden = false;
     }
-    fields.birthDate.addEventListener('input', () => { byId('profile-source').hidden = true; });
+    form.addEventListener('input', () => { byId('profile-source').hidden = true; });
     form.addEventListener('submit', event => {
         event.preventDefault();
         renderReading(new Date());
