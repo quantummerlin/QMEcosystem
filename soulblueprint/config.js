@@ -109,11 +109,11 @@ var BRAND_CONFIG = {
     // COLORS & STYLING
     // ============================================
     colors: {
-        primary: "#FF69B4",      // Hot pink
-        secondary: "#FFD700",    // Gold
-        accent: "#87CEEB",       // Sky blue
-        background: "#FFF5F8",   // Soft pink
-        backgroundDark: "#1a0a2e",
+        primary: "#D4A65B",
+        secondary: "#F5EADD",
+        accent: "#4C7F8E",
+        background: "#0B0B0E",
+        backgroundDark: "#0B0B0E",
         text: "#333333",
         textLight: "#ffffff",
         cardBg: "#ffffff",

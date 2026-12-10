@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v73';
+const CACHE_NAME = 'soul-blueprint-v74';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -11,6 +11,7 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/brand-favicon.png',
     '/soulblueprint/view.html',
     '/soulblueprint/config.js',
+    '/soulblueprint/config.js?v=54',
     '/soulblueprint/calculations.js',
     '/soulblueprint/calculations.js?v=54',
     '/soulblueprint/vendor/astronomy.browser.min.js',
@@ -20,7 +21,6 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/aspect-readings.js',
     '/soulblueprint/advanced-readings.js',
     '/soulblueprint/love-blueprint.js',
-    '/soulblueprint/tone-variations.js',
     '/soulblueprint/age-language.js',
     '/soulblueprint/life-pattern-readings.js',
     '/soulblueprint/save-share.js',

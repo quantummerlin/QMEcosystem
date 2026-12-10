@@ -98,61 +98,6 @@
             --font-body: 'Inter', 'Segoe UI', sans-serif;
         }
         
-        /* Rose Theme */
-        body.theme-girl {
-            --primary: #FF69B4;
-            --secondary: #FFB6C1;
-            --accent: #FF1493;
-            --background: #FFF0F5;
-            --card-border: #FFE4EC;
-        }
-
-        /* Purple Theme */
-        body.theme-purple {
-            --primary: #D8B5FF;
-            --secondary: #B19CD9;
-            --accent: #9B59B6;
-            --background: #F8F0FF;
-            --card-border: #E6D5F7;
-        }
-        
-        /* Sky Theme */
-        body.theme-boy {
-            --primary: #6BA3D6;
-            --secondary: #87CEEB;
-            --accent: #4169E1;
-            --background: #F0F8FF;
-            --card-border: #B0E0E6;
-        }
-        
-        /* Dark Mode Theme Combinations */
-        body.dark-theme.theme-girl {
-            --background: #1a0a1e;
-            --text: #ffd6e8;
-            --card-bg: #2d1a2e;
-            --card-border: #4a2a4e;
-            --primary: #FF69B4;
-            --secondary: #FFB6C1;
-        }
-        
-        body.dark-theme.theme-purple {
-            --background: #1a0a2e;
-            --text: #e6d5f7;
-            --card-bg: #2d1a4e;
-            --card-border: #4a2a6e;
-            --primary: #D8B5FF;
-            --secondary: #B19CD9;
-        }
-        
-        body.dark-theme.theme-boy {
-            --background: #0a1a2e;
-            --text: #d6e8ff;
-            --card-bg: #1a2d4e;
-            --card-border: #2a4a6e;
-            --primary: #6BA3D6;
-            --secondary: #87CEEB;
-        }
-        
         body.dark-theme {
             color: var(--text);
         }
@@ -4913,7 +4858,6 @@
                     <p class="helper-text" id="birthDateHelper">Used for astrology & numerology calculations</p>
                 </div>
                 
-                <input type="hidden" id="genderInput" value="girl">
                 
                 <div class="form-group" id="birthTimeGroup">
                     <label id="birthTimeLabel" for="birthTimeInput">Time of Birth <span class="optional-badge">Optional</span></label>
@@ -5294,7 +5238,7 @@
     
     <!-- Scripts with cache bust -->
     <script>window.SB_PRO = true; // All features are free.</script>
-    <script src="config.js?v=53"></script>
+    <script src="config.js?v=54"></script>
     <script src="/soulblueprint/vendor/astronomy.browser.min.js"></script>
     <script src="/soulblueprint/ephemeris.js?v=4"></script>
     <script src="calculations.js?v=54"></script>
@@ -5314,7 +5258,6 @@
     <script src="deep-transformative-planet-readings.js?v=50"></script>
     <script src="readings-extended.js?v=54"></script>
     <script src="love-blueprint.js?v=50"></script>
-    <script src="tone-variations.js?v=50"></script>
     <script src="age-language.js?v=50"></script>
     <script src="life-pattern-readings.js?v=50"></script>
     <script src="/soulblueprint/reading-storage.js?v=1"></script>
@@ -5347,7 +5290,6 @@
                 id: readingId,
                 userData,
                 readings,
-                theme: selectedGender,
                 createdAt: generatedAt.getTime(),
                 updatedAt: Date.now(),
                 progress: previous?.progress || {},
@@ -5510,7 +5452,6 @@
             readingStorage.setItem(SCROLL_POSITION_KEY, String(reading.scrollPosition || 0));
             readingStorage.removeItem(SCROLL_SECTION_KEY);
 
-            if (reading.theme) setGender(reading.theme);
             window.lastUserData = reading.userData;
             activateReading(reading);
             syncReadingUrl();
@@ -5520,58 +5461,6 @@
             window.lastGeneratedReadings = refreshed;
             displayResults(reading.userData, refreshed);
             showSaveStatus(readingStorage.isPersistent(READINGS_STORAGE_KEY));
-        }
-        
-        // ============================================
-        // GENDER THEME SWITCH
-        // ============================================
-        
-        let selectedGender = 'girl';
-        
-        function setGender(gender) {
-            sbTrack('theme_changed', { theme: gender });
-            selectedGender = gender;
-            selectedGiftColor = gender;
-            document.getElementById('genderInput').value = gender;
-            if (!isExampleReading) readingStorage.setItem('sb-gender', gender);
-            
-            // Update form button states
-            document.querySelectorAll('.gender-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const formBtn = document.querySelector(`.gender-btn[data-gender="${gender}"]`);
-            if (formBtn) formBtn.classList.add('active');
-            
-            // Update theme bar button states
-            document.querySelectorAll('.theme-bar-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const barBtn = document.querySelector(`.theme-bar-btn[data-theme="${gender}"]`);
-            if (barBtn) barBtn.classList.add('active');
-            
-            // Apply theme colors
-            document.body.classList.remove('theme-girl', 'theme-boy', 'theme-purple');
-            document.body.classList.add(`theme-${gender}`);
-            
-            // Update CSS variables for dynamic theming
-            const root = document.documentElement;
-            const themeMap = {
-                girl: { primary: '#FF69B4', secondary: '#FFB6C1', accent: '#FF1493', background: '#FFF0F5', border: '#FFE4EC' },
-                boy: { primary: '#6BA3D6', secondary: '#87CEEB', accent: '#4169E1', background: '#F0F8FF', border: '#B0E0E6' },
-                purple: { primary: '#D8B5FF', secondary: '#B19CD9', accent: '#9B59B6', background: '#F8F0FF', border: '#E6D5F7' }
-            };
-            const theme = themeMap[gender] || themeMap.girl;
-            root.style.setProperty('--primary', theme.primary);
-            root.style.setProperty('--secondary', theme.secondary);
-            root.style.setProperty('--accent', theme.accent);
-            root.style.setProperty('--background', theme.background);
-            root.style.setProperty('--card-border', theme.border);
-            
-            // Update PWA theme-color meta tag
-            const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-            if (themeColorMeta) {
-                themeColorMeta.content = '#0b0b0e';
-            }
         }
         
         // ============================================
@@ -5586,7 +5475,7 @@
                 document.body.classList.add('dark-theme');
             }
             
-            // Apply colors (will be overridden by gender selection)
+            // Apply the brand palette
             const root = document.documentElement;
             root.style.setProperty('--primary', config.colors.primary);
             root.style.setProperty('--secondary', config.colors.secondary);
@@ -5714,7 +5603,7 @@
             const userData = birthDetailsFromForm();
             const savedZone = editingProfile?.birthPlace === userData.birthPlace ? editingProfile?.birthZone : null;
             userData.birthZone = window.QMEphemeris?.birthZoneFor(userData) || savedZone || null;
-            sbTrack('reading_started', { theme: document.getElementById('genderInput').value });
+            sbTrack('reading_started');
             const issue = window.QMEphemeris?.birthInputIssue(userData);
             if (issue) {
                 const input = document.getElementById(issue.field === 'birthTimeInput' ? 'birthTimeInput' : 'birthPlaceInput');
@@ -5854,7 +5743,7 @@
 
                 displayResults(userData, readings);
                 showSaveStatus(saved);
-                sbTrack('reading_completed', { sections: totalSectionCount, theme: document.getElementById('genderInput').value });
+                sbTrack('reading_completed', { sections: totalSectionCount });
                 
                 
                 // Save the total section count to the reading
@@ -10043,21 +9932,11 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             const strengthsArray = Array.isArray(strengths) ? strengths : [];
             const challengesArray = Array.isArray(challenges) ? challenges : [];
             
-            // Apply tone variations based on color mode (pink=feminine, blue=masculine, purple=neutral)
-            let tonedContent = content;
-            let tonedStrengthsArray = strengthsArray;
-            let tonedChallengesArray = challengesArray;
-            if (typeof applyToneVariations === 'function') {
-                tonedContent = applyToneVariations(content);
-                tonedStrengthsArray = strengthsArray.map(s => applyToneVariations(s));
-                tonedChallengesArray = challengesArray.map(c => applyToneVariations(c));
-            }
-            // Apply age-adaptive language transformations
-            if (typeof applyAgeLanguage === 'function') {
-                tonedContent = applyAgeLanguage(tonedContent);
-                tonedStrengthsArray = tonedStrengthsArray.map(s => applyAgeLanguage(s));
-                tonedChallengesArray = tonedChallengesArray.map(c => applyAgeLanguage(c));
-            }
+            const adapt = typeof applyAgeLanguage === 'function' ? applyAgeLanguage : text => text;
+            const readingContent = adapt(content);
+            const readingStrengths = strengthsArray.map(adapt);
+            const readingChallenges = challengesArray.map(adapt);
+
             
             let keywordsHtml = '';
             if (keywordsArray.length > 0) {
@@ -10069,22 +9948,22 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             }
             
             let strengthsChallengesHtml = '';
-            if (tonedStrengthsArray.length > 0 || tonedChallengesArray.length > 0) {
+            if (readingStrengths.length > 0 || readingChallenges.length > 0) {
                 strengthsChallengesHtml = `
                     <div class="strengths-challenges">
-                        ${tonedStrengthsArray.length > 0 ? `
+                        ${readingStrengths.length > 0 ? `
                             <div class="strengths">
                                 <h4>Strengths</h4>
                                 <ul>
-                                    ${tonedStrengthsArray.map(s => `<li>${s}</li>`).join('')}
+                                    ${readingStrengths.map(s => `<li>${s}</li>`).join('')}
                                 </ul>
                             </div>
                         ` : ''}
-                        ${tonedChallengesArray.length > 0 ? `
+                        ${readingChallenges.length > 0 ? `
                             <div class="growth-areas">
                                 <h4>Growth Areas</h4>
                                 <ul>
-                                    ${tonedChallengesArray.map(c => `<li>${c}</li>`).join('')}
+                                    ${readingChallenges.map(c => `<li>${c}</li>`).join('')}
                                 </ul>
                             </div>
                         ` : ''}
@@ -10094,7 +9973,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             
             // Convert newlines to paragraphs and add line breaks after sentences for mobile readability
             // First, add line breaks after sentences (period followed by space and capital letter or end)
-            let formattedContent = tonedContent
+            let formattedContent = readingContent
                 .replace(/\.\s+(?=[A-Z])/g, '.<br>')  // Break after period + space + capital letter
                 .replace(/\?\s+(?=[A-Z])/g, '?<br>')  // Break after question mark + space + capital
                 .replace(/!\s+(?=[A-Z])/g, '!<br>');  // Break after exclamation + space + capital
@@ -10863,19 +10742,8 @@ Together, these three create a soul signature that is entirely unique to ${name}
         // GIFT READING (SHAREABLE VERSION)
         // ============================================
         
-        let selectedGiftColor = 'purple'; // Default color
-        let isCreatingGift = false; // Prevent double clicks
+        let isCreatingGift = false;
         
-        function selectGiftColor(color) {
-            selectedGiftColor = color;
-            // Update active state
-            document.querySelectorAll('.color-option').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            document.querySelector(`[data-color="${color}"]`).classList.add('active');
-        }
-        
-        // Create shareable gift link (saves to backend)
         async function giftReading() {
             if (isCreatingGift) return;
             sbTrack('gift_reading_started');
@@ -10916,11 +10784,6 @@ Together, these three create a soul signature that is entirely unique to ${name}
                 cleanContainer.querySelectorAll('.ad-container, .ad-placeholder, ins.adsbygoogle, iframe, .pagination-controls, .action-buttons, #action-buttons').forEach(node => node.remove());
                 const readingHtml = cleanContainer.innerHTML;
                 
-                // Prepare data for saving
-                // Map gender values to color names
-                const colorMap = { girl: 'pink', boy: 'blue', pink: 'pink', blue: 'blue', purple: 'purple' };
-                const colorScheme = colorMap[selectedGiftColor] || 'pink';
-                
                 const saveData = {
                     html: readingHtml,
                     userData: {
@@ -10930,7 +10793,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
                         birthPlace: userData.birthPlace || null,
                         giftedBy: giftedBy || null
                     },
-                    colorScheme: colorScheme
+                    colorScheme: 'dark'
                 };
                 
                 // Save to backend
@@ -11082,56 +10945,15 @@ Together, these three create a soul signature that is entirely unique to ${name}
             // Get reading content for the gift version
             const closingContainer = document.getElementById('readingClosing');
             
-            // Define color schemes
-            const colorSchemes = {
-                pink: {
-                    bg: 'linear-gradient(135deg, #ffc0cb 0%, #ffb6c1 50%, #ffc0cb 100%)',
-                    text: '#4a0e2e',
-                    accent: '#ff1493',
-                    borderColor: 'rgba(255,20,147,0.3)',
-                    cardBg: 'rgba(255,192,203,0.2)',
-                    cardBorder: 'rgba(255,20,147,0.2)',
-                    keywordBg: 'rgba(255,20,147,0.2)'
-                },
-                blue: {
-                    bg: 'linear-gradient(135deg, #e0f7fa 0%, #b3e5fc 50%, #e0f7fa 100%)',
-                    text: '#0d3d56',
-                    accent: '#0077be',
-                    borderColor: 'rgba(0,119,190,0.3)',
-                    cardBg: 'rgba(135,206,235,0.2)',
-                    cardBorder: 'rgba(0,119,190,0.2)',
-                    keywordBg: 'rgba(0,119,190,0.2)'
-                },
-                purple: {
-                    bg: 'linear-gradient(135deg, #f3e5f5 0%, #e1bee7 50%, #f3e5f5 100%)',
-                    text: '#4a148c',
-                    accent: '#9c27b0',
-                    borderColor: 'rgba(156,39,176,0.3)',
-                    cardBg: 'rgba(216,181,255,0.2)',
-                    cardBorder: 'rgba(156,39,176,0.2)',
-                    keywordBg: 'rgba(156,39,176,0.2)'
-                }
+            const colors = {
+                bg: '#0b0b0e',
+                text: '#f5eadd',
+                accent: '#d4a65b',
+                borderColor: '#856538',
+                cardBg: '#18191d',
+                cardBorder: '#4f4333',
+                keywordBg: '#30261b'
             };
-            
-            let colors = colorSchemes[selectedGiftColor] || colorSchemes.pink;
-            const isDarkPink = document.body.classList.contains('color-mode-pink');
-            const isDarkBlue = document.body.classList.contains('color-mode-blue');
-            if (isDarkPink || isDarkBlue) {
-                colors = {
-                    bg: isDarkPink
-                        ? 'linear-gradient(135deg, #1f142a 0%, #2a1838 50%, #1f142a 100%)'
-                        : 'linear-gradient(135deg, #121a2b 0%, #1a2236 50%, #121a2b 100%)',
-                    text: '#c9a6ff',
-                    accent: '#9c7ddf',
-                    borderColor: 'rgba(201,166,255,0.35)',
-                    cardBg: 'rgba(24,16,36,0.6)',
-                    cardBorder: 'rgba(201,166,255,0.25)',
-                    keywordBg: 'rgba(201,166,255,0.2)'
-                };
-            }
-            if (!colors) {
-                colors = colorSchemes.pink;
-            }
             
             // Create a clean, shareable HTML document
             const giftHTML = `<!DOCTYPE html>
@@ -11305,7 +11127,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${userData.name.replace(/[^a-z0-9]/gi, '-')}-soul-blueprint-${selectedGiftColor}.html`;
+            a.download = `${userData.name.replace(/[^a-z0-9]/gi, '-')}-soul-blueprint.html`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
@@ -11339,9 +11161,6 @@ Together, these three create a soul signature that is entirely unique to ${name}
             initColorMode();
             removeAdSlots();
             
-            // Restore saved gender theme or default to girl
-            const savedGender = readingStorage.getItem('sb-gender') || 'girl';
-            setGender(savedGender);
             
             // Render the dashboard (shows saved readings)
             renderDashboard();
@@ -11399,7 +11218,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
                 if (!recent && legacy?.birthDate && legacy?.name && !location.hash) generateReading(legacy);
             }
 
-            // Update theme-color meta tag when gender changes
+            // Use the brand colour for the browser chrome
             const themeColorMeta = document.querySelector('meta[name="theme-color"]');
             if (themeColorMeta) {
 
