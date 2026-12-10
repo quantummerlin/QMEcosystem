@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0e">
+<meta name="description" content="Explore relationships through Western zodiac, Chinese zodiac and Life Path numerology in Soul Blueprint.">
+<title>Connections | Quantum Merlin</title>
+<link rel="icon" href="/soulblueprint/brand-favicon.png">
+<link rel="stylesheet" href="/soulblueprint/today/today.css?v=2">
+<link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=9">
+<link rel="stylesheet" href="connections.css?v=1">
+<script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
+<script src="/soulblueprint/calculations.js?v=54" defer></script>
+<script src="/soulblueprint/ephemeris.js?v=4" defer></script>
+<script src="/soulblueprint/reading-storage.js?v=1" defer></script>
+<script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
+<script src="engine.js?v=1" defer></script>
+<script src="connections.js?v=1" defer></script>
+</head>
+<body class="qm-has-bottom-nav qm-today qm-connections">
+<header class="qm-art-hero">
+    <div class="qm-art-copy">
+        <img class="qm-brand-emblem" src="/soulblueprint/brand-emblem.png" width="64" height="64" alt="">
+        <p class="brand">Quantum Merlin</p>
+        <h1>Connections</h1>
+        <p>Explore what brings you together and what pulls in different directions.</p>
+    </div>
+    <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-compass"></div></div>
+</header>
+<main>
+    <form id="connections-form" class="qm-ornate-panel">
+        <label class="connection-context">What kind of connection?
+            <select name="context">
+                <option value="friendship">Friendship</option>
+                <option value="family">Family</option>
+                <option value="romance">Romance</option>
+                <option value="collaboration">Work or creative collaboration</option>
+            </select>
+        </label>
+        <p id="profile-note" hidden></p>
+        <div class="pair-fields">
+            <fieldset>
+                <legend>Your details</legend>
+                <label>Name <input name="aName" maxlength="60" autocomplete="off" placeholder="Optional"></label>
+                <label>Birth date <input name="aDate" type="date" min="1924-01-01" required></label>
+                <details id="a-extra">
+                    <summary>Birth time and place</summary>
+                    <label>Birth time <input name="aTime" type="time"></label>
+                    <label>Birthplace <input name="aPlace" list="known-places" autocomplete="off" placeholder="City, country"></label>
+                </details>
+            </fieldset>
+            <fieldset>
+                <legend>The other person</legend>
+                <label>Name <input name="bName" maxlength="60" autocomplete="off" placeholder="Optional"></label>
+                <label>Birth date <input name="bDate" type="date" min="1924-01-01"></label>
+                <details id="b-extra">
+                    <summary>Birth time and place</summary>
+                    <label>Birth time <input name="bTime" type="time"></label>
+                    <label>Birthplace <input name="bPlace" list="known-places" autocomplete="off" placeholder="City, country"></label>
+                </details>
+            </fieldset>
+        </div>
+        <datalist id="known-places"></datalist>
+        <div class="connection-actions">
+            <button type="submit" class="qm-gold-button">Compare two people</button>
+            <button type="button" id="find-patterns" class="connection-secondary">Explore your five patterns</button>
+        </div>
+        <p class="connection-note">Optional birth time and place help resolve Sun-sign boundaries. Details entered here stay in this tab.</p>
+        <p id="form-status" role="status"></p>
+    </form>
+    <div id="comparison" hidden></div>
+    <div id="patterns" hidden></div>
+    <details class="method">
+        <summary>How Connections works</summary>
+        <p>Birth details calculate a tropical Sun sign, the Chinese zodiac animal and year element using Chinese New Year, and a Life Path using Soul Blueprint’s numerology convention. The interpretations are symbolic prompts for reflection.</p>
+        <p>The Sun-sign lens represents everyday pace, the animal lens how you respond to change, and Life Path what you make time for. Each lens can suggest shared ground, a complementary approach, or a difference to discuss. The same person can express all three in different settings.</p>
+        <p>The five patterns favour a mix of shared ground and differences, with a small emphasis on the selected relationship. They are hypothetical combinations, with varied Sun signs and animals. They are not a verdict about anyone or a list of actual people.</p>
+    </details>
+</main>
+<nav class="qm-bottom-nav" aria-label="Soul Blueprint navigation">
+        <div class="qm-tab-bar">
+            <a class="qm-tab" href="/soulblueprint/#readingForm" aria-label="Read: Soul Blueprint generator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.8-2-5.8-2.4-9-1v14c3.2-1.4 6.2-1 9 1 2.8-2 5.8-2.4 9-1V5c-3.2-1.4-6.2-1-9 1Zm0 0v14"/></svg><span>Read</span></a>
+            <a class="qm-tab" href="/soulblueprint/today/" aria-label="Today: A Moment Today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Today</span></a>
+            <a class="qm-tab" href="/soulblueprint/#myReadingsSection" aria-label="My Readings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>My Readings</span></a>
+            <details class="qm-more">
+                <summary class="qm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
+                <div class="qm-more-panel">
+                    <a href="/soulblueprint/?sample=avery">Try a sample reading</a>
+                    <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
+                    <a href="/soulblueprint/articles/">Guides</a>
+                    <a href="/soulblueprint/playbooks/">Playbooks</a>
+                    <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html">Prompt Builder</a>
+                </div>
+            </details>
+        </div>
+    </nav>
+</body>
+</html>

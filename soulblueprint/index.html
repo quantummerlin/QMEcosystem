@@ -4792,7 +4792,7 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
-    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=8">
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=9">
     <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint dark-theme">
@@ -4815,6 +4815,7 @@
             <details class="qm-more">
                 <summary class="qm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
                 <div class="qm-more-panel">
+                    <a href="/soulblueprint/connections/">Connections</a>
                     <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
                     <a href="/soulblueprint/articles/">Guides</a>
                     <a href="/soulblueprint/playbooks/">Playbooks</a>
@@ -4842,6 +4843,7 @@
         
         <div class="container qm-entry-content">
             <div class="qm-start-actions">
+                <a href="/soulblueprint/connections/">Connections</a>
                 <a href="#myReadingsSection">My Readings</a>
                 <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
             </div>
@@ -4919,6 +4921,7 @@
                 <p class="birth-info" id="natalTimingNote"></p>
                 <div class="qm-reading-actions">
                     <a id="readingTodayLink" href="/soulblueprint/today/#from-blueprint">A Moment Today</a>
+                    <a href="/soulblueprint/connections/#from-reading" id="readingConnectionsLink">Connections</a>
                     <button type="button" id="editBirthDetails" onclick="editBirthDetails()">Edit birth details</button>
                 </div>
                 <p id="readingSaveStatus" role="status" class="qm-save-status" hidden></p>
@@ -5594,6 +5597,12 @@
 
         const readingForm = document.getElementById('readingForm');
         readingForm.addEventListener('input', saveDraft);
+        document.getElementById('readingConnectionsLink').addEventListener('click', () => {
+            if (!window.lastUserData?.birthDate) return;
+            try {
+                sessionStorage.setItem('sb-connections-profile', JSON.stringify(window.lastUserData));
+            } catch { /* Connections also supports manual entry. */ }
+        });
         document.getElementById('readingTodayLink').addEventListener('click', () => {
             openToday(window.lastUserData, currentReadingId);
         });

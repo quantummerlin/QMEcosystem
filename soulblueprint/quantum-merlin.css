@@ -864,7 +864,7 @@ body.qm-soul-blueprint.dark-theme {
     }
 
     .qm-soul-blueprint #inputSection #submitBtn.qm-gold-button,
-    .qm-today #daily-form .qm-gold-button,
+    .qm-today :is(#daily-form, #connections-form) .qm-gold-button,
     .qm-soul-blueprint .action-btn.qm-gold-button {
         display: inline-flex;
         justify-content: center;
