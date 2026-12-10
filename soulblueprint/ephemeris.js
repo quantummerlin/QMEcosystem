@@ -185,5 +185,52 @@ function sky(profile, date, zone) {
         limitations: birth ? [] : ['Natal transits omitted: birth time and birth timezone required.']
     };
 }
-root.QMEphemeris = { instant, chart, transits, sky, natal, birthZoneFor, birthLocation, readingNatal, birthInputIssue };
+
+const radians = Math.PI / 180;
+const normalize = degrees => ((degrees % 360) + 360) % 360;
+const degreesOf = (y, x) => normalize(Math.atan2(y, x) / radians);
+const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+const dot = (a,b) => a.reduce((sum,value,index) => sum + value*b[index], 0);
+
+function chartAngles(at, location, sun, moon) {
+    const A = root.Astronomy;
+    const rotation = A.Rotation_EQD_ECT(at);
+    const reference = A.RotateVector(rotation, new A.Vector(0, 0, 1, A.MakeTime(at)));
+    const sinObliquity = reference.y;
+    const cosObliquity = reference.z;
+    const meridian = (A.SiderealTime(at) * 15 + location.lon) * radians;
+    const latitude = location.lat * radians;
+    const east = [-Math.sin(meridian), Math.cos(meridian), 0];
+    const up = [Math.cos(latitude)*Math.cos(meridian), Math.cos(latitude)*Math.sin(meridian), Math.sin(latitude)];
+    const north = cross(up, east);
+    const eclipticPole = [0, -sinObliquity, cosObliquity];
+    function intersectionLongitude(planeNormal, direction) {
+        const vector = cross(planeNormal, eclipticPole);
+        const y = vector[1]*cosObliquity + vector[2]*sinObliquity;
+        if (Math.hypot(vector[0], y) < 1e-10 || Math.abs(dot(vector, direction)) < 1e-10) return null;
+        return dot(vector, direction) > 0 ? degreesOf(y, vector[0]) : degreesOf(-y, -vector[0]);
+    }
+
+    const ascendant = intersectionLongitude(up, east);
+    const midheaven = degreesOf(Math.sin(meridian), Math.cos(meridian)*cosObliquity);
+    const vertex = intersectionLongitude(north, east.map(value => -value));
+    const solarLongitude = sun * radians;
+    const sunVector = [Math.cos(solarLongitude), Math.sin(solarLongitude)*cosObliquity, Math.sin(solarLongitude)*sinObliquity];
+    const sunAboveHorizon = dot(up, sunVector) >= 0;
+    const partOfFortune = ascendant === null ? null : normalize(ascendant + (sunAboveHorizon ? moon - sun : sun - moon));
+    return { ascendant, midheaven, vertex, partOfFortune, sunAboveHorizon };
+}
+
+function lunarPoints(at) {
+    const A = root.Astronomy;
+    const state = A.RotateState(A.Rotation_EQJ_ECT(at), A.GeoMoonState(at));
+    const pole = cross([state.x,state.y,state.z], [state.vx,state.vy,state.vz]);
+    const northNode = degreesOf(pole[0], -pole[1]);
+    const t = A.MakeTime(at).tt / 36525;
+    // Mean lunar perigee, Meeus Astronomical Algorithms ch. 47, plus 180°.
+    const meanApogee = normalize(263.3532465 + t*(4069.0137287 + t*(-0.01032 + t*(-1/80053 + t/18999000))));
+    return { northNode, southNode: normalize(northNode + 180), meanApogee };
+}
+
+root.QMEphemeris = { instant, chart, transits, sky, natal, birthZoneFor, birthLocation, readingNatal, birthInputIssue, chartAngles, lunarPoints };
 })(globalThis);

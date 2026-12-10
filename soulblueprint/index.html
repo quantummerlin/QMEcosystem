@@ -5616,8 +5616,8 @@
     <script>window.SB_PRO = true; // All features are free.</script>
     <script src="config.js?v=53"></script>
     <script src="/soulblueprint/vendor/astronomy.browser.min.js"></script>
-    <script src="/soulblueprint/ephemeris.js?v=2"></script>
-    <script src="calculations.js?v=53"></script>
+    <script src="/soulblueprint/ephemeris.js?v=3"></script>
+    <script src="calculations.js?v=54"></script>
     <script src="readings.js?v=50"></script>
     <script src="house-readings.js?v=50"></script>
     <script src="deep-house-readings.js?v=50"></script>
@@ -5632,7 +5632,7 @@
     <script src="deep-lilith-readings.js?v=50"></script>
     <script src="deep-node-readings.js?v=50"></script>
     <script src="deep-transformative-planet-readings.js?v=50"></script>
-    <script src="readings-extended.js?v=50"></script>
+    <script src="readings-extended.js?v=54"></script>
     <script src="love-blueprint.js?v=50"></script>
     <script src="tone-variations.js?v=50"></script>
     <script src="age-language.js?v=50"></script>
@@ -6191,8 +6191,8 @@
             document.getElementById('birthInfo').textContent = birthInfo;
             const timing = readings.astrology.natalTiming;
             document.getElementById('natalTimingNote').textContent = timing
-                ? (timing.exact ? 'Natal planets calculated for your birth time in ' + timing.zone + '.'
-                    : 'Planet signs use a date-only estimate at noon in ' + timing.zone + '. Signs near a boundary can vary.')
+                ? (timing.exact ? 'Natal planets calculated for your birth time in ' + timing.zone + ' using Whole Sign houses where birth coordinates are available. Black Moon Lilith uses an approximate mean lunar apogee.'
+                    : 'Planet signs, lunar nodes and Black Moon Lilith use a date-only estimate at noon in ' + timing.zone + '. Signs near a boundary can vary.')
                 : 'Planet signs use legacy estimates in this reading.';
             
             // Set timestamp
@@ -6775,9 +6775,9 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepRising.parentGuidan
             ));
             
             // Chiron - Enhanced with deep readings
-            const chiron = readings.astrology.chiron || { name: 'Aries' };
-            const chironReading = CHIRON_SIGN_READINGS ? CHIRON_SIGN_READINGS[chiron.name] : null;
-            const deepChiron = typeof DEEP_CHIRON_READINGS !== 'undefined' ? DEEP_CHIRON_READINGS[chiron.name] : null;
+            const chiron = readings.astrology.chiron;
+            const chironReading = CHIRON_SIGN_READINGS ? CHIRON_SIGN_READINGS[chiron?.name] : null;
+            const deepChiron = typeof DEEP_CHIRON_READINGS !== 'undefined' ? DEEP_CHIRON_READINGS[chiron?.name] : null;
             
             // Build comprehensive Chiron content
             let chironContent = '';
@@ -6795,13 +6795,13 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepRising.parentGuidan
             } else if (chironReading) {
                 chironContent = chironReading.reading;
             } else {
-                chironContent = `Chiron in ${chiron.name} reveals a beautiful capacity for healing and helping others.`;
+                chironContent = 'A verified Chiron position is unavailable for this reading.';
             }
             
             celestialSection.appendChild(createReadingCard(
                 'Chiron - The Healer Within',
-                deepChiron ? `${chiron.name} - ${deepChiron.archetype}` : chiron.name,
-                deepChiron ? [deepChiron.archetype] : (chironReading ? chironReading.keywords : ['Healing', 'Growth', 'Gift']),
+                deepChiron ? `${chiron.name} - ${deepChiron.archetype}` : chiron?.name || 'Calculation unavailable',
+                deepChiron ? [deepChiron.archetype] : (chironReading ? chironReading.keywords : []),
                 chironContent,
                 [],
                 []
@@ -8538,6 +8538,20 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                 );
                 
                 const angular = readings.astrology.angularHouses;
+                const chartAngles = [
+                    ['Ascendant', readings.astrology.risingSign],
+                    ['Imum Coeli (IC)', readings.astrology.imumCoeli],
+                    ['Descendant', readings.astrology.descendant],
+                    ['Midheaven (MC)', readings.astrology.midheaven]
+                ].filter(([, position]) => Number.isFinite(position?.degree));
+                if (chartAngles.length) {
+                    const angleSummary = document.createElement('p');
+                    angleSummary.className = 'birth-info';
+                    angleSummary.textContent = chartAngles.map(([label, position]) =>
+                        `${label} · ${position.name} ${(Math.floor(position.degree * 100) / 100).toFixed(2)}°`
+                    ).join(' | ');
+                    angularSection.appendChild(angleSummary);
+                }
                 let angularCardsAdded = 0;
 
                 const getSignName = (value) => {
@@ -8557,7 +8571,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     const houseData = ANGULAR_HOUSE_READINGS[1][firstSign];
                     angularSection.appendChild(createReadingCard(
                         houseData.title,
-                        `${firstSign} Rising - The Self`,
+                        `${firstSign} · First House · The Self`,
                         houseData.keywords,
                         houseData.reading.replace(/this child/gi, userData.name),
                         houseData.strengths || [],
@@ -8572,7 +8586,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     const houseData = ANGULAR_HOUSE_READINGS[4][fourthSign];
                     angularSection.appendChild(createReadingCard(
                         houseData.title,
-                        `${fourthSign} IC - The Roots`,
+                        `${fourthSign} · Fourth House · The Roots`,
                         houseData.keywords,
                         houseData.reading.replace(/this child/gi, userData.name),
                         houseData.strengths || [],
@@ -8587,7 +8601,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     const houseData = ANGULAR_HOUSE_READINGS[7][seventhSign];
                     angularSection.appendChild(createReadingCard(
                         houseData.title,
-                        `${seventhSign} Descendant - The Partners`,
+                        `${seventhSign} · Seventh House · The Partners`,
                         houseData.keywords,
                         houseData.reading.replace(/this child/gi, userData.name),
                         houseData.strengths || [],
@@ -8602,7 +8616,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     const houseData = ANGULAR_HOUSE_READINGS[10][tenthSign];
                     angularSection.appendChild(createReadingCard(
                         houseData.title,
-                        `${tenthSign} Midheaven - The Legacy`,
+                        `${tenthSign} · Tenth House · The Legacy`,
                         houseData.keywords,
                         houseData.reading.replace(/this child/gi, userData.name),
                         houseData.strengths || [],
@@ -8614,7 +8628,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                 if (angularCardsAdded === 0) {
                     angularSection.appendChild(createBirthTimeRequiredCard(
                         'The Four Life Pillars',
-                        `The Four Pillars reveal the Ascendant (your visible self), IC (your roots & home), Descendant (your partnerships), and Midheaven (your public legacy). These angles are calculated from exact birth time and location, showing how ${userData.name}'s energy manifests in the four crucial life areas.`
+                        `The Four Pillars cover identity, home, partnerships and public life. A birth time and a recognised birthplace are required to calculate the Whole Sign houses and chart angles.`
                     ));
                 }
                 
@@ -8846,7 +8860,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     jupiterSign: readings.astrology.jupiterSign.name,
                     saturnSign: readings.astrology.saturnSign.name,
                     northNode: readings.astrology.northNode.name,
-                    midheaven: readings.astrology.angularHouses ? readings.astrology.angularHouses.tenth : readings.astrology.midheaven?.name,
+                    midheaven: readings.astrology.midheaven?.name,
                     lifePath: readings.numerology.lifePath,
                     destiny: readings.numerology.destiny,
                     name: userData.name

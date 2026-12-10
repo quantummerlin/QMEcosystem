@@ -1,14 +1,14 @@
 // A Moment in Time - Service Worker
-const CACHE_NAME = 'moment-in-time-v51';
+const CACHE_NAME = 'moment-in-time-v52';
 const ASSETS_TO_CACHE = [
     '/amomentintime/',
     '/amomentintime/index.html',
     '/amomentintime/view.html',
     '/amomentintime/config.js',
     '/amomentintime/calculations.js',
-    '/amomentintime/calculations.js?v=40',
+    '/amomentintime/calculations.js?v=41',
     '/soulblueprint/vendor/astronomy.browser.min.js',
-    '/soulblueprint/ephemeris.js?v=2',
+    '/soulblueprint/ephemeris.js?v=3',
     '/amomentintime/readings.js',
     '/amomentintime/house-readings.js',
     '/amomentintime/aspect-readings.js',

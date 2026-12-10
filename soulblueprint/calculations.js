@@ -1293,9 +1293,9 @@ function calculateNodeHouse(nodeSign, houses) {
     return houseNum;
 }
 
-function calculateAngularHouses(houses, risingSign, midheaven) {
+function calculateAngularHouses(houses) {
     // Returns the Angular Houses with their signs:
-    // 1st (Ascendant/Self), 4th (IC/Home), 7th (Descendant/Others), 10th (MC/Career)
+    // The angular Whole Sign houses use the rising sign as house one.
     
     if (!houses || houses.length < 10) {
         return null;
@@ -1305,28 +1305,28 @@ function calculateAngularHouses(houses, risingSign, midheaven) {
         first: {
             house: 1,
             sign: houses[0].sign,
-            name: 'Ascendant',
+            name: 'First House',
             theme: 'Self & Identity',
             symbol: ''
         },
         fourth: {
             house: 4,
             sign: houses[3].sign,
-            name: 'Imum Coeli (IC)',
+            name: 'Fourth House',
             theme: 'Home & Roots',
             symbol: ''
         },
         seventh: {
             house: 7,
             sign: houses[6].sign,
-            name: 'Descendant',
+            name: 'Seventh House',
             theme: 'Partnerships & Others',
             symbol: ''
         },
         tenth: {
             house: 10,
             sign: houses[9].sign,
-            name: 'Midheaven (MC)',
+            name: 'Tenth House',
             theme: 'Career & Public Life',
             symbol: ''
         }
@@ -1624,12 +1624,18 @@ function calculateAllReadings(userData, temporalOptions = {}) {
     const ephemeris = globalThis.QMEphemeris;
     const natal = ephemeris?.readingNatal(userData, ZODIAC_SIGNS, MOON_PHASES);
     const placements = natal?.placements;
-    const angleLocation = natal?.location || location;
-    const angleTime = !natal || (natal.exact && natal.location) ? birthTime : null;
-    const birthOffset = natal?.offsetHours;
+    const birthInstant = natal ? new Date(natal.timestamp) : null;
+    const angles = natal?.exact && natal.location && ephemeris.chartAngles
+        ? ephemeris.chartAngles(birthInstant, natal.location, placements.sun.longitude, placements.moon.longitude)
+        : null;
+    const lunar = natal ? ephemeris.lunarPoints?.(birthInstant) : null;
+    const point = longitude => Number.isFinite(longitude)
+        ? { ...ZODIAC_SIGNS[Math.floor(longitude / 30)], longitude, degree: longitude % 30 }
+        : null;
     const sunSign = placements?.sun || calculateSunSign(birthDate);
     const moonSign = placements?.moon || calculateMoonSign(birthDate, birthTime, location);
-    const risingSign = calculateRisingSign(birthDate, angleTime, angleLocation, birthOffset);
+    const risingSign = natal ? point(angles?.ascendant) || { name: 'Unknown' }
+        : calculateRisingSign(birthDate, birthTime, location);
     const mercurySign = placements?.mercury || calculatePlanetSign(birthDate, 'mercury');
     const venusSign = placements?.venus || calculatePlanetSign(birthDate, 'venus');
     const marsSign = placements?.mars || calculatePlanetSign(birthDate, 'mars');
@@ -1640,12 +1646,15 @@ function calculateAllReadings(userData, temporalOptions = {}) {
     const plutoSign = placements?.pluto || calculatePlanetSign(birthDate, 'pluto');
     const chineseZodiac = calculateChineseZodiac(birthDate);
     const moonPhase = natal?.moonPhase || calculateMoonPhase(birthDate);
-    const northNode = calculateNorthNode(birthDate);
-    const southNode = calculateSouthNode(northNode);
-    const chiron = calculateChiron(birthDate);
-    const lilith = calculateLilith(birthDate);
-    const midheaven = calculateMidheaven(birthDate, angleTime, angleLocation, birthOffset);
-    const descendant = risingSign.name === 'Unknown' ? risingSign : calculateDescendant(risingSign);
+    const northNode = lunar ? point(lunar.northNode) : calculateNorthNode(birthDate);
+    const southNode = lunar ? point(lunar.southNode) : calculateSouthNode(northNode);
+    const chiron = natal ? null : calculateChiron(birthDate);
+    const lilith = lunar ? point(lunar.meanApogee) : calculateLilith(birthDate);
+    const midheaven = natal ? point(angles?.midheaven) || { name: 'Unknown' }
+        : calculateMidheaven(birthDate, birthTime, location);
+    const imumCoeli = Number.isFinite(midheaven.longitude) ? point((midheaven.longitude + 180) % 360) : null;
+    const descendant = Number.isFinite(risingSign.longitude) ? point((risingSign.longitude + 180) % 360)
+        : risingSign.name === 'Unknown' ? risingSign : calculateDescendant(risingSign);
     const element = calculateElement(sunSign);
     const modality = calculateModality(birthDate, sunSign);
     
@@ -1667,12 +1676,12 @@ function calculateAllReadings(userData, temporalOptions = {}) {
     } : null;
     
     // Advanced points
-    const partOfFortune = calculatePartOfFortune(sunSign, moonSign, risingSign);
-    const vertex = calculateVertex(birthDate, angleTime, angleLocation, birthOffset);
+    const partOfFortune = natal ? point(angles?.partOfFortune) : calculatePartOfFortune(sunSign, moonSign, risingSign);
+    const vertex = natal ? point(angles?.vertex) : calculateVertex(birthDate, birthTime, location);
     const currentTransits = calculateCurrentTransits(birthDate);
     
     // Angular Houses (1st, 4th, 7th, 10th)
-    const angularHouses = houses ? calculateAngularHouses(houses, risingSign, midheaven) : null;
+    const angularHouses = houses ? calculateAngularHouses(houses) : null;
     
     // Stellium Detection (3+ planets in the same sign)
     const stelliums = calculateStelliums({
@@ -1756,6 +1765,7 @@ function calculateAllReadings(userData, temporalOptions = {}) {
             chiron,
             lilith,
             midheaven,
+            imumCoeli,
             descendant,
             vertex,
             angularHouses,

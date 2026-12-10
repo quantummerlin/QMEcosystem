@@ -20,7 +20,7 @@ var ANGULAR_HOUSE_READINGS = {
  Aries: {
  title: "The Warrior Emergence",
  keywords: ["Bold Presence", "Pioneer Spirit", "Independent Soul", "Action-First"],
- reading: `With the 1st House (Ascendant) in Aries, you enters the world with the energy of the warrior and pioneer. The first breath carries the fire of initiative, courage, and independent spirit.
+ reading: `With the 1st House in Aries, you enters the world with the energy of the warrior and pioneer. The first breath carries the fire of initiative, courage, and independent spirit.
 
 The world will see you as someone who takes action, who doesn't wait for permission, who leads rather than follows. There's an unmistakable vitality and directness in your presence. You meet life head-on, with courage as your birthright.
 
@@ -33,7 +33,7 @@ The life lesson woven into this Rising sign is learning that courage is not the 
  Taurus: {
  title: "The Steady Emergence",
  keywords: ["Grounded Presence", "Sensual Soul", "Patient Builder", "Natural Grace"],
- reading: `With the 1st House (Ascendant) in Taurus, you enters the world with the energy of the earth itself - solid, reliable, and naturally graceful. The first breath carries the gift of groundedness and sensory awareness.
+ reading: `With the 1st House in Taurus, you enters the world with the energy of the earth itself - solid, reliable, and naturally graceful. The first breath carries the gift of groundedness and sensory awareness.
 
 The world will perceive you as calm, perhaps even stubborn, but unmistakably present. There's a natural elegance and an appreciation for beauty that shows from the earliest age. You meet life with patience and persistence.
 
@@ -46,7 +46,7 @@ The life lesson woven into this Rising sign is learning that true security comes
  Gemini: {
  title: "The Curious Emergence",
  keywords: ["Quick Presence", "Curious Soul", "Communicator", "Mental Agility"],
- reading: `With the 1st House (Ascendant) in Gemini, you enters the world with the energy of the eternal student - curious, communicative, and mentally agile. The first breath carries the gift of connection and the desire to learn everything.
+ reading: `With the 1st House in Gemini, you enters the world with the energy of the eternal student - curious, communicative, and mentally agile. The first breath carries the gift of connection and the desire to learn everything.
 
 The world will perceive you as bright, talkative, and endlessly interested in everything. There's a quicksilver quality to your presence, an adaptability that allows you to relate to many different types of people.
 
@@ -59,7 +59,7 @@ The life lesson woven into this Rising sign is learning that depth is as valuabl
  Cancer: {
  title: "The Nurturing Emergence",
  keywords: ["Sensitive Presence", "Protective Soul", "Emotional Depth", "Caretaker Nature"],
- reading: `With the 1st House (Ascendant) in Cancer, you enters the world with the energy of the nurturing mother - sensitive, protective, and deeply connected to emotions. The first breath carries the gift of emotional intelligence.
+ reading: `With the 1st House in Cancer, you enters the world with the energy of the nurturing mother - sensitive, protective, and deeply connected to emotions. The first breath carries the gift of emotional intelligence.
 
 The world will perceive you as sensitive, caring, and perhaps a bit shy. There's a softness to your presence that draws others in, and a protective instinct that shows even toward dolls and pets in early childhood.
 
@@ -72,7 +72,7 @@ The life lesson woven into this Rising sign is learning to protect your sensitiv
  Leo: {
  title: "The Radiant Emergence",
  keywords: ["Magnetic Presence", "Creative Soul", "Natural Performer", "Heart-Centered"],
- reading: `With the 1st House (Ascendant) in Leo, you enters the world with the energy of the Sun itself - radiant, warm, and naturally commanding attention. The first breath carries the gift of creative self-expression.
+ reading: `With the 1st House in Leo, you enters the world with the energy of the Sun itself - radiant, warm, and naturally commanding attention. The first breath carries the gift of creative self-expression.
 
 The world will perceive you as confident, dramatic, and impossible to ignore. There's a warmth and generosity to your presence that draws others like planets to the sun. You meet life as if you belong on a stage.
 
@@ -85,7 +85,7 @@ The life lesson woven into this Rising sign is learning that true confidence com
  Virgo: {
  title: "The Discerning Emergence",
  keywords: ["Thoughtful Presence", "Helpful Soul", "Detail-Oriented", "Practical Wisdom"],
- reading: `With the 1st House (Ascendant) in Virgo, you enters the world with the energy of the sacred servant - observant, helpful, and attentive to details others miss. The first breath carries the gift of discernment.
+ reading: `With the 1st House in Virgo, you enters the world with the energy of the sacred servant - observant, helpful, and attentive to details others miss. The first breath carries the gift of discernment.
 
 The world will perceive you as thoughtful, perhaps quietly critical, and genuinely helpful. There's a modesty to your presence combined with a sharp mind that notices everything. You meet life wanting to make things better.
 
@@ -98,7 +98,7 @@ The life lesson woven into this Rising sign is learning that imperfection is not
  Libra: {
  title: "The Graceful Emergence",
  keywords: ["Charming Presence", "Diplomatic Soul", "Beauty-Seeker", "Partnership-Oriented"],
- reading: `With the 1st House (Ascendant) in Libra, you enters the world with the energy of the diplomat and artist - charming, balanced, and naturally drawn to beauty and partnership. The first breath carries the gift of grace.
+ reading: `With the 1st House in Libra, you enters the world with the energy of the diplomat and artist - charming, balanced, and naturally drawn to beauty and partnership. The first breath carries the gift of grace.
 
 The world will perceive you as pleasant, fair-minded, and socially gifted. There's an elegance to your presence that charms everyone. You meet life wanting to create harmony and beauty wherever you go.
 
@@ -111,7 +111,7 @@ The life lesson woven into this Rising sign is learning that true harmony includ
  Scorpio: {
  title: "The Intense Emergence",
  keywords: ["Powerful Presence", "Perceptive Soul", "Transformative", "Magnetic Depth"],
- reading: `With the 1st House (Ascendant) in Scorpio, you enters the world with the energy of the transformer - intense, perceptive, and unafraid of life's depths. The first breath carries the gift of psychological insight.
+ reading: `With the 1st House in Scorpio, you enters the world with the energy of the transformer - intense, perceptive, and unafraid of life's depths. The first breath carries the gift of psychological insight.
 
 The world will perceive you as intense, mysterious, and somehow older than your years. There's a power to your presence that others feel immediately. You meet life with unwavering gaze, seeing what others try to hide.
 
@@ -124,7 +124,7 @@ The life lesson woven into this Rising sign is learning to use your power for he
  Sagittarius: {
  title: "The Adventurous Emergence",
  keywords: ["Optimistic Presence", "Freedom-Seeking Soul", "Philosophical", "Expansive Spirit"],
- reading: `With the 1st House (Ascendant) in Sagittarius, you enters the world with the energy of the explorer - optimistic, freedom-loving, and naturally philosophical. The first breath carries the gift of faith in life's journey.
+ reading: `With the 1st House in Sagittarius, you enters the world with the energy of the explorer - optimistic, freedom-loving, and naturally philosophical. The first breath carries the gift of faith in life's journey.
 
 The world will perceive you as cheerful, adventurous, and refreshingly honest. There's an expansiveness to your presence that makes possibilities seem endless. You meet life as a grand adventure to be embraced.
 
@@ -137,7 +137,7 @@ The life lesson woven into this Rising sign is learning that freedom includes re
  Capricorn: {
  title: "The Ambitious Emergence",
  keywords: ["Mature Presence", "Responsible Soul", "Achievement-Oriented", "Quietly Powerful"],
- reading: `With the 1st House (Ascendant) in Capricorn, you enters the world with the energy of the wise elder - responsible, ambitious, and naturally authoritative. The first breath carries the gift of determination.
+ reading: `With the 1st House in Capricorn, you enters the world with the energy of the wise elder - responsible, ambitious, and naturally authoritative. The first breath carries the gift of determination.
 
 The world will perceive you as mature beyond your years, serious, and quietly capable. There's a dignity to your presence that commands respect even in childhood. You meet life with goals already forming.
 
@@ -150,7 +150,7 @@ The life lesson woven into this Rising sign is learning that success includes jo
  Aquarius: {
  title: "The Unique Emergence",
  keywords: ["Original Presence", "Humanitarian Soul", "Independent Thinker", "Future-Oriented"],
- reading: `With the 1st House (Ascendant) in Aquarius, you enters the world with the energy of the visionary - unique, humanitarian, and naturally unconventional. The first breath carries the gift of originality.
+ reading: `With the 1st House in Aquarius, you enters the world with the energy of the visionary - unique, humanitarian, and naturally unconventional. The first breath carries the gift of originality.
 
 The world will perceive you as different, intellectually curious, and somewhat detached. There's a quality of being from the future about your presence. You meet life determined to be yourself, regardless of expectations.
 
@@ -163,7 +163,7 @@ The life lesson woven into this Rising sign is learning to balance individuality
  Pisces: {
  title: "The Mystic Emergence",
  keywords: ["Ethereal Presence", "Compassionate Soul", "Intuitive", "Dreamer"],
- reading: `With the 1st House (Ascendant) in Pisces, you enters the world with the energy of the mystic - sensitive, compassionate, and naturally connected to realms beyond the ordinary. The first breath carries the gift of intuition.
+ reading: `With the 1st House in Pisces, you enters the world with the energy of the mystic - sensitive, compassionate, and naturally connected to realms beyond the ordinary. The first breath carries the gift of intuition.
 
 The world will perceive you as gentle, dreamy, and perhaps otherworldly. There's a softness and permeability to your presence that makes boundaries hard to maintain. You meet life with open heart and vivid imagination.
 
@@ -179,7 +179,7 @@ The life lesson woven into this Rising sign is learning to be in the world while
  Aries: {
  title: "The Pioneer's Foundation",
  keywords: ["Independent Roots", "Active Home", "Self-Made Security", "Dynamic Foundation"],
- reading: `With the 4th House (Imum Coeli) in Aries, your deepest foundation is built on independence and self-reliance. The roots are those of a pioneer, someone whose sense of home must be self-created.
+ reading: `With the 4th House in Aries, your deepest foundation is built on independence and self-reliance. The roots are those of a pioneer, someone whose sense of home must be self-created.
 
 The family of origin may have emphasized independence, perhaps requiring self-sufficiency earlier than typical. The soul memory carried is of needing to fight for safety, of home being a place of action rather than rest.
 
@@ -192,7 +192,7 @@ Later in life, you may create an unconventional home life or frequently change r
  Taurus: {
  title: "The Secure Foundation",
  keywords: ["Stable Roots", "Comfortable Home", "Material Security", "Earth Connection"],
- reading: `With the 4th House (Imum Coeli) in Taurus, your deepest foundation is built on stability, comfort, and connection to the earth. The roots are deep and need physical security to truly flourish.
+ reading: `With the 4th House in Taurus, your deepest foundation is built on stability, comfort, and connection to the earth. The roots are deep and need physical security to truly flourish.
 
 The family of origin likely emphasized material security, traditional values, and the importance of creating comfortable surroundings. The soul memory carried is of home as a place of comfort, beauty, and sensory pleasure.
 
@@ -205,7 +205,7 @@ Later in life, you often create homes of great beauty and comfort. Property owne
  Gemini: {
  title: "The Communicative Foundation",
  keywords: ["Mental Roots", "Active Home", "Learning Environment", "Connected Family"],
- reading: `With the 4th House (Imum Coeli) in Gemini, your deepest foundation is built on communication, learning, and mental stimulation. The roots are in connection and the exchange of ideas.
+ reading: `With the 4th House in Gemini, your deepest foundation is built on communication, learning, and mental stimulation. The roots are in connection and the exchange of ideas.
 
 The family of origin likely emphasized education, communication, and mental activity. There may have been many siblings, much talking, or frequent moving. The soul memory carried is of home as a place of learning and conversation.
 
@@ -218,7 +218,7 @@ Later in life, you often work from home or have homes that serve as community ga
  Cancer: {
  title: "The Nurtured Foundation",
  keywords: ["Deep Roots", "Emotional Home", "Family Bond", "Ancestral Connection"],
- reading: `With the 4th House (Imum Coeli) in Cancer, your deepest foundation is perfectly aligned - Cancer rules the 4th House naturally. The roots are deep in family, emotion, and ancestral memory.
+ reading: `With the 4th House in Cancer, your deepest foundation is perfectly aligned - Cancer rules the 4th House naturally. The roots are deep in family, emotion, and ancestral memory.
 
 The family of origin was likely central to development, with strong emotional bonds and perhaps some challenges around over-protection or emotional intensity. The soul memory carried is of home as sanctuary and source of emotional nourishment.
 
@@ -231,7 +231,7 @@ Later in life, you often create deeply nurturing homes and are devoted to family
  Leo: {
  title: "The Creative Foundation",
  keywords: ["Proud Roots", "Joyful Home", "Creative Family", "Heart-Centered Security"],
- reading: `With the 4th House (Imum Coeli) in Leo, your deepest foundation is built on creativity, joy, and being truly seen by family. The roots are in self-expression and heart-centered connection.
+ reading: `With the 4th House in Leo, your deepest foundation is built on creativity, joy, and being truly seen by family. The roots are in self-expression and heart-centered connection.
 
 The family of origin likely emphasized creativity, possibly had a dramatic quality, and placed importance on recognition within the family structure. The soul memory carried is of home as a place where one's light should shine.
 
@@ -244,7 +244,7 @@ Later in life, you often create homes of warmth and welcome, places where creati
  Virgo: {
  title: "The Ordered Foundation",
  keywords: ["Organized Roots", "Practical Home", "Service-Oriented Family", "Healing Environment"],
- reading: `With the 4th House (Imum Coeli) in Virgo, your deepest foundation is built on order, service, and practical care. The roots are in useful contribution and creating environments that function well.
+ reading: `With the 4th House in Virgo, your deepest foundation is built on order, service, and practical care. The roots are in useful contribution and creating environments that function well.
 
 The family of origin likely emphasized practical skills, health, and contribution to the household. There may have been a focus on doing things "right." The soul memory carried is of home as a place of service and improvement.
 
@@ -257,7 +257,7 @@ Later in life, you often create highly organized, health-conscious homes. You ma
  Libra: {
  title: "The Harmonious Foundation",
  keywords: ["Balanced Roots", "Beautiful Home", "Peaceful Family", "Partnership-Oriented"],
- reading: `With the 4th House (Imum Coeli) in Libra, your deepest foundation is built on harmony, beauty, and balanced relationships. The roots are in peace, fairness, and aesthetic environment.
+ reading: `With the 4th House in Libra, your deepest foundation is built on harmony, beauty, and balanced relationships. The roots are in peace, fairness, and aesthetic environment.
 
 The family of origin likely emphasized fairness, possibly conflict avoidance, and appreciation of beauty. There may have been focus on appearances or partnership. The soul memory carried is of home as a place of peace and beauty.
 
@@ -270,7 +270,7 @@ Later in life, you often create beautifully decorated, harmonious homes. Partner
  Scorpio: {
  title: "The Transformative Foundation",
  keywords: ["Deep Roots", "Intense Home", "Powerful Family", "Hidden Foundations"],
- reading: `With the 4th House (Imum Coeli) in Scorpio, your deepest foundation is built on intensity, transformation, and emotional power. The roots reach into hidden family dynamics and ancestral patterns.
+ reading: `With the 4th House in Scorpio, your deepest foundation is built on intensity, transformation, and emotional power. The roots reach into hidden family dynamics and ancestral patterns.
 
 The family of origin likely had intense emotional dynamics, possibly secrets, power struggles, or transformation through crisis. The soul memory carried is of home as a place of deep feeling and necessary transformation.
 
@@ -283,7 +283,7 @@ Later in life, you often transform your understanding of family and home. You ma
  Sagittarius: {
  title: "The Adventurous Foundation",
  keywords: ["Expansive Roots", "Free-Spirited Home", "Philosophical Family", "Multicultural Background"],
- reading: `With the 4th House (Imum Coeli) in Sagittarius, your deepest foundation is built on freedom, adventure, and the search for meaning. The roots are expansive, possibly spanning cultures or philosophies.
+ reading: `With the 4th House in Sagittarius, your deepest foundation is built on freedom, adventure, and the search for meaning. The roots are expansive, possibly spanning cultures or philosophies.
 
 The family of origin likely emphasized education, travel, philosophy, or religion. There may have been multiple cultures or beliefs represented. The soul memory carried is of home as a place of exploration and meaning-making.
 
@@ -296,7 +296,7 @@ Later in life, you often create homes that reflect your adventures - filled with
  Capricorn: {
  title: "The Structured Foundation",
  keywords: ["Strong Roots", "Traditional Home", "Responsible Family", "Achievement-Oriented"],
- reading: `With the 4th House (Imum Coeli) in Capricorn, your deepest foundation is built on structure, tradition, and achievement. The roots are in responsibility, possibly involving early maturity or family duty.
+ reading: `With the 4th House in Capricorn, your deepest foundation is built on structure, tradition, and achievement. The roots are in responsibility, possibly involving early maturity or family duty.
 
 The family of origin likely emphasized responsibility, achievement, and traditional values. There may have been a serious quality to home life or early responsibilities. The soul memory carried is of home as a place of duty and achievement.
 
@@ -309,7 +309,7 @@ Later in life, you often become the family patriarch or matriarch, taking respon
  Aquarius: {
  title: "The Unconventional Foundation",
  keywords: ["Unique Roots", "Progressive Home", "Community Family", "Independent Foundation"],
- reading: `With the 4th House (Imum Coeli) in Aquarius, your deepest foundation is built on uniqueness, independence, and progressive values. The roots are in unconventional family structures or ideologies.
+ reading: `With the 4th House in Aquarius, your deepest foundation is built on uniqueness, independence, and progressive values. The roots are in unconventional family structures or ideologies.
 
 The family of origin likely was unusual in some way - perhaps the structure, the values, or the approach to parenting. There may have been emphasis on independence or community. The soul memory carried is of home as a place of freedom and originality.
 
@@ -322,7 +322,7 @@ Later in life, you often create unconventional homes or chosen family structures
  Pisces: {
  title: "The Spiritual Foundation",
  keywords: ["Boundless Roots", "Spiritual Home", "Sensitive Family", "Ancestral Connection"],
- reading: `With the 4th House (Imum Coeli) in Pisces, your deepest foundation is built on spirituality, sensitivity, and connection to the unseen. The roots are in imagination, possibly sacrifice, and transcendent experience.
+ reading: `With the 4th House in Pisces, your deepest foundation is built on spirituality, sensitivity, and connection to the unseen. The roots are in imagination, possibly sacrifice, and transcendent experience.
 
 The family of origin likely had spiritual or artistic emphasis, possibly also challenges around boundaries, addiction, or sacrifice. The soul memory carried is of home as a place of dreams and spiritual connection.
 
@@ -338,7 +338,7 @@ Later in life, you often create homes as sanctuaries - places of retreat, artist
  Aries: {
  title: "The Warrior Partner",
  keywords: ["Independent Partners", "Active Relationships", "Direct Connection", "Passionate Bonds"],
- reading: `With the 7th House (Descendant) in Aries, you seek and attracts partners who embody courage, independence, and direct action. Relationships become arenas for developing self-assertion through partnership.
+ reading: `With the 7th House in Aries, you seek and attracts partners who embody courage, independence, and direct action. Relationships become arenas for developing self-assertion through partnership.
 
 This placement suggests that while the individual may present as peace-loving or diplomatic (Libra Ascendant), you are drawn to partners who are bold, competitive, and action-oriented. Through relationships, you learn to develop your own courage and initiative.
 
@@ -351,7 +351,7 @@ The life lesson is learning that healthy relationships can include conflict and 
  Taurus: {
  title: "The Stable Partner",
  keywords: ["Reliable Partners", "Sensual Relationships", "Security Through Others", "Loyal Bonds"],
- reading: `With the 7th House (Descendant) in Taurus, you seek and attracts partners who embody stability, sensuality, and reliability. Relationships become sources of security and physical connection.
+ reading: `With the 7th House in Taurus, you seek and attracts partners who embody stability, sensuality, and reliability. Relationships become sources of security and physical connection.
 
 This placement suggests that while the individual may present as intense or transformative (Scorpio Ascendant), you are drawn to partners who are steady, patient, and grounded. Through relationships, you learn to develop your own stability and self-worth.
 
@@ -364,7 +364,7 @@ The life lesson is learning that true security in relationship comes from self-w
  Gemini: {
  title: "The Communicative Partner",
  keywords: ["Intellectual Partners", "Communicative Relationships", "Variety in Partnership", "Mental Connection"],
- reading: `With the 7th House (Descendant) in Gemini, you seek and attracts partners who embody communication, curiosity, and mental agility. Relationships become arenas for learning and exchange of ideas.
+ reading: `With the 7th House in Gemini, you seek and attracts partners who embody communication, curiosity, and mental agility. Relationships become arenas for learning and exchange of ideas.
 
 This placement suggests that while the individual may present as philosophical or freedom-loving (Sagittarius Ascendant), you are drawn to partners who are witty, curious, and communicative. Through relationships, you learn to listen as well as teach.
 
@@ -377,7 +377,7 @@ The life lesson is learning that depth and commitment are as important as variet
  Cancer: {
  title: "The Nurturing Partner",
  keywords: ["Caring Partners", "Emotional Relationships", "Protective Bonds", "Family-Oriented Union"],
- reading: `With the 7th House (Descendant) in Cancer, you seek and attracts partners who embody nurturing, emotional depth, and family orientation. Relationships become sources of emotional security and belonging.
+ reading: `With the 7th House in Cancer, you seek and attracts partners who embody nurturing, emotional depth, and family orientation. Relationships become sources of emotional security and belonging.
 
 This placement suggests that while the individual may present as ambitious or serious (Capricorn Ascendant), you are drawn to partners who are caring, sensitive, and family-oriented. Through relationships, you learn to access your own emotional vulnerability.
 
@@ -390,7 +390,7 @@ The life lesson is learning that emotional needs are valid and partners can be t
  Leo: {
  title: "The Creative Partner",
  keywords: ["Confident Partners", "Dramatic Relationships", "Heart-Centered Bonds", "Romantic Union"],
- reading: `With the 7th House (Descendant) in Leo, you seek and attracts partners who embody creativity, confidence, and warmth. Relationships become stages for romance, play, and creative expression.
+ reading: `With the 7th House in Leo, you seek and attracts partners who embody creativity, confidence, and warmth. Relationships become stages for romance, play, and creative expression.
 
 This placement suggests that while the individual may present as cool or unconventional (Aquarius Ascendant), you are drawn to partners who are warm, expressive, and romantic. Through relationships, you learn to open your heart and embrace individual love.
 
@@ -403,7 +403,7 @@ The life lesson is learning that personal love is as important as humanitarian c
  Virgo: {
  title: "The Helpful Partner",
  keywords: ["Practical Partners", "Service-Oriented Relationships", "Healing Bonds", "Grounded Union"],
- reading: `With the 7th House (Descendant) in Virgo, you seek and attracts partners who embody practicality, helpfulness, and discernment. Relationships become arenas for service, improvement, and healing.
+ reading: `With the 7th House in Virgo, you seek and attracts partners who embody practicality, helpfulness, and discernment. Relationships become arenas for service, improvement, and healing.
 
 This placement suggests that while the individual may present as dreamy or spiritual (Pisces Ascendant), you are drawn to partners who are practical, detail-oriented, and helpful. Through relationships, you learn to ground your dreams in reality.
 
@@ -416,7 +416,7 @@ The life lesson is learning that imperfect partners can still be right, and love
  Libra: {
  title: "The Balanced Partner",
  keywords: ["Harmonious Partners", "Beautiful Relationships", "Equal Partnership", "Diplomatic Bonds"],
- reading: `With the 7th House (Descendant) in Libra, you seek and attracts partners who embody grace, fairness, and beauty. Relationships become central to life purpose and personal growth.
+ reading: `With the 7th House in Libra, you seek and attracts partners who embody grace, fairness, and beauty. Relationships become central to life purpose and personal growth.
 
 This placement suggests that while the individual may present as independent or warrior-like (Aries Ascendant), you are drawn to partners who are diplomatic, refined, and relationship-oriented. Through relationships, you learn the art of compromise.
 
@@ -429,7 +429,7 @@ The life lesson is learning that true partnership requires showing up as a full 
  Scorpio: {
  title: "The Transformative Partner",
  keywords: ["Intense Partners", "Transformative Relationships", "Deep Bonds", "Powerful Union"],
- reading: `With the 7th House (Descendant) in Scorpio, you seek and attracts partners who embody intensity, depth, and transformative power. Relationships become catalysts for profound personal change.
+ reading: `With the 7th House in Scorpio, you seek and attracts partners who embody intensity, depth, and transformative power. Relationships become catalysts for profound personal change.
 
 This placement suggests that while the individual may present as stable or comfort-seeking (Taurus Ascendant), you are drawn to partners who are intense, passionate, and psychologically deep. Through relationships, you learn to embrace transformation.
 
@@ -442,7 +442,7 @@ The life lesson is learning that transformation is possible without destruction,
  Sagittarius: {
  title: "The Adventurous Partner",
  keywords: ["Free-Spirited Partners", "Adventurous Relationships", "Growing Together", "Philosophical Bond"],
- reading: `With the 7th House (Descendant) in Sagittarius, you seek and attracts partners who embody freedom, adventure, and philosophical depth. Relationships become journeys of expansion and meaning.
+ reading: `With the 7th House in Sagittarius, you seek and attracts partners who embody freedom, adventure, and philosophical depth. Relationships become journeys of expansion and meaning.
 
 This placement suggests that while the individual may present as intellectual or variety-seeking (Gemini Ascendant), you are drawn to partners who are adventurous, honest, and big-picture oriented. Through relationships, you learn to commit while remaining free.
 
@@ -455,7 +455,7 @@ The life lesson is learning that commitment and freedom can coexist. You're here
  Capricorn: {
  title: "The Committed Partner",
  keywords: ["Responsible Partners", "Serious Relationships", "Building Together", "Traditional Bond"],
- reading: `With the 7th House (Descendant) in Capricorn, you seek and attracts partners who embody responsibility, maturity, and long-term commitment. Relationships become foundations for building something lasting.
+ reading: `With the 7th House in Capricorn, you seek and attracts partners who embody responsibility, maturity, and long-term commitment. Relationships become foundations for building something lasting.
 
 This placement suggests that while the individual may present as sensitive or domestic (Cancer Ascendant), you are drawn to partners who are ambitious, reliable, and structured. Through relationships, you learn to build with someone rather than just nurture.
 
@@ -468,7 +468,7 @@ The life lesson is learning that partnership includes joy and play, not just wor
  Aquarius: {
  title: "The Unconventional Partner",
  keywords: ["Unique Partners", "Friendship-Based Relationships", "Independent Bond", "Progressive Union"],
- reading: `With the 7th House (Descendant) in Aquarius, you seek and attracts partners who embody uniqueness, independence, and progressive thinking. Relationships become experiments in freedom within connection.
+ reading: `With the 7th House in Aquarius, you seek and attracts partners who embody uniqueness, independence, and progressive thinking. Relationships become experiments in freedom within connection.
 
 This placement suggests that while the individual may present as warm or attention-seeking (Leo Ascendant), you are drawn to partners who are independent, unconventional, and friendship-oriented. Through relationships, you learn that love includes letting go.
 
@@ -481,7 +481,7 @@ The life lesson is learning that personal love and universal concern both matter
  Pisces: {
  title: "The Spiritual Partner",
  keywords: ["Sensitive Partners", "Spiritual Relationships", "Compassionate Bond", "Soul Union"],
- reading: `With the 7th House (Descendant) in Pisces, you seek and attracts partners who embody compassion, spirituality, and creative sensitivity. Relationships become spiritual journeys and artistic collaborations.
+ reading: `With the 7th House in Pisces, you seek and attracts partners who embody compassion, spirituality, and creative sensitivity. Relationships become spiritual journeys and artistic collaborations.
 
 This placement suggests that while the individual may present as practical or analytical (Virgo Ascendant), you are drawn to partners who are dreamy, compassionate, and spiritually aware. Through relationships, you learn to transcend the mundane.
 
@@ -497,7 +497,7 @@ The life lesson is learning that fantasy and reality must coexist in love. You'r
  Aries: {
  title: "The Pioneer's Purpose",
  keywords: ["Leadership Career", "Self-Starter", "Pioneering Path", "Action-Oriented Success"],
- reading: `With the 10th House (Midheaven) in Aries, your life purpose and public role involve leadership, pioneering, and independent action. Career must offer autonomy and the opportunity to be first.
+ reading: `With the 10th House in Aries, your life purpose and public role involve leadership, pioneering, and independent action. Career must offer autonomy and the opportunity to be first.
 
 You tend toward someone destined to forge new paths in your chosen field. The world will come to know you as a leader, an initiator, someone who takes action when others hesitate. Career success requires independence.
 
@@ -510,7 +510,7 @@ The life lesson in career is learning to channel competitive energy constructive
  Taurus: {
  title: "The Builder's Purpose",
  keywords: ["Stable Career", "Financial Success", "Beauty & Value", "Patient Achievement"],
- reading: `With the 10th House (Midheaven) in Taurus, your life purpose and public role involve building, creating beauty, and establishing lasting value. Career must offer security and connection to tangible results.
+ reading: `With the 10th House in Taurus, your life purpose and public role involve building, creating beauty, and establishing lasting value. Career must offer security and connection to tangible results.
 
 You tend toward someone destined to create something of lasting value in your chosen field. The world will come to know you as reliable, productive, and connected to beauty or resources. Career success requires patience.
 
@@ -523,7 +523,7 @@ The life lesson in career is learning to adapt when needed while maintaining cor
  Gemini: {
  title: "The Communicator's Purpose",
  keywords: ["Communication Career", "Versatile Path", "Information Work", "Teaching Role"],
- reading: `With the 10th House (Midheaven) in Gemini, your life purpose and public role involve communication, learning, and sharing information. Career must offer variety and mental stimulation.
+ reading: `With the 10th House in Gemini, your life purpose and public role involve communication, learning, and sharing information. Career must offer variety and mental stimulation.
 
 You tend toward someone destined to connect ideas and people in your chosen field. The world will come to know you as an excellent communicator, possibly having multiple careers. Career success requires curiosity.
 
@@ -536,7 +536,7 @@ The life lesson in career is learning to develop depth alongside breadth and to 
  Cancer: {
  title: "The Nurturer's Purpose",
  keywords: ["Caring Career", "Protective Role", "Emotional Intelligence", "Family Business"],
- reading: `With the 10th House (Midheaven) in Cancer, your life purpose and public role involve nurturing, protection, and emotional support. Career must feel like caring for family extended outward.
+ reading: `With the 10th House in Cancer, your life purpose and public role involve nurturing, protection, and emotional support. Career must feel like caring for family extended outward.
 
 You tend toward someone destined to nurture others in your chosen field. The world will come to know you as caring, protective, and attuned to emotional needs. Career success requires emotional intelligence.
 
@@ -549,7 +549,7 @@ The life lesson in career is learning to set boundaries while remaining nurturin
  Leo: {
  title: "The Performer's Purpose",
  keywords: ["Creative Career", "Leadership Role", "Public Recognition", "Heart-Centered Work"],
- reading: `With the 10th House (Midheaven) in Leo, your life purpose and public role involve creative expression, leadership, and public recognition. Career must allow you to shine and share your heart.
+ reading: `With the 10th House in Leo, your life purpose and public role involve creative expression, leadership, and public recognition. Career must allow you to shine and share your heart.
 
 You tend toward someone destined for recognition in your chosen field. The world will come to know you as a creative leader, someone who brings warmth and inspiration to your work. Career success requires self-expression.
 
@@ -562,7 +562,7 @@ The life lesson in career is learning to shine without eclipsing others and to l
  Virgo: {
  title: "The Healer's Purpose",
  keywords: ["Service Career", "Analytical Work", "Healing Role", "Practical Impact"],
- reading: `With the 10th House (Midheaven) in Virgo, your life purpose and public role involve service, healing, and practical improvement. Career must allow you to be genuinely useful and make things better.
+ reading: `With the 10th House in Virgo, your life purpose and public role involve service, healing, and practical improvement. Career must allow you to be genuinely useful and make things better.
 
 You tend toward someone destined to serve and heal in your chosen field. The world will come to know you as capable, helpful, and attentive to details. Career success requires humility and skill.
 
@@ -575,7 +575,7 @@ The life lesson in career is learning that imperfect work still helps and that y
  Libra: {
  title: "The Harmonizer's Purpose",
  keywords: ["Partnership Career", "Artistic Work", "Diplomatic Role", "Beauty Industry"],
- reading: `With the 10th House (Midheaven) in Libra, your life purpose and public role involve creating harmony, beauty, and fair relationships. Career must allow for partnership and aesthetic expression.
+ reading: `With the 10th House in Libra, your life purpose and public role involve creating harmony, beauty, and fair relationships. Career must allow for partnership and aesthetic expression.
 
 You tend toward someone destined to create harmony in your chosen field. The world will come to know you as diplomatic, fair, and drawn to beauty. Career success often requires partnership.
 
@@ -588,7 +588,7 @@ The life lesson in career is learning to take a stand and make decisions, even w
  Scorpio: {
  title: "The Transformer's Purpose",
  keywords: ["Powerful Career", "Transformative Work", "Research Role", "Deep Impact"],
- reading: `With the 10th House (Midheaven) in Scorpio, your life purpose and public role involve transformation, depth, and powerful change. Career must allow you to work with what others avoid.
+ reading: `With the 10th House in Scorpio, your life purpose and public role involve transformation, depth, and powerful change. Career must allow you to work with what others avoid.
 
 You tend toward someone destined to transform your chosen field. The world will come to know you as powerful, perceptive, and unafraid of darkness. Career success requires psychological strength.
 
@@ -601,7 +601,7 @@ The life lesson in career is learning to use power for healing rather than contr
  Sagittarius: {
  title: "The Teacher's Purpose",
  keywords: ["Educational Career", "Inspiring Work", "International Scope", "Philosophical Role"],
- reading: `With the 10th House (Midheaven) in Sagittarius, your life purpose and public role involve teaching, inspiring, and expanding horizons. Career must offer freedom and meaningful purpose.
+ reading: `With the 10th House in Sagittarius, your life purpose and public role involve teaching, inspiring, and expanding horizons. Career must offer freedom and meaningful purpose.
 
 You tend toward someone destined to teach and inspire in your chosen field. The world will come to know you as wise, optimistic, and big-picture oriented. Career success requires meaning.
 
@@ -614,7 +614,7 @@ The life lesson in career is learning to focus and follow through while maintain
  Capricorn: {
  title: "The Executive's Purpose",
  keywords: ["Leadership Career", "Achievement-Oriented", "Authority Role", "Lasting Legacy"],
- reading: `With the 10th House (Midheaven) in Capricorn, your life purpose and public role involve leadership, achievement, and building lasting structures. Career is central to identity and purpose.
+ reading: `With the 10th House in Capricorn, your life purpose and public role involve leadership, achievement, and building lasting structures. Career is central to identity and purpose.
 
 This placement (Capricorn's natural home) indicates someone destined for significant achievement and authority. The world will come to know you as competent, reliable, and willing to take responsibility. Career success requires patience and dedication.
 
@@ -627,7 +627,7 @@ The life lesson in career is learning that success includes satisfaction and tha
  Aquarius: {
  title: "The Innovator's Purpose",
  keywords: ["Innovative Career", "Humanitarian Work", "Technology Role", "Progressive Impact"],
- reading: `With the 10th House (Midheaven) in Aquarius, your life purpose and public role involve innovation, humanitarian work, and progressive change. Career must make a difference and allow originality.
+ reading: `With the 10th House in Aquarius, your life purpose and public role involve innovation, humanitarian work, and progressive change. Career must make a difference and allow originality.
 
 You tend toward someone destined to innovate in your chosen field. The world will come to know you as progressive, original, and concerned with collective benefit. Career success requires thinking differently.
 
@@ -640,7 +640,7 @@ The life lesson in career is learning to connect individually while serving coll
  Pisces: {
  title: "The Healer's Purpose",
  keywords: ["Healing Career", "Creative Work", "Spiritual Role", "Compassionate Service"],
- reading: `With the 10th House (Midheaven) in Pisces, your life purpose and public role involve healing, creativity, and spiritual service. Career must feel meaningful and connected to something greater.
+ reading: `With the 10th House in Pisces, your life purpose and public role involve healing, creativity, and spiritual service. Career must feel meaningful and connected to something greater.
 
 You tend toward someone destined to heal or create art in your chosen field. The world will come to know you as compassionate, imaginative, and somewhat mysterious. Career success requires surrender to flow.
 
