@@ -163,12 +163,12 @@ var BRAND_CONFIG = {
     founder: {
         name: "Quantum Merlin",
         location: "Melbourne, Victoria, Australia",
-        bio: "Son of a tarot reader and crystal-loving self-proclaimed witch. I built Soul Blueprint after paying $350 for my daughter's birth reading and realising this knowledge shouldn't be gatekept. What started as a personal project became a mission when I found profound, impossible patterns in the charts and numbers — connections that trace back to the Bible itself.",
+        bio: "Son of a tarot reader and crystal-loving self-proclaimed witch. I built Soul Blueprint after paying $350 for my daughter's birth reading and realising this knowledge shouldn't be gatekept. What started as a personal project became a mission when I found profound, impossible patterns in the charts and numbers that trace back to the Bible itself.",
         storyBeats: {
-            heritage: "Grew up as the son of a tarot reader, rune caster, crystal collector, and self-proclaimed witch.",
-            catalyst: "When my daughter was born, I paid $350 for her professional reading — and it changed everything.",
+            heritage: "Grew up as the son of a tarot reader, rune caster, crystal collector and self-proclaimed witch.",
+            catalyst: "When my daughter was born, I paid $350 for her professional reading. It changed everything.",
             realization: "This stuff is real. Billionaires use it. But it's gatekept behind expensive practitioners.",
-            discovery: "As I built the tools and dug deeper, I found profound, impossible patterns in the charts and numbers — connections that trace all the way back to the Bible.",
+            discovery: "As I built the tools and dug deeper, I found profound, impossible patterns in the charts and numbers that trace all the way back to the Bible.",
             mission: "I had to make this accessible to everyone."
         }
     },
@@ -191,7 +191,7 @@ var BRAND_CONFIG = {
     // ============================================
     seo: {
         title: "Soul Blueprint - Your Complete Cosmic Reading | by Quantum Merlin",
-        description: "I built this after paying $350 for my daughter's birth reading and realising this knowledge shouldn't be gatekept. 65+ personalised insights combining astrology, numerology, and life pattern analysis.",
+        description: "I built this after paying $350 for my daughter's birth reading and realising this knowledge shouldn't be gatekept. 65+ personalised insights combining astrology, numerology and life pattern analysis.",
         keywords: "quantum merlin, soul blueprint, astrology reading, numerology reading, birth chart, life path, personalized reading, soul blueprint"
     }
 };

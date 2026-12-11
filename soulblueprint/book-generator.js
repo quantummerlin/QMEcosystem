@@ -366,11 +366,11 @@ function collectBookData() {
         halfTitleName: `, ${name} ,`,
         epigraphQuote: '\u201CThe cosmos is within us. We are made of star-stuff. We are a way for the universe to know itself.\u201D',
         epigraphAttr: ', Carl Sagan',
-        dedication: `This reading is dedicated to ${name},\na soul whose cosmic pattern has never existed before\nand will never exist again.`
+        dedication: `For ${name}, with room to grow and change.`
     };
 
     // ── Cosmic Snapshot ──
-    const safe = (obj, prop) => (obj && obj[prop]) ? obj[prop] : '\u2014';
+    const safe = (obj, prop) => (obj && obj[prop]) ? obj[prop] : 'Unknown';
     const snapshot = {
         categories: [
             {
@@ -378,7 +378,7 @@ function collectBookData() {
                 items: [
                     { planet: '\u2609 Sun', sign: safe(astro.sunSign, 'name') },
                     { planet: '\u263D Moon', sign: safe(astro.moonSign, 'name') },
-                    { planet: '\u2191 Rising', sign: astro.risingSign ? astro.risingSign.name : '\u2014' }
+                    { planet: '\u2191 Rising', sign: astro.risingSign ? astro.risingSign.name : 'Unknown' }
                 ]
             },
             {
@@ -399,20 +399,20 @@ function collectBookData() {
             {
                 title: 'Outer Planets',
                 items: [
-                    { planet: '\u2645 Uranus', sign: astro.uranusSign ? astro.uranusSign.name : '\u2014' },
-                    { planet: '\u2646 Neptune', sign: astro.neptuneSign ? astro.neptuneSign.name : '\u2014' },
-                    { planet: '\u2647 Pluto', sign: astro.plutoSign ? astro.plutoSign.name : '\u2014' }
+                    { planet: '\u2645 Uranus', sign: astro.uranusSign ? astro.uranusSign.name : 'Unknown' },
+                    { planet: '\u2646 Neptune', sign: astro.neptuneSign ? astro.neptuneSign.name : 'Unknown' },
+                    { planet: '\u2647 Pluto', sign: astro.plutoSign ? astro.plutoSign.name : 'Unknown' }
                 ]
             },
             {
                 title: 'Soul & Destiny',
                 items: [
-                    { planet: '\u260A North Node', sign: astro.northNode ? astro.northNode.name : '\u2014' },
-                    { planet: '\uD83C\uDF19 Moon Phase', sign: astro.moonPhase ? astro.moonPhase.name : '\u2014' },
-                    { planet: '\uD83D\uDC09 Chinese Zodiac', sign: astro.chineseZodiac ? [astro.chineseZodiac.element, astro.chineseZodiac.name || astro.chineseZodiac.animal].filter(Boolean).join(' ') : '\u2014' },
-                    { planet: '\uD83D\uDD22 Life Path', sign: String(numr.lifePath || '\u2014') },
-                    { planet: '\u2728 Destiny', sign: String(numr.destiny || '\u2014') },
-                    { planet: '\uD83D\uDC9C Soul Urge', sign: String(numr.soulUrge || '\u2014') }
+                    { planet: '\u260A North Node', sign: astro.northNode ? astro.northNode.name : 'Unknown' },
+                    { planet: '\uD83C\uDF19 Moon Phase', sign: astro.moonPhase ? astro.moonPhase.name : 'Unknown' },
+                    { planet: '\uD83D\uDC09 Chinese Zodiac', sign: astro.chineseZodiac ? [astro.chineseZodiac.element, astro.chineseZodiac.name || astro.chineseZodiac.animal].filter(Boolean).join(' ') : 'Unknown' },
+                    { planet: '\uD83D\uDD22 Life Path', sign: String(numr.lifePath || 'Unknown') },
+                    { planet: '\u2728 Destiny', sign: String(numr.destiny || 'Unknown') },
+                    { planet: '\uD83D\uDC9C Soul Urge', sign: String(numr.soulUrge || 'Unknown') }
                 ]
             }
         ]
@@ -448,8 +448,8 @@ function collectBookData() {
     // ── Closing ──
     const closing = {
         title: 'The Story Continues',
-        bodyHTML: `<p>You have just explored ${_escHtml(name)}\u2019s complete Soul Blueprint, a unique constellation of energies that has never existed before and will never exist again.</p><p>With a ${_escHtml(safe(astro.sunSign, 'name'))} Sun illuminating the core identity, a ${_escHtml(safe(astro.moonSign, 'name'))} Moon nurturing the emotional world, and Life Path ${numr.lifePath || '\u2014'} guiding the soul\u2019s journey, ${_escHtml(name)} carries a sacred combination of gifts.</p><p>Return to these pages whenever you need a reminder of who you truly are beneath all the roles you play.</p>`,
-        quote: `\u201CEvery soul arrives with a purpose. ${name}\u2019s purpose is written in the stars.\u201D`,
+        bodyHTML: `<p>Look back at your ${_escHtml(safe(astro.sunSign, 'name'))} Sun and ${_escHtml(safe(astro.moonSign, 'name'))} Moon. Which sounds most like you on a good day? Which feels familiar when you’re tired?</p><p>Think of a time you wanted two different things at once. What did you choose? Is there a way to make room for the other one now?</p>`,
+        quote: `What would you like to try this week?`,
         quoteAttr: ', Soul Blueprint'
     };
 
@@ -1096,7 +1096,7 @@ ${a4Block}
 </div>
 <div class="book">
     <div class="page half-title"><h1>Soul Blueprint</h1><div class="ht-name">${_escHtml(bookData.meta.halfTitleName)}</div></div>
-    <div class="page cover"><div class="stars"></div><div class="border-outer"></div><div class="border-inner"></div><div class="cover-ornament">\u00b7 \u00b7 \u2726 \u00b7 \u00b7</div><div class="cover-title">Soul<br>Blueprint</div><div class="cover-subtitle">A Complete Cosmic Portrait</div><div class="cover-ornament">\u2014 \u2727 \u2014</div><div class="cover-name">${name}</div><div class="cover-details">${details.join('<br>')}</div><div class="cover-ornament">\u00b7 \u00b7 \u2726 \u00b7 \u00b7</div><div class="cover-brand">Quantum Merlin</div></div>
+    <div class="page cover"><div class="stars"></div><div class="border-outer"></div><div class="border-inner"></div><div class="cover-ornament">\u00b7 \u00b7 \u2726 \u00b7 \u00b7</div><div class="cover-title">Soul<br>Blueprint</div><div class="cover-subtitle">A Complete Cosmic Portrait</div><div class="cover-ornament">\u2727</div><div class="cover-name">${name}</div><div class="cover-details">${details.join('<br>')}</div><div class="cover-ornament">\u00b7 \u00b7 \u2726 \u00b7 \u00b7</div><div class="cover-brand">Quantum Merlin</div></div>
     <div class="page epigraph"><blockquote>${bookData.meta.epigraphQuote}</blockquote><div class="attr">${_escHtml(bookData.meta.epigraphAttr)}</div><div class="dedication">${bookData.meta.dedication.replace(/\n/g, '<br>')}</div></div>
     <div class="page"><div class="snapshot-title">Cosmic Coordinates</div><div class="snap-divider"></div><div class="snap-grid">${snapshotHTML}</div></div>
     <div class="page"><div class="toc-title">Contents</div><div class="snap-divider"></div>${tocHTML}</div>

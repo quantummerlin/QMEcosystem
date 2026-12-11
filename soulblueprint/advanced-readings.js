@@ -10,11 +10,11 @@ var PART_OF_FORTUNE_READINGS = {
  Aries: {
  title: "Part of Fortune in Aries - Joy Through Action",
  keywords: ["Initiative", "Courage", "Independence", "Leadership"],
- reading: `With the Part of Fortune in Aries, you find your greatest joy and natural success through independence, courage, and taking initiative. Your luck flows when you're being bold, starting new things, and leading rather than following.
+ reading: `With the Part of Fortune in Aries, you find your greatest joy and natural success through independence, courage and taking initiative. Your luck flows when you're being bold, starting new things and leading rather than following.
 
 Fortune favors you when you trust your instincts and act quickly. You have a natural ability to be in the right place at the right time when you're being authentic and assertive. Success comes through pioneering spirit and willingness to go first.
 
-Encourage you to start projects, take healthy risks, and develop leadership skills. Your fortune point is activated through physical activity, competitive sports, and situations where you can be first or best. You're learning that your courage itself is a form of luck.
+Encourage you to start projects, take healthy risks and develop leadership skills. Your fortune point is activated through physical activity, competitive sports and situations where you can be first or best. You're learning that your courage itself is a form of luck.
 
 The universe rewards your boldness. When you're hesitant or overly cautious, fortune seems to elude you. When you leap with confidence, doors open magically. Help you trust this inner knowing that action creates opportunity.`,
  guidance: "Fortune flows through courage and initiative. Encourage bold action and leadership."
@@ -23,37 +23,37 @@ The universe rewards your boldness. When you're hesitant or overly cautious, for
  Taurus: {
  title: "Part of Fortune in Taurus - Joy Through Stability",
  keywords: ["Security", "Beauty", "Resources", "Patience"],
- reading: `The Part of Fortune in Taurus brings luck through building, creating beauty, and establishing security. Your greatest joy comes from tangible results, material comfort, and the slow, steady accumulation of valuable things - whether money, skills, or beautiful objects.
+ reading: `The Part of Fortune in Taurus brings luck through building, creating beauty and establishing security. Your greatest joy comes from tangible results, material comfort and the slow, steady accumulation of valuable things - whether money, skills, or beautiful objects.
 
-Fortune favors you in matters of finance, nature, art, and anything requiring patience and persistence. You have a natural ability to attract resources and make things grow. Your "green thumb" applies to money, gardens, and creative projects alike.
+Fortune favors you in matters of finance, nature, art and anything requiring patience and persistence. You have a natural ability to attract resources and make things grow. Your "green thumb" applies to money, gardens and creative projects alike.
 
-Encourage investment in quality over quantity, connection with nature, and development of artistic talents. Your fortune point activates through singing, cooking, gardening, or working with your hands. Beauty and comfort aren't luxuries for you - you're pathways to success.
+Encourage investment in quality over quantity, connection with nature and development of artistic talents. Your fortune point activates through singing, cooking, gardening, or working with your hands. Beauty and comfort aren't luxuries for you - you're pathways to success.
 
 The universe rewards your patience and appreciation for the physical world. Rushing rarely brings you luck, but steady, sensual engagement with life opens doors. Help you trust that slow growth is real growth and that what you build will last.`,
- guidance: "Fortune flows through patience, beauty, and building lasting value. Encourage slow, steady growth."
+ guidance: "Fortune flows through patience, beauty and building lasting value. Encourage slow, steady growth."
  },
  
  Gemini: {
  title: "Part of Fortune in Gemini - Joy Through Connection",
  keywords: ["Communication", "Curiosity", "Versatility", "Learning"],
- reading: `With Part of Fortune in Gemini, your luck flows through communication, learning, and making connections. Your greatest joy and success come from talking, writing, teaching, and endlessly curious exploration of ideas and people.
+ reading: `With Part of Fortune in Gemini, your luck flows through communication, learning and making connections. Your greatest joy and success come from talking, writing, teaching and endlessly curious exploration of ideas and people.
 
-Fortune favors you when you're networking, asking questions, reading widely, and sharing information. You seem to "just happen" to meet the right people, find the right book, or hear exactly what you need when you're in a state of open curiosity and communication.
+Fortune favors you when you're networking, asking questions, reading widely and sharing information. You seem to "just happen" to meet the right people, find the right book, or hear exactly what you need when you're in a state of open curiosity and communication.
 
-Encourage writing, speaking, studying multiple subjects, and maintaining diverse friendships. Your fortune point activates through social media, blogging, teaching younger children, or any activity involving words and ideas. Siblings and neighbors may also be sources of opportunity.
+Encourage writing, speaking, studying multiple subjects and maintaining diverse friendships. Your fortune point activates through social media, blogging, teaching younger children, or any activity involving words and ideas. Siblings and neighbors may also be sources of opportunity.
 
-The universe rewards your mental agility and social grace. When you're isolated or stuck in one perspective, luck seems to dry up. When you're connecting, conversing, and learning, synchronicities multiply. See that your curiosity itself is a magnet for good fortune.`,
+The universe rewards your mental agility and social grace. When you're isolated or stuck in one perspective, luck seems to dry up. When you're connecting, conversing and learning, synchronicities multiply. See that your curiosity itself is a magnet for good fortune.`,
  guidance: "Fortune flows through communication and curiosity. Encourage wide learning and connection."
  },
  
  Cancer: {
  title: "Part of Fortune in Cancer - Joy Through Nurturing",
  keywords: ["Family", "Emotions", "Home", "Care"],
- reading: `The Part of Fortune in Cancer brings luck through family, home, and emotional connection. You find your greatest joy and success through nurturing others, creating safe spaces, and honoring your feelings and intuition.
+ reading: `The Part of Fortune in Cancer brings luck through family, home and emotional connection. You find your greatest joy and success through nurturing others, creating safe spaces and honoring your feelings and intuition.
 
-Fortune favors you in domestic matters, family businesses, caregiving roles, and any situation where emotional intelligence matters. You have natural luck with real estate, cooking, childcare, and creating homes that feel like sanctuaries. Your intuition about people and timing is often remarkably accurate.
+Fortune favors you in domestic matters, family businesses, caregiving roles and any situation where emotional intelligence matters. You have natural luck with real estate, cooking, childcare and creating homes that feel like sanctuaries. Your intuition about people and timing is often remarkably accurate.
 
-Encourage cooking, decorating your space, caring for younger siblings or pets, and expressing emotions healthily. Your fortune point activates through family gatherings, creating cozy environments, and trusting gut feelings. What feels right usually is right for you.
+Encourage cooking, decorating your space, caring for younger siblings or pets and expressing emotions healthily. Your fortune point activates through family gatherings, creating cozy environments and trusting gut feelings. What feels right usually is right for you.
 
 The universe rewards your emotional authenticity and nurturing nature. When you suppress feelings or ignore family needs, luck wanes. When you create emotional safety for yourself and others, opportunities flow. Help you trust that caring is a strength and that home is your power base.`,
  guidance: "Fortune flows through nurturing and emotional authenticity. Home and family are power sources."
@@ -62,11 +62,11 @@ The universe rewards your emotional authenticity and nurturing nature. When you 
  Leo: {
  title: "Part of Fortune in Leo - Joy Through Expression",
  keywords: ["Creativity", "Performance", "Joy", "Generosity"],
- reading: `With Part of Fortune in Leo, your luck flows through creative self-expression, performance, and generous sharing of your gifts. Your greatest joy and success come from being seen, celebrated, and allowed to shine authentically.
+ reading: `With Part of Fortune in Leo, your luck flows through creative self-expression, performance and generous sharing of your gifts. Your greatest joy and success come from being seen, celebrated and allowed to shine authentically.
 
-Fortune favors you on stage, in creative pursuits, in romance, and anywhere you can express your unique personality boldly. You have natural luck in entertainment, arts, working with children, and any field where charisma matters. When you're having fun and being generous, opportunities appear magically.
+Fortune favors you on stage, in creative pursuits, in romance and anywhere you can express your unique personality boldly. You have natural luck in entertainment, arts, working with children and any field where charisma matters. When you're having fun and being generous, opportunities appear magically.
 
-Encourage drama, art, music, dance, and any form of creative performance. Your fortune point activates through praise, celebration, and situations where you can be the star. This isn't vanity - it's your actual success pathway. Let you shine.
+Encourage drama, art, music, dance and any form of creative performance. Your fortune point activates through praise, celebration and situations where you can be the star. This isn't vanity - it's your actual success pathway. Let you shine.
 
 The universe rewards your authentic joy and creative courage. When you dim your light to fit in, luck disappears. When you shine unapologetically and share your joy generously, doors open everywhere. Understand that your happiness itself creates fortune for yourself and others.`,
  guidance: "Fortune flows through authentic self-expression and creative joy. Let you shine brightly."
@@ -75,11 +75,11 @@ The universe rewards your authentic joy and creative courage. When you dim your 
  Virgo: {
  title: "Part of Fortune in Virgo - Joy Through Service",
  keywords: ["Precision", "Service", "Health", "Improvement"],
- reading: `The Part of Fortune in Virgo brings luck through service, attention to detail, and practical improvement of whatever you touch. You find greatest joy and success through being useful, creating order, and perfecting your skills.
+ reading: `The Part of Fortune in Virgo brings luck through service, attention to detail and practical improvement of whatever you touch. You find greatest joy and success through being useful, creating order and perfecting your skills.
 
-Fortune favors you in health fields, service industries, crafts requiring precision, and any role where quality matters more than quantity. You have natural luck when you're organized, helpful, and focused on making things better. Your eye for detail is actually a form of fortune-seeing.
+Fortune favors you in health fields, service industries, crafts requiring precision and any role where quality matters more than quantity. You have natural luck when you're organized, helpful and focused on making things better. Your eye for detail is actually a form of fortune-seeing.
 
-Encourage organization systems, helping with household tasks, caring for pets, and developing specialized skills. Your fortune point activates through routine, healthy habits, and opportunities to be genuinely useful. Perfectionism can block you, but excellence opens doors.
+Encourage organization systems, helping with household tasks, caring for pets and developing specialized skills. Your fortune point activates through routine, healthy habits and opportunities to be genuinely useful. Perfectionism can block you, but excellence opens doors.
 
 The universe rewards your dedication to improvement and service. When you're critical without being constructive, luck stalls. When you apply your skills helpfully and humbly, opportunities multiply. See that being of service is how you serve your own fortune.`,
  guidance: "Fortune flows through skillful service and attention to detail. Excellence over perfection."
@@ -88,11 +88,11 @@ The universe rewards your dedication to improvement and service. When you're cri
  Libra: {
  title: "Part of Fortune in Libra - Joy Through Partnership",
  keywords: ["Balance", "Relationships", "Beauty", "Harmony"],
- reading: `With Part of Fortune in Libra, your luck flows through relationships, collaboration, and creating beauty and harmony. Your greatest success comes not from solo efforts but through partnership and balanced exchange.
+ reading: `With Part of Fortune in Libra, your luck flows through relationships, collaboration and creating beauty and harmony. Your greatest success comes not from solo efforts but through partnership and balanced exchange.
 
-Fortune favors you in the arts, law, counseling, design, and any field requiring diplomacy or aesthetic sense. You have natural luck in love and friendship - the right people tend to appear at the right time. Your fortune multiplies when shared with others.
+Fortune favors you in the arts, law, counseling, design and any field requiring diplomacy or aesthetic sense. You have natural luck in love and friendship - the right people tend to appear at the right time. Your fortune multiplies when shared with others.
 
-Encourage collaborative projects, artistic pursuits, conflict resolution skills, and appreciation of beauty. Your fortune point activates through partnerships, social events, and situations requiring fairness and balance. You literally need others to access your full luck potential.
+Encourage collaborative projects, artistic pursuits, conflict resolution skills and appreciation of beauty. Your fortune point activates through partnerships, social events and situations requiring fairness and balance. You literally need others to access your full luck potential.
 
 The universe rewards your commitment to harmony and justice. When you're alone too much or being unfair, luck fades. When you're creating beauty and building balanced relationships, synchronicities abound. Understand that partnership isn't weakness - it's your power source.`,
  guidance: "Fortune flows through partnership and creating harmony. Collaboration is key to success."
@@ -101,11 +101,11 @@ The universe rewards your commitment to harmony and justice. When you're alone t
  Scorpio: {
  title: "Part of Fortune in Scorpio - Joy Through Depth",
  keywords: ["Transformation", "Intensity", "Power", "Truth"],
- reading: `The Part of Fortune in Scorpio brings luck through depth, transformation, and fearless engagement with life's mysteries. You find greatest joy and success through intense focus, emotional honesty, and willingness to transform.
+ reading: `The Part of Fortune in Scorpio brings luck through depth, transformation and fearless engagement with life's mysteries. You find greatest joy and success through intense focus, emotional honesty and willingness to transform.
 
-Fortune favors you in psychology, research, healing, managing resources, and any field requiring depth and courage. You have natural luck with other people's money, shared resources, and situations requiring profound trust. Crisis often reveals your fortune - you're lucky in transformation.
+Fortune favors you in psychology, research, healing, managing resources and any field requiring depth and courage. You have natural luck with other people's money, shared resources and situations requiring profound trust. Crisis often reveals your fortune - you're lucky in transformation.
 
-Encourage deep interests, research skills, emotional honesty, and exploration of life's mysteries (age-appropriately). Your fortune point activates through profound connections, transformative experiences, and situations requiring real courage. Superficiality blocks your luck.
+Encourage deep interests, research skills, emotional honesty and exploration of life's mysteries (age-appropriately). Your fortune point activates through profound connections, transformative experiences and situations requiring real courage. Superficiality blocks your luck.
 
 The universe rewards your emotional courage and commitment to truth. When you're shallow or dishonest, fortune eludes you. When you go deep and embrace transformation, powerful synchronicities occur. Help you trust that intensity is your gift and depth is your path to success.`,
  guidance: "Fortune flows through depth and transformation. Encourage emotional courage and profound engagement."
@@ -114,11 +114,11 @@ The universe rewards your emotional courage and commitment to truth. When you're
  Sagittarius: {
  title: "Part of Fortune in Sagittarius - Joy Through Expansion",
  keywords: ["Adventure", "Wisdom", "Freedom", "Faith"],
- reading: `With Part of Fortune in Sagittarius, your luck flows through exploration, learning, and expansion beyond the familiar. Your greatest success comes through optimism, adventure, and commitment to growth and truth.
+ reading: `With Part of Fortune in Sagittarius, your luck flows through exploration, learning and expansion beyond the familiar. Your greatest success comes through optimism, adventure and commitment to growth and truth.
 
-Fortune favors you in travel, education, publishing, teaching, and anything involving different cultures or philosophies. You have remarkable luck when you're traveling, learning, or sharing wisdom. Opportunities often come from far away or through educational pursuits.
+Fortune favors you in travel, education, publishing, teaching and anything involving different cultures or philosophies. You have remarkable luck when you're traveling, learning, or sharing wisdom. Opportunities often come from far away or through educational pursuits.
 
-Encourage reading widely, travel when possible, learning languages, and exposure to different cultures and beliefs. Your fortune point activates through expansion - physical, mental, or spiritual. Staying small and safe actually blocks your luck.
+Encourage reading widely, travel when possible, learning languages and exposure to different cultures and beliefs. Your fortune point activates through expansion - physical, mental, or spiritual. Staying small and safe actually blocks your luck.
 
 The universe rewards your faith and willingness to explore. When you're pessimistic or narrow-minded, luck disappears. When you're optimistic and open to adventure, amazing opportunities appear. Help you trust that your wanderlust and wonder are actually fortune-finding tools.`,
  guidance: "Fortune flows through adventure and expansion. Encourage broad learning and optimistic faith."
@@ -127,11 +127,11 @@ The universe rewards your faith and willingness to explore. When you're pessimis
  Capricorn: {
  title: "Part of Fortune in Capricorn - Joy Through Achievement",
  keywords: ["Ambition", "Structure", "Mastery", "Recognition"],
- reading: `The Part of Fortune in Capricorn brings luck through ambition, achievement, and building lasting structures. You find greatest joy and success through goals, hard work, and earning recognition through genuine accomplishment.
+ reading: `The Part of Fortune in Capricorn brings luck through ambition, achievement and building lasting structures. You find greatest joy and success through goals, hard work and earning recognition through genuine accomplishment.
 
-Fortune favors you in business, leadership, traditional fields, and any arena requiring patience and strategic planning. You have natural luck with authority figures, career advancement, and public success. Time is your ally - your fortune grows as you mature.
+Fortune favors you in business, leadership, traditional fields and any arena requiring patience and strategic planning. You have natural luck with authority figures, career advancement and public success. Time is your ally - your fortune grows as you mature.
 
-Encourage goal-setting, responsibility, skill mastery, and engagement with authority figures who can mentor you. Your fortune point activates through achievement, public recognition, and situations requiring maturity beyond your years. Early responsibility builds later luck.
+Encourage goal-setting, responsibility, skill mastery and engagement with authority figures who can mentor you. Your fortune point activates through achievement, public recognition and situations requiring maturity beyond your years. Early responsibility builds later luck.
 
 The universe rewards your discipline and long-term vision. When you're lazy or seeking shortcuts, luck fades. When you're working steadily toward meaningful goals, doors open at the highest levels. Help you trust that your ambition is healthy and your achievements will compound.`,
  guidance: "Fortune flows through disciplined achievement. Set goals and reward steady progress."
@@ -140,11 +140,11 @@ The universe rewards your discipline and long-term vision. When you're lazy or s
  Aquarius: {
  title: "Part of Fortune in Aquarius - Joy Through Innovation",
  keywords: ["Innovation", "Community", "Freedom", "Vision"],
- reading: `With Part of Fortune in Aquarius, your luck flows through innovation, friendship, and working toward collective visions. Your greatest success comes through being different, embracing technology, and contributing to community.
+ reading: `With Part of Fortune in Aquarius, your luck flows through innovation, friendship and working toward collective visions. Your greatest success comes through being different, embracing technology and contributing to community.
 
-Fortune favors you in technology, humanitarian work, group endeavors, and anything ahead of its time. You have natural luck through friendships and group affiliations - the right crowd attracts the right opportunities. Your uniqueness is actually your fortune magnet.
+Fortune favors you in technology, humanitarian work, group endeavors and anything ahead of its time. You have natural luck through friendships and group affiliations - the right crowd attracts the right opportunities. Your uniqueness is actually your fortune magnet.
 
-Encourage diverse friendships, technological skills, humanitarian interests, and expression of your unique perspectives. Your fortune point activates through groups, innovative projects, and situations where being different is valued. Conformity blocks your luck.
+Encourage diverse friendships, technological skills, humanitarian interests and expression of your unique perspectives. Your fortune point activates through groups, innovative projects and situations where being different is valued. Conformity blocks your luck.
 
 The universe rewards your authenticity and commitment to collective good. When you're trying to fit in or being selfish, fortune disappears. When you're embracing your weird and working for community betterment, synchronicities explode. Help you trust that different equals lucky for you.`,
  guidance: "Fortune flows through innovation and community. Celebrate your uniqueness and social conscience."
@@ -153,13 +153,13 @@ The universe rewards your authenticity and commitment to collective good. When y
  Pisces: {
  title: "Part of Fortune in Pisces - Joy Through Compassion",
  keywords: ["Intuition", "Compassion", "Creativity", "Spirituality"],
- reading: `The Part of Fortune in Pisces brings luck through compassion, imagination, and spiritual connection. You find greatest joy and success through helping others, creative expression, and trusting your powerful intuition.
+ reading: `The Part of Fortune in Pisces brings luck through compassion, imagination and spiritual connection. You find greatest joy and success through helping others, creative expression and trusting your powerful intuition.
 
-Fortune favors you in the arts, healing, spiritual work, and any field requiring empathy and imagination. You have natural luck when following intuitive hunches - your dreams and feelings often guide you to the right place at the right time. Your sensitivity is actually psychic fortune-telling.
+Fortune favors you in the arts, healing, spiritual work and any field requiring empathy and imagination. You have natural luck when following intuitive hunches - your dreams and feelings often guide you to the right place at the right time. Your sensitivity is actually psychic fortune-telling.
 
-Encourage creative arts, compassionate service, spiritual exploration, and trust in your intuition. Your fortune point activates through music, art, time near water, meditation, and situations requiring faith over logic. Your imagination literally creates your luck.
+Encourage creative arts, compassionate service, spiritual exploration and trust in your intuition. Your fortune point activates through music, art, time near water, meditation and situations requiring faith over logic. Your imagination literally creates your luck.
 
-The universe rewards your compassion and faith. When you're cynical or hardhearted, luck vanishes. When you're open, compassionate, and following your dreams, miracles occur regularly. Understand that your sensitivity is a superpower and your kindness creates your fortune.`,
+The universe rewards your compassion and faith. When you're cynical or hardhearted, luck vanishes. When you're open, compassionate and following your dreams, miracles occur regularly. Understand that your sensitivity is a superpower and your kindness creates your fortune.`,
  guidance: "Fortune flows through compassion and imagination. Trust your intuition and creative visions."
  }
 };
@@ -173,11 +173,11 @@ var TRANSIT_READINGS = {
  title: "Saturn's Lessons - Building Foundations",
  currentSign: "Pisces",
  keywords: ["Discipline", "Boundaries", "Structure", "Maturity"],
- reading: `Saturn, the planet of structure and responsibility, is currently teaching collective lessons about boundaries in spiritual and emotional realms. For this little one, Saturn's influence means learning healthy boundaries, developing emotional resilience, and understanding that structure supports rather than restricts dreams.
+ reading: `Saturn, the planet of structure and responsibility, is currently teaching collective lessons about boundaries in spiritual and emotional realms. For this little one, Saturn's influence means learning healthy boundaries, developing emotional resilience and understanding that structure supports rather than restricts dreams.
 
-As you grow during this Saturn cycle (2023-2026), you're learning that compassion needs boundaries, that dreams need plans, and that spiritual truths require practical application. These early years are teaching you to balance imagination with reality.
+As you grow during this Saturn cycle (2023-2026), you're learning that compassion needs boundaries, that dreams need plans and that spiritual truths require practical application. These early years are teaching you to balance imagination with reality.
 
-Parents can support this by providing consistent routines while honoring emotions, setting clear boundaries with empathy, and showing that discipline creates the freedom to dream bigger. The structures you build now become the containers for your future visions.`,
+Parents can support this by providing consistent routines while honoring emotions, setting clear boundaries with empathy and showing that discipline creates the freedom to dream bigger. The structures you build now become the containers for your future visions.`,
  guidance: "Provide loving structure. Boundaries are gifts that create safety for dreams."
  },
  
@@ -185,11 +185,11 @@ Parents can support this by providing consistent routines while honoring emotion
  title: "Pluto's Transformation - Collective Evolution",
  currentSign: "Aquarius",
  keywords: ["Transformation", "Power", "Rebirth", "Evolution"],
- reading: `Pluto in Aquarius (2024-2044) marks a 20-year period of profound transformation in technology, community, and human connection. You are being born into a generation that will revolutionize how humanity relates and shares power.
+ reading: `Pluto in Aquarius (2024-2044) marks a 20-year period of profound transformation in technology, community and human connection. You are being born into a generation that will revolutionize how humanity relates and shares power.
 
-You're part of a collective mission to transform society's structures, democratize power, and create new forms of community. Your generation will question everything about how we organize ourselves and will rebuild from the ground up with innovation and equality.
+You're part of a collective mission to transform society's structures, democratize power and create new forms of community. Your generation will question everything about how we organize ourselves and will rebuild from the ground up with innovation and equality.
 
-These early years plant seeds for your future role in collective transformation. Encourage your natural rebellion, innovation, and concern for fairness. You're not just learning to adapt to the future - you're the generation creating it.`,
+These early years plant seeds for your future role in collective transformation. Encourage your natural rebellion, innovation and concern for fairness. You're not just learning to adapt to the future - you're the generation creating it.`,
  guidance: "Honor your innovative spirit. You're here to help transform the world."
  },
  
@@ -197,12 +197,12 @@ These early years plant seeds for your future role in collective transformation.
  title: "Jupiter's Blessings - Current Growth",
  currentSign: "Gemini",
  keywords: ["Growth", "Expansion", "Opportunities", "Optimism"],
- reading: `Jupiter in Gemini brings expansion through communication, learning, and connection. Currently, growth opportunities come through exposure to diverse ideas, early education, and building communication skills.
+ reading: `Jupiter in Gemini brings expansion through communication, learning and connection. Currently, growth opportunities come through exposure to diverse ideas, early education and building communication skills.
 
-This is an excellent time for language development, introducing books and stories, and encouraging curiosity about everything. Jupiter's blessing in Gemini means that learning comes easily and joyfully right now - every question is an opportunity.
+This is an excellent time for language development, introducing books and stories and encouraging curiosity about everything. Jupiter's blessing in Gemini means that learning comes easily and joyfully right now - every question is an opportunity.
 
 Watch for natural talents in communication emerging. This Jupiter transit suggests you may be especially curious, verbal, or interested in learning during this period. Feed that curiosity generously - it's Jupiter's gift opening your mind.`,
- guidance: "Feed your curiosity. Books, conversation, and diverse experiences bring growth now."
+ guidance: "Feed your curiosity. Books, conversation and diverse experiences bring growth now."
  }
 };
 
@@ -245,7 +245,7 @@ var HOUSE_STELLIUM_READINGS = {
  rarity: "Concentrated house emphasis",
  keywords: ["Self-Expression", "Identity", "Personal Power", "Visibility"],
  archetype: "The Authentic Beacon",
- reading: `An extraordinary concentration of planets in the 1st House creates a soul whose very presence commands attention. This is not mere ego - it's a cosmic mandate to be visible, authentic, and to lead by example.
+ reading: `An extraordinary concentration of planets in the 1st House creates a soul whose very presence commands attention. This is not mere ego - it's a cosmic mandate to be visible, authentic and to lead by example.
 
 With multiple celestial bodies illuminating the house of self, you's identity is multi-faceted and powerful. You're not just "one thing" - you're a kaleidoscope of energies, all expressed through your personal presence.
 
@@ -259,24 +259,24 @@ This concentration creates someone who MUST be yourself fully to feel alive. Sup
  rarity: "Concentrated house emphasis",
  keywords: ["Resources", "Values", "Abundance", "Self-Worth", "Material Mastery"],
  archetype: "The Value Translator",
- reading: `An extraordinary concentration of planets in the 2nd House creates a soul with a profound, multi-layered relationship to value, resources, and material reality. This is the chart of someone born to understand and master the material plane at the deepest level.
+ reading: `An extraordinary concentration of planets in the 2nd House creates a soul with a profound, multi-layered relationship to value, resources and material reality. This is the chart of someone born to understand and master the material plane at the deepest level.
 
-This concentration indicates strong "Wealth DNA" - an innate understanding of how value flows, accumulates, and multiplies. You intuitively grasp that money is energy, and you know how to work with that energy. In practical terms, you often show early financial awareness - knowing instinctively what something is worth, negotiating naturally, or finding ways to monetize skills others overlook.
+This concentration indicates strong "Wealth DNA" - an innate understanding of how value flows, accumulates and multiplies. You intuitively grasp that money is energy. You know how to work with that energy. In practical terms, you often show early financial awareness - knowing instinctively what something is worth, negotiating naturally, or finding ways to monetize skills others overlook.
 
 WHAT THIS LOOKS LIKE IN DAILY LIFE:
 • You may collect, curate, or invest - drawn to building tangible reserves of any kind
 • Career choices often revolve around value creation: finance, real estate, art dealing, luxury goods, resource management
-• You notice price discrepancies, undervalued assets, and untapped markets before others do
+• You notice price discrepancies, undervalued assets and untapped markets before others do
 • Your sense of personal security is directly tied to what you've built with your own hands
 
-THE LIBRA DIMENSION (If stellium is in Libra): When this 2nd House concentration falls in Libra, wealth-building becomes relational and aesthetic. You earn through partnerships, beauty, mediation, or creating harmony. Your financial instinct is refined rather than aggressive - you attract resources through charm, fairness, and an eye for balance. Joint ventures and collaborative business models suit you better than solo enterprises.
+THE LIBRA DIMENSION (If stellium is in Libra): When this 2nd House concentration falls in Libra, wealth-building becomes relational and aesthetic. You earn through partnerships, beauty, mediation, or creating harmony. Your financial instinct is refined rather than aggressive - you attract resources through charm, fairness and an eye for balance. Joint ventures and collaborative business models suit you better than solo enterprises.
 
-THE SELF-WORTH CONNECTION: Multiple planets here create someone whose self-worth is intimately connected to what you can build, earn, and provide. This isn't shallow materialism - it's the soul's way of proving its capacity to manifest in the physical world. The lesson is learning that you ARE valuable, not just what you produce.`,
+THE SELF-WORTH CONNECTION: Multiple planets here create someone whose self-worth is intimately connected to what you can build, earn and provide. This isn't shallow materialism - it's the soul's way of proving its capacity to manifest in the physical world. The lesson is learning that you ARE valuable, not just what you produce.`,
  superpower: "The ability to see and create value where others see nothing - you're natural wealth builders who can turn any skill, idea, or connection into a tangible resource.",
  shadow: "May tie self-worth too closely to material success, become overly attached to possessions, or feel worthless during financial downturns. Can hoard resources from fear rather than building from vision.",
  integration: "Understanding that true security comes from within, while still honoring your gift for material creation. The goal is building wealth that serves your values, not values that serve your wealth.",
  practicalAdvice: [
- "Track your financial instincts - start a journal of hunches about investments or purchases, and note which ones prove correct",
+ "Track your financial instincts - start a journal of hunches about investments or purchases and note which ones prove correct",
  "Create multiple income streams rather than depending on one source - your chart supports diversified value creation",
  "Separate self-worth from net worth through daily practices that affirm your inherent value",
  "Use your natural eye for value to help others - financial advising, curating, or teaching resource management"
@@ -287,11 +287,11 @@ THE SELF-WORTH CONNECTION: Multiple planets here create someone whose self-worth
  rarity: "Concentrated house emphasis",
  keywords: ["Communication", "Learning", "Connections", "Information", "Mental Agility"],
  archetype: "The Bridge Builder",
- reading: `An extraordinary concentration of planets in the 3rd House creates a soul whose life revolves around communication, learning, and connecting ideas and people. Your mind is your primary instrument.
+ reading: `An extraordinary concentration of planets in the 3rd House creates a soul whose life revolves around communication, learning and connecting ideas and people. Your mind is your primary instrument.
 
-This is the chart of natural teachers, writers, speakers, and networkers. Multiple planets here create someone who processes everything through language and logic, constantly learning and sharing.
+This is the chart of natural teachers, writers, speakers and networkers. Multiple planets here create someone who processes everything through language and logic, constantly learning and sharing.
 
-Siblings, neighbors, and early education play significant roles in your development. Your local community becomes your stage for expression.`,
+Siblings, neighbors and early education play significant roles in your development. Your local community becomes your stage for expression.`,
  superpower: "The ability to translate complex ideas into accessible forms and connect disparate people and concepts.",
  shadow: "May become scattered, superficial, or anxious from constant mental activity.",
  integration: "Learning to go deep as well as wide, finding quality over quantity in connections."
@@ -301,9 +301,9 @@ Siblings, neighbors, and early education play significant roles in your developm
  rarity: "Concentrated house emphasis",
  keywords: ["Home", "Family", "Roots", "Emotional Foundation", "Ancestry"],
  archetype: "The Sanctuary Builder",
- reading: `An extraordinary concentration of planets in the 4th House creates a soul whose power base is home, family, and emotional foundation. Your roots run impossibly deep.
+ reading: `An extraordinary concentration of planets in the 4th House creates a soul whose power base is home, family and emotional foundation. Your roots run impossibly deep.
 
-This is someone whose family karma, ancestry, and early home environment carry enormous weight. Multiple planets here suggest that family themes dominate the life journey.
+This is someone whose family karma, ancestry and early home environment carry enormous weight. Multiple planets here suggest that family themes dominate the life journey.
 
 You're here to create sanctuaries - not just physical homes, but emotional safe spaces where others can heal and grow.`,
  superpower: "The ability to create belonging wherever you go and to hold space for others' emotional healing.",
@@ -315,11 +315,11 @@ You're here to create sanctuaries - not just physical homes, but emotional safe 
  rarity: "Concentrated house emphasis",
  keywords: ["Creativity", "Joy", "Self-Expression", "Romance", "Children"],
  archetype: "The Radiant Creator",
- reading: `An extraordinary concentration of planets in the 5th House creates a soul whose very purpose is creative expression, joy, and celebration of life. You're here to PLAY on the cosmic stage.
+ reading: `An extraordinary concentration of planets in the 5th House creates a soul whose very purpose is creative expression, joy and celebration of life. You're here to PLAY on the cosmic stage.
 
-This is the chart of artists, performers, lovers of life, and those who bring light to darkness. Multiple planets here demand expression - creative energy builds up and must be released.
+This is the chart of artists, performers, lovers of life and those who bring light to darkness. Multiple planets here demand expression - creative energy builds up and must be released.
 
-Children, romance, and creative projects are major life themes. You may have complex relationships with your own children or inner child work.`,
+Children, romance and creative projects are major life themes. You may have complex relationships with your own children or inner child work.`,
  superpower: "The ability to create joy and beauty that transforms darkness into light.",
  shadow: "May become attention-seeking, dramatic, or treat life as a perpetual performance.",
  integration: "Learning that the deepest creativity comes from authentic expression, not applause."
@@ -329,14 +329,14 @@ Children, romance, and creative projects are major life themes. You may have com
  rarity: "Concentrated house emphasis",
  keywords: ["Service", "Health", "Work", "Improvement", "Daily Rituals"],
  archetype: "The Practical Healer",
- reading: `An extraordinary concentration of planets in the 6th House creates a soul whose life path is centered on service, health, and the sacred nature of daily work. You find meaning through being useful.
+ reading: `An extraordinary concentration of planets in the 6th House creates a soul whose life path is centered on service, health and the sacred nature of daily work. You find meaning through being useful.
 
-This is the chart of natural healers, skilled craftspeople, and those who improve everything you touch. Multiple planets here create someone whose identity is bound up with competence and helpfulness.
+This is the chart of natural healers, skilled craftspeople and those who improve everything you touch. Multiple planets here create someone whose identity is bound up with competence and helpfulness.
 
-Health - physical, mental, and environmental - is a major life theme. Your own well-being teaches you lessons you'll use to help others.`,
+Health - physical, mental and environmental - is a major life theme. Your own well-being teaches you lessons you'll use to help others.`,
  superpower: "The ability to see what needs fixing and systematically make it better.",
  shadow: "May become perfectionistic, workaholic, or critical of self and others.",
- integration: "Learning that some things don't need fixing, and that rest is also sacred."
+ integration: "Learning that some things don't need fixing and that rest is also sacred."
  },
  7: {
  title: "7th House Concentration - The Partnership Soul",
@@ -345,7 +345,7 @@ Health - physical, mental, and environmental - is a major life theme. Your own w
  archetype: "The Sacred Partner",
  reading: `An extraordinary concentration of planets in the 7th House creates a soul who discovers yourself primarily through relationship with others. "I am" becomes "we are."
 
-This is the chart of someone whose life lessons come through partnerships - romantic, business, and all forms of significant one-on-one relating. Multiple planets here create complex relationship karma.
+This is the chart of someone whose life lessons come through partnerships - romantic, business and all forms of significant one-on-one relating. Multiple planets here create complex relationship karma.
 
 You may attract intense partners who mirror hidden aspects of yourself. Relationship is your spiritual path.`,
  superpower: "The ability to see through others' eyes and create deep partnership harmony.",
@@ -359,9 +359,9 @@ You may attract intense partners who mirror hidden aspects of yourself. Relation
  archetype: "The Shadow Worker",
  reading: `An extraordinary concentration of planets in the 8th House creates a soul destined for profound transformation and intimate understanding of life's mysteries. You live in the depths.
 
-This is the chart of psychologists, healers, researchers of hidden things, and those who face death (literal or metaphorical) as part of your path. Multiple planets here create someone who cannot do shallow.
+This is the chart of psychologists, healers, researchers of hidden things and those who face death (literal or metaphorical) as part of your path. Multiple planets here create someone who cannot do shallow.
 
-Shared resources, inheritances, and other people's money may be significant themes. You're drawn to understand what others fear to look at.`,
+Shared resources, inheritances and other people's money may be significant themes. You're drawn to understand what others fear to look at.`,
  superpower: "The ability to transform darkness into light and heal through witnessing deep truth.",
  shadow: "May become controlling, obsessive, or lost in the underworld of intense emotions.",
  integration: "Learning when to surface and how to bring the gifts of depth into everyday light."
@@ -376,7 +376,7 @@ Shared resources, inheritances, and other people's money may be significant them
 
 Several planets in this house invite reflection on learning, meaning and sharing knowledge. The pattern does not establish statistical rarity or a predetermined mission.
 
-Higher education, travel, publishing, teaching, and spiritual quest are major life themes. You process life by seeking its deeper meaning and sharing what you discover.
+Higher education, travel, publishing, teaching and spiritual quest are major life themes. You process life by seeking its deeper meaning and sharing what you discover.
 
 THE VISIONARY PARADOX: When combined with grounded signs like Taurus, this creates the "Immovable Visionary" - someone who dreams of distant horizons while needing deep roots. This isn't a contradiction but your unique gift: you can bring visionary ideas into practical reality.`,
  superpower: "The ability to see life's bigger patterns and share wisdom that expands others' horizons.",
@@ -390,7 +390,7 @@ THE VISIONARY PARADOX: When combined with grounded signs like Taurus, this creat
  archetype: "The Destined Leader",
  reading: `An extraordinary concentration of planets in the 10th House creates a soul destined for public recognition and worldly achievement. Your light is meant to shine in the world.
 
-This is the chart of natural leaders, executives, and those whose work becomes your legacy. Multiple planets here create complex relationship with authority, status, and public image.
+This is the chart of natural leaders, executives and those whose work becomes your legacy. Multiple planets here create complex relationship with authority, status and public image.
 
 Career isn't just a job - it's a calling. Your reputation and what you build in the world carries enormous weight in your development.`,
  superpower: "The ability to build lasting structures and inspire through achievement and leadership.",
@@ -402,9 +402,9 @@ Career isn't just a job - it's a calling. Your reputation and what you build in 
  rarity: "Concentrated house emphasis",
  keywords: ["Community", "Future", "Innovation", "Friendship", "Humanitarian"],
  archetype: "The Collective Visionary",
- reading: `An extraordinary concentration of planets in the 11th House creates a soul whose life purpose unfolds through community, friendship, and vision for collective future. You're here to build new paradigms.
+ reading: `An extraordinary concentration of planets in the 11th House creates a soul whose life purpose unfolds through community, friendship and vision for collective future. You're here to build new paradigms.
 
-This is the chart of humanitarians, innovators, community builders, and those who think generations ahead. Multiple planets here create someone whose identity is bound up with your tribes and causes.
+This is the chart of humanitarians, innovators, community builders and those who think generations ahead. Multiple planets here create someone whose identity is bound up with your tribes and causes.
 
 Friendship isn't casual - it's central to your path. You find yourself through groups and working toward shared dreams.`,
  superpower: "The ability to envision better futures and inspire collective action toward you.",
@@ -416,9 +416,9 @@ Friendship isn't casual - it's central to your path. You find yourself through g
  rarity: "Concentrated house emphasis",
  keywords: ["Spirituality", "Dreams", "Hidden Realms", "Sacrifice", "Transcendence"],
  archetype: "The Sacred Dreamer",
- reading: `An extraordinary concentration of planets in the 12th House creates a soul with unusual access to spiritual dimensions, dreams, and the collective unconscious. You live between worlds.
+ reading: `An extraordinary concentration of planets in the 12th House creates a soul with unusual access to spiritual dimensions, dreams and the collective unconscious. You live between worlds.
 
-This is the chart of mystics, artists, healers of the soul, and those who sacrifice for higher purposes. Multiple planets here create someone who may feel you don't fully belong in ordinary reality.
+This is the chart of mystics, artists, healers of the soul and those who sacrifice for higher purposes. Multiple planets here create someone who may feel you don't fully belong in ordinary reality.
 
 Your gifts often work behind the scenes or through subtle channels. You absorb collective energy and must learn psychic hygiene.`,
  superpower: "The ability to access spiritual wisdom and bring healing from transcendent dimensions.",
@@ -435,9 +435,9 @@ var WEALTH_BLUEPRINT_READINGS = {
  secondHouseStellium: {
  title: "Wealth DNA Activation",
  keywords: ["Financial Intelligence", "Value Creation", "Resource Mastery"],
- reading: `With a stellium in the 2nd House, you carry potent "Wealth DNA" - an innate understanding of how value flows in the material world. This isn't just about money; it's about recognizing, creating, and multiplying worth in all its forms.
+ reading: `With a stellium in the 2nd House, you carry potent "Wealth DNA" - an innate understanding of how value flows in the material world. This isn't just about money; it's about recognizing, creating and multiplying worth in all its forms.
 
-THE VALUE TRANSLATOR SUPERPOWER: This placement grants the ability to see value where others don't and to translate intangible assets into tangible resources. You understand instinctively that money is energy, and you know how to move that energy.
+THE VALUE TRANSLATOR SUPERPOWER: This placement grants the ability to see value where others don't and to translate intangible assets into tangible resources. You understand instinctively that money is energy. You know how to move that energy.
 
 WEALTH INDICATORS PRESENT:
 • Natural understanding of resource accumulation
@@ -445,7 +445,7 @@ WEALTH INDICATORS PRESENT:
 • Ability to build sustainable value over time
 • Talent for recognizing undervalued assets
 
-The combination creates someone who can turn ideas into income, skills into services, and vision into value. Your relationship with money is complex - it's not just a tool but a teaching.`,
+The combination creates someone who can turn ideas into income, skills into services and vision into value. Your relationship with money is complex - it's not just a tool but a teaching.`,
  guidance: "Trust your financial instincts. You were born understanding value. The key is aligning wealth-building with your deeper values."
  },
  
@@ -465,7 +465,7 @@ WEALTH BLUEPRINT: Start with structure (Saturn), then expand (Jupiter). Build fo
  pluto2ndHouse: {
  title: "Transformative Wealth",
  keywords: ["Financial Transformation", "Power Through Resources", "Phoenix Finances"],
- reading: `Pluto in the 2nd House brings intense, transformative energy to matters of money and possessions. This is not comfortable wealth - it's powerful, sometimes volatile, and always transforming.
+ reading: `Pluto in the 2nd House brings intense, transformative energy to matters of money and possessions. This is not comfortable wealth - it's powerful, sometimes volatile and always transforming.
 
 This placement often indicates that relationship with money will go through profound changes - possibly complete financial "deaths and rebirths." Old relationships with value must die for new ones to emerge.
 
@@ -478,9 +478,9 @@ PHOENIX ENERGY: After any financial setback, this placement grants remarkable ab
  taurus2ndHouse: {
  title: "The Natural Abundance Field",
  keywords: ["Organic Wealth", "Sensory Value", "Grounded Prosperity"],
- reading: `Taurus energy in the 2nd House is the sign in its natural home - a double emphasis on material mastery, security, and the ability to attract resources.
+ reading: `Taurus energy in the 2nd House is the sign in its natural home - a double emphasis on material mastery, security and the ability to attract resources.
 
-This creates a natural "abundance field" around the person. You don't just attract money - you attract comfort, beauty, good food, and all forms of sensory wealth.
+This creates a natural "abundance field" around the person. You don't just attract money - you attract comfort, beauty, good food and all forms of sensory wealth.
 
 ACCUMULATION TALENT: There's a natural gift for steady accumulation. Like the bull grazing in the pasture, wealth builds slowly but surely through consistent effort and patience.
 
@@ -499,7 +499,7 @@ var CHAKRA_BLUEPRINT_READINGS = {
  chakra: "5th Chakra - Vishuddha",
  bodyArea: "Throat, neck, thyroid, jaw, mouth, ears",
  keywords: ["Expression", "Voice", "Truth", "Communication", "Singing"],
- reading: `Taurus rules the throat, and with significant Taurus placements, the 5th Chakra (Throat) becomes a central point of power and potential challenge.
+ reading: `Taurus rules the throat and with significant Taurus placements, the 5th Chakra (Throat) becomes a central point of power and potential challenge.
 
 THE THROAT CHAKRA MANDATE: You are here to find your voice - literally and figuratively. Self-expression isn't optional; it's essential for your well-being. When you speak your truth, your whole system aligns.
 
@@ -548,7 +548,7 @@ var ARCHETYPE_SYNTHESIS_READINGS = {
  triggers: ["Taurus stellium", "2nd house emphasis", "spiritual indicators"],
  reading: `When profound Taurus/2nd House energy meets spiritual depth, it creates the "Wealthy Monk" archetype - someone who understands that material and spiritual wealth are not opposites but partners.
 
-This is the soul who knows that money is a form of energy, that abundance is a spiritual law, and that one can be both materially successful and spiritually evolved.
+This is the soul who knows that money is a form of energy, that abundance is a spiritual law and that one can be both materially successful and spiritually evolved.
 
 THE WEALTHY MONK PATH:
 • Values both silence and prosperity
@@ -557,7 +557,7 @@ THE WEALTHY MONK PATH:
 • Understands resources as responsibility
 • Builds wealth to fund purpose
 
-This archetype rejects the false choice between spirit and matter. You're here to demonstrate that you can have both - that enlightenment doesn't require poverty, and that wealth can serve awakening.`,
+This archetype rejects the false choice between spirit and matter. You're here to demonstrate that you can have both - that enlightenment doesn't require poverty and that wealth can serve awakening.`,
  archetype: "Sacred Materialism"
  },
  
@@ -650,7 +650,7 @@ AESTHETIC AUTHORITY DOMAINS:
 • Beauty industry of all kinds
 
 This isn't vanity - it's a real gift. In a world often ugly or chaotic, you bring order through beauty, healing through aesthetics, meaning through form.`,
- brandImplication: "Your personal brand should emphasize taste, quality, beauty, and refined judgment."
+ brandImplication: "Your personal brand should emphasize taste, quality, beauty and refined judgment."
  },
  
  immovableVisionary: {
@@ -768,7 +768,7 @@ var TIMING_READINGS = {
 This isn't coincidence; it's cosmic emphasis. The universe is saying "pay attention to this energy" three times over.
 
 TRIPLE 3 SIGNIFICANCE (if applicable):
-When 3 appears as Birthday Number, Soul Urge Number, and current Pinnacle, it creates a "Creative Mandate" - expression, communication, and joy are not optional but essential to fulfillment.
+When 3 appears as Birthday Number, Soul Urge Number and current Pinnacle, it creates a "Creative Mandate" - expression, communication and joy are not optional but essential to fulfillment.
 
 TRIPLE NUMBER EFFECTS:
 • The energy becomes impossible to suppress
@@ -1274,7 +1274,7 @@ var STELLIUM_INTEGRATION_READINGS = {
  reading: `This is one of the most powerful stellium combinations for creating meaningful wealth. The 9th House (philosophy, higher learning, expansion) feeds directly into the 2nd House (resources, value, material mastery), creating someone who can literally profit from your wisdom.
 
 THE PHILOSOPHY-TO-PROFIT PIPELINE:
-The 9th House stellium generates big-picture thinking, visionary beliefs, and a hunger for truth. The 2nd House stellium translates those visions into tangible value. This isn't someone who just thinks about abundance - you build it from your beliefs.
+The 9th House stellium generates big-picture thinking, visionary beliefs and a hunger for truth. The 2nd House stellium translates those visions into tangible value. This isn't someone who just thinks about abundance - you build it from your beliefs.
 
 HOW THIS PLAYS OUT IN REAL LIFE:
 • You may earn through teaching, publishing, consulting, or sharing specialized knowledge
@@ -1284,7 +1284,7 @@ HOW THIS PLAYS OUT IN REAL LIFE:
 • You see money as a vehicle for spreading your message, not just personal comfort
 
 THE VIRTUOUS CYCLE:
-The more you learn and expand (9th House), the more you earn (2nd House). The more resources you accumulate (2nd House), the more you can invest in growth, travel, and education (9th House). This self-reinforcing cycle can create both deep wisdom and significant material abundance.
+The more you learn and expand (9th House), the more you earn (2nd House). The more resources you accumulate (2nd House), the more you can invest in growth, travel and education (9th House). This self-reinforcing cycle can create both deep wisdom and significant material abundance.
 
 POTENTIAL TENSION:
 The 9th House wants to give knowledge freely. The 2nd House wants fair compensation for value. The integration challenge is pricing your wisdom appropriately - neither giving it all away nor hoarding it behind paywalls.`,
@@ -1300,7 +1300,7 @@ The 9th House wants to give knowledge freely. The 2nd House wants fair compensat
  title: "The Self-Through-Partnership Dynamo",
  subtitle: "1st House + 7th House Stellium Synthesis",
  keywords: ["Identity Partnership", "Self-Other Balance", "Relational Power"],
- reading: `The axis of Self (1st House) and Other (7th House) is fully activated. This creates someone whose personal identity is profoundly shaped by your relationships, and whose relationships are profoundly shaped by your personal power. The challenge is maintaining individuality within deep partnership.`,
+ reading: `The axis of Self (1st House) and Other (7th House) is fully activated. This creates someone whose personal identity is profoundly shaped by your relationships and whose relationships are profoundly shaped by your personal power. The challenge is maintaining individuality within deep partnership.`,
  guidance: "You grow most when in relationship, but must never lose yourself in one."
  },
  "4-10": {
@@ -1329,7 +1329,7 @@ The 9th House wants to give knowledge freely. The 2nd House wants fair compensat
  subtitle: "3rd House + 9th House Stellium Synthesis",
  keywords: ["Communication Mastery", "Local-Global Bridge", "Teaching Power"],
  reading: `The axis of Local Communication (3rd House) and Higher Knowledge (9th House) is fully activated. This creates a born teacher, writer, or media personality who can take complex ideas and make you accessible. You bridge academia and everyday understanding.`,
- guidance: "You're meant to translate big ideas into practical language. Teaching, writing, and media are your natural platforms."
+ guidance: "You're meant to translate big ideas into practical language. Teaching, writing and media are your natural platforms."
  },
  "6-12": {
  title: "The Sacred Healer",
@@ -1398,134 +1398,134 @@ var LIFE_PHASE_READINGS = {
  earlyChildhood: {
  title: "Foundation Years (Ages 0-7)",
  description: "The Imprint Phase",
- reading: `The first seven years are the most psychologically formative period in any life. During this phase, the Moon sign is the dominant influence — the child is essentially living through your Moon, absorbing emotional patterns that will run beneath every decision you make for the rest of your life.
+ reading: `The first seven years are the most psychologically formative period in any life. During this phase, the Moon sign is the dominant influence, the child is essentially living through your Moon, absorbing emotional patterns that will run beneath every decision you make for the rest of your life.
 
-Everything experienced during this time becomes the emotional operating system. How safety feels, what love looks like, whether the world is trustworthy or threatening — these aren't learned intellectually but absorbed cellularly. The 4th House energy shapes the literal and emotional home environment that creates this foundation.
+Everything experienced during this time becomes the emotional operating system. How safety feels, what love looks like, whether the world is trustworthy or threatening. These aren't learned intellectually but absorbed cellularly. The 4th House energy shapes the literal and emotional home environment that creates this foundation.
 
-This is when attachment patterns form. A child who feels consistently seen and soothed develops secure attachment that becomes the template for every future relationship. A child whose needs are inconsistently met develops adaptive strategies — people-pleasing, withdrawal, hypervigilance — that are brilliantly intelligent survival responses but can become limiting patterns in adulthood.
+This is when attachment patterns form. A child who feels consistently seen and soothed develops secure attachment that becomes the template for every future relationship. A child whose needs are inconsistently met develops adaptive strategies (people-pleasing, withdrawal, hypervigilance) that are brilliantly intelligent survival responses but can become limiting patterns in adulthood.
 
-The IC (Imum Coeli) and any planets in the 4th House are actively shaping reality during this phase. Whatever sign sits on the IC describes the emotional atmosphere being absorbed. Whatever planets occupy the 4th House describe the specific energies present in the home environment — for better and for more complicated.`
+The IC (Imum Coeli) and any planets in the 4th House are actively shaping reality during this phase. Whatever sign sits on the IC describes the emotional atmosphere being absorbed. Whatever planets occupy the 4th House describe the specific energies present in the home environment for better and for more complicated.`
  },
  middleChildhood: {
  title: "Mercury Years (Ages 7-14)",
  description: "The Learning Phase",
- reading: `Between seven and fourteen, Mercury takes the lead. The mind awakens properly — not just absorbing anymore, but actively processing, questioning, categorising, and forming opinions about the world. This is when intellectual identity crystallises: am I smart? Am I good with words? Do my thoughts matter?
+ reading: `Between seven and fourteen, Mercury takes the lead. The mind awakens properly, not just absorbing anymore, but actively processing, questioning, categorising and forming opinions about the world. This is when intellectual identity crystallises: am I smart? Am I good with words? Do my thoughts matter?
 
-The Mercury sign and 3rd House become the dominant influences during this phase. How information is processed, how communication develops, and how the child relates to siblings, schoolmates, and your immediate environment all take shape now. Learning style solidifies — whether you're visual, verbal, kinetic, or intuitive learners becomes clear.
+The Mercury sign and 3rd House become the dominant influences during this phase. How information is processed, how communication develops and how the child relates to siblings, schoolmates and your immediate environment all take shape now. Learning style solidifies, whether you're visual, verbal, kinetic, or intuitive learners becomes clear.
 
-Social awareness explodes. The child moves from the family-centred world of early childhood into the peer-centred world of school and neighbourhood. You begin to understand that other families operate differently, that there are rules beyond home, and that you need to find your place in a social hierarchy you didn't create.
+Social awareness explodes. The child moves from the family-centred world of early childhood into the peer-centred world of school and neighbourhood. You begin to understand that other families operate differently, that there are rules beyond home and that you need to find your place in a social hierarchy you didn't create.
 
 This is also when the inner voice takes shape. The way adults speak to you during these years literally becomes your internal monologue. Encouragement becomes self-encouragement. Criticism becomes self-criticism. The 3rd House placements describe not just how you communicate with others, but how you'll communicate with yourself for the rest of your life.`
  },
  adolescence: {
  title: "Venus Awakening (Ages 14-21)",
  description: "The Values Phase",
- reading: `Adolescence marks the activation of Venus energy — the awakening of values, aesthetics, relationships, and the burning question of self-worth. This isn't just about romantic crushes, though those certainly arrive. It's a fundamental reckoning with what matters, what's beautiful, and what the self is worth.
+ reading: `Adolescence marks the activation of Venus energy, the awakening of values, aesthetics, relationships and the burning question of self-worth. This isn't just about romantic crushes, though those certainly arrive. It's a fundamental reckoning with what matters, what's beautiful and what the self is worth.
 
-The Venus sign and the 2nd and 7th House themes become primary influences. Values that may have been inherited from family are now questioned, tested, and either claimed or rejected. The teenager isn't being difficult — you're doing the essential developmental work of deciding what you actually believe versus what you were told to believe.
+The Venus sign and the 2nd and 7th House themes become primary influences. Values that may have been inherited from family are now questioned, tested and either claimed or rejected. The teenager isn't being difficult. You're doing the essential developmental work of deciding what you actually believe versus what you were told to believe.
 
-Relationships become the primary classroom. First loves, first heartbreaks, and first experiences of genuine peer intimacy teach lessons no parent or teacher can convey. The 7th House Descendant begins activating — the kind of person you're drawn to, the relationship patterns you'll carry into adulthood, all start forming through these early experiences.
+Relationships become the primary classroom. First loves, first heartbreaks and first experiences of genuine peer intimacy teach lessons no parent or teacher can convey. The 7th House Descendant begins activating, the kind of person you're drawn to, the relationship patterns you'll carry into adulthood, all start forming through these early experiences.
 
-Self-worth is the hidden battleground of this phase. The 2nd House themes of value — both material and personal — become intensely relevant. How you feel about your body, your abilities, your worthiness of love and success are being shaped in real time. The messages you receive about your value during this phase echo for decades. This is when the foundation for your adult relationship with money, beauty, and self-esteem is laid.`
+Self-worth is the hidden battleground of this phase. The 2nd House themes of value (both material and personal) become intensely relevant. How you feel about your body, your abilities, your worthiness of love and success are being shaped in real time. The messages you receive about your value during this phase echo for decades. This is when the foundation for your adult relationship with money, beauty and self-esteem is laid.`
  },
  youngAdult: {
  title: "Solar Activation (Ages 21-30)",
  description: "The Identity Phase",
- reading: `The twenties are when the Sun sign truly comes online. Before this, identity was largely a reflection of family, peers, and circumstance. Now it becomes a conscious project — who am I, really? What do I actually want? The Sun sign's energy, which may have been dormant or muted, begins demanding authentic expression.
+ reading: `The twenties are when the Sun sign truly comes online. Before this, identity was largely a reflection of family, peers and circumstance. Now it becomes a conscious project, who am I, really? What do I actually want? The Sun sign's energy, which may have been dormant or muted, begins demanding authentic expression.
 
-This is the decade of experimentation and false starts that aren't actually false — every career tried, relationship entered, and identity tested teaches something essential. The Sun sign's needs become increasingly non-negotiable. A Leo Sun who spent your teens being quiet starts needing the spotlight. A Capricorn Sun who drifted through school suddenly develops fierce ambition.
+This is the decade of experimentation and false starts that aren't actually false, every career tried, relationship entered and identity tested teaches something essential. The Sun sign's needs become increasingly non-negotiable. A Leo Sun who spent your teens being quiet starts needing the spotlight. A Capricorn Sun who drifted through school suddenly develops fierce ambition.
 
-The Midheaven (10th House) begins asserting itself professionally. Career direction, public identity, and the question of legacy start mattering in ways you didn't before. The choices made during this phase — what to study, where to work, who to commit to — are the first truly self-authored decisions.
+The Midheaven (10th House) begins asserting itself professionally. Career direction, public identity and the question of legacy start mattering in ways you didn't before. The choices made during this phase (what to study, where to work, who to commit to) are the first truly self-authored decisions.
 
-The late twenties bring the approach of the first Saturn Return, which creates increasing pressure to get serious. What felt like infinite options in the early twenties starts narrowing as reality demands commitment. This isn't loss of freedom — it's the development of focus. The Saturn Return at 27-30 will crystallise everything this decade has been building toward.`
+The late twenties bring the approach of the first Saturn Return, which creates increasing pressure to get serious. What felt like infinite options in the early twenties starts narrowing as reality demands commitment. This isn't loss of freedom. It's the development of focus. The Saturn Return at 27-30 will crystallise everything this decade has been building toward.`
  },
  saturn1: {
  title: "First Saturn Return (Ages 27-30)",
  description: "The Reality Check",
- reading: `The first Saturn Return is arguably the most significant astrological transit of young adulthood. Saturn returns to the exact position it occupied at birth, and everything that isn't authentically yours gets tested. Relationships that were based on convenience rather than genuine compatibility crack. Careers chosen to please parents rather than serve purpose become unbearable. The self-image built on others' expectations rather than inner truth starts collapsing.
+ reading: `The first Saturn Return is arguably the most significant astrological transit of young adulthood. Saturn returns to the exact position it occupied at birth and everything that isn't authentically yours gets tested. Relationships that were based on convenience rather than genuine compatibility crack. Careers chosen to please parents rather than serve purpose become unbearable. The self-image built on others' expectations rather than inner truth starts collapsing.
 
-This isn't punishment — it's liberation disguised as crisis. Saturn removes what's false so that what's real can be built properly. The structures that survive the Saturn Return become the genuine foundation for the next thirty years. The ones that crumble needed to crumble, even when it doesn't feel that way in the moment.
+This isn't punishment. It's liberation disguised as crisis. Saturn removes what's false so that what's real can be built properly. The structures that survive the Saturn Return become the genuine foundation for the next thirty years. The ones that crumble needed to crumble, even when it doesn't feel that way in the moment.
 
-The Saturn sign in the natal chart describes the specific nature of this test. Saturn in Aries tests independence and courage. Saturn in Cancer tests emotional authenticity. Saturn in Capricorn tests whether the ambition is genuine or performative. Whatever Saturn touches in the birth chart is where the most demanding — and ultimately most rewarding — restructuring happens.
+The Saturn sign in the natal chart describes the specific nature of this test. Saturn in Aries tests independence and courage. Saturn in Cancer tests emotional authenticity. Saturn in Capricorn tests whether the ambition is genuine or performative. Whatever Saturn touches in the birth chart is where the most demanding (and ultimately most rewarding) restructuring happens.
 
 Many of life's most defining decisions are made during or immediately after the first Saturn Return: marriage or divorce, career commitment or radical change, having children, moving countries, starting businesses. These decisions carry weight because you're made with adult awareness rather than youthful optimism. What's chosen now is chosen with eyes open.`
  },
  earlyMiddle: {
  title: "Mars Mastery (Ages 30-40)",
  description: "The Building Phase",
- reading: `The thirties are the action decade — Mars energy is at its peak productive capacity. The identity questions of the twenties have (mostly) been answered, the Saturn Return has cleared the false starts, and now it's time to build. Career advancement, family creation, reputation establishment, and the serious work of becoming who you're meant to be all accelerate.
+ reading: `The thirties are the action decade: Mars energy is at its peak productive capacity. The identity questions of the twenties have (mostly) been answered, the Saturn Return has cleared the false starts and now it's time to build. Career advancement, family creation, reputation establishment and the serious work of becoming who you're meant to be all accelerate.
 
-The Midheaven and 10th House become central to daily life. Professional identity isn't just forming — it's being tested and proved in the real world. The difference between the twenties and thirties is that the thirties demand results, not just potential. Mars provides the drive, ambition, and competitive energy needed to claim a place in the world.
+The Midheaven and 10th House become central to daily life. Professional identity isn't just forming. It's being tested and proved in the real world. The difference between the twenties and thirties is that the thirties demand results, not just potential. Mars provides the drive, ambition and competitive energy needed to claim a place in the world.
 
-This decade often brings the greatest physical vitality combined with the greatest external pressure. There are mortgages, children, career demands, ageing parents — the responsibilities multiply while the energy to handle you is at its peak. The Mars sign describes how this energy is channelled: Mars in earth signs builds methodically, Mars in fire signs charges forward aggressively, Mars in air signs strategises and networks, Mars in water signs navigates intuitively.
+This decade often brings the greatest physical vitality combined with the greatest external pressure. There are mortgages, children, career demands, ageing parents, the responsibilities multiply while the energy to handle you is at its peak. The Mars sign describes how this energy is channelled: Mars in earth signs builds methodically, Mars in fire signs charges forward aggressively, Mars in air signs strategises and networks, Mars in water signs navigates intuitively.
 
-The danger of this decade is losing the inner life to external demands. The building is necessary, but if the soul's deeper needs — creativity, spirituality, emotional intimacy — are sacrificed entirely for productivity, the Pluto Square at 36-40 will deliver a forceful reminder that the inner world cannot be indefinitely postponed.`
+The danger of this decade is losing the inner life to external demands. The building is necessary, but if the soul's deeper needs (creativity, spirituality, emotional intimacy) are sacrificed entirely for productivity, the Pluto Square at 36-40 will deliver a forceful reminder that the inner world cannot be indefinitely postponed.`
  },
  plutoSquare: {
  title: "Pluto Square (Ages 36-40)",
  description: "The Power Reckoning",
- reading: `Transiting Pluto squares natal Pluto between approximately 36 and 40, triggering a confrontation with power, desire, and everything that's been buried. This is the transit that asks: what have you been afraid to want? What power have you given away? What truth have you been avoiding because facing it would change everything?
+ reading: `Transiting Pluto squares natal Pluto between approximately 36 and 40, triggering a confrontation with power, desire and everything that's been buried. This is the transit that asks: what have you been afraid to want? What power have you given away? What truth have you been avoiding because facing it would change everything?
 
 This transit often manifests as a period of intense internal pressure. Repressed desires surface with volcanic force. The person who spent your thirties being responsible suddenly feels a desperate need for authenticity that transcends duty. It might look like a crisis to outsiders, but internally it feels like finally waking up.
 
-Pluto's house position in the natal chart determines where this reckoning plays out. Pluto in Libra (a common generation) experiences it through relationships — the partnership dynamics that worked in the twenties and thirties may suddenly feel intolerable. Pluto in Scorpio faces the reckoning through identity itself — who you've been pretending to be versus who you actually are.
+Pluto's house position in the natal chart determines where this reckoning plays out. Pluto in Libra (a common generation) experiences it through relationships, the partnership dynamics that worked in the twenties and thirties may suddenly feel intolerable. Pluto in Scorpio faces the reckoning through identity itself, who you've been pretending to be versus who you actually are.
 
-The gift of the Pluto Square is reclaimed power. Whatever was surrendered — to parents, partners, employers, social expectations — can now be consciously reclaimed. This doesn't have to be destructive. The healthiest version of this transit involves honest self-examination, therapeutic work, and the courage to make changes that serve the authentic self even when you're inconvenient for the constructed one.`
+The gift of the Pluto Square is reclaimed power. Whatever was surrendered (to parents, partners, employers, social expectations) can now be consciously reclaimed. This doesn't have to be destructive. The healthiest version of this transit involves honest self-examination, therapeutic work and the courage to make changes that serve the authentic self even when you're inconvenient for the constructed one.`
  },
  lateMiddle: {
  title: "Jupiter Expansion (Ages 40-50)",
  description: "The Wisdom Phase",
- reading: `The forties bring Jupiter energy to the forefront — the drive to find meaning, to expand beyond the structures built in the previous decade, and to ask bigger questions than "how do I succeed?" The question becomes "what does success actually mean?" The 9th House themes of philosophy, higher learning, travel, and spiritual exploration activate with new urgency.
+ reading: `The forties bring Jupiter energy to the forefront, the drive to find meaning, to expand beyond the structures built in the previous decade and to ask bigger questions than "how do I succeed?" The question becomes "what does success actually mean?" The 9th House themes of philosophy, higher learning, travel and spiritual exploration activate with new urgency.
 
 Many people experience a genuine vocational shift during this decade. The career that was built in the thirties may feel hollow without meaning. The desire to teach, to mentor, to share accumulated wisdom with others becomes increasingly strong. Jupiter says: you've learned enough to have something genuine to offer. Now share it.
 
 This is often when spiritual life deepens significantly. Religious or philosophical frameworks that were inherited or rejected in youth may be revisited with mature eyes. The question isn't whether to believe, but what genuinely resonates now that enough life has been lived to test ideas against experience. Some find faith; others find philosophy; many find a personal synthesis that doesn't fit any existing category.
 
-Travel and cross-cultural experience, if not already pursued, become magnetically attractive during this phase. The world feels both larger and more accessible. The desire to understand how other people live, what other cultures value, and where one's own perspective fits in the grand human tapestry fuels genuine expansion of consciousness.`
+Travel and cross-cultural experience, if not already pursued, become magnetically attractive during this phase. The world feels both larger and more accessible. The desire to understand how other people live, what other cultures value and where one's own perspective fits in the grand human tapestry fuels genuine expansion of consciousness.`
  },
  uranus: {
  title: "Uranus Opposition (Ages 40-44)",
  description: "The Liberation Crisis",
- reading: `The Uranus Opposition is what popular culture calls the "midlife crisis" — but it's far more purposeful than that dismissive label suggests. Transiting Uranus opposes natal Uranus, creating an electrical charge that demands liberation from every role, habit, and identity that has become a cage rather than a choice.
+ reading: `The Uranus Opposition is what popular culture calls the "midlife crisis" but it's far more purposeful than that dismissive label suggests. Transiting Uranus opposes natal Uranus, creating an electrical charge that demands liberation from every role, habit and identity that has become a cage rather than a choice.
 
-The form this takes depends entirely on what's been suppressed. For someone who's lived authentically, the Uranus Opposition might feel like an exciting acceleration — new opportunities, creative breakthroughs, sudden clarity about what comes next. For someone who's been living a borrowed life — the career your parents wanted, the relationship that looked right but felt wrong, the image that pleased everyone but yourself — it can feel like an earthquake.
+The form this takes depends entirely on what's been suppressed. For someone who's lived authentically, the Uranus Opposition might feel like an exciting acceleration, new opportunities, creative breakthroughs, sudden clarity about what comes next. For someone who's been living a borrowed life, the career your parents wanted, the relationship that looked right but felt wrong, the image that pleased everyone but yourself. It can feel like an earthquake.
 
-The Uranus sign in the natal chart describes the generational quality of this awakening. Uranus in Leo demands creative authenticity. Uranus in Virgo demands liberation from perfectionism and duty. Uranus in Libra demands relationship truth. The house position personalises it further — Uranus in the 10th faces career liberation; Uranus in the 4th faces domestic revolution.
+The Uranus sign in the natal chart describes the generational quality of this awakening. Uranus in Leo demands creative authenticity. Uranus in Virgo demands liberation from perfectionism and duty. Uranus in Libra demands relationship truth. The house position personalises it further: Uranus in the 10th faces career liberation; Uranus in the 4th faces domestic revolution.
 
-The healthiest response to the Uranus Opposition is to make the changes consciously rather than waiting for you to happen chaotically. The energy is going to create change regardless — the choice is between riding the wave and being crashed by it. This is the time to ask: if I had no obligations, no reputation to protect, no one to please — what would I do? The answer to that question contains the seed of the next chapter.`
+The healthiest response to the Uranus Opposition is to make the changes consciously rather than waiting for you to happen chaotically. The energy is going to create change regardless, the choice is between riding the wave and being crashed by it. This is the time to ask: if I had no obligations, no reputation to protect, no one to please, what would I do? The answer to that question contains the seed of the next chapter.`
  },
  chiron: {
  title: "Chiron Return (Ages 49-51)",
  description: "The Healing Threshold",
- reading: `Chiron returns to its birth position around age 50, bringing the deepest wound to the surface one final time — not to reopen it, but to transform it into medicine. This is the transit that turns the wounded into the healer, the broken into the beautifully mended, the person who suffered into the one who understands suffering.
+ reading: `Chiron returns to its birth position around age 50, bringing the deepest wound to the surface one final time, not to reopen it, but to transform it into medicine. This is the transit that turns the wounded into the healer, the broken into the beautifully mended, the person who suffered into the one who understands suffering.
 
 The Chiron sign and house in the natal chart describe the specific nature of this wound and where it manifests. Chiron in Aries carries wounds around identity and the right to exist. Chiron in the 7th House carries wounds around partnership and betrayal. Whatever the specifics, the Chiron Return asks: can you finally accept this wound not as damage but as wisdom?
 
-Many people experience a health wake-up call during this transit — not necessarily serious illness, but a clear signal from the body that something needs attention. The body becomes the messenger for what the psyche has been avoiding. This is often the catalyst for genuine lifestyle change, therapeutic breakthrough, or spiritual deepening.
+Many people experience a health wake-up call during this transit, not necessarily serious illness, but a clear signal from the body that something needs attention. The body becomes the messenger for what the psyche has been avoiding. This is often the catalyst for genuine lifestyle change, therapeutic breakthrough, or spiritual deepening.
 
-The gift of the Chiron Return is profound empathy born from personal experience. Having lived with a wound for fifty years, there's a depth of understanding available that no amount of training can replicate. Many people discover your true vocation as healers, mentors, or guides during or after this transit — not because you've transcended your wound, but because you've learned to live with it gracefully enough to help others do the same.`
+The gift of the Chiron Return is profound empathy born from personal experience. Having lived with a wound for fifty years, there's a depth of understanding available that no amount of training can replicate. Many people discover your true vocation as healers, mentors, or guides during or after this transit, not because you've transcended your wound, but because you've learned to live with it gracefully enough to help others do the same.`
  },
  saturn2: {
  title: "Second Saturn Return (Ages 56-60)",
  description: "The Elder Threshold",
- reading: `The second Saturn Return is the gateway to genuine elderhood. Where the first Saturn Return asked "who are you, really?" the second asks "what have you built, and what will you leave behind?" This is the transit of legacy — evaluating not just what was accomplished, but whether it mattered.
+ reading: `The second Saturn Return is the gateway to genuine elderhood. Where the first Saturn Return asked "who are you, really?" the second asks "what have you built and what will you leave behind?" This is the transit of legacy, evaluating not just what was accomplished, but whether it mattered.
 
-The structures built after the first Saturn Return — the career, the family, the reputation, the home — are all evaluated with unflinching honesty. Some hold up beautifully. Others reveal yourself as hollow. There's still time to rebuild what needs rebuilding, but the awareness that time is finite adds urgency that wasn't there before.
+The structures built after the first Saturn Return (the career, the family, the reputation, the home) are all evaluated with unflinching honesty. Some hold up beautifully. Others reveal yourself as hollow. There's still time to rebuild what needs rebuilding, but the awareness that time is finite adds urgency that wasn't there before.
 
-Retirement, if it's on the horizon, forces confrontation with identity beyond productivity. For someone whose entire sense of self was built around your career, this transition can feel like death. For someone who maintained inner life alongside professional life, it can feel like liberation. The Saturn sign describes how this threshold is experienced — Saturn in earth signs may struggle to release professional identity; Saturn in water signs may struggle with the emotional weight of time passing.
+Retirement, if it's on the horizon, forces confrontation with identity beyond productivity. For someone whose entire sense of self was built around your career, this transition can feel like death. For someone who maintained inner life alongside professional life, it can feel like liberation. The Saturn sign describes how this threshold is experienced: Saturn in earth signs may struggle to release professional identity; Saturn in water signs may struggle with the emotional weight of time passing.
 
-The second Saturn Return often brings a settling into authenticity that the first Return only initiated. By sixty, most people have learned — sometimes painfully — that pretending is exhausting and ultimately pointless. The gift is permission to finally be exactly who you are, without apology, performance, or compromise. The elder who emerges from this transit has earned the right to speak truth and the wisdom to do it kindly.`
+The second Saturn Return often brings a settling into authenticity that the first Return only initiated. By sixty, most people have learned (sometimes painfully) that pretending is exhausting and ultimately pointless. The gift is permission to finally be exactly who you are, without apology, performance, or compromise. The elder who emerges from this transit has earned the right to speak truth and the wisdom to do it kindly.`
  },
  elder: {
  title: "Elder Wisdom (Ages 60+)",
  description: "The Harvest Phase",
- reading: `The elder years belong to the outer planets — Neptune, Pluto, and the transpersonal forces that operate beyond individual will. The ego concerns that dominated earlier decades gradually dissolve, replaced by questions that are simultaneously simpler and more profound: what matters? What was this all for? What continues after me?
+ reading: `The elder years belong to the outer planets: Neptune, Pluto and the transpersonal forces that operate beyond individual will. The ego concerns that dominated earlier decades gradually dissolve, replaced by questions that are simultaneously simpler and more profound: what matters? What was this all for? What continues after me?
 
-Spiritual depth increases naturally during this phase, whether or not it's pursued consciously. The veils between the personal and the universal thin. Dreams become more vivid, intuition sharper, and the sense of connection to something larger than the individual self grows stronger. Neptune's influence softens the boundaries that kept the ego feeling separate.
+Spiritual depth increases naturally during this phase, whether or not it's pursued consciously. The veils between the personal and the universal thin. Dreams become more vivid, intuition sharper and the sense of connection to something larger than the individual self grows stronger. Neptune's influence softens the boundaries that kept the ego feeling separate.
 
-The desire to pass on wisdom becomes central. This isn't ego-driven teaching — it's the natural impulse of someone who's learned enough to know what matters and what doesn't. Mentoring younger people, whether formally or through simple presence and availability, becomes one of the most fulfilling activities available. The elder has something no younger person can have: perspective earned through decades of living.
+The desire to pass on wisdom becomes central. This isn't ego-driven teaching. It's the natural impulse of someone who's learned enough to know what matters and what doesn't. Mentoring younger people, whether formally or through simple presence and availability, becomes one of the most fulfilling activities available. The elder has something no younger person can have: perspective earned through decades of living.
 
-Legacy takes its final form during this phase. Not just material legacy — though wills and inheritances matter — but the intangible legacy of how you made people feel, what you stood for, and whether you lived with integrity. The harvest isn't about what was accumulated but about what was genuinely given. The richest elders, in the truest sense, are those who gave more than you kept.`
+Legacy takes its final form during this phase. Not just material legacy (though wills and inheritances matter) but the intangible legacy of how you made people feel, what you stood for and whether you lived with integrity. The harvest isn't about what was accumulated but about what was genuinely given. The richest elders, in the truest sense, are those who gave more than you kept.`
  }
 };
 
@@ -1569,27 +1569,27 @@ function generateAgeTimeline(readings, birthDate, referenceDate = new Date()) {
  // Add sign-specific context
  let signContext = '';
  if (phase.key === 'earlyChildhood' && readings.astrology?.moonSign) {
- signContext = `With Moon in ${readings.astrology.moonSign.name}, the emotional foundation is shaped by ${readings.astrology.moonSign.name} qualities — this is the emotional operating system running beneath everything.`;
+ signContext = `With Moon in ${readings.astrology.moonSign.name}, the emotional foundation is shaped by ${readings.astrology.moonSign.name} qualities. This is the emotional operating system running beneath everything.`;
  } else if (phase.key === 'middleChildhood' && readings.astrology?.mercury) {
  const mercName = readings.astrology.mercury.name || readings.astrology.mercury;
- signContext = `With Mercury in ${mercName}, the learning style and inner voice developing during this phase carry ${mercName}'s qualities — shaping how information is processed and how you talk to yourself for life.`;
+ signContext = `With Mercury in ${mercName}, the learning style and inner voice developing during this phase carry ${mercName}'s qualities, shaping how information is processed and how you talk to yourself for life.`;
  } else if (phase.key === 'adolescence' && readings.astrology?.venus) {
  const venusName = readings.astrology.venus.name || readings.astrology.venus;
- signContext = `With Venus in ${venusName}, values and relationship patterns take on ${venusName}'s qualities — first loves and early self-worth lessons are filtered through this energy.`;
+ signContext = `With Venus in ${venusName}, values and relationship patterns take on ${venusName}'s qualities, first loves and early self-worth lessons are filtered through this energy.`;
  } else if (phase.key === 'youngAdult' && readings.astrology?.sunSign) {
- signContext = `With Sun in ${readings.astrology.sunSign.name}, identity crystallises around ${readings.astrology.sunSign.name} themes — the authentic self that emerges during this decade carries this sign's unmistakable imprint.`;
+ signContext = `With Sun in ${readings.astrology.sunSign.name}, identity crystallises around ${readings.astrology.sunSign.name} themes, the authentic self that emerges during this decade carries this sign's unmistakable imprint.`;
  } else if (phase.key === 'saturn1' && readings.astrology?.saturn) {
  const saturnName = readings.astrology.saturn.name || readings.astrology.saturn;
- signContext = `With natal Saturn in ${saturnName}, this return specifically tests ${saturnName}-related themes — the accountability demanded is focused through this sign's lens.`;
+ signContext = `With natal Saturn in ${saturnName}, this return specifically tests ${saturnName}-related themes, the accountability demanded is focused through this sign's lens.`;
  } else if (phase.key === 'earlyMiddle' && readings.astrology?.mars) {
  const marsName = readings.astrology.mars.name || readings.astrology.mars;
- signContext = `With Mars in ${marsName}, the building energy of this decade is channelled through ${marsName}'s style — this is how ambition, drive, and competitive energy express yourself.`;
+ signContext = `With Mars in ${marsName}, the building energy of this decade is channelled through ${marsName}'s style. This is how ambition, drive and competitive energy express yourself.`;
  } else if (phase.key === 'lateMiddle' && readings.astrology?.jupiter) {
  const jupName = readings.astrology.jupiter.name || readings.astrology.jupiter;
- signContext = `With Jupiter in ${jupName}, the search for meaning and expansion during this phase is coloured by ${jupName} themes — wisdom and growth arrive through this sign's particular lens.`;
+ signContext = `With Jupiter in ${jupName}, the search for meaning and expansion during this phase is coloured by ${jupName} themes, wisdom and growth arrive through this sign's particular lens.`;
  } else if (phase.key === 'elder' && readings.astrology?.neptune) {
  const nepName = readings.astrology.neptune.name || readings.astrology.neptune;
- signContext = `With Neptune in ${nepName}, the spiritual deepening of the elder years carries ${nepName}'s generational quality — the dissolution of ego boundaries follows this sign's path.`;
+ signContext = `With Neptune in ${nepName}, the spiritual deepening of the elder years carries ${nepName}'s generational quality, the dissolution of ego boundaries follows this sign's path.`;
  }
  
  timeline.push({
@@ -1672,74 +1672,74 @@ var RELATIONSHIP_STYLE_READINGS = {
  },
  byVenusSign: {
  Aries: {
- loveStyle: "Love is an action verb for Venus in Aries. You don't wait to feel ready — you dive in headfirst with a courage that can take people's breath away. Affection is shown through initiative: planning the date, making the first move, fighting for the relationship when it matters. You want to be someone's hero and you need a partner who can match your directness without flinching.",
- attractionPattern: "You're drawn to people who have your own fire — independence, confidence, and a willingness to push back rather than simply agree. Nothing kills attraction faster than passivity or game-playing. You want honest, uncomplicated desire — someone who says what you mean and means what you say.",
- conflictStyle: "Arguments are direct and hot but usually short-lived. You'd rather fight openly than let resentment build. The danger is saying things in anger you can't take back. You need a partner who can handle heat without crumbling, and who doesn't hold grudges because you don't.",
+ loveStyle: "Love is an action verb for Venus in Aries. You don't wait to feel ready. You dive in headfirst with a courage that can take people's breath away. Affection is shown through initiative: planning the date, making the first move, fighting for the relationship when it matters. You want to be someone's hero and you need a partner who can match your directness without flinching.",
+ attractionPattern: "You're drawn to people who have your own fire, independence, confidence and a willingness to push back rather than simply agree. Nothing kills attraction faster than passivity or game-playing. You want honest, uncomplicated desire, someone who says what you mean and means what you say.",
+ conflictStyle: "Arguments are direct and hot but usually short-lived. You'd rather fight openly than let resentment build. The danger is saying things in anger you can't take back. You need a partner who can handle heat without crumbling and who doesn't hold grudges because you don't.",
  attachment: "Passionate and freedom-loving. You commit deeply but need space to remain yourself within the relationship. Possessiveness from either side feels suffocating. The ideal is two independent people choosing each other daily, not two dependent people clinging."
  },
  Taurus: {
- loveStyle: "Venus in Taurus loves through the senses and through steadfast presence. You show up, consistently, without drama or fanfare. Love is the home-cooked meal, the thoughtful gift, the hand held during difficult moments. You build love like you build everything — slowly, thoroughly, and with the intention that it last forever.",
- attractionPattern: "You're drawn to stability, physical beauty, and people who feel like home. Reliability is genuinely attractive to you. You want someone who keeps promises, who smells good, who creates comfort. Chaos, unpredictability, and emotional games are deeply unattractive — you want to know what you're getting.",
+ loveStyle: "Venus in Taurus loves through the senses and through steadfast presence. You show up, consistently, without drama or fanfare. Love is the home-cooked meal, the thoughtful gift, the hand held during difficult moments. You build love like you build everything, slowly, thoroughly and with the intention that it last forever.",
+ attractionPattern: "You're drawn to stability, physical beauty and people who feel like home. Reliability is genuinely attractive to you. You want someone who keeps promises, who smells good, who creates comfort. Chaos, unpredictability and emotional games are deeply unattractive. You want to know what you're getting.",
  conflictStyle: "Slow to anger but formidable once pushed past your limit. You'll absorb a lot before reacting, which means by the time you're upset, it's serious. You need time to process feelings and shouldn't be pushed for immediate resolution. Patience from a partner during conflict is essential.",
- attachment: "Deeply loyal and possessive in the most protective sense. Once committed, you're in it for the long haul and expect the same in return. Breaking trust is almost unforgivable. You need physical touch, quality time, and the assurance that what you've built together is safe."
+ attachment: "Deeply loyal and possessive in the most protective sense. Once committed, you're in it for the long haul and expect the same in return. Breaking trust is almost unforgivable. You need physical touch, quality time and the assurance that what you've built together is safe."
  },
  Gemini: {
- loveStyle: "Venus in Gemini loves through conversation, curiosity, and keeping things interesting. You need mental stimulation as much as emotional connection — a boring relationship is a dead relationship to you. You show affection through clever texts, inside jokes, asking real questions, and being genuinely interested in your partner's inner world.",
- attractionPattern: "You're drawn to wit, intelligence, and social ease. Someone who can hold your own in conversation, introduce new ideas, and make you laugh will always get your attention. You need variety — not necessarily in partners, but in experiences within a partnership. Routine and predictability feel like slow death.",
- conflictStyle: "You'll talk through problems — sometimes too much, sometimes from your head rather than your heart. You may intellectualise emotions rather than feeling you, or use humour to deflect from real issues. You need a partner who can say 'I hear you thinking, but what are you feeling?'",
- attachment: "Light and spacious but genuinely caring. You need freedom to socialise, explore ideas, and maintain your own identity. A partner who tries to be your entire world will find yourself losing you. The paradox is that giving you space is what makes you want to stay close."
+ loveStyle: "Venus in Gemini loves through conversation, curiosity and keeping things interesting. You need mental stimulation as much as emotional connection, a boring relationship is a dead relationship to you. You show affection through clever texts, inside jokes, asking real questions and being genuinely interested in your partner's inner world.",
+ attractionPattern: "You're drawn to wit, intelligence and social ease. Someone who can hold your own in conversation, introduce new ideas and make you laugh will always get your attention. You need variety, not necessarily in partners, but in experiences within a partnership. Routine and predictability feel like slow death.",
+ conflictStyle: "You'll talk through problems. Sometimes too much, sometimes from your head rather than your heart. You may intellectualise emotions rather than feeling you, or use humour to deflect from real issues. You need a partner who can say 'I hear you thinking, but what are you feeling?'",
+ attachment: "Light and spacious but genuinely caring. You need freedom to socialise, explore ideas and maintain your own identity. A partner who tries to be your entire world will find yourself losing you. The paradox is that giving you space is what makes you want to stay close."
  },
  Cancer: {
- loveStyle: "Venus in Cancer loves with everything you have. You nurture, you remember, you create emotional worlds so warm that partners never want to leave. Love is shown through care-taking — remembering preferences, anticipating needs, creating safe spaces where vulnerability isn't just accepted but cherished. When you love you, you carry your whole emotional history in your heart.",
- attractionPattern: "You're drawn to emotional availability, family orientation, and people who feel safe. Someone who opens up genuinely, who values home and closeness, who doesn't treat vulnerability as weakness. You can sense emotional walls from across a room and you're not interested in climbing you unless the person behind you is willing to come out.",
- conflictStyle: "Indirect and protective. You may withdraw, go quiet, or use passive signals rather than stating what's wrong directly. Harsh criticism cuts deeply and stays with you. You need gentleness in conflict — the message matters, but how it's delivered matters more. A partner who can be honest without being cruel is essential.",
- attachment: "Deep, devoted, and sometimes anxious. You give everything to relationships and need reassurance that the investment is mutual. Emotional availability from your partner isn't optional — it's the foundation. You remember every kindness and every slight, so consistency in how you're treated shapes everything."
+ loveStyle: "Venus in Cancer loves with everything you have. You nurture, you remember, you create emotional worlds so warm that partners never want to leave. Love is shown through care-taking, remembering preferences, anticipating needs, creating safe spaces where vulnerability isn't just accepted but cherished. When you love you, you carry your whole emotional history in your heart.",
+ attractionPattern: "You're drawn to emotional availability, family orientation and people who feel safe. Someone who opens up genuinely, who values home and closeness, who doesn't treat vulnerability as weakness. You can sense emotional walls from across a room and you're not interested in climbing you unless the person behind you is willing to come out.",
+ conflictStyle: "Indirect and protective. You may withdraw, go quiet, or use passive signals rather than stating what's wrong directly. Harsh criticism cuts deeply and stays with you. You need gentleness in conflict, the message matters, but how it's delivered matters more. A partner who can be honest without being cruel is essential.",
+ attachment: "Deep, devoted and sometimes anxious. You give everything to relationships and need reassurance that the investment is mutual. Emotional availability from your partner isn't optional. It's the foundation. You remember every kindness and every slight, so consistency in how you're treated shapes everything."
  },
  Leo: {
- loveStyle: "Venus in Leo loves generously, dramatically, and with your whole chest. When you're in, you're all in — grand gestures, unwavering loyalty, and a warmth that makes your partner feel like the most important person alive. You want romance to feel like a story worth telling. Love should be celebrated, not hidden or downplayed.",
- attractionPattern: "You're drawn to confidence, creativity, and people who know how to appreciate you. Admiration isn't vanity for Venus in Leo — it's the love language. You need to feel seen, desired, and chosen. A partner who is enthusiastic about you, who isn't afraid to express it, who makes you feel special. Indifference is the ultimate rejection.",
+ loveStyle: "Venus in Leo loves generously, dramatically and with your whole chest. When you're in, you're all in, grand gestures, unwavering loyalty and a warmth that makes your partner feel like the most important person alive. You want romance to feel like a story worth telling. Love should be celebrated, not hidden or downplayed.",
+ attractionPattern: "You're drawn to confidence, creativity and people who know how to appreciate you. Admiration isn't vanity for Venus in Leo. It's the love language. You need to feel seen, desired and chosen. A partner who is enthusiastic about you, who isn't afraid to express it, who makes you feel special. Indifference is the ultimate rejection.",
  conflictStyle: "Pride can be a barrier. You struggle to admit fault and may become dramatic when hurt. You need your dignity respected even during disagreements. The worst thing a partner can do is humiliate you. Arguments work best when both sides acknowledge the other's value first, then address the problem.",
- attachment: "Loyal, warm, and needing reciprocal enthusiasm. You give generously and expect generosity in return — not materially, but emotionally. A partner who takes you for granted slowly extinguishes your fire. You need regular, genuine appreciation to keep your heart open and your love flowing."
+ attachment: "Loyal, warm and needing reciprocal enthusiasm. You give generously and expect generosity in return, not materially, but emotionally. A partner who takes you for granted slowly extinguishes your fire. You need regular, genuine appreciation to keep your heart open and your love flowing."
  },
  Virgo: {
- loveStyle: "Venus in Virgo loves through acts of service and quiet, steady devotion. You notice what needs doing and you do it — not for recognition, but because love means making someone's life easier and better. You remember how your partner takes your tea, you notice when something's wrong before it's mentioned, you fix things. Love is practical and expressed through consistency rather than grand gestures.",
- attractionPattern: "You're drawn to intelligence, competence, and genuine goodness. Someone who takes care of yourself, who has integrity, who pays attention to the details of life. Flashiness without substance repels you. You want a real person, not a performance. Health-consciousness and self-improvement are genuinely attractive to you.",
- conflictStyle: "You can become critical under stress, pointing out flaws in your partner's logic or behaviour with surgical precision. This comes from anxiety, not cruelty, but it can feel harsh. You need a partner who understands that your criticism is often displaced worry, and who can gently redirect you toward expressing the feeling underneath.",
- attachment: "Devoted and anxious in equal measure. You worry about the relationship the way you worry about everything — thoroughly. You need partners who are consistent and who don't create unnecessary drama. Reliability is deeply reassuring to you. You love through service and need your service acknowledged, not expected."
+ loveStyle: "Venus in Virgo loves through acts of service and quiet, steady devotion. You notice what needs doing and you do it, not for recognition, but because love means making someone's life easier and better. You remember how your partner takes your tea, you notice when something's wrong before it's mentioned, you fix things. Love is practical and expressed through consistency rather than grand gestures.",
+ attractionPattern: "You're drawn to intelligence, competence and genuine goodness. Someone who takes care of yourself, who has integrity, who pays attention to the details of life. Flashiness without substance repels you. You want a real person, not a performance. Health-consciousness and self-improvement are genuinely attractive to you.",
+ conflictStyle: "You can become critical under stress, pointing out flaws in your partner's logic or behaviour with surgical precision. This comes from anxiety, not cruelty, but it can feel harsh. You need a partner who understands that your criticism is often displaced worry and who can gently redirect you toward expressing the feeling underneath.",
+ attachment: "Devoted and anxious in equal measure. You worry about the relationship the way you worry about everything, thoroughly. You need partners who are consistent and who don't create unnecessary drama. Reliability is deeply reassuring to you. You love through service and need your service acknowledged, not expected."
  },
  Libra: {
- loveStyle: "Venus in Libra is in its home sign, creating someone for whom partnership is art. You create beautiful relationships the way others create beautiful homes — with intention, balance, and genuine care for how things feel. You're attentive to your partner's experience, making sure both people feel valued, heard, and considered. Romance isn't an accessory to the relationship; it's the atmosphere you naturally create.",
- attractionPattern: "You're drawn to refinement, fairness, and people who carry yourself with grace. Someone who can hold a conversation, who treats people well, who appreciates beauty in all its forms. Rudeness, selfishness, and aggressive energy are deeply off-putting. You want a partner who makes the world a more pleasant place simply by being in it.",
- conflictStyle: "You avoid it, sometimes to your own detriment. You'll accommodate, compromise, and absorb discomfort before admitting something is wrong. When you finally do address conflict, it comes out measured and diplomatic — but the suppressed feelings underneath may be far more intense than your words suggest. You need a partner who creates safety for honest disagreement.",
- attachment: "Partnership-oriented to your core. You feel most yourself when part of a meaningful couple. This isn't codependency — it's genuine fulfilment through shared life. You need equality, reciprocity, and the sense that both people are contributing to the relationship's beauty. Imbalance, where one person gives more than the other, slowly erodes you."
+ loveStyle: "Venus in Libra is in its home sign, creating someone for whom partnership is art. You create beautiful relationships the way others create beautiful homes with intention, balance and genuine care for how things feel. You're attentive to your partner's experience, making sure both people feel valued, heard and considered. Romance isn't an accessory to the relationship; it's the atmosphere you naturally create.",
+ attractionPattern: "You're drawn to refinement, fairness and people who carry yourself with grace. Someone who can hold a conversation, who treats people well, who appreciates beauty in all its forms. Rudeness, selfishness and aggressive energy are deeply off-putting. You want a partner who makes the world a more pleasant place simply by being in it.",
+ conflictStyle: "You avoid it, sometimes to your own detriment. You'll accommodate, compromise and absorb discomfort before admitting something is wrong. When you finally do address conflict, it comes out measured and diplomatic but the suppressed feelings underneath may be far more intense than your words suggest. You need a partner who creates safety for honest disagreement.",
+ attachment: "Partnership-oriented to your core. You feel most yourself when part of a meaningful couple. This isn't codependency. It's genuine fulfilment through shared life. You need equality, reciprocity and the sense that both people are contributing to the relationship's beauty. Imbalance, where one person gives more than the other, slowly erodes you."
  },
  Scorpio: {
- loveStyle: "Venus in Scorpio loves with an intensity that can be overwhelming for those who aren't ready for it. This is all-or-nothing love — you don't do casual, you don't do surface, and you don't do pretend. When you choose someone, you choose you completely and expect the same in return. Love means full emotional transparency, deep loyalty, and the willingness to face the darkest parts of each other together.",
- attractionPattern: "You're drawn to depth, mystery, and emotional courage. Someone who has layers, who isn't afraid of your own shadow, who can handle intensity without running. Superficiality is invisible to you — you can't be attracted to a surface. You want to know who someone really is, underneath everything, and you're patient enough to wait for that truth.",
- conflictStyle: "Intense and sometimes punishing. You feel betrayal deeply and may respond with withdrawal, testing, or the cold shoulder. Forgiveness is hard-won. You need a partner who understands that your intensity comes from how deeply you care, and who can stay present during emotional storms without escalating or abandoning.",
- attachment: "Fiercely loyal and deeply possessive. Once bonded, the connection is almost unbreakable — and you expect it to be exclusive and total. Trust, once broken, is nearly impossible to rebuild. You need a partner who understands that your jealousy is really fear of loss, and who proves your loyalty through actions, not just words."
+ loveStyle: "Venus in Scorpio loves with an intensity that can be overwhelming for those who aren't ready for it. This is all-or-nothing love. You don't do casual, you don't do surface and you don't do pretend. When you choose someone, you choose you completely and expect the same in return. Love means full emotional transparency, deep loyalty and the willingness to face the darkest parts of each other together.",
+ attractionPattern: "You're drawn to depth, mystery and emotional courage. Someone who has layers, who isn't afraid of your own shadow, who can handle intensity without running. Superficiality is invisible to you. You can't be attracted to a surface. You want to know who someone really is, underneath everything and you're patient enough to wait for that truth.",
+ conflictStyle: "Intense and sometimes punishing. You feel betrayal deeply and may respond with withdrawal, testing, or the cold shoulder. Forgiveness is hard-won. You need a partner who understands that your intensity comes from how deeply you care and who can stay present during emotional storms without escalating or abandoning.",
+ attachment: "Fiercely loyal and deeply possessive. Once bonded, the connection is almost unbreakable and you expect it to be exclusive and total. Trust, once broken, is nearly impossible to rebuild. You need a partner who understands that your jealousy is really fear of loss and who proves your loyalty through actions, not just words."
  },
  Sagittarius: {
- loveStyle: "Venus in Sagittarius loves through adventure, honesty, and the shared pursuit of meaning. You want a relationship that expands both people — that makes life bigger, not smaller. Affection is shown through planning trips together, sharing philosophies, laughing until it hurts, and always being genuinely honest, even when it's uncomfortable.",
- attractionPattern: "You're drawn to optimism, independence, and open-mindedness. Someone who has your own adventures, your own beliefs, your own life that you're excited about. A partner who wants to grow together rather than settle into routine. Possessiveness, pessimism, and narrow thinking are deeply unattractive. You want a companion for the journey, not a jailer.",
- conflictStyle: "Blunt and sometimes tactless. You believe honesty is always better than diplomacy, which can feel brutal to more sensitive partners. You may also avoid conflict by leaving — physically or emotionally — rather than staying to work through discomfort. You need a partner who can handle direct truth and who can also teach you that delivery matters.",
- attachment: "Freedom-loving but capable of deep commitment when it doesn't feel like a cage. You need space to grow, explore, and be yourself. The partner who says 'go have your adventure and tell me everything when you come home' wins your heart permanently. Trying to pin you down achieves the opposite of the intended result."
+ loveStyle: "Venus in Sagittarius loves through adventure, honesty and the shared pursuit of meaning. You want a relationship that expands both people, that makes life bigger, not smaller. Affection is shown through planning trips together, sharing philosophies, laughing until it hurts and always being genuinely honest, even when it's uncomfortable.",
+ attractionPattern: "You're drawn to optimism, independence and open-mindedness. Someone who has your own adventures, your own beliefs, your own life that you're excited about. A partner who wants to grow together rather than settle into routine. Possessiveness, pessimism and narrow thinking are deeply unattractive. You want a companion for the journey, not a jailer.",
+ conflictStyle: "Blunt and sometimes tactless. You believe honesty is always better than diplomacy, which can feel brutal to more sensitive partners. You may also avoid conflict by leaving (physically or emotionally) rather than staying to work through discomfort. You need a partner who can handle direct truth and who can also teach you that delivery matters.",
+ attachment: "Freedom-loving but capable of deep commitment when it doesn't feel like a cage. You need space to grow, explore and be yourself. The partner who says 'go have your adventure and tell me everything when you come home' wins your heart permanently. Trying to pin you down achieves the opposite of the intended result."
  },
  Capricorn: {
- loveStyle: "Venus in Capricorn loves through commitment, provision, and building something that lasts. You may not say 'I love you' easily, but you show it through loyalty, hard work, and the steady creation of a shared future. Love is proven over time, not declared in a moment. You take partnership as seriously as you take your career — perhaps more so.",
- attractionPattern: "You're drawn to ambition, maturity, and people who have your life together. Someone who takes responsibility, who has goals, who doesn't play games. You respect accomplishment and competence. A potential partner who is unreliable, immature, or aimless holds no appeal regardless of other qualities. You want someone you can build an empire with.",
+ loveStyle: "Venus in Capricorn loves through commitment, provision and building something that lasts. You may not say 'I love you' easily, but you show it through loyalty, hard work and the steady creation of a shared future. Love is proven over time, not declared in a moment. You take partnership as seriously as you take your career, perhaps more so.",
+ attractionPattern: "You're drawn to ambition, maturity and people who have your life together. Someone who takes responsibility, who has goals, who doesn't play games. You respect accomplishment and competence. A potential partner who is unreliable, immature, or aimless holds no appeal regardless of other qualities. You want someone you can build an empire with.",
  conflictStyle: "Controlled and sometimes emotionally withheld. You may shut down rather than express hurt, or address relationship issues with the same pragmatism you'd bring to a business problem. You need a partner who can draw out your feelings gently and who doesn't interpret your emotional reserve as lack of caring.",
- attachment: "Loyal, committed, and quietly devoted. Once you've chosen someone, you're remarkably consistent. But you need to feel respected — taken for granted or treated disrespectfully, and you'll quietly build walls that become permanent. Status and how the relationship appears to others does matter to you, even if you'd deny it."
+ attachment: "Loyal, committed and quietly devoted. Once you've chosen someone, you're remarkably consistent. But you need to feel respected, taken for granted or treated disrespectfully and you'll quietly build walls that become permanent. Status and how the relationship appears to others does matter to you, even if you'd deny it."
  },
  Aquarius: {
- loveStyle: "Venus in Aquarius loves through intellectual connection, shared ideals, and respecting each other's individuality. You show affection by being genuinely interested in what makes your partner unique, by supporting your independence, and by building a partnership that doesn't follow anyone else's rules. Friendship is the foundation of your romance — without it, attraction alone isn't enough.",
- attractionPattern: "You're drawn to uniqueness, intelligence, and people who think for yourself. Someone who challenges norms, who has interesting ideas, who doesn't need external validation to feel secure. Conformity and emotional neediness are unattractive. You want a partner who is your best friend first — someone you'd choose to talk to even without romantic interest.",
+ loveStyle: "Venus in Aquarius loves through intellectual connection, shared ideals and respecting each other's individuality. You show affection by being genuinely interested in what makes your partner unique, by supporting your independence and by building a partnership that doesn't follow anyone else's rules. Friendship is the foundation of your romance without it, attraction alone isn't enough.",
+ attractionPattern: "You're drawn to uniqueness, intelligence and people who think for yourself. Someone who challenges norms, who has interesting ideas, who doesn't need external validation to feel secure. Conformity and emotional neediness are unattractive. You want a partner who is your best friend first, someone you'd choose to talk to even without romantic interest.",
  conflictStyle: "Detached and analytical. You may intellectualise emotions rather than feeling you, or retreat into cool distance when things get too heated. You struggle with the messy, irrational parts of human emotion. You need a partner who can say 'come back to your body and feel this' without judgement.",
- attachment: "Independent and somewhat unconventional in how you show love. You need significant personal space and time for your own interests. A partner who interprets this as lack of love will always feel insecure. But when you choose someone, the commitment is genuine — it just looks different from the traditional model."
+ attachment: "Independent and somewhat unconventional in how you show love. You need significant personal space and time for your own interests. A partner who interprets this as lack of love will always feel insecure. But when you choose someone, the commitment is genuine. It just looks different from the traditional model."
  },
  Pisces: {
- loveStyle: "Venus in Pisces loves with boundless compassion, imagination, and a kind of spiritual devotion that sees the best in people even when you can't see it yourself. You create magic in relationships — romantic gestures that feel like poetry, emotional attunement so deep it borders on telepathic, and a willingness to sacrifice that can be either beautiful or self-destructive depending on the partner.",
- attractionPattern: "You're drawn to sensitivity, creativity, and spiritual depth. Someone who feels things deeply, who has an inner world rich enough to explore endlessly, who isn't afraid of the mystical side of life. Harshness, cynicism, and emotional brutality repel you. You want a soul connection — anything less feels like settling.",
+ loveStyle: "Venus in Pisces loves with boundless compassion, imagination and a kind of spiritual devotion that sees the best in people even when you can't see it yourself. You create magic in relationships, romantic gestures that feel like poetry, emotional attunement so deep it borders on telepathic and a willingness to sacrifice that can be either beautiful or self-destructive depending on the partner.",
+ attractionPattern: "You're drawn to sensitivity, creativity and spiritual depth. Someone who feels things deeply, who has an inner world rich enough to explore endlessly, who isn't afraid of the mystical side of life. Harshness, cynicism and emotional brutality repel you. You want a soul connection, anything less feels like settling.",
  conflictStyle: "Avoidant and absorptive. You may take on your partner's emotions as your own, making it hard to distinguish whose feelings are whose. You tend to sacrifice your own needs to keep the peace, then feel resentful when that sacrifice isn't noticed. You need a partner who actively asks what you need, because you rarely volunteer it.",
  attachment: "Deeply devoted and sometimes boundary-less. You can lose yourself in love, merging so completely with a partner that you forget who you are alone. You need a partner who actively encourages your individuality and who doesn't take advantage of your giving nature. When healthy, your love is the most unconditional in the zodiac."
  }
@@ -1783,7 +1783,7 @@ function analyzeRelationshipStyle(readings) {
  // Mars desire style - now with its own unique content
  if (marsSign && RELATIONSHIP_STYLE_READINGS.byVenusSign[marsSign]) {
  const marsData = RELATIONSHIP_STYLE_READINGS.byVenusSign[marsSign];
- const marsContent = `Mars reveals what ignites desire and how pursuit works in relationships. With Mars in ${marsSign}, attraction is physical and instinctive — the chemistry either sparks or it doesn't, and no amount of logic changes it.\n\n${marsData.loveStyle.replace(/Shows love/gi, 'Pursues connection').replace(/love is/gi, 'desire is').replace(/You show affection/gi, 'You pursue')}\n\n<strong>What Sparks Chemistry:</strong> ${marsData.attractionPattern.replace(/You're drawn/gi, 'Physical chemistry ignites with')}`;
+ const marsContent = `Mars reveals what ignites desire and how pursuit works in relationships. With Mars in ${marsSign}, attraction is physical and instinctive, the chemistry either sparks or it doesn't and no amount of logic changes it.\n\n${marsData.loveStyle.replace(/Shows love/gi, 'Pursues connection').replace(/love is/gi, 'desire is').replace(/You show affection/gi, 'You pursue')}\n\n<strong>What Sparks Chemistry:</strong> ${marsData.attractionPattern.replace(/You're drawn/gi, 'Physical chemistry ignites with')}`;
  result.sections.push({
  subtitle: `Mars in ${marsSign} - Desire & Chemistry`,
  content: marsContent
@@ -1793,7 +1793,7 @@ function analyzeRelationshipStyle(readings) {
  // Moon emotional needs in relationship
  if (moonSign && RELATIONSHIP_STYLE_READINGS.byVenusSign[moonSign]) {
  const moonData = RELATIONSHIP_STYLE_READINGS.byVenusSign[moonSign];
- const moonContent = `The Moon reveals what's needed for emotional safety in relationships — the non-negotiable needs that, if unmet, make no amount of attraction or compatibility enough.\n\nWith Moon in ${moonSign}, emotional security comes through ${moonData.attachment || moonData.loveStyle}\n\n<strong>When Emotionally Triggered:</strong> ${moonData.conflictStyle || 'Emotional reactions follow the patterns of ' + moonSign + ' energy — requiring understanding rather than logic from a partner.'}`;
+ const moonContent = `The Moon reveals what's needed for emotional safety in relationships, the non-negotiable needs that, if unmet, make no amount of attraction or compatibility enough.\n\nWith Moon in ${moonSign}, emotional security comes through ${moonData.attachment || moonData.loveStyle}\n\n<strong>When Emotionally Triggered:</strong> ${moonData.conflictStyle || 'Emotional reactions follow the patterns of ' + moonSign + ' energy, requiring understanding rather than logic from a partner.'}`;
  result.sections.push({
  subtitle: `Moon in ${moonSign} - Emotional Needs in Love`,
  content: moonContent
@@ -1806,12 +1806,12 @@ function analyzeRelationshipStyle(readings) {
  const vEl = venusElement[venusSign];
  const mEl = venusElement[marsSign];
  
- let dynamicContent = `Venus in ${venusSign} and Mars in ${marsSign} create a distinctive internal relationship dynamic — what you want in love (Venus) and how you pursue it (Mars) operate differently.\n\n`;
+ let dynamicContent = `Venus in ${venusSign} and Mars in ${marsSign} create a distinctive internal relationship dynamic, what you want in love (Venus) and how you pursue it (Mars) operate differently.\n\n`;
  
  if (vEl === mEl) {
  dynamicContent += `Both Venus and Mars are in ${vEl} signs, creating consistency between desire and pursuit. What you want and how you go after it are aligned, making your romantic energy straightforward and coherent. Partners know where you stand.`;
  } else if ((vEl === 'Fire' && mEl === 'Air') || (vEl === 'Air' && mEl === 'Fire') || (vEl === 'Earth' && mEl === 'Water') || (vEl === 'Water' && mEl === 'Earth')) {
- dynamicContent += `${vEl} Venus and ${mEl} Mars are compatible elements, creating a natural flow between what you desire and how you pursue it. There's an ease to your romantic style — what you want and how you go after it support each other. This makes your approach to relationships feel authentic and integrated.`;
+ dynamicContent += `${vEl} Venus and ${mEl} Mars are compatible elements, creating a natural flow between what you desire and how you pursue it. There's an ease to your romantic style, what you want and how you go after it support each other. This makes your approach to relationships feel authentic and integrated.`;
  } else {
  dynamicContent += `${vEl} Venus and ${mEl} Mars create an internal tension between what you want and how you pursue it. You may attract one type of person but pursue another, or send mixed signals because your heart and your drive don't speak the same language. Understanding this internal complexity helps partners navigate what might otherwise feel confusing.`;
  }
@@ -1825,11 +1825,11 @@ function analyzeRelationshipStyle(readings) {
  // Descendant - who you attract
  if (descendantSign) {
  const descData = SIGN_PARTNER_QUALITIES ? SIGN_PARTNER_QUALITIES[descendantSign] : null;
- let descContent = `The Descendant in ${descendantSign} reveals the qualities most naturally attracted into this life through partnership. These aren't just preferences — you're the qualities the soul is learning to integrate, often by encountering you in others first.\n\n`;
+ let descContent = `The Descendant in ${descendantSign} reveals the qualities most naturally attracted into this life through partnership. These aren't just preferences. You're the qualities the soul is learning to integrate, often by encountering you in others first.\n\n`;
  
  if (descData) {
  descContent += `Partners who embody ${descData.qualities} are magnetically drawn in. The ideal partnership lifestyle involves ${descData.lifestyle}.\n\n`;
- descContent += `<strong>The Growth Edge:</strong> ${descData.warning} The lesson isn't to avoid these partners — it's to develop discernment about when these qualities serve growth and when you don't.`;
+ descContent += `<strong>The Growth Edge:</strong> ${descData.warning} The lesson isn't to avoid these partners. It's to develop discernment about when these qualities serve growth and when you don't.`;
  } else {
  descContent += `Partners who embody ${descendantSign} qualities are most fulfilling. What's drawn to you reflect the underdeveloped parts of yourself seeking expression through relationship.`;
  }
@@ -1846,37 +1846,37 @@ function analyzeRelationshipStyle(readings) {
 // ============================================
 // CAREER SYNTHESIS ENGINE
 // Generates specific career path suggestions based
-// on house stelliums, sign emphasis, and key placements
+// on house stelliums, sign emphasis and key placements
 // ============================================
 
 var HOUSE_CAREER_THEMES = {
- 1: { domain: "Personal Branding & Leadership", paths: ["Life coach or personal development speaker", "Fitness trainer or image consultant", "Solo entrepreneur or startup founder", "YouTube creator, influencer, or personal brand builder", "Sports athlete or competitive performer"], verb: "leading by personal example", specific: "You thrive when THEY are the product — your presence, story, or expertise. Self-employment, content creation, and any role where personal magnetism drives success." },
- 2: { domain: "Finance & Value Creation", paths: ["Financial planner or wealth management advisor", "Real estate investor or property developer", "Art dealer, antiques appraiser, or luxury curator", "Accountant, banker, or investment analyst", "Chef, sommelier, or artisan food producer"], verb: "building and managing resources", specific: "Careers that involve building tangible value, evaluating worth, and creating beautiful or valuable things from raw materials." },
- 3: { domain: "Communication & Media", paths: ["Journalist, editor, or news correspondent", "Social media strategist or content marketer", "Podcast host, radio presenter, or broadcaster", "Copywriter, technical writer, or translator", "Primary school teacher or tutor"], verb: "communicating and connecting ideas", specific: "You excel wherever information must be gathered, synthesised, and communicated clearly — media, education, marketing, and digital content." },
- 4: { domain: "Home & Family Services", paths: ["Interior designer or home stager", "Real estate agent or property manager", "Family therapist or child psychologist", "Hotel manager or Airbnb host", "Baker, caterer, or family restaurant owner"], verb: "creating safe, nurturing spaces", specific: "Careers rooted in creating comfort, nurturing others, and building spaces where people feel at home and cared for." },
- 5: { domain: "Creative Arts & Entertainment", paths: ["Actor, musician, or performing artist", "Film director, screenwriter, or content creator", "Children's book author or youth programme director", "Game designer or creative director", "Event planner or entertainment promoter"], verb: "creative expression and inspiring joy", specific: "You need a stage — literal or metaphorical. Any career where creativity, performance, and the ability to bring joy is valued." },
- 6: { domain: "Health & Service Industries", paths: ["Nurse, paramedic, or occupational therapist", "Nutritionist, dietitian, or wellness coach", "Veterinarian or animal behaviourist", "Data analyst or quality assurance engineer", "Office manager, executive assistant, or operations lead"], verb: "improving systems and serving others", specific: "Careers where meticulous attention to detail, service orientation, and the drive to improve processes create tangible results." },
- 7: { domain: "Partnership & Mediation", paths: ["Lawyer, mediator, or arbitrator", "Marriage and couples therapist", "Diplomat, public relations director, or lobbyist", "Business development manager or partnership broker", "Wedding planner or relationship coach"], verb: "creating harmony between people", specific: "You excel in roles that require balancing competing interests, building alliances, and creating win-win outcomes between parties." },
- 8: { domain: "Transformation & Shared Resources", paths: ["Psychologist, depth therapist, or trauma counsellor", "Insurance underwriter, estate planner, or forensic accountant", "Detective, criminal profiler, or investigative journalist", "Surgeon, oncologist, or hospice worker", "Debt restructuring specialist or crisis manager"], verb: "facilitating deep transformation", specific: "Careers involving life-and-death stakes, other people's resources, hidden information, and the courage to face what others avoid." },
- 9: { domain: "Education & Expansion", paths: ["University professor or academic researcher", "Travel guide, cultural consultant, or study-abroad coordinator", "Publisher, literary agent, or thought leadership author", "Philosopher, theologian, or interfaith minister", "International development worker or foreign correspondent"], verb: "expanding horizons and sharing wisdom", specific: "You thrive in careers that combine learning, teaching, travel, and the communication of ideas that change how people see the world." },
- 10: { domain: "Executive Leadership & Legacy", paths: ["CEO, managing director, or C-suite executive", "Politician, city councillor, or government administrator", "Architect, urban planner, or civil engineer", "Executive coach or organisational consultant", "Judge, magistrate, or senior civil servant"], verb: "building lasting public achievement", specific: "You're built for positions of authority and public responsibility — careers where reputation, discipline, and long-term impact matter." },
- 11: { domain: "Technology & Humanitarian Work", paths: ["Software engineer, UX designer, or AI researcher", "Nonprofit director or social enterprise founder", "Community organiser or political campaign strategist", "Environmental scientist or sustainability consultant", "Network engineer or open-source developer"], verb: "innovating for collective benefit", specific: "Careers at the intersection of technology, community, and social progress — building systems that serve the many, not just the few." },
- 12: { domain: "Spirituality & Behind-the-Scenes", paths: ["Psychotherapist, hypnotherapist, or dream analyst", "Chaplain, spiritual director, or retreat facilitator", "Film editor, music producer, or ghostwriter", "Medical researcher or pharmaceutical scientist", "Archivist, librarian, or museum conservator"], verb: "working with unseen dimensions", specific: "Careers that operate behind the scenes, in solitude, or at the boundary between the visible and invisible — healing, research, and creative production done in private." }
+ 1: { domain: "Personal Branding & Leadership", paths: ["Life coach or personal development speaker", "Fitness trainer or image consultant", "Solo entrepreneur or startup founder", "YouTube creator, influencer, or personal brand builder", "Sports athlete or competitive performer"], verb: "leading by personal example", specific: "You thrive when THEY are the product. Your presence, story, or expertise. Self-employment, content creation and any role where personal magnetism drives success." },
+ 2: { domain: "Finance & Value Creation", paths: ["Financial planner or wealth management advisor", "Real estate investor or property developer", "Art dealer, antiques appraiser, or luxury curator", "Accountant, banker, or investment analyst", "Chef, sommelier, or artisan food producer"], verb: "building and managing resources", specific: "Careers that involve building tangible value, evaluating worth and creating beautiful or valuable things from raw materials." },
+ 3: { domain: "Communication & Media", paths: ["Journalist, editor, or news correspondent", "Social media strategist or content marketer", "Podcast host, radio presenter, or broadcaster", "Copywriter, technical writer, or translator", "Primary school teacher or tutor"], verb: "communicating and connecting ideas", specific: "You excel wherever information must be gathered, synthesised and communicated clearly, media, education, marketing and digital content." },
+ 4: { domain: "Home & Family Services", paths: ["Interior designer or home stager", "Real estate agent or property manager", "Family therapist or child psychologist", "Hotel manager or Airbnb host", "Baker, caterer, or family restaurant owner"], verb: "creating safe, nurturing spaces", specific: "Careers rooted in creating comfort, nurturing others and building spaces where people feel at home and cared for." },
+ 5: { domain: "Creative Arts & Entertainment", paths: ["Actor, musician, or performing artist", "Film director, screenwriter, or content creator", "Children's book author or youth programme director", "Game designer or creative director", "Event planner or entertainment promoter"], verb: "creative expression and inspiring joy", specific: "You need a stage, literal or metaphorical. Any career where creativity, performance and the ability to bring joy is valued." },
+ 6: { domain: "Health & Service Industries", paths: ["Nurse, paramedic, or occupational therapist", "Nutritionist, dietitian, or wellness coach", "Veterinarian or animal behaviourist", "Data analyst or quality assurance engineer", "Office manager, executive assistant, or operations lead"], verb: "improving systems and serving others", specific: "Careers where meticulous attention to detail, service orientation and the drive to improve processes create tangible results." },
+ 7: { domain: "Partnership & Mediation", paths: ["Lawyer, mediator, or arbitrator", "Marriage and couples therapist", "Diplomat, public relations director, or lobbyist", "Business development manager or partnership broker", "Wedding planner or relationship coach"], verb: "creating harmony between people", specific: "You excel in roles that require balancing competing interests, building alliances and creating win-win outcomes between parties." },
+ 8: { domain: "Transformation & Shared Resources", paths: ["Psychologist, depth therapist, or trauma counsellor", "Insurance underwriter, estate planner, or forensic accountant", "Detective, criminal profiler, or investigative journalist", "Surgeon, oncologist, or hospice worker", "Debt restructuring specialist or crisis manager"], verb: "facilitating deep transformation", specific: "Careers involving life-and-death stakes, other people's resources, hidden information and the courage to face what others avoid." },
+ 9: { domain: "Education & Expansion", paths: ["University professor or academic researcher", "Travel guide, cultural consultant, or study-abroad coordinator", "Publisher, literary agent, or thought leadership author", "Philosopher, theologian, or interfaith minister", "International development worker or foreign correspondent"], verb: "expanding horizons and sharing wisdom", specific: "You thrive in careers that combine learning, teaching, travel and the communication of ideas that change how people see the world." },
+ 10: { domain: "Executive Leadership & Legacy", paths: ["CEO, managing director, or C-suite executive", "Politician, city councillor, or government administrator", "Architect, urban planner, or civil engineer", "Executive coach or organisational consultant", "Judge, magistrate, or senior civil servant"], verb: "building lasting public achievement", specific: "You're built for positions of authority and public responsibility, careers where reputation, discipline and long-term impact matter." },
+ 11: { domain: "Technology & Humanitarian Work", paths: ["Software engineer, UX designer, or AI researcher", "Nonprofit director or social enterprise founder", "Community organiser or political campaign strategist", "Environmental scientist or sustainability consultant", "Network engineer or open-source developer"], verb: "innovating for collective benefit", specific: "Careers at the intersection of technology, community and social progress, building systems that serve the many, not just the few." },
+ 12: { domain: "Spirituality & Behind-the-Scenes", paths: ["Psychotherapist, hypnotherapist, or dream analyst", "Chaplain, spiritual director, or retreat facilitator", "Film editor, music producer, or ghostwriter", "Medical researcher or pharmaceutical scientist", "Archivist, librarian, or museum conservator"], verb: "working with unseen dimensions", specific: "Careers that operate behind the scenes, in solitude, or at the boundary between the visible and invisible, healing, research and creative production done in private." }
 };
 
 var SIGN_CAREER_FLAVORS = {
  Aries: { style: "pioneering and competitive", modifier: "in fast-paced, first-to-market environments" },
- Taurus: { style: "patient and quality-focused", modifier: "emphasizing craftsmanship, beauty, and lasting value" },
- Gemini: { style: "versatile and communicative", modifier: "involving multiple projects, networking, and information exchange" },
- Cancer: { style: "nurturing and intuitive", modifier: "centered on care, family needs, and emotional connection" },
- Leo: { style: "creative and charismatic", modifier: "with visibility, performance, and inspiring leadership" },
- Virgo: { style: "meticulous and service-oriented", modifier: "with attention to detail, efficiency, and practical improvement" },
- Libra: { style: "collaborative and aesthetic", modifier: "through partnerships, beauty, and balanced approaches" },
- Scorpio: { style: "intense and investigative", modifier: "involving depth, research, and transformative impact" },
- Sagittarius: { style: "adventurous and philosophical", modifier: "with travel, teaching, and big-picture thinking" },
- Capricorn: { style: "disciplined and ambitious", modifier: "building authority, structure, and long-term legacy" },
- Aquarius: { style: "innovative and humanitarian", modifier: "using technology, community, and unconventional methods" },
- Pisces: { style: "imaginative and compassionate", modifier: "through artistic vision, healing, and spiritual service" }
+ Taurus: { style: "patient and quality-focused", modifier: "emphasizing craftsmanship, beauty and lasting value" },
+ Gemini: { style: "versatile and communicative", modifier: "involving multiple projects, networking and information exchange" },
+ Cancer: { style: "nurturing and intuitive", modifier: "centered on care, family needs and emotional connection" },
+ Leo: { style: "creative and charismatic", modifier: "with visibility, performance and inspiring leadership" },
+ Virgo: { style: "meticulous and service-oriented", modifier: "with attention to detail, efficiency and practical improvement" },
+ Libra: { style: "collaborative and aesthetic", modifier: "through partnerships, beauty and balanced approaches" },
+ Scorpio: { style: "intense and investigative", modifier: "involving depth, research and transformative impact" },
+ Sagittarius: { style: "adventurous and philosophical", modifier: "with travel, teaching and big-picture thinking" },
+ Capricorn: { style: "disciplined and ambitious", modifier: "building authority, structure and long-term legacy" },
+ Aquarius: { style: "innovative and humanitarian", modifier: "using technology, community and unconventional methods" },
+ Pisces: { style: "imaginative and compassionate", modifier: "through artistic vision, healing and spiritual service" }
 };
 
 function analyzeCareerSynthesis(readings) {
@@ -1986,7 +1986,7 @@ function analyzeCareerSynthesis(readings) {
 // ============================================
 // IDEAL PARTNER PROFILE GENERATOR
 // Builds a dynamic partner profile from Descendant,
-// Venus, Mars, Moon, and 7th House placements
+// Venus, Mars, Moon and 7th House placements
 // ============================================
 
 var SIGN_PARTNER_QUALITIES = {
@@ -2082,10 +2082,10 @@ function analyzeIdealPartner(readings) {
 
  // Build a vivid persona paragraph
  const ELEMENT_VIBES = {
- Fire: { energy: "warm and dynamic", date: "an adventurous day out — hiking, live music, or spontaneous road trips", home: "lively and full of laughter, with plenty of passion and directness" },
- Earth: { energy: "grounded and steady", date: "a beautifully cooked meal, a walk in nature, or a quiet evening at home", home: "comfortable and stable, with sensory pleasures — good food, soft fabrics, peaceful routines" },
- Air: { energy: "intellectually stimulating and socially engaging", date: "a thought-provoking conversation over coffee, a gallery opening, or a lively debate", home: "buzzing with ideas, books everywhere, and plenty of freedom for both partners" },
- Water: { energy: "emotionally deep and intuitively connected", date: "a quiet evening sharing feelings, a sunset walk by water, or a meaningful creative experience", home: "emotionally safe, deeply intimate, and rich with unspoken understanding" }
+ Fire: { energy: "warm and dynamic", date: "an adventurous day out, hiking, live music, or spontaneous road trips", home: "lively and full of laughter, with plenty of passion and directness" },
+ Earth: { energy: "grounded and steady", date: "a beautifully cooked meal, a walk in nature, or a quiet evening at home", home: "comfortable and stable, with sensory pleasures, good food, soft fabrics, peaceful routines" },
+ Air: { energy: "intellectually stimulating and socially engaging", date: "a thought-provoking conversation over coffee, a gallery opening, or a lively debate", home: "buzzing with ideas, books everywhere and plenty of freedom for both partners" },
+ Water: { energy: "emotionally deep and intuitively connected", date: "a quiet evening sharing feelings, a sunset walk by water, or a meaningful creative experience", home: "emotionally safe, deeply intimate and rich with unspoken understanding" }
  };
 
  const vibe = ELEMENT_VIBES[dominantElement] || ELEMENT_VIBES.Water;
@@ -2094,7 +2094,7 @@ function analyzeIdealPartner(readings) {
 
  let personaContent = `<strong>Picture you:</strong> Someone whose energy is ${vibe.energy}. You walk into a room and you notice something ${uniqueQualities.slice(0, 2).join(' and ')} about you immediately. A perfect date looks like ${vibe.date}. At home together, life feels ${vibe.home}.\n\n`;
 
- personaContent += `You embody a blend of ${uniqueQualities.join(', ')} — qualities that ${descendantSign ? `your ${descendantSign} Descendant is specifically coded to attract` : 'your chart naturally draws in'}. `;
+ personaContent += `You embody a blend of ${uniqueQualities.join(', ')}, qualities that ${descendantSign ? `your ${descendantSign} Descendant is specifically coded to attract` : 'your chart naturally draws in'}. `;
 
  if (descendantSign) {
  personaContent += `A partner with ${descendantSign} Sun or Rising would strongly activate this magnetic pull. `;
@@ -2104,10 +2104,10 @@ function analyzeIdealPartner(readings) {
  }
 
  personaContent += `\n\nThe relationship thrives when both partners honour each other's need for ${keySignals.map(s => SIGN_PARTNER_QUALITIES[s]?.lifestyle?.split(',')[0]).filter(Boolean).join(', ')}. `;
- personaContent += `This isn't about finding a perfect person — it's about recognising the qualities your soul is specifically wired to grow alongside.`;
+ personaContent += `This isn't about finding a perfect person. It's about recognising the qualities your soul is specifically wired to grow alongside.`;
 
  result.sections.push({
- title: "Your Ideal Partner — A Portrait",
+ title: "Your Ideal Partner: A Portrait",
  content: personaContent
  });
 
@@ -2148,7 +2148,7 @@ var ENERGY_AXES = {
  weekly: "Weekdays: Steady, focused work and building. Weekends: Exploration, learning, new experiences.",
  yearly: "Most of the year: Deep, consistent work building foundations. A few months: Travel, study, horizon-expanding adventures.",
  life: "Build a secure base, then launch adventures FROM that base. Return to integrate what was learned. Expand the base with new wisdom. Repeat.",
- integration: "You isn't choosing between stability and adventure - you're creating a life where stability ENABLES adventure, and adventure ENRICHES stability. The home base is the launchpad, not the prison."
+ integration: "You isn't choosing between stability and adventure - you're creating a life where stability ENABLES adventure and adventure ENRICHES stability. The home base is the launchpad, not the prison."
  }
  },
  "independence-partnership": {
@@ -2182,9 +2182,9 @@ var ENERGY_AXES = {
  resolution: {
  daily: "Public-facing work during peak energy hours. Private restoration during quiet hours. Respect the natural rhythm.",
  weekly: "Days for being 'on' and visible. Days for retreat and restoration. Don't let either dominate the entire week.",
- yearly: "Seasons of visibility, launching, and public engagement. Seasons of retreat, reflection, and creative incubation.",
- life: "Build a public life that's authentic enough to sustain, and a private life that's rich enough to nourish. The stage needs a backstage.",
- integration: "You shines brightest when you've had enough darkness to recharge. Your public power comes FROM your private depth."
+ yearly: "Seasons of visibility, launching and public engagement. Seasons of retreat, reflection and creative incubation.",
+ life: "Build a public life that's authentic enough to sustain and a private life that's rich enough to nourish. The stage needs a backstage.",
+ integration: "You shine brightest when you've had enough darkness to recharge. Your public power comes FROM your private depth."
  }
  },
  "structure-freedom": {
@@ -2196,7 +2196,7 @@ var ENERGY_AXES = {
  weekly: "Disciplined work blocks earn free exploration blocks. Neither works without the other.",
  yearly: "Goal-setting and discipline in career. Spontaneous adventure in personal life. Both feed each other.",
  life: "Build structures that serve your freedom, not prisons that limit it. Rules and routines should be chosen, not imposed.",
- integration: "You discovers that structure and freedom aren't opposites - structure is the skeleton that lets the body of freedom dance."
+ integration: "You discover that structure and freedom aren't opposites - structure is the skeleton that lets the body of freedom dance."
  }
  },
  "material-spiritual": {

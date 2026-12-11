@@ -7,7 +7,7 @@ var DEEP_CHIRON_READINGS = {
  Aries: {
  title: "Chiron in Aries - The Wounded Warrior",
  archetype: "Reclaiming the Right to Exist",
- hook: "With Chiron in Aries, you carry a core wound around identity, self-assertion, and the fundamental right to exist and take up space. The journey is from feeling invisible or wrong for existing to becoming a powerful advocate for others' right to be yourself.",
+ hook: "With Chiron in Aries, you carry a core wound around identity, self-assertion and the fundamental right to exist and take up space. The journey is from feeling invisible or wrong for existing to becoming a powerful advocate for others' right to be yourself.",
  
  coreWound: `The Aries Chiron wound centers on the right to be a self. Early experiences may have challenged basic existence - parents who didn't want a child, feeling like a burden, or being punished for natural self-assertion. There may have been messages that expressing needs or having an identity was selfish or wrong.
 
@@ -47,7 +47,7 @@ Another shadow is vicarious living - being intensely invested in others' success
  
  relationshipHealing: `In relationships, unhealed Chiron in Aries creates patterns of disappearing or becoming what the partner needs. You may attract dominant partners who confirm the belief that there's not room for two full selves.
 
-Healing involves choosing partners who actively want you to be yourself and learning to maintain identity within intimacy. This means practicing saying "I" statements, maintaining separate interests, and disagreeing when you disagree.
+Healing involves choosing partners who actively want you to be yourself and learning to maintain identity within intimacy. This means practicing saying "I" statements, maintaining separate interests and disagreeing when you disagree.
 
 The gift, once healed, is the ability to create relationships where both people get to be fully yourself. You teach partners that love doesn't require sacrifice of self, that intimacy deepens when both people show up authentically.`,
  
@@ -63,13 +63,13 @@ The career challenge is overcoming fear of visibility and leadership. The wound 
  Taurus: {
  title: "Chiron in Taurus - The Wounded Worth",
  archetype: "Reclaiming Inherent Value",
- hook: "With Chiron in Taurus, you carry a core wound around self-worth, security, and the inherent right to have needs and enjoy material existence. The journey is from feeling fundamentally unworthy to recognizing value that doesn't require earning.",
+ hook: "With Chiron in Taurus, you carry a core wound around self-worth, security and the inherent right to have needs and enjoy material existence. The journey is from feeling fundamentally unworthy to recognizing value that doesn't require earning.",
  
  coreWound: `The Taurus Chiron wound centers on worthiness and value. Early experiences may have involved poverty, material instability, or messages that you weren't worth investing in. There may have been neglect of basic physical needs or comparison to others deemed more valuable.
 
 This wound manifests as a deep sense of not being valuable enough - not worthy of nice things, comfort, security, or investment of resources. Self-worth becomes entirely dependent on external validation or achievement. There's often a wound around the physical body, feeling it's not good enough or valuable.
 
-The pain is profound because it touches basic survival and belonging. If you don't have value, you don't deserve resources, and without resources, you can't survive. The wounded child concluded you had to earn worth through perfection, usefulness, or becoming who others valued.`,
+The pain is profound because it touches basic survival and belonging. If you don't have value, you don't deserve resources and without resources, you can't survive. The wounded child concluded you had to earn worth through perfection, usefulness, or becoming who others valued.`,
  
  woundedPatterns: `Taurus Chiron manifests as chronic financial anxiety regardless of actual resources, or as compulsive accumulation to prove worth through possessions. There may be difficulty accepting gifts or spending money on yourself, feeling you don't deserve it.
 
@@ -113,13 +113,13 @@ Creative fields involving beauty, nature, or physical craft may call strongly. Y
 
 The gift is the ability to help others build genuine security and worth. You understand the journey from scarcity consciousness to abundance.`,
  
- affirmation: "I am inherently valuable. I deserve resources, comfort, and care. My worth is not conditional on what I do or have. I invest in myself without guilt."
+ affirmation: "I am inherently valuable. I deserve resources, comfort and care. My worth is not conditional on what I do or have. I invest in myself without guilt."
  },
 
  Gemini: {
  title: "Chiron in Gemini - The Wounded Voice",
  archetype: "Reclaiming the Right to Speak",
- hook: "With Chiron in Gemini, you carry a core wound around communication, being heard, and intellectual validity. The journey is from believing your voice doesn't matter to becoming a powerful advocate for others' right to speak your truth.",
+ hook: "With Chiron in Gemini, you carry a core wound around communication, being heard and intellectual validity. The journey is from believing your voice doesn't matter to becoming a powerful advocate for others' right to speak your truth.",
  
  coreWound: `The Gemini Chiron wound centers on communication and being heard. Early experiences may have involved being silenced, dismissed, or told your thoughts didn't matter. There may have been learning differences that created shame, or speaking was met with punishment or mockery.
 
@@ -135,7 +135,7 @@ Many struggle with learning or information processing, sometimes having actual l
  
  healingJourney: `Healing Chiron in Gemini requires reclaiming the right to speak and be heard. This starts with recognizing that your thoughts and voice matter intrinsically, not because you're brilliant or perfectly articulated.
 
-The work involves practicing speaking your truth even when afraid. This means sharing thoughts before you're perfect, asking "stupid" questions, and saying what you need to say regardless of others' reception. Each act of speaking rewires the wounded belief.
+The work involves practicing speaking your truth even when afraid. This means sharing thoughts before you're perfect, asking "stupid" questions and saying what you need to say regardless of others' reception. Each act of speaking rewires the wounded belief.
 
 Healing learning wounds is crucial. This might mean getting assessed for learning differences and getting support, or it might mean releasing perfectionism about how you learn. Your way of processing information is valid even if it's not standard.`,
  
@@ -159,7 +159,7 @@ Another shadow is speaking only what others want to hear or changing your messag
  
  relationshipHealing: `In relationships, unhealed Chiron in Gemini creates patterns of not expressing needs or thoughts, assuming partners won't listen. You may attract partners who talk over you or dismiss your ideas.
 
-Healing involves choosing partners who actively want to hear you and learning to express yourself fully in relationship. This means practicing sharing thoughts, asking for what you need, and disagreeing when you disagree.
+Healing involves choosing partners who actively want to hear you and learning to express yourself fully in relationship. This means practicing sharing thoughts, asking for what you need and disagreeing when you disagree.
 
 The gift, once healed, is creating relationships built on genuine communication where both voices matter equally. You teach partners the sacred importance of really listening.`,
  
@@ -175,9 +175,9 @@ The career challenge is overcoming fear of public speaking or publishing your th
  Cancer: {
  title: "Chiron in Cancer - The Wounded Nurturer",
  archetype: "Reclaiming Emotional Safety",
- hook: "With Chiron in Cancer, you carry a core wound around nurturing, belonging, and emotional security. The journey is from feeling fundamentally unsafe and not belonging anywhere to becoming a powerful creator of true home and family.",
+ hook: "With Chiron in Cancer, you carry a core wound around nurturing, belonging and emotional security. The journey is from feeling fundamentally unsafe and not belonging anywhere to becoming a powerful creator of true home and family.",
  
- coreWound: `The Cancer Chiron wound centers on home, family, and belonging. Early experiences may have involved family dysfunction, feeling unwanted, abandonment, or lack of proper nurturing. There may have been physical homelessness or emotional sense of never quite belonging anywhere.
+ coreWound: `The Cancer Chiron wound centers on home, family and belonging. Early experiences may have involved family dysfunction, feeling unwanted, abandonment, or lack of proper nurturing. There may have been physical homelessness or emotional sense of never quite belonging anywhere.
 
 This wound manifests as chronic emotional insecurity and difficulty trusting that anywhere is truly home or anyone is truly family. There's often deep hunger for belonging coupled with fear that revealing needs will lead to rejection or abandonment.
 
@@ -191,7 +191,7 @@ Many struggle with creating home base or feeling at home anywhere. There may be 
  
  healingJourney: `Healing Chiron in Cancer requires learning to nurture yourself and create inner sense of home and safety. This starts with recognizing that you deserved nurturing and belonging, that the lack wasn't about your unworthiness.
 
-The work involves practicing self-nurturing without guilt and allowing others to nurture you. This means asking for emotional support, accepting care when offered, and building chosen family that reflects what family should be.
+The work involves practicing self-nurturing without guilt and allowing others to nurture you. This means asking for emotional support, accepting care when offered and building chosen family that reflects what family should be.
 
 Grieving what you didn't receive is crucial. The wound often stays open because the loss was never acknowledged. Healing involves mourning the childhood and nurturing you deserved and didn't get, so you can move forward.`,
  
@@ -231,9 +231,9 @@ The career challenge is not giving so much that you deplete yourself. The wound 
  Leo: {
  title: "Chiron in Leo - The Wounded Heart",
  archetype: "Reclaiming the Right to Shine",
- hook: "With Chiron in Leo, you carry a core wound around recognition, creative expression, and the right to be special or visible. The journey is from hiding your light to radiating authentic creative power without apology.",
+ hook: "With Chiron in Leo, you carry a core wound around recognition, creative expression and the right to be special or visible. The journey is from hiding your light to radiating authentic creative power without apology.",
  
- coreWound: `The Leo Chiron wound centers on being seen, celebrated, and special. Early experiences may have involved being overshadowed, having gifts ignored or mocked, or being shamed for wanting attention or recognition. There may have been a more favored sibling or rejection when expressing natural creativity.
+ coreWound: `The Leo Chiron wound centers on being seen, celebrated and special. Early experiences may have involved being overshadowed, having gifts ignored or mocked, or being shamed for wanting attention or recognition. There may have been a more favored sibling or rejection when expressing natural creativity.
 
 This wound manifests as deep shame around wanting recognition or standing out. There's often suppression of natural creative gifts and difficulty allowing yourself to be visible or celebrated. Pride becomes tangled with shame.
 
@@ -247,7 +247,7 @@ Many struggle with romantic rejection sensitivity - taking it as confirmation th
  
  healingJourney: `Healing Chiron in Leo requires reclaiming the right to shine and be celebrated. This starts with recognizing that wanting recognition isn't shameful narcissism - it's healthy need for validation and belonging.
 
-The work involves practicing visibility and self-celebration without apology. This means sharing your gifts, accepting compliments graciously, and letting yourself be seen even when scary. Each act of shining rewires the wounded belief.
+The work involves practicing visibility and self-celebration without apology. This means sharing your gifts, accepting compliments graciously and letting yourself be seen even when scary. Each act of shining rewires the wounded belief.
 
 Reconnecting with creative joy is crucial. This isn't about being good enough to share; it's about the sacred act of creation itself. Healing involves creating for the joy of it, not for external validation.`,
  
@@ -271,7 +271,7 @@ Another shadow is performing what you think others want rather than expressing a
  
  relationshipHealing: `In relationships, unhealed Chiron in Leo creates patterns of hiding yourself or demanding partners constantly affirm how special you are. You may attract partners who don't celebrate you or who need you to hide so you can shine.
 
-Healing involves choosing partners who genuinely celebrate your gifts and learning to be visible in relationship. This means sharing your talents, being proud of achievements, and expecting mutual celebration.
+Healing involves choosing partners who genuinely celebrate your gifts and learning to be visible in relationship. This means sharing your talents, being proud of achievements and expecting mutual celebration.
 
 The gift, once healed, is creating relationships where both people get to shine and celebrate each other. You teach partners that love includes honoring each other's specialness.`,
  
@@ -287,7 +287,7 @@ The career challenge is allowing yourself to be visible and celebrated. The woun
  Virgo: {
  title: "Chiron in Virgo - The Wounded Perfectionist",
  archetype: "Reclaiming Wholeness in Imperfection",
- hook: "With Chiron in Virgo, you carry a core wound around perfection, worthiness through usefulness, and health anxiety. The journey is from never being good enough to accepting beautiful imperfection.",
+ hook: "With Chiron in Virgo, you carry a core wound around perfection, worthiness through usefulness and health anxiety. The journey is from never being good enough to accepting beautiful imperfection.",
  
  coreWound: `The Virgo Chiron wound centers on perfection and worth through function. Early experiences may have involved impossible standards, criticism for imperfection, or only receiving attention when sick or useful. There may have been health issues or anxiety about contamination or germs.
 
@@ -303,7 +303,7 @@ Many struggle with accepting help or rest, feeling you only have worth when usef
  
  healingJourney: `Healing Chiron in Virgo requires separating worth from perfection and usefulness. This starts with recognizing that you have inherent value even when imperfect, even when not helpful.
 
-The work involves practicing imperfection deliberately. This means showing "messy" work, making mistakes without self-attack, and accepting "good enough." Each act of accepting imperfection challenges the wounded belief.
+The work involves practicing imperfection deliberately. This means showing "messy" work, making mistakes without self-attack and accepting "good enough." Each act of accepting imperfection challenges the wounded belief.
 
 Developing compassionate self-talk is crucial. The critical inner voice must be recognized as the wound, not truth. Healing involves speaking to yourself as you would to someone you love.`,
  
@@ -313,7 +313,7 @@ The gift is the ability to help others release perfectionism and self-criticism.
 
 There's often a gift for actual healing work - you understand the body-mind-spirit connection intimately. Your wound taught you to pay attention to detail and systems, which becomes powerful when applied with compassion.`,
  
- spiritualLesson: `The spiritual lesson of Chiron in Virgo is that perfection isn't required for worthiness or lovability. You are whole even with your flaws, and in fact, your flaws are part of your wholeness.
+ spiritualLesson: `The spiritual lesson of Chiron in Virgo is that perfection isn't required for worthiness or lovability. You are whole even with your flaws and in fact, your flaws are part of your wholeness.
 
 The advanced teaching is that the quest for perfection prevents presence. The wound taught you to always be improving; the healing teaches that being here now, as you are, is enough.
 
@@ -343,7 +343,7 @@ The career challenge is not working to exhaustion to prove worth. The wound says
  Libra: {
  title: "Chiron in Libra - The Wounded Balance",
  archetype: "Reclaiming Self in Relationship",
- hook: "With Chiron in Libra, you carry a core wound around relationships, fairness, and being truly seen by others. The journey is from losing yourself in relationships to creating balanced partnerships where you exist fully.",
+ hook: "With Chiron in Libra, you carry a core wound around relationships, fairness and being truly seen by others. The journey is from losing yourself in relationships to creating balanced partnerships where you exist fully.",
  
  coreWound: `The Libra Chiron wound centers on relationships and being seen. Early experiences may have involved unfair treatment, parents' bad marriage, or feeling invisible unless paired with someone. There may have been conditional love based on being pleasant or accommodating.
 
@@ -359,7 +359,7 @@ Many struggle with asserting needs in relationship or even knowing what you need
  
  healingJourney: `Healing Chiron in Libra requires learning to maintain self in relationship. This starts with recognizing that you're complete as an individual, not half seeking another half.
 
-The work involves practicing staying connected to yourself while in relationship. This means knowing and expressing preferences, maintaining boundaries, and disagreeing when you disagree. Spending time alone to discover who you are separate from others is crucial.
+The work involves practicing staying connected to yourself while in relationship. This means knowing and expressing preferences, maintaining boundaries and disagreeing when you disagree. Spending time alone to discover who you are separate from others is crucial.
 
 Learning that conflict can be healthy is essential. The wound taught you peace requires accommodation; the healing teaches that real harmony includes both people's authentic selves, which sometimes means productive conflict.`,
  
@@ -383,7 +383,7 @@ Another shadow is passive-aggressive behavior when needs aren't met directly. He
  
  relationshipHealing: `In relationships, unhealed Chiron in Libra creates patterns of complete accommodation or attracting partners who take advantage. You may have no needs or constantly sacrifice for the relationship.
 
-Healing involves choosing partners who want you to be yourself and learning to maintain identity in intimacy. This means having separate interests, maintaining friendships, and disagreeing when you disagree.
+Healing involves choosing partners who want you to be yourself and learning to maintain identity in intimacy. This means having separate interests, maintaining friendships and disagreeing when you disagree.
 
 The gift, once healed, is creating genuinely balanced relationships where both people are fully present. You teach partners that love includes maintaining authentic self.`,
  
@@ -399,13 +399,13 @@ The career challenge is not losing yourself in clients' issues or always accommo
  Scorpio: {
  title: "Chiron in Scorpio - The Wounded Depths",
  archetype: "Reclaiming Power and Trust",
- hook: "With Chiron in Scorpio, you carry a core wound around trust, power, and deep intimacy. The journey is from betrayal and powerlessness to becoming a transformer who guides others through your darkness.",
+ hook: "With Chiron in Scorpio, you carry a core wound around trust, power and deep intimacy. The journey is from betrayal and powerlessness to becoming a transformer who guides others through your darkness.",
  
- coreWound: `The Scorpio Chiron wound centers on trust, power, and violation. Early experiences may have involved betrayal, abuse, violation of boundaries, or experiencing death/loss too young. There may have been power struggles or witnessing traumatic events.
+ coreWound: `The Scorpio Chiron wound centers on trust, power and violation. Early experiences may have involved betrayal, abuse, violation of boundaries, or experiencing death/loss too young. There may have been power struggles or witnessing traumatic events.
 
 This wound manifests as deep difficulty trusting anyone completely and fear of vulnerability. There's often complicated relationship with power - either refusing it completely or using it defensively. Intimacy feels dangerous.
 
-The pain is profound because it touches the deepest human needs - trust, safety in vulnerability, and appropriate power. When these were violated, the message was that letting anyone close means being hurt. The wounded child learned to trust no one and reveal nothing.`,
+The pain is profound because it touches the deepest human needs - trust, safety in vulnerability and appropriate power. When these were violated, the message was that letting anyone close means being hurt. The wounded child learned to trust no one and reveal nothing.`,
  
  woundedPatterns: `Scorpio Chiron often manifests as either complete emotional walls or test-based relating where others must prove trustworthiness constantly. There may be attraction to intense, even dangerous relationships that recreate the wound.
 
@@ -415,7 +415,7 @@ Many struggle with forgiveness or letting go of grudges. There may be patterns o
  
  healingJourney: `Healing Chiron in Scorpio requires learning to trust again without naivety. This starts with recognizing that the violation wasn't your fault and that being hurt doesn't mean you're weak.
 
-The work involves practicing vulnerability in small doses with safe people. This means sharing feelings, allowing others to see your fears, and gradually building trust. Professional help is often essential for processing trauma.
+The work involves practicing vulnerability in small doses with safe people. This means sharing feelings, allowing others to see your fears and gradually building trust. Professional help is often essential for processing trauma.
 
 Reclaiming power is crucial. This isn't about controlling others; it's about owning your personal power and using it appropriately. Healing involves learning the difference between healthy power and violation.`,
  
@@ -429,7 +429,7 @@ There's often a gift for shadow work and helping others integrate your darkness.
 
 The advanced teaching is that transformation requires death of old forms. The wound taught you about endings and rebirth intimately, which gives you capacity to guide others through necessary deaths.
 
-Ultimately, this placement teaches that true intimacy requires risk. You can't have deep connection without vulnerability, and that's terrifying when you've been hurt. The healing is choosing connection anyway.`,
+Ultimately, this placement teaches that true intimacy requires risk. You can't have deep connection without vulnerability and that's terrifying when you've been hurt. The healing is choosing connection anyway.`,
  
  shadowIntegration: `The shadow of unhealed Chiron in Scorpio is either complete emotional shutdown or manipulative control. You may trust no one or manipulate to maintain power. Integration means appropriate trust and healthy power.
 
@@ -439,7 +439,7 @@ Another shadow is staying in victim identity or conversely, becoming the abuser.
  
  relationshipHealing: `In relationships, unhealed Chiron in Scorpio creates patterns of either complete walls or merging that consumes. You may attract partners who betray you or who you can control completely.
 
-Healing involves choosing partners who are trustworthy and learning to be vulnerable gradually. This means sharing your depths, trusting intentions, and believing betrayal isn't inevitable.
+Healing involves choosing partners who are trustworthy and learning to be vulnerable gradually. This means sharing your depths, trusting intentions and believing betrayal isn't inevitable.
 
 The gift, once healed, is creating profoundly intimate relationships built on trust and appropriate power. You teach partners what real intimacy requires.`,
  
@@ -455,9 +455,9 @@ The career challenge is not becoming consumed by others' trauma or using your in
  Sagittarius: {
  title: "Chiron in Sagittarius - The Wounded Seeker",
  archetype: "Reclaiming Faith and Meaning",
- hook: "With Chiron in Sagittarius, you carry a core wound around meaning, faith, and truth. The journey is from existential despair or dogmatism to authentic personal truth and restored faith in life's meaning.",
+ hook: "With Chiron in Sagittarius, you carry a core wound around meaning, faith and truth. The journey is from existential despair or dogmatism to authentic personal truth and restored faith in life's meaning.",
  
- coreWound: `The Sagittarius Chiron wound centers on meaning, belief, and truth. Early experiences may have involved religious trauma, beliefs being shattered, or disillusionment with promised meaning. There may have been dogmatic upbringing or conversely, complete lack of guiding philosophy.
+ coreWound: `The Sagittarius Chiron wound centers on meaning, belief and truth. Early experiences may have involved religious trauma, beliefs being shattered, or disillusionment with promised meaning. There may have been dogmatic upbringing or conversely, complete lack of guiding philosophy.
 
 This wound manifests as either desperate search for meaning or cynical rejection of all meaning-making. There's often crisis around what to believe and whether life has purpose. Truth becomes either rigidly held or completely relativized.
 
@@ -511,9 +511,9 @@ The career challenge is not imposing your truth as the truth. The wound says cer
  Capricorn: {
  title: "Chiron in Capricorn - The Wounded Authority",
  archetype: "Reclaiming Personal Authority",
- hook: "With Chiron in Capricorn, you carry a core wound around authority, achievement, and success. The journey is from feeling like a failure or being crushed by expectations to becoming your own healthy authority.",
+ hook: "With Chiron in Capricorn, you carry a core wound around authority, achievement and success. The journey is from feeling like a failure or being crushed by expectations to becoming your own healthy authority.",
  
- coreWound: `The Capricorn Chiron wound centers on achievement, authority, and worthiness through success. Early experiences may have involved harsh authority figures, impossible expectations, or being made to feel like a failure. There may have been parentification or lack of support for ambitions.
+ coreWound: `The Capricorn Chiron wound centers on achievement, authority and worthiness through success. Early experiences may have involved harsh authority figures, impossible expectations, or being made to feel like a failure. There may have been parentification or lack of support for ambitions.
 
 This wound manifests as either driven overachievement to prove worth or giving up entirely, convinced you'll fail. There's often complicated relationship with authority - either rebelling against it or desperately seeking approval from it.
 
@@ -607,7 +607,7 @@ Another shadow is intellectual superiority as defense against hurt. Healing mean
  
  relationshipHealing: `In relationships, unhealed Chiron in Aquarius creates patterns of emotional distance or choosing partners who don't really know you. You may have many surface relationships but no real intimacy.
 
-Healing involves choosing partners who love your weirdness and learning to be truly known. This means showing authentic self, sharing unusual interests, and trusting that you're lovable as you are.
+Healing involves choosing partners who love your weirdness and learning to be truly known. This means showing authentic self, sharing unusual interests and trusting that you're lovable as you are.
 
 The gift, once healed, is creating relationships where both people can be completely yourself. You teach partners that love celebrates uniqueness.`,
  
@@ -623,9 +623,9 @@ The career challenge is not isolating yourself or becoming too detached. The wou
  Pisces: {
  title: "Chiron in Pisces - The Wounded Mystic",
  archetype: "Reclaiming Spiritual Boundaries",
- hook: "With Chiron in Pisces, you carry a core wound around boundaries, spirituality, and overwhelming sensitivity. The journey is from being lost in others' pain or addictive escape to grounded spiritual connection and healthy compassion.",
+ hook: "With Chiron in Pisces, you carry a core wound around boundaries, spirituality and overwhelming sensitivity. The journey is from being lost in others' pain or addictive escape to grounded spiritual connection and healthy compassion.",
  
- coreWound: `The Pisces Chiron wound centers on boundaries, spirituality, and sensitivity. Early experiences may have involved boundary violations, spiritual confusion, exposure to addiction or mental illness, or being overwhelmed by empathy. There may have been chaotic home or absent parent.
+ coreWound: `The Pisces Chiron wound centers on boundaries, spirituality and sensitivity. Early experiences may have involved boundary violations, spiritual confusion, exposure to addiction or mental illness, or being overwhelmed by empathy. There may have been chaotic home or absent parent.
 
 This wound manifests as either porous boundaries where everyone's pain becomes yours or rigid walls to avoid overwhelm. There's often confusion about spirituality - either addiction to transcendence or rejection of all spiritual connection.
 
@@ -639,7 +639,7 @@ Many struggle with victim identity or savior complex. There may be pattern of at
  
  healingJourney: `Healing Chiron in Pisces requires developing healthy boundaries while maintaining connection and compassion. This starts with recognizing that you can be empathetic without absorbing others' pain.
 
-The work involves learning energetic boundaries and discernment. This means distinguishing your feelings from others', knowing when to help and when to step back, and protecting your sensitivity rather than shutting it down.
+The work involves learning energetic boundaries and discernment. This means distinguishing your feelings from others', knowing when to help and when to step back and protecting your sensitivity rather than shutting it down.
 
 Developing grounded spirituality is crucial. The wound often involves either spiritual bypassing or rejecting spirituality entirely. Healing means finding spiritual connection that includes healthy reality rather than escaping it.`,
  

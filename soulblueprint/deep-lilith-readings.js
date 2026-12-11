@@ -7,9 +7,9 @@ var DEEP_LILITH_READINGS = {
  Aries: {
  title: "Lilith in Aries - The Suppressed Warrior",
  archetype: "Reclaiming Primal Anger and Independence",
- hook: "With Black Moon Lilith in Aries, you carry suppressed or rejected anger, independence, and warrior energy. The journey is from shame around assertiveness to unapologetic self-assertion and righteous anger.",
+ hook: "With Black Moon Lilith in Aries, you carry suppressed or rejected anger, independence and warrior energy. The journey is from shame around assertiveness to unapologetic self-assertion and righteous anger.",
  
- suppressedPower: `Lilith in Aries represents power around anger, fighting, and asserting yourself that was deemed unacceptable - especially for women or those socialized as female. Early experiences may have involved punishment for anger, messages that being assertive is aggressive, or shaming for standing up for yourself.
+ suppressedPower: `Lilith in Aries represents power around anger, fighting and asserting yourself that was deemed unacceptable - especially for women or those socialized as female. Early experiences may have involved punishment for anger, messages that being assertive is aggressive, or shaming for standing up for yourself.
 
 The suppressed power is pure, primal anger and the instinct to fight back. This is warrior energy, the right to defend yourself and your boundaries, the capacity for healthy aggression. When this was shamed or punished, it went underground, becoming either explosive or entirely repressed.
 
@@ -25,7 +25,7 @@ Many with this placement attract aggressive partners or situations that keep tri
 
 The work requires distinguishing between healthy anger (which defends boundaries and rights) and unhealthy aggression (which violates others). Your Lilith anger is likely the healthy kind that was shamed into hiding.
 
-Practicing small acts of assertiveness without guilt is crucial. This means saying no, stating needs directly, disagreeing when you disagree, and defending your boundaries. Each act reclaims the suppressed warrior.`,
+Practicing small acts of assertiveness without guilt is crucial. This means saying no, stating needs directly, disagreeing when you disagree and defending your boundaries. Each act reclaims the suppressed warrior.`,
  
  reclaimedGift: `Once integrated, Lilith in Aries becomes fierce protector energy - the warrior who defends the vulnerable and stands up to bullies. Your reclaimed anger becomes righteous force for justice and boundary-keeping.
 
@@ -41,13 +41,13 @@ The gift is passionate, honest sexuality where both anger and desire are allowed
  
  relationships: `In relationships, unintegrated Lilith in Aries attracts dynamics where you're either dominated or fighting for control. You may choose aggressive partners (living your Lilith through you) or become the aggressive one yourself.
 
-Integration means choosing equals and maintaining your warrior self in partnership. This means disagreeing without apologizing, fighting fairly when needed, and never dimming your strength.
+Integration means choosing equals and maintaining your warrior self in partnership. This means disagreeing without apologizing, fighting fairly when needed and never dimming your strength.
 
 The gift is relationships where both people can be strong, where anger is processed healthily, where neither person has to be nice all the time.`,
  
  spiritualMeaning: `Spiritually, Lilith in Aries teaches that anger is sacred when it defends life and boundaries. Feminine power includes the warrior, not just the nurturer.
 
-Your spiritual work involves reclaiming the sacred warrior within. Think of it as fierce, protective energy — willing to tear down what needs tearing down. This is not cruelty; it is necessary force.
+Your spiritual work involves reclaiming the sacred warrior within. Think of it as fierce, protective energy, willing to tear down what needs tearing down. This is not cruelty; it is necessary force.
 
 The lesson is that being nice is not the same as being good. Sometimes goodness requires fierceness. Your Lilith teaches you when to fight and how to use your strength wisely.`,
  
@@ -57,11 +57,11 @@ The lesson is that being nice is not the same as being good. Sometimes goodness 
  Taurus: {
  title: "Lilith in Taurus - The Suppressed Sensuality",
  archetype: "Reclaiming Pleasure and Material Power",
- hook: "With Black Moon Lilith in Taurus, you carry suppressed or rejected sensuality, desire, and material power. The journey is from shame around pleasure and worth to unapologetic enjoyment and self-valuing.",
+ hook: "With Black Moon Lilith in Taurus, you carry suppressed or rejected sensuality, desire and material power. The journey is from shame around pleasure and worth to unapologetic enjoyment and self-valuing.",
  
- suppressedPower: `Lilith in Taurus represents power around sensual pleasure, material desires, and body sovereignty that was shamed or rejected. Early experiences may have involved messages that wanting nice things is greedy, that pleasure (especially physical/sexual pleasure) is shameful, or that your body doesn't belong to you.
+ suppressedPower: `Lilith in Taurus represents power around sensual pleasure, material desires and body sovereignty that was shamed or rejected. Early experiences may have involved messages that wanting nice things is greedy, that pleasure (especially physical/sexual pleasure) is shameful, or that your body doesn't belong to you.
 
-The suppressed power is the capacity for deep sensual enjoyment and the right to accumulate resources. This is the power to say "I want this, I deserve this, and I will have it." When shamed, this goes underground, becoming either compulsive indulgence or total denial.
+The suppressed power is the capacity for deep sensual enjoyment and the right to accumulate resources. This is the power to say "I want this, I deserve this and I will have it." When shamed, this goes underground, becoming either compulsive indulgence or total denial.
 
 The shadow is desire itself - for pleasure, for comfort, for luxury, for sexual satisfaction. Taurus Lilith often has enormous capacity for pleasure that was taught to suppress or feel guilty about.`,
  
@@ -73,9 +73,9 @@ Many attract situations where resources or pleasure are withheld or controlled b
  
  shadowWork: `Shadow work with Lilith in Taurus involves reclaiming the right to desire and enjoy. This starts with recognizing that wanting pleasure and nice things isn't shameful or selfish - it's human.
 
-The work requires rebuilding relationship with your body and its desires. This means eating what you want without guilt, enjoying sexual pleasure, spending money on yourself, and allowing yourself comfort.
+The work requires rebuilding relationship with your body and its desires. This means eating what you want without guilt, enjoying sexual pleasure, spending money on yourself and allowing yourself comfort.
 
-Developing unapologetic self-worth is crucial. The Lilith shadow here is believing you don't deserve good things. Integration means claiming "I am worth this" about pleasure, resources, and care.`,
+Developing unapologetic self-worth is crucial. The Lilith shadow here is believing you don't deserve good things. Integration means claiming "I am worth this" about pleasure, resources and care.`,
  
  reclaimedGift: `Once integrated, Lilith in Taurus becomes embodied sensual wisdom - the power to enjoy material life without apology and teach others to do the same. Your reclaimed pleasure becomes medicine for a culture that shames embodiment.
 
@@ -85,19 +85,19 @@ There's often a gift for helping others heal body shame, eating disorders, or fe
  
  sexualExpression: `Sexually, suppressed Lilith in Taurus may manifest as difficulty enjoying sex fully or shame about sexual appetite. There may be pattern of disconnection from body during sex or guilt about desire.
 
-Integration means reclaiming full sensual presence and sexual enjoyment. This is about being completely in your body during pleasure, asking for what feels good, and taking time for full satisfaction.
+Integration means reclaiming full sensual presence and sexual enjoyment. This is about being completely in your body during pleasure, asking for what feels good and taking time for full satisfaction.
 
 The gift is deeply embodied, unhurried sexuality where pleasure is the point. You teach partners that bodies are sacred, that pleasure is holy, that taking time for full enjoyment is worship.`,
  
  relationships: `In relationships, unintegrated Lilith in Taurus attracts dynamics around control of resources or pleasure. You may choose partners who control finances or deny you pleasure, or become controlling yourself.
 
-Integration means choosing partners who encourage your pleasure and maintaining material independence. This means having your own money, indulging yourself, and sharing pleasure freely.
+Integration means choosing partners who encourage your pleasure and maintaining material independence. This means having your own money, indulging yourself and sharing pleasure freely.
 
 The gift is relationships built on mutual enjoyment and material security where both people can pleasure yourself and each other without shame or control.`,
  
- spiritualMeaning: `Spiritually, Lilith in Taurus teaches that material life and physical pleasure are sacred. Feminine power includes the body, sensuality, and earthly enjoyment, not just the spiritual.
+ spiritualMeaning: `Spiritually, Lilith in Taurus teaches that material life and physical pleasure are sacred. Feminine power includes the body, sensuality and earthly enjoyment, not just the spiritual.
 
-Your spiritual work involves reclaiming the sacredness of the senses. This is powerful, grounded energy — enjoying beautiful things, delighting in food, celebrating the physical, honoring the material.
+Your spiritual work involves reclaiming the sacredness of the senses. This is powerful, grounded energy, enjoying beautiful things, delighting in food, celebrating the physical, honoring the material.
 
 The lesson is that spiritual bypass that denies the body or material life is incomplete. Your Lilith teaches embodied spirituality where pleasure is prayer.`,
  
@@ -107,9 +107,9 @@ The lesson is that spiritual bypass that denies the body or material life is inc
  Gemini: {
  title: "Lilith in Gemini - The Suppressed Truth-Teller",
  archetype: "Reclaiming Dangerous Words",
- hook: "With Black Moon Lilith in Gemini, you carry suppressed or rejected truth-telling, dangerous ideas, and unfiltered communication. The journey is from silencing what needs to be said to speaking forbidden truths.",
+ hook: "With Black Moon Lilith in Gemini, you carry suppressed or rejected truth-telling, dangerous ideas and unfiltered communication. The journey is from silencing what needs to be said to speaking forbidden truths.",
  
- suppressedPower: `Lilith in Gemini represents power around speaking truths others don't want to hear, expressing taboo ideas, and refusing to lie or be nice for comfort. Early experiences may have involved punishment for honesty, being silenced, or learning that certain truths must never be spoken.
+ suppressedPower: `Lilith in Gemini represents power around speaking truths others don't want to hear, expressing taboo ideas and refusing to lie or be nice for comfort. Early experiences may have involved punishment for honesty, being silenced, or learning that certain truths must never be spoken.
 
 The suppressed power is radical honesty and the intelligence that sees through social pretenses. This is the power to name what everyone knows but no one says, to ask questions that expose contradictions, to refuse polite lies.
 
@@ -123,7 +123,7 @@ Many attract situations where you're silenced or where your words are twisted. Y
  
  shadowWork: `Shadow work with Lilith in Gemini involves reclaiming the right to speak your truth even when it makes others uncomfortable. This starts with recognizing that authentic communication is more valuable than nice lies.
 
-The work requires practicing truth-telling in small doses. This means saying what you actually think, naming dynamics others pretend don't exist, and refusing to pretend for others' comfort.
+The work requires practicing truth-telling in small doses. This means saying what you actually think, naming dynamics others pretend don't exist and refusing to pretend for others' comfort.
 
 Developing trust in your perceptions is crucial. The Lilith shadow here is doubting what you clearly see because others deny it. Integration means trusting that if you perceive it, it's real.`,
  
@@ -141,7 +141,7 @@ The gift is sexuality where everything can be said, where taboo can be named, wh
  
  relationships: `In relationships, unintegrated Lilith in Gemini attracts dynamics where you can't say what you really think. You may choose partners who punish honesty or become overly blunt to overcompensate.
 
-Integration means choosing partners who want your truth and learning to communicate authentically without cruelty. This means saying what you think, naming what you see, and trusting honesty deepens intimacy.
+Integration means choosing partners who want your truth and learning to communicate authentically without cruelty. This means saying what you think, naming what you see and trusting honesty deepens intimacy.
 
 The gift is relationships built on radical honesty where both people can say anything and truth creates closeness rather than distance.`,
  
@@ -157,9 +157,9 @@ The lesson is that kindness sometimes requires truth that hurts temporarily. You
  Cancer: {
  title: "Lilith in Cancer - The Dark Mother",
  archetype: "Reclaiming Complex Feelings About Nurturing",
- hook: "With Black Moon Lilith in Cancer, you carry suppressed or rejected maternal complexity, difficult emotions, and the shadow side of nurturing. The journey is from guilt about imperfect mothering to accepting all emotions.",
+ hook: "With Black Moon Lilith in Cancer, you carry suppressed or rejected maternal complexity, difficult emotions and the shadow side of nurturing. The journey is from guilt about imperfect mothering to accepting all emotions.",
  
- suppressedPower: `Lilith in Cancer represents power around complex maternal feelings, the right to not want to nurture, and embracing full emotional range including the dark emotions. Early experiences may have involved mother wounds, pressure to be nurturing, or shame about not wanting children or caretaking.
+ suppressedPower: `Lilith in Cancer represents power around complex maternal feelings, the right to not want to nurture and embracing full emotional range including the dark emotions. Early experiences may have involved mother wounds, pressure to be nurturing, or shame about not wanting children or caretaking.
 
 The suppressed power is the capacity to say "no" to nurturing demands and to feel full range of emotions including rage, resentment, or not wanting to care for others. This is the shadow mother - not always giving, not always nice.
 
@@ -195,9 +195,9 @@ Integration means choosing partners who don't need mothering and learning to nur
 
 The gift is relationships of mutual nurturing where both people care for each other without martyrdom, where emotional needs are met without one person being designated caregiver.`,
  
- spiritualMeaning: `Spiritually, Lilith in Cancer teaches that feminine power includes the fierce protector who sets limits — not just the gentle nurturer. Not all feminine energy is soft and giving.
+ spiritualMeaning: `Spiritually, Lilith in Cancer teaches that feminine power includes the fierce protector who sets limits, not just the gentle nurturer. Not all feminine energy is soft and giving.
 
-Your spiritual work involves integrating shadow mother energies. This is accepting that you can be fierce, withholding, protective of your own energy, and still be whole.
+Your spiritual work involves integrating shadow mother energies. This is accepting that you can be fierce, withholding, protective of your own energy and still be whole.
 
 The lesson is that boundaries in caregiving are sacred. Your Lilith teaches when to give and when to withhold, how to care without depleting, how to honor all emotions as valid.`,
  
@@ -207,13 +207,13 @@ The lesson is that boundaries in caregiving are sacred. Your Lilith teaches when
  Leo: {
  title: "Lilith in Leo - The Suppressed Queen",
  archetype: "Reclaiming Unapologetic Radiance",
- hook: "With Black Moon Lilith in Leo, you carry suppressed or rejected creative power, ambition for recognition, and the right to shine brightly. The journey is from hiding your light to radiating without apology.",
+ hook: "With Black Moon Lilith in Leo, you carry suppressed or rejected creative power, ambition for recognition and the right to shine brightly. The journey is from hiding your light to radiating without apology.",
  
- suppressedPower: `Lilith in Leo represents power around wanting attention, being the center, and creative self-expression that was shamed as narcissistic or attention-seeking. Early experiences may have involved being told you were "showing off," that wanting recognition was vain, or being overshadowed deliberately.
+ suppressedPower: `Lilith in Leo represents power around wanting attention, being the center and creative self-expression that was shamed as narcissistic or attention-seeking. Early experiences may have involved being told you were "showing off," that wanting recognition was vain, or being overshadowed deliberately.
 
 The suppressed power is the capacity to be radiantly yourself and demand appreciation. This is the power to take up space, to want applause, to be ambitious for glory and recognition. When shamed, this goes underground, becoming either desperate performance or complete hiding.
 
-The shadow is the desire to be special, celebrated, and seen - the part that wants to be the star, the queen, the one everyone notices. Leo Lilith often has enormous creative power and natural magnetism that was taught to dim.`,
+The shadow is the desire to be special, celebrated and seen - the part that wants to be the star, the queen, the one everyone notices. Leo Lilith often has enormous creative power and natural magnetism that was taught to dim.`,
  
  howItManifests: `Lilith in Leo often manifests as either hiding all gifts and playing small (to avoid seeming narcissistic) or desperate performing for attention that never satisfies. There may be shame about any desire for recognition or accomplishment.
 
@@ -223,7 +223,7 @@ Many attract situations where you're overlooked or where someone else gets the c
  
  shadowWork: `Shadow work with Lilith in Leo involves reclaiming the right to shine and be celebrated. This starts with recognizing that wanting recognition isn't narcissistic - it's healthy need for validation and appreciation.
 
-The work requires practicing visibility and self-celebration without apology. This means sharing your work, accepting praise, taking credit, and allowing yourself to be the center sometimes. Each act of shining reclaims suppressed power.
+The work requires practicing visibility and self-celebration without apology. This means sharing your work, accepting praise, taking credit and allowing yourself to be the center sometimes. Each act of shining reclaims suppressed power.
 
 Developing pride without shame is crucial. The Lilith shadow here is believing that pride is a sin or that wanting attention makes you bad. Integration means healthy pride and appropriate self-celebration.`,
  
@@ -241,13 +241,13 @@ The gift is sexuality where you can perform and be performed for, where attentio
  
  relationships: `In relationships, unintegrated Lilith in Leo attracts dynamics where you either hide completely or need constant validation. You may choose partners who don't celebrate you or become dependent on your praise.
 
-Integration means choosing partners who genuinely appreciate you and learning to be visible without needing constant validation. This means sharing achievements, accepting compliments, and shining within relationship.
+Integration means choosing partners who genuinely appreciate you and learning to be visible without needing constant validation. This means sharing achievements, accepting compliments and shining within relationship.
 
 The gift is relationships where both people can be stars, where celebration is mutual, where neither has to hide your light for the other to shine.`,
  
- spiritualMeaning: `Spiritually, Lilith in Leo teaches that feminine power includes the queen who rules and radiates. Not all inner strength is humble and hidden — some is gloriously visible.
+ spiritualMeaning: `Spiritually, Lilith in Leo teaches that feminine power includes the queen who rules and radiates. Not all inner strength is humble and hidden, some is gloriously visible.
 
-Your spiritual work involves reclaiming sacred pride and creative power. This is powerful, radiant energy — unashamed, celebrated, bold.
+Your spiritual work involves reclaiming sacred pride and creative power. This is powerful, radiant energy, unashamed, celebrated, bold.
 
 The lesson is that your light is meant to be seen. Your Lilith teaches that hiding your gifts doesn't serve the world - radiating you do.`,
  
@@ -257,9 +257,9 @@ The lesson is that your light is meant to be seen. Your Lilith teaches that hidi
  Virgo: {
  title: "Lilith in Virgo - The Suppressed Critic",
  archetype: "Reclaiming Discernment Without Shame",
- hook: "With Black Moon Lilith in Virgo, you carry suppressed or rejected critical thinking, high standards, and the ability to see flaws. The journey is from apologizing for discernment to wielding it as wisdom.",
+ hook: "With Black Moon Lilith in Virgo, you carry suppressed or rejected critical thinking, high standards and the ability to see flaws. The journey is from apologizing for discernment to wielding it as wisdom.",
  
- suppressedPower: `Lilith in Virgo represents power around critical analysis, seeing what's wrong, and maintaining high standards that was shamed as being too critical or perfectionist. Early experiences may have involved being told you're too judgmental, that your standards are too high, or that pointing out flaws is mean.
+ suppressedPower: `Lilith in Virgo represents power around critical analysis, seeing what's wrong and maintaining high standards that was shamed as being too critical or perfectionist. Early experiences may have involved being told you're too judgmental, that your standards are too high, or that pointing out flaws is mean.
 
 The suppressed power is penetrating discernment and the ability to see what needs improving. This is the power to say "this isn't good enough" and demand better, to notice flaws others miss, to maintain excellence. When shamed, this goes underground, becoming either harsh self-criticism or suppression of all standards.
 
@@ -273,7 +273,7 @@ Many attract situations where you're criticized harshly or where your standards 
  
  shadowWork: `Shadow work with Lilith in Virgo involves reclaiming discernment as different from cruelty. This starts with recognizing that seeing flaws and having standards isn't the same as being mean - it's wisdom.
 
-The work requires learning to express critical thinking constructively. This means giving feedback that helps, maintaining standards without perfectionism, and using analytical gifts to improve rather than destroy.
+The work requires learning to express critical thinking constructively. This means giving feedback that helps, maintaining standards without perfectionism and using analytical gifts to improve rather than destroy.
 
 Separating self-worth from perfection is crucial. The Lilith shadow here is believing you must be perfect to have worth. Integration means accepting imperfection while maintaining appropriate standards.`,
  
@@ -299,7 +299,7 @@ The gift is relationships where both people can give and receive constructive fe
 
 Your spiritual work involves using analytical gifts in service. This is healer energy - seeing precisely what's wrong and knowing exactly how to fix it.
 
-The lesson is that critical thinking serves love when wielded with compassion. Your Lilith teaches how to improve, heal, and refine without destroying through criticism.`,
+The lesson is that critical thinking serves love when wielded with compassion. Your Lilith teaches how to improve, heal and refine without destroying through criticism.`,
  
  affirmation: "My discernment is wisdom. I see clearly and speak truth constructively. I maintain standards without perfectionism. My critical gifts serve healing. I am both analytical and compassionate."
  },
@@ -309,7 +309,7 @@ The lesson is that critical thinking serves love when wielded with compassion. Y
  archetype: "Reclaiming Personal Needs in Relationship",
  hook: "With Black Moon Lilith in Libra, you carry suppressed or rejected personal desires in partnerships and the right to be 'selfish.' The journey is from constant accommodation to claiming equal space in relationship.",
  
- suppressedPower: `Lilith in Libra represents power around having own needs in relationships, refusing to accommodate, and claiming equal partnership that was shamed as selfish or unloving. Early experiences may have involved messages that relationships require self-sacrifice, that having needs makes you demanding, or that keeping peace means silencing yourself.
+ suppressedPower: `Lilith in Libra represents power around having own needs in relationships, refusing to accommodate and claiming equal partnership that was shamed as selfish or unloving. Early experiences may have involved messages that relationships require self-sacrifice, that having needs makes you demanding, or that keeping peace means silencing yourself.
 
 The suppressed power is the capacity to say "I matter too" and to refuse to accommodate when it costs too much. This is the power to be selfish sometimes, to choose yourself over partnership, to demand equality. When shamed, this goes underground, becoming either resentful accommodation or relationship avoidance.
 
@@ -323,7 +323,7 @@ Many attract unbalanced relationships where you give far more than you receive. 
  
  shadowWork: `Shadow work with Lilith in Libra involves reclaiming the right to have needs and desires in relationship. This starts with recognizing that partnership doesn't require constant self-sacrifice.
 
-The work requires practicing healthy selfishness. This means saying what you want, refusing to accommodate when it's not okay, and expecting partners to consider your needs as important as your own.
+The work requires practicing healthy selfishness. This means saying what you want, refusing to accommodate when it's not okay and expecting partners to consider your needs as important as your own.
 
 Learning that you can be alone is crucial. The Lilith shadow here is fear of being alone leading to self-erasure in relationship. Integration means being okay solo, which enables authentic partnership.`,
  
@@ -341,7 +341,7 @@ The gift is sexuality where pleasure is mutual, where both people's desires matt
  
  relationships: `In relationships, unintegrated Lilith in Libra creates patterns of complete accommodation or choosing partners who accommodate you. You may lose yourself entirely or demand partners lose yourself.
 
-Integration means choosing equal partnerships and learning to maintain self while connected. This means having needs, expressing you, and expecting you to matter as much as partners' needs.
+Integration means choosing equal partnerships and learning to maintain self while connected. This means having needs, expressing you and expecting you to matter as much as partners' needs.
 
 The gift is relationships of true equality where both people are fully present, where neither accommodates at own expense, where balance is real not performed.`,
  
@@ -357,11 +357,11 @@ The lesson is that you can't truly love others if you abandon yourself. Your Lil
  Scorpio: {
  title: "Lilith in Scorpio - The Ultimate Taboo",
  archetype: "Reclaiming Sexual and Transformative Power",
- hook: "With Black Moon Lilith in Scorpio, you carry suppressed or rejected sexual power, occult gifts, and comfort with darkness. The journey is from shame about intensity to owning full power.",
+ hook: "With Black Moon Lilith in Scorpio, you carry suppressed or rejected sexual power, occult gifts and comfort with darkness. The journey is from shame about intensity to owning full power.",
  
- suppressedPower: `Lilith in Scorpio represents the fullest expression of Lilith energy - suppressed sexual power, psychic abilities, and comfort with death/taboo/transformation. Early experiences may have involved sexual shaming, occult/spiritual gifts being dismissed or feared, or punishment for intensity.
+ suppressedPower: `Lilith in Scorpio represents the fullest expression of Lilith energy - suppressed sexual power, psychic abilities and comfort with death/taboo/transformation. Early experiences may have involved sexual shaming, occult/spiritual gifts being dismissed or feared, or punishment for intensity.
 
-The suppressed power is raw sexual magnetism, psychic perception, and the ability to transform through crisis. This is the power of the witch, the sexual priestess, the transformer - the feminine that society most fears. When suppressed, this becomes self-destructive intensity or complete shutdown.
+The suppressed power is raw sexual magnetism, psychic perception and the ability to transform through crisis. This is the power of the witch, the sexual priestess, the transformer - the feminine that society most fears. When suppressed, this becomes self-destructive intensity or complete shutdown.
 
 The shadow is your full power - sexual, psychic, transformative. Scorpio Lilith is often intensely powerful in ways that scare others and that you've learned to hide or destroy. This is Lilith in her home, undiluted.`,
  
@@ -371,9 +371,9 @@ Difficulty with trust and vulnerability is profound. There's often pattern of te
 
 Many attract situations involving betrayal, sexual shame, or occult experiences. You may have pattern of destructive relationships or withdrawing from all connection to avoid being hurt.`,
  
- shadowWork: `Shadow work with Lilith in Scorpio involves reclaiming full power without apology. This starts with recognizing that intensity, sexuality, and psychic gifts aren't shameful - you're your nature.
+ shadowWork: `Shadow work with Lilith in Scorpio involves reclaiming full power without apology. This starts with recognizing that intensity, sexuality and psychic gifts aren't shameful - you're your nature.
 
-The work requires embracing the taboo, the sexual, the dark feminine in all her power. This means owning your sexuality completely, trusting psychic perceptions, and being comfortable with intensity and transformation.
+The work requires embracing the taboo, the sexual, the dark feminine in all her power. This means owning your sexuality completely, trusting psychic perceptions and being comfortable with intensity and transformation.
 
 Learning to use power without destroying is crucial. The Lilith shadow here is power that was suppressed becoming destructive when released. Integration means wielding power responsibly.`,
  
@@ -395,9 +395,9 @@ Integration means choosing partners who can handle your intensity and learning t
 
 The gift is relationships of profound depth and transformation where both people can be fully powerful, where intensity creates growth, where darkness is accepted.`,
  
- spiritualMeaning: `Spiritually, Lilith in Scorpio teaches that the darkest aspects of feminine power are sacred. The force of deep change, endings, and rebirth is as meaningful as gentleness.
+ spiritualMeaning: `Spiritually, Lilith in Scorpio teaches that the darkest aspects of feminine power are sacred. The force of deep change, endings and rebirth is as meaningful as gentleness.
 
-Your spiritual work involves becoming comfortable in darkness and helping others find strength through it. This is raw, transformative power — the kind that ancient cultures honoured through figures like Kali (the Hindu goddess of transformation) and Hecate (the Greek keeper of crossroads).
+Your spiritual work involves becoming comfortable in darkness and helping others find strength through it. This is raw, transformative power, the kind that ancient cultures honoured through figures like Kali (the Hindu goddess of transformation) and Hecate (the Greek keeper of crossroads).
 
 The lesson is that transformation requires death of old forms and that darkness is where power lives. Your Lilith teaches the sacred nature of all that culture rejects - sex, death, power, darkness.`,
  
@@ -409,7 +409,7 @@ The lesson is that transformation requires death of old forms and that darkness 
  archetype: "Reclaiming Undomesticated Freedom",
  hook: "With Black Moon Lilith in Sagittarius, you carry suppressed or rejected wild freedom and inconvenient truths. The journey is from taming yourself to being gloriously untamed and speaking truth regardless of consequences.",
  
- suppressedPower: `Lilith in Sagittarius represents power around wild freedom, truth-telling that challenges authority, and refusing to be tamed or domesticated. Early experiences may have involved punishment for wildness, being told your truths were inappropriate, or shaming for refusing to fit in.
+ suppressedPower: `Lilith in Sagittarius represents power around wild freedom, truth-telling that challenges authority and refusing to be tamed or domesticated. Early experiences may have involved punishment for wildness, being told your truths were inappropriate, or shaming for refusing to fit in.
 
 The suppressed power is the capacity to be completely free and to speak truth regardless of social consequences. This is the power of the wild woman, the untamed truth-teller, the one who won't be contained by convention. When suppressed, this becomes either rebelliousness that hurts yourself or complete conformity.
 
@@ -423,7 +423,7 @@ Many attract situations where freedom is restricted or truth-telling is punished
  
  shadowWork: `Shadow work with Lilith in Sagittarius involves reclaiming the right to be wild and free. This starts with recognizing that refusing to be tamed isn't immaturity - it's honoring your nature.
 
-The work requires practicing freedom and truth-telling. This means following wanderlust, speaking truths others find uncomfortable, and refusing to fit into boxes that are too small.
+The work requires practicing freedom and truth-telling. This means following wanderlust, speaking truths others find uncomfortable and refusing to fit into boxes that are too small.
 
 Learning to balance freedom with responsibility is crucial. The Lilith shadow here is freedom that's self-destructive versus freedom that's liberating. Integration means freedom with wisdom.`,
  
@@ -445,7 +445,7 @@ Integration means choosing partners who celebrate your freedom and learning to c
 
 The gift is relationships where both people are free, where commitment enhances rather than restricts autonomy, where wildness is celebrated.`,
  
- spiritualMeaning: `Spiritually, Lilith in Sagittarius teaches that feminine power includes the wild one who refuses to be tamed. Not all inner strength is polished and restrained — some is gloriously untamed.
+ spiritualMeaning: `Spiritually, Lilith in Sagittarius teaches that feminine power includes the wild one who refuses to be tamed. Not all inner strength is polished and restrained, some is gloriously untamed.
 
 Your spiritual work involves reclaiming spiritual freedom and independence. This is powerful energy that creates its own relationship with truth, that refuses dogma, that answers to honesty rather than tradition.
 
@@ -457,13 +457,13 @@ The lesson is that some truths will make you unpopular and freedom is worth it. 
  Capricorn: {
  title: "Lilith in Capricorn - The Suppressed Ambition",
  archetype: "Reclaiming Worldly Power",
- hook: "With Black Moon Lilith in Capricorn, you carry suppressed or rejected ambition, worldly power, and the drive for success. The journey is from apologizing for ambition to owning your drive for achievement.",
+ hook: "With Black Moon Lilith in Capricorn, you carry suppressed or rejected ambition, worldly power and the drive for success. The journey is from apologizing for ambition to owning your drive for achievement.",
  
- suppressedPower: `Lilith in Capricorn represents power around ambition, authority, and material success that was shamed - especially for women. Early experiences may have involved messages that ambition is unfeminine, that wanting power is wrong, or being punished for competing or leading.
+ suppressedPower: `Lilith in Capricorn represents power around ambition, authority and material success that was shamed - especially for women. Early experiences may have involved messages that ambition is unfeminine, that wanting power is wrong, or being punished for competing or leading.
 
-The suppressed power is the capacity to be ambitious, powerful, and successful in worldly terms without apology. This is the power to want the corner office, to compete and win, to lead and command. When suppressed, this becomes either ruthless ambition or refusing all achievement.
+The suppressed power is the capacity to be ambitious, powerful and successful in worldly terms without apology. This is the power to want the corner office, to compete and win, to lead and command. When suppressed, this becomes either ruthless ambition or refusing all achievement.
 
-The shadow is your desire for power, status, and success - the part that wants to be CEO, to have authority, to be recognized as powerful. Capricorn Lilith often has enormous ambition that was taught to hide or feel guilty about.`,
+The shadow is your desire for power, status and success - the part that wants to be CEO, to have authority, to be recognized as powerful. Capricorn Lilith often has enormous ambition that was taught to hide or feel guilty about.`,
  
  howItManifests: `Lilith in Capricorn often manifests as either hiding ambition and playing small (to avoid seeming too aggressive) or ruthless striving with guilt. There may be shame about wanting success, power, or status.
 
@@ -473,7 +473,7 @@ Many attract situations where you're blocked from advancement or where ambition 
  
  shadowWork: `Shadow work with Lilith in Capricorn involves reclaiming ambition as healthy and natural. This starts with recognizing that wanting power and success isn't shameful - it's valid human drive.
 
-The work requires owning your ambition and pursuing goals without apology. This means competing when appropriate, taking leadership, and claiming authority you've earned.
+The work requires owning your ambition and pursuing goals without apology. This means competing when appropriate, taking leadership and claiming authority you've earned.
 
 Learning to use power wisely is crucial. The Lilith shadow here is power that was suppressed becoming corrupted when released. Integration means ethical ambition and responsible authority.`,
  
@@ -509,7 +509,7 @@ The lesson is that power in feminine hands can transform structures. Your Lilith
  archetype: "Reclaiming Radical Vision",
  hook: "With Black Moon Lilith in Aquarius, you carry suppressed or rejected revolutionary thinking and refusal to conform. The journey is from hiding your radical nature to being unapologetically revolutionary.",
  
- suppressedPower: `Lilith in Aquarius represents power around revolutionary ideas, radical independence, and refusing to conform that was shamed as too weird or threatening. Early experiences may have involved punishment for being different, having ideas dismissed as crazy, or being ostracized for nonconformity.
+ suppressedPower: `Lilith in Aquarius represents power around revolutionary ideas, radical independence and refusing to conform that was shamed as too weird or threatening. Early experiences may have involved punishment for being different, having ideas dismissed as crazy, or being ostracized for nonconformity.
 
 The suppressed power is the capacity to think beyond cultural limitations and to refuse all attempts to normalize you. This is the power of the revolutionary, the innovator, the one whose ideas threaten the status quo. When suppressed, this becomes either hidden eccentricity or rebelliousness that's self-destructive.
 
@@ -523,7 +523,7 @@ Many attract situations where you're punished for being different or where your 
  
  shadowWork: `Shadow work with Lilith in Aquarius involves reclaiming your revolutionary nature and radical ideas. This starts with recognizing that being different isn't wrong - it's your gift.
 
-The work requires owning your weirdness and sharing your vision even when others don't understand. This means expressing unconventional ideas, refusing to conform for comfort, and trusting your innovative perceptions.
+The work requires owning your weirdness and sharing your vision even when others don't understand. This means expressing unconventional ideas, refusing to conform for comfort and trusting your innovative perceptions.
 
 Learning to balance independence with connection is crucial. The Lilith shadow here is using detachment to avoid intimacy. Integration means staying revolutionary while allowing closeness.`,
  
@@ -557,9 +557,9 @@ The lesson is that your weird ideas might be exactly what humanity needs. Your L
  Pisces: {
  title: "Lilith in Pisces - The Suppressed Mystic",
  archetype: "Reclaiming Psychic Power",
- hook: "With Black Moon Lilith in Pisces, you carry suppressed or rejected psychic abilities, mystical experiences, and spiritual gifts. The journey is from doubting your intuition to trusting your mystical power.",
+ hook: "With Black Moon Lilith in Pisces, you carry suppressed or rejected psychic abilities, mystical experiences and spiritual gifts. The journey is from doubting your intuition to trusting your mystical power.",
  
- suppressedPower: `Lilith in Pisces represents power around psychic abilities, mystical experiences, and spiritual gifts that were dismissed, feared, or pathologized. Early experiences may have involved being told your intuitions weren't real, having spiritual experiences dismissed as imagination, or being shamed for sensitivity.
+ suppressedPower: `Lilith in Pisces represents power around psychic abilities, mystical experiences and spiritual gifts that were dismissed, feared, or pathologized. Early experiences may have involved being told your intuitions weren't real, having spiritual experiences dismissed as imagination, or being shamed for sensitivity.
 
 The suppressed power is the capacity to perceive beyond physical reality and to connect with spiritual realms. This is the power of the mystic, the psychic, the one who bridges worlds. When suppressed, this becomes either addiction/escapism or rigid materialism that denies all spiritual perception.
 
@@ -573,7 +573,7 @@ Many attract situations involving spiritual confusion, addiction, or martyrdom. 
  
  shadowWork: `Shadow work with Lilith in Pisces involves reclaiming your psychic abilities and spiritual gifts. This starts with recognizing that your perceptions are valid even when others can't perceive the same things.
 
-The work requires developing discernment and boundaries while trusting intuition. This means honoring psychic impressions, protecting your energy, and using spiritual gifts without getting lost in you.
+The work requires developing discernment and boundaries while trusting intuition. This means honoring psychic impressions, protecting your energy and using spiritual gifts without getting lost in you.
 
 Learning to stay grounded while accessing mystical realms is crucial. The Lilith shadow here is psychic ability that overwhelms or becomes escapism. Integration means using gifts while staying embodied.`,
  
@@ -597,7 +597,7 @@ The gift is relationships of profound spiritual connection with healthy boundari
  
  spiritualMeaning: `Spiritually, Lilith in Pisces teaches that psychic abilities and mystical experiences are real and sacred. Feminine power includes the intuitive who sees beyond what is visible.
 
-Your spiritual work involves developing and using your gifts skillfully. This is deep intuitive power — the oracle, the seer, the one who knows.
+Your spiritual work involves developing and using your gifts skillfully. This is deep intuitive power, the oracle, the seer, the one who knows.
 
 The lesson is that your sensitivity and psychic awareness serve if you learn to work with you rather than suppress or be overwhelmed by you. Your Lilith teaches grounded mysticism.`,
  

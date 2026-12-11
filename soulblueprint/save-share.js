@@ -497,9 +497,9 @@ function generateGiftReading() {
             <div class="letter-body">
                 <p class="greeting">Dear ${name},</p>
                 
-                <p>This reading is a <span class="highlight">gift</span> — a cosmic portrait captured at the exact moment you entered this world. At <span class="highlight">${birthTime}</span> on <span class="highlight">${birthDate}</span> in <span class="highlight">${birthPlace}</span>, the stars, planets, and cosmic forces aligned in a pattern that has never existed before and will never exist again.</p>
+                <p>Someone had you in mind when they made this reading. It draws on the birth details below.</p>
                 
-                <p>What follows is not a prediction of who you must become, nor a limitation on what you can achieve. It is a <span class="highlight">map of possibilities</span> — the unique gifts you carry, the challenges that help you grow, and the cosmic themes woven into your very essence.</p>
+                <p>You might recognise yourself straight away in one passage and wonder about the next. Think of how you are at home, at work or with an old friend. Which side of you comes out in each place?</p>
                 
                 <p>Some insights will resonate immediately, as if someone finally put words to what you've always felt. Others may take years to reveal their meaning. <span class="highlight">This reading is a lifelong companion</span>, not a daily forecast. Return to it during times of change, confusion, or celebration. Let it remind you of who you are beneath all the roles you play.</p>
                 
@@ -520,7 +520,7 @@ function generateGiftReading() {
                 <div class="save-step">
                     <div class="step-icon"></div>
                     <h4>Save This File</h4>
-                    <p>This is a complete HTML file. Save it to your computer, phone, or cloud storage to access anytime — even offline!</p>
+                    <p>This is a complete HTML file. Save it to your computer, phone, or cloud storage to access anytime, even offline!</p>
                 </div>
                 <div class="save-step">
                     <div class="step-icon"></div>
@@ -530,7 +530,7 @@ function generateGiftReading() {
                 <div class="save-step">
                     <div class="step-icon"></div>
                     <h4>Open Anytime</h4>
-                    <p>Double-click this file anytime to open it in any web browser — no internet required!</p>
+                    <p>Double-click this file anytime to open it in any web browser. It works offline.</p>
                 </div>
                 <div class="save-step">
                     <div class="step-icon"></div>
@@ -558,7 +558,7 @@ function generateGiftReading() {
         <!-- Footer -->
         <div class="gift-footer">
             <p>"You are made of starstuff."</p>
-            <p>— Carl Sagan</p>
+            <p>Carl Sagan</p>
             <p class="brand">Quantum Merlin Soul Blueprint</p>
             <p style="color: #666; font-size: 0.9rem; margin-top: 20px;">Generated ${today} at quantummerlin.com</p>
         </div>
@@ -595,7 +595,7 @@ function showGiftConfirmation(name) {
                 <p>Find it in your Downloads folder</p>
                 <p>Email it to someone special</p>
                 <p>Print it as a keepsake</p>
-                <p>Save it forever — works offline!</p>
+                <p>Save a copy to read offline.</p>
             </div>
             <button onclick="this.parentElement.parentElement.remove()" class="gift-modal-close">Got it!</button>
         </div>
@@ -771,8 +771,8 @@ function formatDate(dateStr) {
 async function shareReading() {
     const userData = JSON.parse(localStorage.getItem('lastReading') || '{}');
     const shareData = {
-        title: `${userData.name}'s Soul Blueprint — Soul Blueprint`,
-        text: `I just discovered ${userData.name}'s cosmic DNA — 65+ personalized readings from one birth moment. Built by Quantum Merlin. Try it:`,
+        title: `${userData.name}'s Soul Blueprint`,
+        text: `I thought you might enjoy this Soul Blueprint reading for ${userData.name}.`,
         url: window.location.href
     };
     

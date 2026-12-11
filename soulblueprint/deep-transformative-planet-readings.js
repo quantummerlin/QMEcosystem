@@ -1,13 +1,13 @@
 // ============================================
 // DEEP TRANSFORMATIVE PLANET READINGS
-// Comprehensive readings for Uranus, Neptune, and Pluto
+// Comprehensive readings for Uranus, Neptune and Pluto
 // ============================================
 
 var DEEP_URANUS_READINGS = {
  Aries: {
  title: "Uranus in Aries - Revolutionary Pioneer",
  archetype: "The Lightning Strike Leader",
- hook: "With Uranus in Aries, you carry revolutionary courage and the ability to lead humanity into new territories. You are here to break trails, shatter limitations, and inspire others to be free.",
+ hook: "With Uranus in Aries, you carry revolutionary courage and the ability to lead humanity into new territories. You are here to break trails, shatter limitations and inspire others to be free.",
  
  coreExpression: `Uranus in Aries creates the revolutionary warrior - someone who isn't just rebelling for its own sake but pioneering genuinely new ways of being. This is the innovator who acts, the rebel who leads, the awakener who goes first.
 
@@ -15,7 +15,7 @@ This placement combines Uranian breakthrough energy with Aries initiative. You d
 
 Your gift is the capacity to start movements, to be the first to try what everyone else fears, to break through barriers with sudden decisive action. You are lightning strikes of change.`,
  
- innovation: `Your innovation is action-based and immediate. While others are planning revolutions, you're already implementing you. You invent new ways of doing, being, and moving through the world.
+ innovation: `Your innovation is action-based and immediate. While others are planning revolutions, you're already implementing you. You invent new ways of doing, being and moving through the world.
 
 You may pioneer new sports, new forms of activism, new leadership models, or entirely new ways of being independent. Your creativity is kinetic and often physical.
 
@@ -27,11 +27,11 @@ But your rebellion isn't just reactive - it's creative. You don't just break rul
 
 The most powerful expression is the rebel who doesn't need to fight because you're so busy creating freedom that the old system becomes irrelevant.`,
  
- freedom: `Freedom for you is immediate and non-negotiable. You need autonomy in action - the ability to move, choose, and lead without constraint. Any attempt to control you triggers crisis.
+ freedom: `Freedom for you is immediate and non-negotiable. You need autonomy in action - the ability to move, choose and lead without constraint. Any attempt to control you triggers crisis.
 
 Your freedom isn't philosophical - it's visceral. You need to feel free in your body, in your choices, in your capacity to act on impulse. Spontaneity is oxygen.
 
-The challenge is learning that true freedom includes the discipline to use it well, and that sometimes collaborative freedom serves better than solo independence.`,
+The challenge is learning that true freedom includes the discipline to use it well and that sometimes collaborative freedom serves better than solo independence.`,
  
  genius: `Your genius flashes through in moments of crisis or opportunity requiring immediate action. You're brilliant at seeing what needs to happen NOW and making it happen before others have processed the situation.
 
@@ -39,13 +39,13 @@ You have revolutionary instinct - an ability to sense when systems are ready to 
 
 Your insights often come through action rather than contemplation. You discover truth by doing, understand by experiencing, learn by pioneering.`,
  
- generational: `As a generational influence (Uranus spends about 7 years per sign), Uranus in Aries marks periods of revolutionary change in leadership, individual rights, and pioneering ventures. Wars often begin or end, new nations are born, individual expression surges.
+ generational: `As a generational influence (Uranus spends about 7 years per sign), Uranus in Aries marks periods of revolutionary change in leadership, individual rights and pioneering ventures. Wars often begin or end, new nations are born, individual expression surges.
 
 On the personal level, it creates a generation of natural rebels and pioneers who challenge existing authority and create new models of leadership and independence.`,
  
  relationships: `In relationships, you need partners who honor your autonomy and may even share your revolutionary spirit. You're attracted to unusual, exciting, non-traditional partnerships.
 
-The growth edge is learning that true partnership can enhance freedom rather than limit it, and that revolutionary change includes relating in new ways, not just acting alone.
+The growth edge is learning that true partnership can enhance freedom rather than limit it and that revolutionary change includes relating in new ways, not just acting alone.
 
 You may pioneer new relationship models - open relationships, living apart together, collaborative entrepreneurship as romantic partnership, or entirely new forms you invent.`,
  
@@ -53,9 +53,9 @@ You may pioneer new relationship models - open relationships, living apart toget
 
 You're here to show others that freedom is possible, that you can break from tradition and survive (even thrive), that new ways of being are available to those brave enough to try you.
 
-The most fulfilling path is one where you're constantly breaking new ground, leading others into unexplored territory, and living proof that liberation works.`,
+The most fulfilling path is one where you're constantly breaking new ground, leading others into unexplored territory and living proof that liberation works.`,
  
- shadowWork: `The shadow is recklessness, destructive rebellion, and change for change's sake. You may break things just to prove you can, rebel without purpose, or be so focused on freedom that you can't create anything lasting.
+ shadowWork: `The shadow is recklessness, destructive rebellion and change for change's sake. You may break things just to prove you can, rebel without purpose, or be so focused on freedom that you can't create anything lasting.
 
 There can be violence (physical or emotional) when your freedom is threatened. Learning to channel revolutionary energy constructively is essential.
 
@@ -73,7 +73,7 @@ The ultimate expression is the spiritual warrior who fights for collective liber
  Taurus: {
  title: "Uranus in Taurus - Revolutionary Abundance",
  archetype: "The Wealth Revolutionary",
- hook: "With Uranus in Taurus, you carry revolutionary relationship with resources, value, and embodiment. You are here to transform how humanity relates to earth, money, and material security.",
+ hook: "With Uranus in Taurus, you carry revolutionary relationship with resources, value and embodiment. You are here to transform how humanity relates to earth, money and material security.",
  
  coreExpression: `Uranus in Taurus creates the revolutionary builder - someone who innovates in the material realm, who finds new ways to create security, who disrupts economic systems while creating stable alternatives.
 
@@ -87,7 +87,7 @@ You may pioneer cryptocurrency, regenerative agriculture, alternative economics,
 
 The key is that your innovations are grounded and functional. You create revolutions that work practically, that sustain yourself, that transform how we live on earth.`,
  
- rebellion: `Your rebellion is against economic injustice, environmental destruction, and systems that make security inaccessible. You refuse to accept that some must struggle while others hoard.
+ rebellion: `Your rebellion is against economic injustice, environmental destruction and systems that make security inaccessible. You refuse to accept that some must struggle while others hoard.
 
 But your rebellion creates alternatives. You build new systems, demonstrate new possibilities, create working models of revolutionary economics. Your protest is constructive.
 
@@ -105,9 +105,9 @@ You have revolutionary instinct about resources - knowing when systems are ready
 
 Your insights often combine ecological wisdom with technological innovation - finding ways to live on earth that are both ancient and futuristic.`,
  
- generational: `As generational influence, Uranus in Taurus marks periods of revolutionary change in economics, agriculture, ecology, and relationship with earth. Financial systems transform, new currencies emerge, environmental consciousness shifts.
+ generational: `As generational influence, Uranus in Taurus marks periods of revolutionary change in economics, agriculture, ecology and relationship with earth. Financial systems transform, new currencies emerge, environmental consciousness shifts.
 
-On the personal level, it creates a generation who pioneers new relationship with resources, body, and earth - finding ways to live sustainably and abundantly.`,
+On the personal level, it creates a generation who pioneers new relationship with resources, body and earth - finding ways to live sustainably and abundantly.`,
  
  relationships: `In relationships, you need partners who share your values about resources and earth, who don't need traditional markers of security to feel safe. You're attracted to unusual but stable partnerships.
 
@@ -143,7 +143,7 @@ The ultimate expression is the spiritual revolutionary who transforms material r
  Gemini: {
  title: "Uranus in Gemini - Communication Revolutionary",
  archetype: "The Mind Liberation",
- hook: "With Uranus in Gemini, you carry revolutionary communication and mental innovation. You are here to transform how humanity thinks, connects, and shares ideas.",
+ hook: "With Uranus in Gemini, you carry revolutionary communication and mental innovation. You are here to transform how humanity thinks, connects and shares ideas.",
  
  coreExpression: `Uranus in Gemini creates the mental revolutionary - someone who doesn't just communicate differently but transforms communication itself. This is the inventor of new languages, new technologies, new ways of connecting minds.
 
@@ -157,13 +157,13 @@ You might revolutionize journalism, create viral communication platforms, develo
 
 The key is that your innovations change HOW humanity thinks and communicates. You don't just use existing systems better - you create new systems that make old ones obsolete.`,
  
- rebellion: `Your rebellion is against propaganda, censorship, and control of information. You refuse to accept that truth can be owned, that communication can be controlled, that minds can be manipulated.
+ rebellion: `Your rebellion is against propaganda, censorship and control of information. You refuse to accept that truth can be owned, that communication can be controlled, that minds can be manipulated.
 
 But your rebellion creates alternatives. You build platforms for free speech, develop technologies that bypass censorship, create educational systems that teach critical thinking. Your protest is through innovation.
 
 The most powerful expression is revolutionizing information flow so completely that attempts to control it become futile - creating such abundance of communication channels that truth flows freely.`,
  
- freedom: `Freedom for you is mental and communicative. You need freedom to think, speak, write, and connect without censorship or control. Any attempt to limit your communication triggers revolutionary response.
+ freedom: `Freedom for you is mental and communicative. You need freedom to think, speak, write and connect without censorship or control. Any attempt to limit your communication triggers revolutionary response.
 
 Your freedom quest may involve creating encrypted communication, building decentralized networks, or developing technologies that protect free thought and expression.
 
@@ -175,9 +175,9 @@ You have revolutionary instinct about information - knowing when ideas are ready
 
 Your insights often come through conversation, reading, or information overload that your unique mind synthesizes into revolutionary understanding.`,
  
- generational: `As generational influence, Uranus in Gemini marks periods of revolutionary change in communication, technology, education, and thinking. New media emerges, information systems transform, ways of learning revolutionize.
+ generational: `As generational influence, Uranus in Gemini marks periods of revolutionary change in communication, technology, education and thinking. New media emerges, information systems transform, ways of learning revolutionize.
 
-On personal level, it creates a generation of mental revolutionaries who transform how we think, connect, and share ideas - the inventors of new communication paradigms.`,
+On personal level, it creates a generation of mental revolutionaries who transform how we think, connect and share ideas - the inventors of new communication paradigms.`,
  
  relationships: `In relationships, you need partners who can keep up mentally, who value intellectual connection, who don't need constant emotional intensity but thrive on idea exchange.
 
@@ -209,7 +209,7 @@ The ultimate expression is the mental revolutionary whose innovations in communi
  Cancer: {
  title: "Uranus in Cancer - Emotional Liberation",
  archetype: "The Family Revolutionary",
- hook: "With Uranus in Cancer, you carry revolutionary emotional expression and innovative nurturing. You are here to transform how humanity creates family, belonging, and emotional security.",
+ hook: "With Uranus in Cancer, you carry revolutionary emotional expression and innovative nurturing. You are here to transform how humanity creates family, belonging and emotional security.",
  
  coreExpression: `Uranus in Cancer creates the emotional revolutionary - someone who transforms family structures, who creates belonging in unexpected ways, who nurtures through innovation rather than tradition.
 
@@ -223,7 +223,7 @@ You might revolutionize childcare, create housing cooperatives, develop emotiona
 
 The key is that your innovations provide genuine security and belonging while being completely unconventional. You prove that family doesn't require tradition.`,
  
- rebellion: `Your rebellion is against toxic family patterns, emotional manipulation, and the nuclear family ideal that doesn't serve everyone. You refuse to accept that family must look one way.
+ rebellion: `Your rebellion is against toxic family patterns, emotional manipulation and the nuclear family ideal that doesn't serve everyone. You refuse to accept that family must look one way.
 
 But your rebellion creates alternatives. You build chosen families, demonstrate new parenting, create communities that nurture better than traditional structures. Your protest is through building.
 
@@ -275,7 +275,7 @@ The ultimate expression is the revolutionary nurturer whose unconventional famil
  Leo: {
  title: "Uranus in Leo - Creative Revolution",
  archetype: "The Authentic Expression",
- hook: "With Uranus in Leo, you carry revolutionary creativity and innovative self-expression. You are here to transform how humanity celebrates individuality, creates art, and expresses authentic self.",
+ hook: "With Uranus in Leo, you carry revolutionary creativity and innovative self-expression. You are here to transform how humanity celebrates individuality, creates art and expresses authentic self.",
  
  coreExpression: `Uranus in Leo creates the creative revolutionary - someone who doesn't just make art but transforms what art can be, who expresses self so authentically it gives others permission to be yourself.
 
@@ -289,7 +289,7 @@ You might revolutionize performance, create viral self-expression platforms, dev
 
 The key is that your innovations give others permission to be yourself, to create from authenticity, to shine without apology. You democratize creative expression.`,
  
- rebellion: `Your rebellion is against creative conformity, suppression of individuality, and systems that demand people dim your light. You refuse to accept that only certain people deserve recognition.
+ rebellion: `Your rebellion is against creative conformity, suppression of individuality and systems that demand people dim your light. You refuse to accept that only certain people deserve recognition.
 
 But your rebellion celebrates. You don't just fight suppression - you create spaces where everyone can shine. You don't just tear down hierarchies - you build stages for all.
 
@@ -305,7 +305,7 @@ The challenge is that constant need for creative freedom can make collaboration 
 
 You have revolutionary instinct about creativity - knowing when art forms are ready to transform, when people are ready for new expressions, when cultural creativity wants to evolve.
 
-Your insights often come through play, spontaneity, and joyful experimentation. You discover breakthrough creativity by following delight.`,
+Your insights often come through play, spontaneity and joyful experimentation. You discover breakthrough creativity by following delight.`,
  
  generational: `As generational influence, Uranus in Leo marks periods of creative revolution - new art forms emerging, individual expression transforming, leadership models changing, entertainment revolutionizing.
 
@@ -341,7 +341,7 @@ The ultimate expression is the creative revolutionary whose authentic self-expre
  Virgo: {
  title: "Uranus in Virgo - Service Revolution",
  archetype: "The Healing Innovation",
- hook: "With Uranus in Virgo, you carry revolutionary approach to service, health, and daily life. You are here to transform how humanity relates to work, wellness, and practical living.",
+ hook: "With Uranus in Virgo, you carry revolutionary approach to service, health and daily life. You are here to transform how humanity relates to work, wellness and practical living.",
  
  coreExpression: `Uranus in Virgo creates the revolutionary healer - someone who doesn't just serve but transforms service itself, who innovates health practices, who revolutionizes the mundane details of daily life.
 
@@ -349,13 +349,13 @@ This placement combines Uranian breakthrough with Virgo's practical precision. Y
 
 Your gift is capacity to see innovative solutions to practical problems, to make revolutionary healing accessible, to transform work from meaningless labor to purposeful service.`,
  
- innovation: `Your innovation is in health, service, and practical systems. You may pioneer alternative medicine, create revolutionary organizational methods, develop new approaches to wellness, or invent technologies that improve daily life.
+ innovation: `Your innovation is in health, service and practical systems. You may pioneer alternative medicine, create revolutionary organizational methods, develop new approaches to wellness, or invent technologies that improve daily life.
 
 You might revolutionize healthcare, create efficiency systems, develop holistic healing modalities, or pioneer new understandings of mind-body connection.
 
 The key is that your innovations serve practical needs while being completely unconventional. You make revolutionary ideas work in daily life.`,
  
- rebellion: `Your rebellion is against unhealthy systems, meaningless labor, and medical approaches that don't heal. You refuse to accept that work must be suffering or that health is only physical.
+ rebellion: `Your rebellion is against unhealthy systems, meaningless labor and medical approaches that don't heal. You refuse to accept that work must be suffering or that health is only physical.
 
 But your rebellion serves. You don't just criticize broken systems - you build better ones. You don't just reject conventional medicine - you develop alternatives that work.
 
@@ -375,7 +375,7 @@ Your insights often come through noticing details others miss, through analyzing
  
  generational: `As generational influence, Uranus in Virgo marks periods of health revolution - alternative medicine emerging, work structures transforming, daily life innovating, wellness understanding expanding.
 
-On personal level, it creates a generation who will transform healthcare, service, and practical living - who show that wellness includes mind and spirit, that work can be meaningful.`,
+On personal level, it creates a generation who will transform healthcare, service and practical living - who show that wellness includes mind and spirit, that work can be meaningful.`,
  
  relationships: `In relationships, you need partners who share your health values, who don't require traditional domestic routines, who understand your need for meaningful service and innovative daily life.
 
@@ -407,7 +407,7 @@ The ultimate expression is the revolutionary healer whose practical innovations 
  Libra: {
  title: "Uranus in Libra - Relationship Revolution",
  archetype: "The Partnership Liberation",
- hook: "With Uranus in Libra, you carry revolutionary approach to partnership and justice. You are here to transform how humanity relates, partners, and creates equality.",
+ hook: "With Uranus in Libra, you carry revolutionary approach to partnership and justice. You are here to transform how humanity relates, partners and creates equality.",
  
  coreExpression: `Uranus in Libra creates the relationship revolutionary - someone who doesn't just partner differently but transforms what partnership means, who innovates collaboration, who revolutionizes justice and fairness.
 
@@ -421,7 +421,7 @@ You might revolutionize marriage, create relationship structures never seen befo
 
 The key is that your innovations prove partnership can be free, that commitment doesn't require sacrifice of autonomy, that justice can be revolutionary yet fair.`,
  
- rebellion: `Your rebellion is against relationship inequality, restrictive partnerships, and injustice of all kinds. You refuse to accept that love requires losing yourself or that fairness is impossible.
+ rebellion: `Your rebellion is against relationship inequality, restrictive partnerships and injustice of all kinds. You refuse to accept that love requires losing yourself or that fairness is impossible.
 
 But your rebellion partners. You don't just leave relationships - you transform you. You don't just fight injustice - you build collaborative movements for change.
 
@@ -473,7 +473,7 @@ The ultimate expression is the relationship revolutionary whose partnerships are
  Scorpio: {
  title: "Uranus in Scorpio - Power Revolution",
  archetype: "The Taboo Breaker",
- hook: "With Uranus in Scorpio, you carry revolutionary transformation and power innovation. You are here to break through taboos and transform human relationship with power, sex, death, and the hidden realms.",
+ hook: "With Uranus in Scorpio, you carry revolutionary transformation and power innovation. You are here to break through taboos and transform human relationship with power, sex, death and the hidden realms.",
  
  coreExpression: `Uranus in Scorpio creates the revolutionary transformer - someone who doesn't just explore depth but revolutionizes it, who breaks taboos not for shock but for liberation, who transforms power dynamics yourself.
 
@@ -481,13 +481,13 @@ This placement combines Uranian breakthrough with Scorpio's penetrating intensit
 
 Your gift is capacity to bring revolutionary awareness to taboo subjects, to transform toxic power into empowerment, to make the hidden visible in ways that liberate.`,
  
- innovation: `Your innovation is in depth psychology, sexuality, power dynamics, and transformation itself. You may pioneer new therapeutic methods, revolutionize understanding of sexuality, create breakthrough healing modalities, or transform occult practices.
+ innovation: `Your innovation is in depth psychology, sexuality, power dynamics and transformation itself. You may pioneer new therapeutic methods, revolutionize understanding of sexuality, create breakthrough healing modalities, or transform occult practices.
 
 You might revolutionize psychology, create new approaches to trauma healing, develop innovative spiritual practices involving shadow work, or pioneer research into death and rebirth.
 
 The key is that your innovations bring light to darkness, make taboo subjects discussable, transform shame into power. You democratize depth.`,
  
- rebellion: `Your rebellion is against power abuse, sexual repression, death denial, and keeping secrets that harm. You refuse to accept that some truths must stay hidden or that power inherently corrupts.
+ rebellion: `Your rebellion is against power abuse, sexual repression, death denial and keeping secrets that harm. You refuse to accept that some truths must stay hidden or that power inherently corrupts.
 
 But your rebellion exposes and transforms. You don't just break taboos - you create new understanding. You don't just fight power abuse - you teach empowerment.
 
@@ -505,7 +505,7 @@ You have revolutionary instinct about depth - knowing when secrets need exposing
 
 Your insights often come through crisis, through facing your own darkness, through intimate encounters that reveal hidden truths. You discover breakthrough understanding in depths.`,
  
- generational: `As generational influence, Uranus in Scorpio marks periods of sexual revolution, psychological transformation, power structure exposure, occult interest surge, and death/rebirth of societal taboos.
+ generational: `As generational influence, Uranus in Scorpio marks periods of sexual revolution, psychological transformation, power structure exposure, occult interest surge and death/rebirth of societal taboos.
 
 On personal level, it creates a generation who will transform collective relationship with power, sex, death - who expose abuse, heal trauma, integrate shadow.`,
  
@@ -515,7 +515,7 @@ The growth edge is learning that intimacy includes lightness, that not every mom
 
 You may pioneer new relationship models based on radical honesty, tantric practices, power exchange that's conscious, or entirely new ways of merging that honor autonomy.`,
  
- lifeWork: `Your life work involves revolutionizing depth work - innovative psychology, sexual healing, trauma transformation, occult research, or any field exploring power, death, and hidden realms.
+ lifeWork: `Your life work involves revolutionizing depth work - innovative psychology, sexual healing, trauma transformation, occult research, or any field exploring power, death and hidden realms.
 
 You're here to show that taboo subjects need revolutionary exploration, that power can be transformed, that shadow work liberates, that death is doorway to rebirth.
 
@@ -539,7 +539,7 @@ The ultimate expression is the revolutionary transformer whose depth work is so 
  Sagittarius: {
  title: "Uranus in Sagittarius - Freedom Revolution",
  archetype: "The Belief Breaker",
- hook: "With Uranus in Sagittarius, you carry revolutionary philosophy and innovative spirituality. You are here to transform human relationship with truth, meaning, freedom, and belief itself.",
+ hook: "With Uranus in Sagittarius, you carry revolutionary philosophy and innovative spirituality. You are here to transform human relationship with truth, meaning, freedom and belief itself.",
  
  coreExpression: `Uranus in Sagittarius creates the revolutionary seeker - someone who doesn't just question beliefs but transforms understanding itself, who breaks dogma to reveal universal truth, who innovates spirituality.
 
@@ -547,13 +547,13 @@ This placement combines Uranian breakthrough with Sagittarian expansiveness. You
 
 Your gift is capacity to see connections between diverse wisdom traditions, to innovate spiritual practices, to liberate seekers from limiting beliefs while pointing toward genuine truth.`,
  
- innovation: `Your innovation is in philosophy, spirituality, education, and freedom itself. You may pioneer new spiritual practices, create revolutionary educational methods, develop innovative approaches to meaning-making, or invent technologies that expand consciousness.
+ innovation: `Your innovation is in philosophy, spirituality, education and freedom itself. You may pioneer new spiritual practices, create revolutionary educational methods, develop innovative approaches to meaning-making, or invent technologies that expand consciousness.
 
 You might revolutionize religion, create synthesis of global wisdom, develop new forms of pilgrimage or exploration, or pioneer understanding of consciousness that transcends existing frameworks.
 
 The key is that your innovations expand what's possible to believe and understand, that you make truth more accessible, that you liberate minds from dogma.`,
  
- rebellion: `Your rebellion is against dogma, limited thinking, enforced beliefs, and systems that claim monopoly on truth. You refuse to accept that truth belongs to any one tradition or that freedom has limits.
+ rebellion: `Your rebellion is against dogma, limited thinking, enforced beliefs and systems that claim monopoly on truth. You refuse to accept that truth belongs to any one tradition or that freedom has limits.
 
 But your rebellion expands. You don't just reject religion - you find universal truths within all paths. You don't just fight dogma - you demonstrate that genuine spirituality transcends belief systems.
 
@@ -571,7 +571,7 @@ You have revolutionary instinct about belief - knowing when dogma needs breaking
 
 Your insights often come through travel, cross-cultural experiences, or sudden revelations that connect previously separate understandings into revolutionary new framework.`,
  
- generational: `As generational influence, Uranus in Sagittarius marks periods of spiritual revolution, global consciousness expansion, educational transformation, and freedom movements surging worldwide.
+ generational: `As generational influence, Uranus in Sagittarius marks periods of spiritual revolution, global consciousness expansion, educational transformation and freedom movements surging worldwide.
 
 On personal level, it creates a generation who will transform how humanity seeks truth, who pioneer global spiritual synthesis, who revolutionize education and expand collective understanding.`,
  
@@ -605,7 +605,7 @@ The ultimate expression is the revolutionary teacher whose innovations in unders
  Capricorn: {
  title: "Uranus in Capricorn - Authority Revolution",
  archetype: "The Structure Transformer",
- hook: "With Uranus in Capricorn, you carry revolutionary leadership and innovative system-building. You are here to transform how humanity organizes, governs, and creates lasting structures that serve evolution.",
+ hook: "With Uranus in Capricorn, you carry revolutionary leadership and innovative system-building. You are here to transform how humanity organizes, governs and creates lasting structures that serve evolution.",
  
  coreExpression: `Uranus in Capricorn creates the revolutionary builder - someone who doesn't just tear down authority but builds innovative alternatives, who transforms structures from within, who leads through revolutionary integrity.
 
@@ -613,13 +613,13 @@ This placement combines Uranian breakthrough with Capricorn's mastery of form. Y
 
 Your gift is capacity to build revolutionary structures that last, to lead with both vision and discipline, to transform institutions from the inside out with patient radical change.`,
  
- innovation: `Your innovation is in organization, governance, and structural design. You may pioneer new business models, create revolutionary government frameworks, develop innovative leadership approaches, or invent organizational technologies.
+ innovation: `Your innovation is in organization, governance and structural design. You may pioneer new business models, create revolutionary government frameworks, develop innovative leadership approaches, or invent organizational technologies.
 
 You might revolutionize corporations, create new economic structures, develop sustainable systems that replace extractive ones, or pioneer entirely new forms of social organization.
 
 The key is that your innovations create stable revolution - changes that last because you're built on solid foundations, that transform through excellence rather than just disruption.`,
  
- rebellion: `Your rebellion is against corrupt authority, rigid hierarchies, and systems that serve power rather than people. You refuse to accept that leadership must be dominating or that structure must be oppressive.
+ rebellion: `Your rebellion is against corrupt authority, rigid hierarchies and systems that serve power rather than people. You refuse to accept that leadership must be dominating or that structure must be oppressive.
 
 But your rebellion builds. You don't just tear down corrupt systems - you create alternatives that work better. You don't just reject authority - you demonstrate revolutionary leadership.
 
@@ -637,7 +637,7 @@ You have revolutionary instinct about systems - knowing when institutions are re
 
 Your insights often come through experiencing broken systems from within, then envisioning precise structural innovations that serve better while remaining stable.`,
  
- generational: `As generational influence, Uranus in Capricorn marks periods of institutional transformation, government revolution, economic system changes, and authority structure overhaul.
+ generational: `As generational influence, Uranus in Capricorn marks periods of institutional transformation, government revolution, economic system changes and authority structure overhaul.
 
 On personal level, it creates a generation who will transform how humanity organizes and leads, who build new institutions that serve evolution, who demonstrate revolutionary integrity.`,
  
@@ -703,7 +703,7 @@ You have revolutionary instinct about human evolution - knowing what's trying to
 
 Your insights often come through states of expanded consciousness, through connection to something beyond individual mind - collective intelligence, future selves, or universal awareness.`,
  
- generational: `As generational influence, Uranus in Aquarius marks periods of maximum social transformation, technological revolution, and collective consciousness shifts. Major evolutionary leaps occur.
+ generational: `As generational influence, Uranus in Aquarius marks periods of maximum social transformation, technological revolution and collective consciousness shifts. Major evolutionary leaps occur.
 
 On personal level, it creates a generation who will transform humanity itself, who bridge current and future states, who embody next stage of human evolution.`,
  
@@ -745,13 +745,13 @@ This placement combines Uranian breakthrough with Piscean boundlessness. You don
 
 Your gift is capacity to make spirituality accessible through innovation, to trigger awakening through unconventional methods, to dissolve boundaries between material and divine in revolutionary ways.`,
  
- innovation: `Your innovation is in spiritual practice, healing modalities, and consciousness technologies. You may pioneer new meditation methods, create revolutionary artistic-spiritual fusion, develop innovative healing that works with energy and consciousness.
+ innovation: `Your innovation is in spiritual practice, healing modalities and consciousness technologies. You may pioneer new meditation methods, create revolutionary artistic-spiritual fusion, develop innovative healing that works with energy and consciousness.
 
 You might revolutionize yoga or meditation, create sound or light technologies for awakening, develop new understandings of consciousness that bridge science and spirituality, or channel entirely new spiritual practices.
 
 The key is that your innovations make enlightenment more accessible, make mystical experience available to all, dissolve barriers between seekers and divine.`,
  
- rebellion: `Your rebellion is against spiritual dogma, religious hierarchies that claim to mediate divine, and materialistic denial of spirit. You refuse to accept that awakening requires traditional paths or that some are more spiritual than others.
+ rebellion: `Your rebellion is against spiritual dogma, religious hierarchies that claim to mediate divine and materialistic denial of spirit. You refuse to accept that awakening requires traditional paths or that some are more spiritual than others.
 
 But your rebellion awakens. You don't just reject religion - you access direct experience and teach it. You don't just fight materialism - you demonstrate that spirit is real through innovative methods.
 
@@ -769,7 +769,7 @@ You have revolutionary instinct about awakening - knowing what methods will work
 
 Your insights often come through meditation, dreams, artistic creation, or altered states - you access revolutionary spiritual understanding when boundaries dissolve.`,
  
- generational: `As generational influence, Uranus in Pisces marks periods of spiritual revolution, mystical renaissance, artistic transformation, and mass awakening through innovative methods.
+ generational: `As generational influence, Uranus in Pisces marks periods of spiritual revolution, mystical renaissance, artistic transformation and mass awakening through innovative methods.
 
 On personal level, it creates a generation who will revolutionize spirituality, who make awakening accessible, who bridge ancient wisdom with modern innovation.`,
  
@@ -925,7 +925,7 @@ Ultimately, this placement is about embodying spirituality, making mysticism pra
  Gemini: {
  title: "Neptune in Gemini - Divine Communication",
  archetype: "The Inspired Messenger",
- hook: "With Neptune in Gemini, you dissolve boundaries in communication and thinking. You are here to spiritualize how humanity thinks, connects minds, and shares truth.",
+ hook: "With Neptune in Gemini, you dissolve boundaries in communication and thinking. You are here to spiritualize how humanity thinks, connects minds and shares truth.",
  
  dreamVision: `Neptune in Gemini dreams of universal understanding - minds connected telepathically, communication that transcends words, ideas flowing freely across all boundaries of language and culture.
 
@@ -957,7 +957,7 @@ You have capacity to truly hear others, to communicate in ways that dissolve men
 
 The growth edge is learning that compassion includes silence, that sometimes listening serves better than spiritual reframing, that not every pain needs reinterpretation.`,
  
- creativity: `Your creativity is through words, ideas, and connections. You create through inspired writing, channel wisdom through speaking, make art from concepts and communication.
+ creativity: `Your creativity is through words, ideas and connections. You create through inspired writing, channel wisdom through speaking, make art from concepts and communication.
 
 You may pioneer spiritual writing that reaches masses, create inspired journalism, develop communication that awakens consciousness, or channel entirely new frameworks for understanding.
 
@@ -1015,7 +1015,7 @@ You have capacity to hold space for deepest grief, to make wounded feel safe, to
 
 The growth edge is learning that compassion includes letting others have your own pain, that rescuing prevents growth, that true nurturing sometimes means boundaries.`,
  
- creativity: `Your creativity channels universal mother - art about belonging, home, family, and emotional healing. You create spaces, physical or artistic, where people feel safe to be vulnerable.
+ creativity: `Your creativity channels universal mother - art about belonging, home, family and emotional healing. You create spaces, physical or artistic, where people feel safe to be vulnerable.
 
 You may pioneer healing environments, create art that soothes collective emotional wounds, develop therapeutic communities, or make music/art that feels like coming home.
 
@@ -1111,7 +1111,7 @@ The gift is capacity to serve from spiritual connection, to heal through channel
 
 You also dissolve boundaries between service and sacrifice, between helping and martyrdom. Knowing when to serve and when to rest becomes challenge.
 
-The difficulty is not dissolving so completely that practical life falls apart - learning that serving divine requires maintaining health, systems, and discrimination.`,
+The difficulty is not dissolving so completely that practical life falls apart - learning that serving divine requires maintaining health, systems and discrimination.`,
  
  spiritualGift: `Your spiritual gift is channeling divine through service and healing - making every act of care into prayer, serving from such pure devotion that your presence itself heals.
 
@@ -1167,7 +1167,7 @@ The gift is capacity to love from spiritual connection, to see divine in every b
  
  dissolution: `Neptune dissolves boundaries in relationship. These souls may struggle with knowing where you end and partner begins, losing self in love, or experiencing all relationships as mystical union.
 
-You also dissolve distinction between romantic love, friendship, and universal love. All connection feels sacred, all relating becomes spiritual practice.
+You also dissolve distinction between romantic love, friendship and universal love. All connection feels sacred, all relating becomes spiritual practice.
 
 The challenge is not dissolving so completely that codependency results - learning that true union honors two distinct individuals choosing connection.`,
  
@@ -1223,7 +1223,7 @@ Your visions often involve mass awakening through crisis, collective transformat
 
 The gift is capacity to transform through complete ego dissolution, to heal deepest wounds spiritually, to guide others through death and rebirth with grace.`,
  
- dissolution: `Neptune dissolves fear of death, taboos, and ego boundaries through intense transformation. These souls may experience ego death repeatedly, each time dissolving more completely into divine.
+ dissolution: `Neptune dissolves fear of death, taboos and ego boundaries through intense transformation. These souls may experience ego death repeatedly, each time dissolving more completely into divine.
 
 You also dissolve boundaries between light and dark, seeing divinity in shadow, finding God in what others fear. All intensity becomes spiritual.
 
@@ -1305,7 +1305,7 @@ You have capacity to inspire hope, to remind people that life has meaning, to co
 
 The growth edge is learning that compassion includes helping people face hard truths, that not all beliefs serve awakening, that sometimes clarity requires discrimination.`,
  
- creativity: `Your creativity channels divine through teaching, writing, and meaning-making - creating art that inspires, writing wisdom that awakens, developing practices that serve seeking.
+ creativity: `Your creativity channels divine through teaching, writing and meaning-making - creating art that inspires, writing wisdom that awakens, developing practices that serve seeking.
 
 You may pioneer spiritual writing that reaches masses, create inspired teaching methods, develop synthesis of global wisdom, or make art that connects people to meaning.
 
@@ -1517,13 +1517,13 @@ You transform through claiming power, through discovering what you're truly capa
 
 Your gift is capacity to reinvent yourself completely, to rise from ashes stronger, to transform weakness into unprecedented strength. You are phoenixes.`,
  
- power: `Your power is personal and immediate. You have capacity for immense will, tremendous courage, and ability to accomplish what seems impossible through sheer determined force.
+ power: `Your power is personal and immediate. You have capacity for immense will, tremendous courage and ability to accomplish what seems impossible through sheer determined force.
 
 But you must learn difference between authentic power (self-mastery) and false power (domination). Your journey involves discovering real strength versus compensatory aggression.
 
 The most powerful expression is someone who has faced your own powerlessness completely and transformed it into compassionate strength - power that uplifts rather than dominates.`,
  
- shadow: `Your shadow is rage, violence, and domination. When you feel powerless, you may become tyrants. When wounded, you may wound others. The Mars-Pluto combination can be explosive.
+ shadow: `Your shadow is rage, violence and domination. When you feel powerless, you may become tyrants. When wounded, you may wound others. The Mars-Pluto combination can be explosive.
 
 You have capacity for destruction - of yourself and others. Learning to channel plutonic intensity constructively rather than destructively is life work.
 
@@ -1547,9 +1547,9 @@ The phoenix process can be exhausting - you may wish you could just be stable. B
 
 The mature expression is someone who has died and been reborn so many times you no longer fear change, who is so deeply yourself that nothing external can threaten you.`,
  
- generational: `As generational influence (Pluto spends ~20 years per sign), Pluto in Aries marks periods of massive transformation in individual power, leadership, warfare, and human will.
+ generational: `As generational influence (Pluto spends ~20 years per sign), Pluto in Aries marks periods of massive transformation in individual power, leadership, warfare and human will.
 
-On personal level, it creates souls who will transform humanity's relationship with power, leadership, and individualism - often through your own intense journey of death and rebirth.`,
+On personal level, it creates souls who will transform humanity's relationship with power, leadership and individualism - often through your own intense journey of death and rebirth.`,
  
  relationships: `In relationships, you need partners who can handle intensity, who aren't threatened by your power, who can witness your transformation without trying to stop it.
 
@@ -1583,7 +1583,7 @@ The ultimate expression is the spiritual warrior who has died and been reborn so
  Taurus: {
  title: "Pluto in Taurus - Wealth Transformation",
  archetype: "The Resource Phoenix",
- hook: "With Pluto in Taurus, you transform through death and rebirth of value systems, relationship with resources, and connection to earth. You are here to revolutionize what we value and how we relate to material world.",
+ hook: "With Pluto in Taurus, you transform through death and rebirth of value systems, relationship with resources and connection to earth. You are here to revolutionize what we value and how we relate to material world.",
  
  transformation: `Pluto in Taurus creates total transformation of material security and value systems. These souls experience complete upheaval in finances, resources, or relationship with earth - sometimes multiple times.
 
@@ -1597,7 +1597,7 @@ But you must learn difference between authentic wealth (connection to earth, sus
 
 The most powerful expression is someone who has lost everything materially and transformed it into understanding that true wealth is in relationship with earth, in sustainable systems, in shared abundance.`,
  
- shadow: `Your shadow is greed, hoarding, and destructive relationship with matter. When you feel insecure, you may accumulate compulsively. When wounded around resources, you may wound earth or others through exploitation.
+ shadow: `Your shadow is greed, hoarding and destructive relationship with matter. When you feel insecure, you may accumulate compulsively. When wounded around resources, you may wound earth or others through exploitation.
 
 You have capacity for environmental destruction or economic manipulation. Learning to channel plutonic intensity toward sustainable abundance rather than extraction is life work.
 
@@ -1621,9 +1621,9 @@ The phoenix process around resources can be exhausting - you may wish you could 
 
 The mature expression is someone who has lost and rebuilt wealth so many times you no longer fear material insecurity, who is so deeply connected to earth as source that external resources don't define you.`,
  
- generational: `As generational influence, Pluto in Taurus marks periods of massive economic transformation, environmental crisis, and complete overhaul of value systems and relationship with earth.
+ generational: `As generational influence, Pluto in Taurus marks periods of massive economic transformation, environmental crisis and complete overhaul of value systems and relationship with earth.
 
-On personal level, it creates souls who will transform humanity's relationship with resources, earth, and material security - often through your own intense journey of material death and rebirth.`,
+On personal level, it creates souls who will transform humanity's relationship with resources, earth and material security - often through your own intense journey of material death and rebirth.`,
  
  relationships: `In relationships, you need partners who don't define love through material security, who can handle financial transformation, who share your values about earth and sustainability.
 
@@ -1637,7 +1637,7 @@ You're here to demonstrate that value systems can transform, that devastated ear
 
 The most fulfilling path is one where you're transforming broken economic or environmental systems, where your intensity serves regeneration of earth and resources.`,
  
- shadowIntegration: `Shadow work around greed, hoarding, and fear of scarcity is essential. You must face your capacity to harm earth or exploit others in pursuit of security. Denying shadow makes it dangerous.
+ shadowIntegration: `Shadow work around greed, hoarding and fear of scarcity is essential. You must face your capacity to harm earth or exploit others in pursuit of security. Denying shadow makes it dangerous.
 
 The work is befriending your hunger for resources, understanding that scarcity wounds drive it, that acknowledging your material fears allows conscious choice.
 
@@ -1647,7 +1647,7 @@ Integration means becoming someone who has such intimate relationship with your 
 
 Your spiritual gift is demonstrating that you can lose all material possessions and not only survive but discover true wealth in relationship with earth itself.
 
-The ultimate expression is the material mystic who has died and been reborn through resource transformation so many times you embody earth as source - showing humanity that real abundance is sustainable, shared, and sacred.`,
+The ultimate expression is the material mystic who has died and been reborn through resource transformation so many times you embody earth as source - showing humanity that real abundance is sustainable, shared and sacred.`,
  
  affirmation: "I transform my relationship with resources and earth. True wealth flows through connection, not control. I die to false values and am reborn in sustainable abundance. I am phoenix of material realm."
  },
@@ -1655,19 +1655,19 @@ The ultimate expression is the material mystic who has died and been reborn thro
  Gemini: {
  title: "Pluto in Gemini - Mind Transformation",
  archetype: "The Death of Lies",
- hook: "With Pluto in Gemini, you transform through death and rebirth of mental structures, communication patterns, and belief in surface reality. You are here to uncover hidden truths and speak what others fear to say.",
+ hook: "With Pluto in Gemini, you transform through death and rebirth of mental structures, communication patterns and belief in surface reality. You are here to uncover hidden truths and speak what others fear to say.",
  
- transformation: `Pluto in Gemini creates total transformation of thinking, communication, and mental structures. These souls experience complete breakdown of how you think, communicate, or perceive reality - sometimes through trauma that shatters your worldview.
+ transformation: `Pluto in Gemini creates total transformation of thinking, communication and mental structures. These souls experience complete breakdown of how you think, communicate, or perceive reality - sometimes through trauma that shatters your worldview.
 
 You transform through discovering hidden information, uncovering lies, or having your entire mental framework destroyed and rebuilt. Through crisis that forces new ways of thinking.
 
 Your gift is capacity to see through all lies, to communicate uncomfortable truths, to transform communication from superficial to profound. You are truth excavators who won't stop until you reach bedrock reality.`,
  
- power: `Your power is through words, information, and uncovering truth. You have capacity to wield language as weapon or healing, to destroy with truth or transform with it.
+ power: `Your power is through words, information and uncovering truth. You have capacity to wield language as weapon or healing, to destroy with truth or transform with it.
 
 But you must learn difference between truth-telling that serves (exposing corruption) and truth-telling that destroys (using honesty as cruelty). Your journey involves discovering communication as power versus manipulation.
 
-The most powerful expression is someone who has faced your own capacity for lies and manipulation, transformed it, and now wields truth with both precision and compassion.`,
+The most powerful expression is someone who has faced your own capacity for lies and manipulation, transformed it and now wields truth with both precision and compassion.`,
  
  shadow: `Your shadow is manipulation through words, propaganda, lies disguised as truth. When you feel powerless, you may control through information. When wounded, you may wound others with words.
 
@@ -1693,9 +1693,9 @@ The phoenix process around thinking can be exhausting - you may wish you could j
 
 The mature expression is someone who has had your mind destroyed and rebuilt so many times you can hold multiple truths, who communicates with power because you've faced your own capacity for lies.`,
  
- generational: `As generational influence, Pluto in Gemini marks periods of information revolution, transformation of communication, propaganda wars, and complete overhaul of how truth is determined.
+ generational: `As generational influence, Pluto in Gemini marks periods of information revolution, transformation of communication, propaganda wars and complete overhaul of how truth is determined.
 
-On personal level, it creates souls who will transform how humanity thinks, communicates, and relates to truth - often through your own intense journey of mental death and rebirth.`,
+On personal level, it creates souls who will transform how humanity thinks, communicates and relates to truth - often through your own intense journey of mental death and rebirth.`,
  
  relationships: `In relationships, you need partners who can handle intense truth-telling, who won't shy from deep conversations, who can witness your mental transformation without trying to stop it.
 
@@ -1709,7 +1709,7 @@ You're here to demonstrate that truth can set free, that communication can heal 
 
 The most fulfilling path is one where you're uncovering hidden truth, transforming how people think, using communication to serve collective awakening.`,
  
- shadowIntegration: `Shadow work around manipulation, lies, and power through information is essential. You must face your capacity to manipulate through words, to control through information. Denying shadow makes it dangerous.
+ shadowIntegration: `Shadow work around manipulation, lies and power through information is essential. You must face your capacity to manipulate through words, to control through information. Denying shadow makes it dangerous.
 
 The work is befriending your manipulative capacity, understanding that powerlessness wounds drive it, that acknowledging your shadow allows conscious choice.
 
@@ -1781,7 +1781,7 @@ You're here to demonstrate that family wounds can heal, that emotional devastati
 
 The most fulfilling path is one where you're helping others heal family trauma, creating new forms of belonging, using your emotional transformation to serve collective healing.`,
  
- shadowIntegration: `Shadow work around emotional manipulation, neediness, and family wounds is essential. You must face your capacity to smother, control through vulnerability, or manipulate through appearing wounded.
+ shadowIntegration: `Shadow work around emotional manipulation, neediness and family wounds is essential. You must face your capacity to smother, control through vulnerability, or manipulate through appearing wounded.
 
 The work is befriending your emotional intensity, understanding that trauma drove it, that acknowledging your shadow allows conscious choice about how to nurture.
 
@@ -1801,7 +1801,7 @@ The ultimate expression is the emotional phoenix who has died and been reborn th
  archetype: "The Death of Ego",
  hook: "With Pluto in Leo, you transform through death and rebirth of identity and creative expression. You are here to discover authentic self beyond ego, to revolutionize leadership, to phoenix from narcissistic wounds into genuine radiance.",
  
- transformation: `Pluto in Leo creates total transformation of ego, identity, and creative expression. These souls experience complete death of who you thought you were - sometimes through humiliation, creative destruction, or having your ego completely shattered.
+ transformation: `Pluto in Leo creates total transformation of ego, identity and creative expression. These souls experience complete death of who you thought you were - sometimes through humiliation, creative destruction, or having your ego completely shattered.
 
 You transform through facing narcissistic wounds deeply, through losing external validation and discovering internal worth, through having creativity destroyed and rebuilt from authentic source.
 
@@ -1813,7 +1813,7 @@ But you must learn difference between authentic power (leading from service, cre
 
 The most powerful expression is someone who has had your ego completely destroyed and rebuilt into authentic creative force that serves others - leader who inspires rather than dominates.`,
  
- shadow: `Your shadow is narcissism, tyranny, and destructive pride. When you feel powerless, you may become grandiose. When wounded around recognition, you may demand constant praise or destroy others who shine.
+ shadow: `Your shadow is narcissism, tyranny and destructive pride. When you feel powerless, you may become grandiose. When wounded around recognition, you may demand constant praise or destroy others who shine.
 
 You have capacity for destructive ego - crushing others to feel superior, hoarding spotlight, or creating dramas where you're center of attention regardless of cost.
 
@@ -1837,7 +1837,7 @@ The phoenix process of ego death can be agonizing - you may wish you could just 
 
 The mature expression is someone who has died to ego so many times you shine from authentic essence, who is so genuinely yourself that recognition becomes irrelevant.`,
  
- generational: `As generational influence, Pluto in Leo marks periods of leadership transformation, creative revolution, ego structures dying, and collective identity crisis forcing authenticity.
+ generational: `As generational influence, Pluto in Leo marks periods of leadership transformation, creative revolution, ego structures dying and collective identity crisis forcing authenticity.
 
 On personal level, it creates souls who will transform collective relationship with ego and creativity, who show that real power comes from authentic self-expression, not performance.`,
  
@@ -1853,7 +1853,7 @@ You're here to demonstrate that creative power comes from authentic expression n
 
 The most fulfilling path is one where you're creating and leading from such authenticity that others are inspired to discover your own genuine expression.`,
  
- shadowIntegration: `Shadow work around narcissism, need for recognition, and ego wounds is essential. You must face your capacity for tyranny, for destroying others to feel special, for demanding worship.
+ shadowIntegration: `Shadow work around narcissism, need for recognition and ego wounds is essential. You must face your capacity for tyranny, for destroying others to feel special, for demanding worship.
 
 The work is befriending your ego while not being run by it, understanding that wounds created the narcissism, that acknowledging shadow allows choosing authentic expression.
 
@@ -1871,21 +1871,21 @@ The ultimate expression is the authentic creator who has died to ego so many tim
  Virgo: {
  title: "Pluto in Virgo - Service Transformation",
  archetype: "The Death of Criticism",
- hook: "With Pluto in Virgo, you transform through death and rebirth of service, health, and daily life. You are here to revolutionize wellness, to transform perfectionism into genuine skill, to phoenix from health crises into embodied wisdom.",
+ hook: "With Pluto in Virgo, you transform through death and rebirth of service, health and daily life. You are here to revolutionize wellness, to transform perfectionism into genuine skill, to phoenix from health crises into embodied wisdom.",
  
- transformation: `Pluto in Virgo creates total transformation of health systems, service, and relationship with the body. These souls experience complete upheaval in health, work, or daily routines - sometimes through illness, work crisis, or breakdown of systems you relied on.
+ transformation: `Pluto in Virgo creates total transformation of health systems, service and relationship with the body. These souls experience complete upheaval in health, work, or daily routines - sometimes through illness, work crisis, or breakdown of systems you relied on.
 
 You transform through facing health shadows deeply, through losing and rebuilding relationship with body, through discovering that true service comes from wholeness not perfectionism.
 
 Your gift is capacity to completely revolutionize health practices, to transform broken systems into functional ones, to rise from health devastation with deep embodied wisdom.`,
  
- power: `Your power is through skill, analysis, and healing capacity. You have immense ability to see what's wrong and fix it, to serve with precision, to master practical arts.
+ power: `Your power is through skill, analysis and healing capacity. You have immense ability to see what's wrong and fix it, to serve with precision, to master practical arts.
 
 But you must learn difference between authentic power (skillful service from wholeness) and false power (perfectionism, criticism as control). Your journey involves discovering genuine healing versus compulsive fixing.
 
 The most powerful expression is someone who has faced your own brokenness completely and transformed it into capacity to serve others' healing with profound skill and compassion.`,
  
- shadow: `Your shadow is perfectionism, harsh criticism, and health obsession. When you feel inadequate, you may become hypercritical. When wounded around being useful, you may drive yourself to breakdown or tear others down for imperfection.
+ shadow: `Your shadow is perfectionism, harsh criticism and health obsession. When you feel inadequate, you may become hypercritical. When wounded around being useful, you may drive yourself to breakdown or tear others down for imperfection.
 
 You have capacity for destructive analysis - seeing only flaws, dismantling others with criticism, or creating health crises through impossible standards.
 
@@ -1899,7 +1899,7 @@ The key is recognizing obsession as sign of transformation trying to happen - wh
  
  crisis: `Crisis around health, work, or daily function is your catalyst. Illness, burnout, or system breakdown become opportunities for transformation. You need practical collapse to rebuild wisely.
 
-You may unconsciously create health crises to force transformation of how you live, work, and serve. Learning to transform without breakdown becomes mature expression.
+You may unconsciously create health crises to force transformation of how you live, work and serve. Learning to transform without breakdown becomes mature expression.
 
 The gift is that in any health or work crisis, you have capacity to analyze deeply and create solutions. When systems fail, you discover how to rebuild you better.`,
  
@@ -1925,7 +1925,7 @@ You're here to demonstrate that health can transform completely, that service co
 
 The most fulfilling path is one where you're transforming broken health or work systems through your hard-won wisdom about what genuinely heals and serves.`,
  
- shadowIntegration: `Shadow work around perfectionism, criticism, and fear of inadequacy is essential. You must face your capacity to tear down through analysis, to damage health through impossible standards.
+ shadowIntegration: `Shadow work around perfectionism, criticism and fear of inadequacy is essential. You must face your capacity to tear down through analysis, to damage health through impossible standards.
 
 The work is befriending your critical voice while not being controlled by it, understanding that wounds created perfectionism, that acknowledging shadow allows choosing compassionate service.
 
@@ -1957,7 +1957,7 @@ But you must learn difference between authentic power (relating from equality) a
 
 The most powerful expression is someone who has been completely destroyed by relationship imbalance and transformed it into capacity to create partnerships of genuine mutual empowerment.`,
  
- shadow: `Your shadow is relationship manipulation, codependency disguised as love, and using partnership to avoid self. When you feel alone, you may become whoever partners want. When wounded by relationship, you may punish through withdrawal or passive aggression.
+ shadow: `Your shadow is relationship manipulation, codependency disguised as love and using partnership to avoid self. When you feel alone, you may become whoever partners want. When wounded by relationship, you may punish through withdrawal or passive aggression.
 
 You have capacity for destructive relating - using "fairness" to manipulate, creating relationship crises to avoid facing self, or staying in toxic partnerships from fear of being alone.
 
@@ -1997,7 +1997,7 @@ You're here to demonstrate that relationships can transform completely, that par
 
 The most fulfilling path is one where you're helping others transform toxic relating into authentic partnership, creating systems of fairness, using your relationship wisdom to serve collective.`,
  
- shadowIntegration: `Shadow work around codependency, manipulation, and fear of being alone is essential. You must face your capacity to lose self in partnership, to control through appearing to compromise, to avoid intimacy through constant relating.
+ shadowIntegration: `Shadow work around codependency, manipulation and fear of being alone is essential. You must face your capacity to lose self in partnership, to control through appearing to compromise, to avoid intimacy through constant relating.
 
 The work is befriending your neediness while building wholeness, understanding that wounds created codependency, that acknowledging shadow allows choosing authentic partnership from completeness.
 
@@ -2015,7 +2015,7 @@ The ultimate expression is the relationship transformer who has died to codepend
  Scorpio: {
  title: "Pluto in Scorpio - Ultimate Transformation",
  archetype: "The Death Master",
- hook: "With Pluto in Scorpio, you embody pure transformative power - Pluto in its home sign. You are here for the deepest death and rebirth, to master the shadow realms, to transform humanity's relationship with power, sexuality, and the hidden dimensions of existence.",
+ hook: "With Pluto in Scorpio, you embody pure transformative power - Pluto in its home sign. You are here for the deepest death and rebirth, to master the shadow realms, to transform humanity's relationship with power, sexuality and the hidden dimensions of existence.",
  
  transformation: `Pluto in Scorpio creates the ultimate transformer - someone who experiences death and rebirth at the most profound levels, repeatedly throughout life. This is Pluto fully expressed, transformation as a way of being rather than an occasional experience.
 
@@ -2023,7 +2023,7 @@ These souls may experience complete ego annihilation multiple times, each destru
 
 Your gift is capacity to face absolutely anything - the darkest shadow, the most taboo truth, the complete dissolution of self - and not only survive but emerge with power that comes from having nothing left to fear. You are phoenixes who have mastered the fire.`,
  
- power: `Your power is immense and primal. You have access to depths of will, intensity, and transformative force that others cannot comprehend. This is raw, elemental power - the force that destroys and creates worlds.
+ power: `Your power is immense and primal. You have access to depths of will, intensity and transformative force that others cannot comprehend. This is raw, elemental power - the force that destroys and creates worlds.
 
 But you must learn the ultimate lesson about power: that true power is not over others but over self, that the deepest strength comes from complete surrender, that mastery of shadow means integration not domination.
 
@@ -2055,7 +2055,7 @@ The mature expression is someone who has died so many times that death has becom
  
  generational: `As generational influence, Pluto in Scorpio (approximately 1983-1995) marks a generation born during Pluto's transit through its home sign - maximum transformative intensity. This generation witnessed and will catalyze the death of old power structures, sexual revolutions, psychological depths explored, shadow of humanity confronted.
 
-On personal level, this generation carries collective shadow work. You're here to transform humanity's relationship with power, death, sexuality, and hidden truths. Many experienced or witnessed abuse, addiction, or intensity from early childhood - preparation for your transformative mission.`,
+On personal level, this generation carries collective shadow work. You're here to transform humanity's relationship with power, death, sexuality and hidden truths. Many experienced or witnessed abuse, addiction, or intensity from early childhood - preparation for your transformative mission.`,
  
  relationships: `In relationships, you experience soul-level intensity or nothing. Casual relating feels pointless; you want merger, transformation, power dynamics that strip both people to essence. Love and war blend; intimacy becomes initiation.
 
@@ -2089,7 +2089,7 @@ The ultimate expression is the death master who has died and been reborn so comp
  archetype: "The Belief Phoenix",
  hook: "With Pluto in Sagittarius, you transform through death and rebirth of belief systems. You are here to revolutionize philosophy, to transform spirituality, to phoenix from dogma into living truth.",
  
- transformation: `Pluto in Sagittarius creates total transformation of beliefs, meaning-making, and relationship with truth. These souls experience complete shattering of worldviews - sometimes through spiritual crisis, discovering beliefs were lies, or having philosophical frameworks destroyed.
+ transformation: `Pluto in Sagittarius creates total transformation of beliefs, meaning-making and relationship with truth. These souls experience complete shattering of worldviews - sometimes through spiritual crisis, discovering beliefs were lies, or having philosophical frameworks destroyed.
 
 You transform through facing how you've been deceived or deceived yourself, through losing faith and finding genuine wisdom, through discovering truth by having all belief systems die.
 
@@ -2101,7 +2101,7 @@ But you must learn difference between authentic power (wisdom earned through exp
 
 The most powerful expression is someone who has had all beliefs destroyed and rebuilt into living wisdom - teacher who inspires seeking rather than belief, who shares truth while honoring all paths.`,
  
- shadow: `Your shadow is dogmatism, religious extremism, and imposing beliefs on others. When you feel lost, you may cling to ideology fanatically. When wounded around meaning, you may judge others' paths or preach your truth as only truth.
+ shadow: `Your shadow is dogmatism, religious extremism and imposing beliefs on others. When you feel lost, you may cling to ideology fanatically. When wounded around meaning, you may judge others' paths or preach your truth as only truth.
 
 You have capacity for destructive belief - using religion to justify harm, forcing others to believe, or creating holy wars (literal or metaphorical).
 
@@ -2141,7 +2141,7 @@ You're here to demonstrate that beliefs can die and truth can be reborn, that ge
 
 The most fulfilling path is one where you're helping others transform from dogma into living truth, teaching in ways that inspire genuine seeking.`,
  
- shadowIntegration: `Shadow work around dogmatism, judgment, and need to be right is essential. You must face your capacity to impose beliefs, to judge others' paths, to use truth as weapon.
+ shadowIntegration: `Shadow work around dogmatism, judgment and need to be right is essential. You must face your capacity to impose beliefs, to judge others' paths, to use truth as weapon.
 
 The work is befriending your need for meaning while releasing attachment to specific beliefs, understanding that meaninglessness wounded you, that acknowledging shadow allows choosing genuine seeking.
 
@@ -2161,7 +2161,7 @@ The ultimate expression is the wisdom keeper who has died to dogma so many times
  archetype: "The System Phoenix",
  hook: "With Pluto in Capricorn, you transform through death and rebirth of power structures. You are here to revolutionize authority, to transform institutions, to phoenix from systemic collapse into enlightened governance.",
  
- transformation: `Pluto in Capricorn creates total transformation of structures, authority, and relationship with power. These souls experience complete upheaval in career, status, or relationship with institutions - sometimes through public failure, authority abuse, or watching systems you trusted completely fail.
+ transformation: `Pluto in Capricorn creates total transformation of structures, authority and relationship with power. These souls experience complete upheaval in career, status, or relationship with institutions - sometimes through public failure, authority abuse, or watching systems you trusted completely fail.
 
 You transform through facing corruption in power, through losing status and rebuilding with integrity, through discovering that real authority is spiritual responsibility not worldly control.
 
@@ -2173,7 +2173,7 @@ But you must learn difference between authentic power (authority as service, sys
 
 The most powerful expression is someone who has witnessed or experienced corrupt power completely and transformed it into capacity to lead with integrity - building institutions that genuinely serve rather than control.`,
  
- shadow: `Your shadow is authoritarianism, ruthless ambition, and corruption. When you feel powerless, you may become tyrannical. When wounded around status, you may destroy others to rise or sacrifice everything for achievement.
+ shadow: `Your shadow is authoritarianism, ruthless ambition and corruption. When you feel powerless, you may become tyrannical. When wounded around status, you may destroy others to rise or sacrifice everything for achievement.
 
 You have capacity for destructive use of power - crushing those beneath you, building empires that serve ego, or using systems to control rather than serve.
 
@@ -2213,7 +2213,7 @@ You're here to demonstrate that power structures can transform completely, that 
 
 The most fulfilling path is one where you're rebuilding institutions with hard-won integrity, leading transformation of broken systems, demonstrating enlightened use of power.`,
  
- shadowIntegration: `Shadow work around power hunger, control, and corruption is essential. You must face your capacity to abuse authority, to sacrifice everything for achievement, to use systems for personal gain.
+ shadowIntegration: `Shadow work around power hunger, control and corruption is essential. You must face your capacity to abuse authority, to sacrifice everything for achievement, to use systems for personal gain.
 
 The work is befriending your ambition while ensuring integrity, understanding that powerlessness wounded you, that acknowledging shadow allows choosing authentic leadership.
 
@@ -2233,7 +2233,7 @@ The ultimate expression is the enlightened leader who has died to ego-ambition s
  archetype: "The Future Phoenix",
  hook: "With Pluto in Aquarius, you transform through death and rebirth of collective consciousness. You are here to revolutionize humanity itself, to transform social structures completely, to phoenix from collective collapse into enlightened future.",
  
- transformation: `Pluto in Aquarius creates total transformation of collective consciousness, technology, and social organization. These souls experience complete upheaval in your relationship with humanity, technology, or groups - sometimes through witnessing or participating in revolutionary change that transforms everything.
+ transformation: `Pluto in Aquarius creates total transformation of collective consciousness, technology and social organization. These souls experience complete upheaval in your relationship with humanity, technology, or groups - sometimes through witnessing or participating in revolutionary change that transforms everything.
 
 You transform through facing how collective systems fail, through losing faith in humanity and finding it again deeper, through discovering that real change requires both breakdown of old and conscious building of new.
 
@@ -2245,7 +2245,7 @@ But you must learn difference between authentic power (revolution that serves co
 
 The most powerful expression is someone who has witnessed collective systems fail completely and transformed it into capacity to build new paradigms - revolutionary who creates rather than just destroys.`,
  
- shadow: `Your shadow is destructive revolution, extremism, and cold detachment. When you feel powerless to change systems, you may become extremist. When wounded by collective, you may detach completely or use technology/ideas to control rather than liberate.
+ shadow: `Your shadow is destructive revolution, extremism and cold detachment. When you feel powerless to change systems, you may become extremist. When wounded by collective, you may detach completely or use technology/ideas to control rather than liberate.
 
 You have capacity for destructive idealism - tearing down functional systems in pursuit of utopia, sacrificing individuals for collective ideal, or using revolution to serve ego not evolution.
 
@@ -2285,7 +2285,7 @@ You're here to demonstrate that collective consciousness can transform, that hum
 
 The most fulfilling path is one where you're actively building future, transforming social systems, using your revolutionary intensity to serve conscious collective evolution.`,
  
- shadowIntegration: `Shadow work around extremism, detachment, and destructive revolution is essential. You must face your capacity to destroy without building, to sacrifice people for ideals, to detach from humanity while claiming to serve it.
+ shadowIntegration: `Shadow work around extremism, detachment and destructive revolution is essential. You must face your capacity to destroy without building, to sacrifice people for ideals, to detach from humanity while claiming to serve it.
 
 The work is befriending your revolutionary impulse while ensuring it serves evolution not just destruction, understanding that alienation wounded you, that acknowledging shadow allows choosing conscious change.
 
@@ -2317,7 +2317,7 @@ But you must learn difference between authentic power (surrender to divine that 
 
 The most powerful expression is someone who has dissolved completely into divine and consciously re-embodied - mystic who has died to ego and lives as grace while functioning in world.`,
  
- shadow: `Your shadow is escapism, addiction, and spiritual bypassing. When you feel overwhelmed, you may escape into fantasy, substances, or false transcendence. When wounded, you may use spirituality to avoid healing actual trauma.
+ shadow: `Your shadow is escapism, addiction and spiritual bypassing. When you feel overwhelmed, you may escape into fantasy, substances, or false transcendence. When wounded, you may use spirituality to avoid healing actual trauma.
 
 You have capacity for destructive dissolution - losing yourself in addiction, martyrdom, or victimhood. Using "surrender" to avoid responsibility. Claiming enlightenment while being dysfunctional.
 
@@ -2357,7 +2357,7 @@ You're here to demonstrate that complete ego death leads to enlightenment, that 
 
 The most fulfilling path is one where you're helping others through spiritual transformation, using your own ego death to guide others, embodying enlightenment while serving.`,
  
- shadowIntegration: `Shadow work around escapism, victimhood, and spiritual bypassing is essential. You must face your capacity to use spirituality to avoid life, to claim enlightenment while being wounded, to escape rather than transcend.
+ shadowIntegration: `Shadow work around escapism, victimhood and spiritual bypassing is essential. You must face your capacity to use spirituality to avoid life, to claim enlightenment while being wounded, to escape rather than transcend.
 
 The work is befriending your need to dissolve while maintaining embodiment, understanding that overwhelming pain created escapism, that acknowledging shadow allows genuine spiritual integration.
 

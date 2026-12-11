@@ -48,7 +48,7 @@ function detectAgeCategory(birthDate) {
 window.currentAgeProfile = null;
 
 /**
- * Initialize age system — call this when a reading is generated
+ * Initialize age system, call this when a reading is generated
  * @param {string} birthDate
  */
 function initAgeLanguage(birthDate) {
@@ -143,13 +143,13 @@ var AGE_PHRASE_SUBSTITUTIONS = {
         adult:      "Earlier in life",
         elder:      "Looking back on your early years"
     },
-    "In relationships, career, and personal development": {
-        baby:       "As they develop bonds, discover interests, and grow",
-        child:      "In friendships, learning, and personal development",
-        teen:       "In friendships, first loves, and self-discovery",
-        youngAdult: "In your relationships, career, and personal growth",
-        adult:      "In your relationships, career, and personal development",
-        elder:      "Across your relationships, career, and personal evolution"
+    "In relationships, career and personal development": {
+        baby:       "As they develop bonds, discover interests and grow",
+        child:      "In friendships, learning and personal development",
+        teen:       "In friendships, first loves and self-discovery",
+        youngAdult: "In your relationships, career and personal growth",
+        adult:      "In your relationships, career and personal development",
+        elder:      "Across your relationships, career and personal evolution"
     },
     "In relationships": {
         baby:       "In their earliest bonds",
@@ -329,36 +329,36 @@ var AGE_SECTION_HEADERS = {
 
 var AGE_SECTION_INTROS = {
     celestial: {
-        baby:       "The stars that shone on the night your baby was born hold a beautiful story — one of potential, tenderness, and wonder. Here is what the cosmos whispered at their arrival.",
-        child:      "At the moment your child entered the world, the planets painted a unique portrait in the sky. These celestial gifts are theirs alone — let's explore what they mean.",
-        teen:       "The universe was in a particular configuration when you were born — and it has everything to do with who you're becoming. This is your cosmic DNA.",
-        youngAdult: "The sky at your birth was a once-in-eternity arrangement. These planetary positions shaped your instincts, your passions, and your path. Time to meet your cosmic self.",
+        baby:       "The stars that shone on the night your baby was born hold a beautiful story, one of potential, tenderness and wonder. Here is what the cosmos whispered at their arrival.",
+        child:      "At the moment your child entered the world, the planets painted a unique portrait in the sky. These celestial gifts are theirs alone. Let's explore what they mean.",
+        teen:       "The universe was in a particular configuration when you were born and it has everything to do with who you're becoming. This is your cosmic DNA.",
+        youngAdult: "The sky at your birth was a once-in-eternity arrangement. These planetary positions shaped your instincts, your passions and your path. Time to meet your cosmic self.",
         adult:      "The celestial pattern at your birth has never existed before and will never exist again. These are the planetary forces that shaped who you are.",
-        elder:      "The stars that witnessed your arrival have been your silent companions through every chapter of life. Now, their gifts can be seen in full — woven through every experience you've lived."
+        elder:      "The stars that witnessed your arrival have been your silent companions through every chapter of life. Now, their gifts can be seen in full, woven through every experience you've lived."
     },
     numbers: {
-        baby:       "Hidden within your baby's birth date are sacred numbers — codes that hold clues to who they're becoming. Here is the numerological pattern woven into their arrival.",
-        child:      "Your child's birth date contains powerful numbers — each one a key to understanding their unique gifts, challenges, and destiny. Let's decode them together.",
-        teen:       "Your birth date isn't random — it contains a mathematical blueprint for your life. These numbers reveal patterns about your purpose that you're just beginning to discover.",
-        youngAdult: "The numbers encoded in your birth date are like a cosmic password — unlocking insights about your life purpose, hidden talents, and soul's direction.",
-        adult:      "The numerological codes in your birth hold profound patterns — maps of purpose, talent, and transformation that reveal themselves over a lifetime.",
+        baby:       "Hidden within your baby's birth date are sacred numbers, codes that hold clues to who they're becoming. Here is the numerological pattern woven into their arrival.",
+        child:      "Your child's birth date contains powerful numbers. Each one a key to understanding their unique gifts, challenges and destiny. Let's decode them together.",
+        teen:       "Your birth date isn't random. It contains a mathematical blueprint for your life. These numbers reveal patterns about your purpose that you're just beginning to discover.",
+        youngAdult: "The numbers encoded in your birth date are like a cosmic password, unlocking insights about your life purpose, hidden talents and soul's direction.",
+        adult:      "The numerological codes in your birth hold profound patterns, maps of purpose, talent and transformation that reveal themselves over a lifetime.",
         elder:      "The numbers that have quietly guided your life's rhythm now speak with clarity. Looking back, you may recognize their influence in every significant chapter."
     },
     soul: {
-        baby:       "Beyond the stars and numbers lies something even deeper — your baby's soul mission. These readings explore the spiritual gifts and purpose they've brought into the world.",
+        baby:       "Beyond the stars and numbers lies something even deeper. Your baby's soul mission. These readings explore the spiritual gifts and purpose they've brought into the world.",
         child:      "Every child arrives with a soul purpose. These deeper readings reveal the spiritual gifts and life lessons your child has come here to explore.",
-        teen:       "There's a reason you feel drawn to certain things and restless about others. Your soul arrived with a mission — and these readings map it out.",
-        youngAdult: "Your soul chose this life for a reason. These readings explore the deeper currents of purpose, karma, and spiritual potential that shape your journey.",
-        adult:      "Beneath the surface of personality and circumstance lies your soul's deeper mission — the invisible thread connecting every meaningful moment of your life.",
+        teen:       "There's a reason you feel drawn to certain things and restless about others. Your soul arrived with a mission and these readings map it out.",
+        youngAdult: "Your soul chose this life for a reason. These readings explore the deeper currents of purpose, karma and spiritual potential that shape your journey.",
+        adult:      "Beneath the surface of personality and circumstance lies your soul's deeper mission, the invisible thread connecting every meaningful moment of your life.",
         elder:      "Your soul's mission has been unfolding all along. These readings illuminate the deeper purpose that has quietly guided your most meaningful choices and transformations."
     },
     forecasts: {
         baby:       "Even at this tender age, cosmic cycles are already at work. Here's a glimpse at the energetic seasons that will shape your little one's early years.",
-        child:      "The universe moves in cycles, and your child is entering specific energetic seasons right now. Understanding these rhythms helps you support their growth.",
-        teen:       "You're in a powerful time of change — and the cosmic cycles around you are part of it. Here's what the current energies are activating in your life.",
+        child:      "The universe moves in cycles and your child is entering specific energetic seasons right now. Understanding these rhythms helps you support their growth.",
+        teen:       "You're in a powerful time of change and the cosmic cycles around you are part of it. Here's what the current energies are activating in your life.",
         youngAdult: "The universe moves in personal cycles tailored to your birth chart. Here's what the current cosmic weather means for your year ahead.",
         adult:      "The cosmic clock is always turning. These current cycles reveal the energetic themes at play in your life right now.",
-        elder:      "The great cycles of your life have brought you to this moment. Here is the energetic season you're in now — and the gifts it offers."
+        elder:      "The great cycles of your life have brought you to this moment. Here is the energetic season you're in now and the gifts it offers."
     }
 };
 
@@ -369,34 +369,34 @@ var AGE_SECTION_INTROS = {
 
 var AGE_OPENING_LETTERS = {
     baby: [
-        "At the exact moment your little one took their first breath, the cosmos held a pattern just for them — one that has never existed before and will never exist again.",
-        "This reading captures that sacred arrangement — a map of the gifts, the tenderness, and the infinite potential woven into your baby's first heartbeat.",
+        "At the exact moment your little one took their first breath, the cosmos held a pattern just for them, one that has never existed before and will never exist again.",
+        "This reading captures that sacred arrangement, a map of the gifts, the tenderness and the infinite potential woven into your baby's first heartbeat.",
         "Keep these words close. Some will ring true today; others will reveal themselves as your child grows. This is their lifelong cosmic companion."
     ],
     child: [
         "At the exact moment your child was born, the cosmos arranged itself in a pattern that has never existed before and will never exist again.",
-        "This reading captures that unique configuration — not as a prediction of who they must become, but as a map of the gifts, challenges, and potentials encoded in their birth moment.",
-        "Some insights will resonate right away; others will unfold over the years as your child grows. This is their cosmic blueprint — a companion for every stage of their journey."
+        "This reading captures that unique configuration, not as a prediction of who they must become, but as a map of the gifts, challenges and potentials encoded in their birth moment.",
+        "Some insights will resonate right away; others will unfold over the years as your child grows. This is their cosmic blueprint, a companion for every stage of their journey."
     ],
     teen: [
         "At the exact moment you were born, the cosmos arranged itself in a pattern that has never existed before and will never exist again.",
-        "This reading captures that unique configuration — a map of who you already are and who you're becoming. It's not about being told who to be, but about understanding the tools you were given.",
-        "Take your time exploring. Some of this will click immediately; the rest will make sense as you grow. This is yours — a cosmic field guide for the journey ahead."
+        "This reading captures that unique configuration, a map of who you already are and who you're becoming. It's not about being told who to be, but about understanding the tools you were given.",
+        "Take your time exploring. Some of this will click immediately; the rest will make sense as you grow. This is yours, a cosmic field guide for the journey ahead."
     ],
     youngAdult: [
-        "At the exact moment you were born, the universe created a pattern it had never made before — and never will again.",
-        "This reading is a deep dive into that moment — the gifts you were born with, the challenges that make you stronger, and the unique purpose coded into your existence.",
+        "At the exact moment you were born, the universe created a pattern it had never made before and never will again.",
+        "This reading is a deep dive into that moment, the gifts you were born with, the challenges that make you stronger and the unique purpose coded into your existence.",
         "Some of this will feel like things you've always known. Some will surprise you. All of it is yours."
     ],
     adult: [
         "At the exact moment you were born, the cosmos arranged itself in a pattern that has never existed before and will never exist again.",
-        "This reading captures that unique configuration — not as a prediction of who you must become, but as a map of the gifts, challenges, and potentials encoded in your birth moment.",
-        "Take your time exploring each section. Some insights will resonate immediately; others may reveal their meaning over years. This is your cosmic blueprint — a lifelong companion, not a daily forecast."
+        "This reading captures that unique configuration, not as a prediction of who you must become, but as a map of the gifts, challenges and potentials encoded in your birth moment.",
+        "Take your time exploring each section. Some insights will resonate immediately; others may reveal their meaning over years. This is your cosmic blueprint, a lifelong companion, not a daily forecast."
     ],
     elder: [
-        "At the exact moment you were born, the cosmos held a pattern that it had never made before — and never will again. That pattern has been with you through every chapter.",
-        "This reading captures the celestial blueprint you've been living all along — the gifts you were given, the challenges that forged your wisdom, and the deeper purpose woven through your story.",
-        "As you read, you may find that the stars confirm what your heart has always known. This is a mirror, not a map — reflecting the extraordinary life you've already lived."
+        "At the exact moment you were born, the cosmos held a pattern that it had never made before and never will again. That pattern has been with you through every chapter.",
+        "This reading captures the celestial blueprint you've been living all along, the gifts you were given, the challenges that forged your wisdom and the deeper purpose woven through your story.",
+        "As you read, you may find that the stars confirm what your heart has always known. This is a mirror, not a map, reflecting the extraordinary life you've already lived."
     ]
 };
 
@@ -408,38 +408,38 @@ var AGE_OPENING_LETTERS = {
 var AGE_CLOSING_TEMPLATES = {
     baby: {
         heading: "{name}'s Story is Just Beginning...",
-        body: "You've just explored {name}'s complete Soul Blueprint — a unique constellation of energies that has never existed before and will never exist again.\n\nWith a {sunSign} Sun warming their core, a {moonSign} Moon cradling their emotional world, and Life Path {lifePath} lighting the road ahead, {name} carries a beautiful combination of gifts waiting to unfold.\n\nKeep this reading close. As {name} grows — first steps, first words, first adventures — you'll begin to see these cosmic threads weaving through their story.",
-        quote: "Every soul arrives with a purpose. {name}'s purpose is written in the stars — and you get to watch it unfold.",
+        body: "You've just explored {name}'s complete Soul Blueprint, a unique constellation of energies that has never existed before and will never exist again.\n\nWith a {sunSign} Sun warming their core, a {moonSign} Moon cradling their emotional world and Life Path {lifePath} lighting the road ahead, {name} carries a beautiful combination of gifts waiting to unfold.\n\nKeep this reading close. As {name} grows (first steps, first words, first adventures) you'll begin to see these cosmic threads weaving through their story.",
+        quote: "Every soul arrives with a purpose. {name}'s purpose is written in the stars and you get to watch it unfold.",
         attr: "Soul Blueprint"
     },
     child: {
         heading: "{name}'s Cosmic Adventure Continues...",
-        body: "You've just explored {name}'s complete Soul Blueprint — a unique constellation of energies that will unfold throughout their life.\n\nWith a {sunSign} Sun shaping their personality, a {moonSign} Moon guiding their emotions, and Life Path {lifePath} revealing their soul's journey, {name} has a remarkable set of gifts.\n\nShare these insights with them when the moment feels right. Understanding their cosmic blueprint can help them feel seen, understood, and proud of who they are.",
-        quote: "Every soul arrives with a purpose. {name}'s is written in the stars — and it's already starting to shine.",
+        body: "You've just explored {name}'s complete Soul Blueprint, a unique constellation of energies that will unfold throughout their life.\n\nWith a {sunSign} Sun shaping their personality, a {moonSign} Moon guiding their emotions and Life Path {lifePath} revealing their soul's journey, {name} has a remarkable set of gifts.\n\nShare these insights with them when the moment feels right. Understanding their cosmic blueprint can help them feel seen, understood and proud of who they are.",
+        quote: "Every soul arrives with a purpose. {name}'s is written in the stars and it's already starting to shine.",
         attr: "Soul Blueprint"
     },
     teen: {
         heading: "{name}'s Story is Unfolding...",
-        body: "You've just explored your complete Soul Blueprint — a unique constellation of energies that has never existed before and will never exist again.\n\nWith a {sunSign} Sun at your core, a {moonSign} Moon shaping your inner world, and Life Path {lifePath} guiding your direction, you carry a powerful combination of gifts.\n\nThe person you're becoming isn't random. It's written in the stars — and it's yours to shape.",
+        body: "You've just explored your complete Soul Blueprint, a unique constellation of energies that has never existed before and will never exist again.\n\nWith a {sunSign} Sun at your core, a {moonSign} Moon shaping your inner world and Life Path {lifePath} guiding your direction, you carry a powerful combination of gifts.\n\nThe person you're becoming isn't random. It's written in the stars and it's yours to shape.",
         quote: "You are not too young to know yourself deeply. {name}, your purpose is already alive inside you.",
         attr: "Soul Blueprint"
     },
     youngAdult: {
         heading: "{name}'s Cosmic Story Continues...",
-        body: "You've just explored your complete Soul Blueprint — a unique constellation of energies that has never existed before and will never exist again.\n\nWith a {sunSign} Sun driving your identity, a {moonSign} Moon fueling your emotional depth, and Life Path {lifePath} directing your soul's purpose, you carry a rare combination of gifts.\n\nReturn to this reading whenever you need a reminder of who you truly are beneath all the roles you play.",
-        quote: "Every soul arrives with a purpose. Yours is written in the stars — and you're just getting started.",
+        body: "You've just explored your complete Soul Blueprint, a unique constellation of energies that has never existed before and will never exist again.\n\nWith a {sunSign} Sun driving your identity, a {moonSign} Moon fueling your emotional depth and Life Path {lifePath} directing your soul's purpose, you carry a rare combination of gifts.\n\nReturn to this reading whenever you need a reminder of who you truly are beneath all the roles you play.",
+        quote: "Every soul arrives with a purpose. Yours is written in the stars and you're just getting started.",
         attr: "Soul Blueprint"
     },
     adult: {
         heading: "{name}'s Cosmic Story Continues...",
-        body: "You've just explored your complete Soul Blueprint — a unique constellation of energies that has never existed before and will never exist again.\n\nWith a {sunSign} Sun illuminating your core identity, a {moonSign} Moon nurturing your emotional world, and Life Path {lifePath} guiding your soul's journey, you carry a sacred combination of gifts.\n\nReturn to these pages whenever you need a reminder of who you truly are beneath all the roles you play.",
+        body: "You've just explored your complete Soul Blueprint, a unique constellation of energies that has never existed before and will never exist again.\n\nWith a {sunSign} Sun illuminating your core identity, a {moonSign} Moon nurturing your emotional world and Life Path {lifePath} guiding your soul's journey, you carry a sacred combination of gifts.\n\nReturn to these pages whenever you need a reminder of who you truly are beneath all the roles you play.",
         quote: "Every soul arrives with a purpose. {name}'s purpose is written in the stars.",
         attr: "Soul Blueprint"
     },
     elder: {
         heading: "The Stars Still Sing for {name}...",
-        body: "You've just explored your complete Soul Blueprint — a constellation of energies that has accompanied you through every chapter of your extraordinary life.\n\nWith a {sunSign} Sun that has illuminated your path, a {moonSign} Moon that has held your deepest feelings, and Life Path {lifePath} that has guided your soul's evolution, you carry the full harvest of a rich cosmic blueprint.\n\nThese pages are a mirror for the wisdom you've already earned. Share your light with those who are still finding their way.",
-        quote: "The stars that witnessed {name}'s birth have watched a remarkable story unfold — and it's not finished yet.",
+        body: "You've just explored your complete Soul Blueprint, a constellation of energies that has accompanied you through every chapter of your extraordinary life.\n\nWith a {sunSign} Sun that has illuminated your path, a {moonSign} Moon that has held your deepest feelings and Life Path {lifePath} that has guided your soul's evolution, you carry the full harvest of a rich cosmic blueprint.\n\nThese pages are a mirror for the wisdom you've already earned. Share your light with those who are still finding their way.",
+        quote: "The stars that witnessed {name}'s birth have watched a remarkable story unfold and it's not finished yet.",
         attr: "Soul Blueprint"
     }
 };

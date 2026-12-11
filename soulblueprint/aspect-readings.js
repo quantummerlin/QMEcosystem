@@ -55,7 +55,7 @@ The gift is drive and accomplishment. While harmonious aspects can create ease, 
  keywords: ["Ease", "Flow", "Harmony", "Natural Gifts"],
  reading: `The trine between Sun and Moon is one of the most beautiful aspects in astrology - a flowing harmony between will and emotion. You have an easy relationship with yourself. What you want and what you need flow together naturally, creating inner peace.
 
-Life comes a bit easier to you than to others. There's natural confidence, emotional stability, and a sense that things will work out. You're often well-liked because your inner harmony creates an pleasant, peaceful presence that others enjoy.
+Life comes a bit easier to you than to others. There's natural confidence, emotional stability and a sense that things will work out. You're often well-liked because your inner harmony creates an pleasant, peaceful presence that others enjoy.
 
 The challenge with such ease is that you may not develop the drive that comes from friction. You can be too comfortable, not pushing yourself because internal peace makes ambition feel unnecessary. You may underestimate your own abilities.
 
@@ -73,7 +73,7 @@ You have the potential for great emotional intelligence and self-understanding, 
 
 You may show early talent for understanding both yourself and others. The ability to balance emotional needs with conscious goals is available to you - it just requires some attention and practice.
 
-Parents can help by pointing out moments when your child's emotions and actions align beautifully, and by creating opportunities for you to practice emotional intelligence. The gifts are there, ready to be developed with just a bit of conscious effort.`,
+Parents can help by pointing out moments when your child's emotions and actions align beautifully and by creating opportunities for you to practice emotional intelligence. The gifts are there, ready to be developed with just a bit of conscious effort.`,
  nature: "harmonious",
  strength: "Natural opportunities for emotional-will integration with small effort",
  challenge: "Requires conscious activation - gifts won't develop automatically"
@@ -90,7 +90,7 @@ Even as a child, you pursue what you love with enthusiasm and energy. If you lik
 
 As you mature, relationships will be passionate affairs. You fall in love easily and express affection directly. Creative pursuits combine beauty (Venus) with drive (Mars), making you natural artists or performers. You want beautiful things and aren't shy about going after you.
 
-The challenge is learning balance and patience. You can be impulsive in both love and creative pursuits, jumping in before thinking. Teach you that sometimes attraction needs time to develop, and that not every desire requires immediate gratification.`,
+The challenge is learning balance and patience. You can be impulsive in both love and creative pursuits, jumping in before thinking. Teach you that sometimes attraction needs time to develop and that not every desire requires immediate gratification.`,
  nature: "neutral",
  strength: "Passionate pursuit of love and beauty, integrated desire and affection",
  challenge: "Impulsiveness in relationships and creative pursuits"
@@ -118,7 +118,7 @@ In creative pursuits, you have vision (Venus) and energy (Mars) but these two do
 
 In future relationships, you'll experience both attraction and irritation - the square creates chemistry but also challenge. You need partners who can handle both your affection and your fire. Boring relationships won't satisfy you.
 
-The gift is passion. This aspect creates people who care deeply, love strongly, and create powerfully - even if the process is sometimes frustrating. Support your creative pursuits while teaching persistence when passion and execution don't immediately align.`,
+The gift is passion. This aspect creates people who care deeply, love strongly and create powerfully - even if the process is sometimes frustrating. Support your creative pursuits while teaching persistence when passion and execution don't immediately align.`,
  nature: "challenging",
  strength: "Tremendous creative and romantic passion and drive",
  challenge: "Friction between desire and affection creates frustration"
@@ -134,7 +134,7 @@ This ease can be a double-edged sword. Because attraction and achievement in cre
 
 Parents should encourage you to fully develop your natural creative and social gifts rather than taking you for granted. You have the potential for real artistry and beautiful relationships - help you reach for that potential rather than coasting on natural charm.`,
  nature: "harmonious",
- strength: "Natural creativity, charm, and ability to attract what you love",
+ strength: "Natural creativity, charm and ability to attract what you love",
  challenge: "May not develop gifts fully due to ease of expression"
  }
  },
@@ -145,13 +145,13 @@ Parents should encourage you to fully develop your natural creative and social g
  keywords: ["Discipline", "Endurance", "Control", "Achievement"],
  reading: `Mars conjunct Saturn is one of the most powerful aspects for achievement through disciplined effort. You have energy (Mars) naturally structured by patience and endurance (Saturn). You understand early that good things take time and hard work.
 
-Where other children give up when things get hard, this one keeps going. You have natural grit, self-discipline, and the ability to delay gratification. Athletic or skill-based pursuits suit you - you'll practice longer than others.
+Where other children give up when things get hard, this one keeps going. You have natural grit, self-discipline and the ability to delay gratification. Athletic or skill-based pursuits suit you - you'll practice longer than others.
 
 The challenge is that Saturn can restrict Mars' natural spontaneity and enthusiasm. You may be too controlled, too careful, holding back natural impulses out of fear of failure or judgment. Frustration can build when your energy meets constant internal resistance.
 
 The gift is ultimately incredible achievement. Through patient, persistent effort, you accomplish what others only dream about. Support your discipline while ensuring you also experience spontaneous joy and permission to try without guarantee of success.`,
  nature: "challenging",
- strength: "Exceptional discipline, endurance, and ability to achieve through sustained effort",
+ strength: "Exceptional discipline, endurance and ability to achieve through sustained effort",
  challenge: "Restricted spontaneity, frustration, fear of failure"
  },
  Opposition: {
@@ -174,7 +174,7 @@ The gift is learning perfect timing. Eventually, you develop an instinct for whe
  Conjunction: {
  title: "Sun-Jupiter Conjunction - Boundless Spirit",
  keywords: ["Optimism", "Expansion", "Luck", "Confidence"],
- reading: `The Sun conjunct Jupiter blesses you with natural optimism, confidence, and good fortune. Your identity is tied to expansion, growth, and seeing the bright side of life. You radiate warmth and generosity that attracts opportunities.
+ reading: `The Sun conjunct Jupiter blesses you with natural optimism, confidence and good fortune. Your identity is tied to expansion, growth and seeing the bright side of life. You radiate warmth and generosity that attracts opportunities.
 
 This is one of the luckiest aspects in astrology. You seem to be in the right place at the right time, meeting the right people. Your positive outlook creates a self-fulfilling prophecy - expecting good things, you often receive you.
 
@@ -182,19 +182,19 @@ The challenge is excess. You may overestimate your abilities, promise more than 
 
 Guide your expansive spirit with gentle reality checks while never dampening your beautiful optimism. You're meant to inspire others and live large - just with appropriate boundaries.`,
  nature: "harmonious",
- strength: "Natural luck, optimism, and ability to attract opportunities",
+ strength: "Natural luck, optimism and ability to attract opportunities",
  challenge: "Overconfidence, excess, expecting rewards without effort"
  },
  Trine: {
  title: "Sun-Jupiter Trine - Lucky Star",
  keywords: ["Fortune", "Ease", "Growth", "Wisdom"],
- reading: `Sun trine Jupiter bestows natural good fortune and an easy path to growth and wisdom. You have guardian-angel energy - things tend to work out for you, and you develop a deep trust in life's benevolence.
+ reading: `Sun trine Jupiter bestows natural good fortune and an easy path to growth and wisdom. You have guardian-angel energy - things tend to work out for you and you develop a deep trust in life's benevolence.
 
 Your generous spirit attracts generosity in return. You share naturally and receive abundantly. Educational and travel opportunities flow to you. You may show early wisdom beyond your years.
 
 The ease of this aspect means you may not develop resilience through struggle. When rare difficulties arise, you may be unprepared. Help you appreciate that your good fortune is a gift to be used wisely, not taken for granted.`,
  nature: "harmonious",
- strength: "Natural good fortune, wisdom, and generous spirit",
+ strength: "Natural good fortune, wisdom and generous spirit",
  challenge: "May lack resilience when facing rare difficulties"
  },
  Square: {
@@ -215,9 +215,9 @@ The challenge is learning appropriate limits without losing your magnificent amb
  Conjunction: {
  title: "Mercury-Neptune Conjunction - Dreaming Mind",
  keywords: ["Imagination", "Intuition", "Creativity", "Inspiration"],
- reading: `Mercury conjunct Neptune gives you a mind that operates on both logical and mystical wavelengths. Your thinking is infused with imagination, intuition, and creative inspiration. You may show artistic or psychic talents early.
+ reading: `Mercury conjunct Neptune gives you a mind that operates on both logical and mystical wavelengths. Your thinking is infused with imagination, intuition and creative inspiration. You may show artistic or psychic talents early.
 
-Learning happens differently for you - through images, feelings, and inspiration rather than pure logic. You absorb information from your environment almost psychically. Music, art, and fantasy deeply engage your mind.
+Learning happens differently for you - through images, feelings and inspiration rather than pure logic. You absorb information from your environment almost psychically. Music, art and fantasy deeply engage your mind.
 
 The challenge is distinguishing reality from imagination. You may believe things that aren't true, have difficulty with precise facts, or struggle with deception (giving or receiving). Clear boundaries between real and imagined are essential.
 
@@ -233,7 +233,7 @@ Nurture your magical thinking while grounding you in practical reality. You have
 
 You may have learning differences - not because you're less intelligent, but because your mind works differently. Abstract and creative thinking comes naturally; rote memorization and precise facts are challenging.
 
-The gift is accessing realms of imagination and intuition that logical minds miss. You think in poetry, metaphor, and vision. Creative, spiritual, and artistic pursuits suit your non-linear intelligence.
+The gift is accessing realms of imagination and intuition that logical minds miss. You think in poetry, metaphor and vision. Creative, spiritual and artistic pursuits suit your non-linear intelligence.
 
 Patience with your different learning style is essential. Avoid labeling your foggy moments as flaws - instead, help you translate your intuitive insights into practical expression.`,
  nature: "challenging",
@@ -246,7 +246,7 @@ Patience with your different learning style is essential. Avoid labeling your fo
  Conjunction: {
  title: "Jupiter-Saturn Conjunction - Grounded Expansion",
  keywords: ["Balance", "Achievement", "Wisdom", "Timing"],
- reading: `Jupiter conjunct Saturn is a rare and powerful aspect that balances expansion with limitation, optimism with realism. You understand instinctively that big dreams require practical steps, and that patience enhances rather than limits growth.
+ reading: `Jupiter conjunct Saturn is a rare and powerful aspect that balances expansion with limitation, optimism with realism. You understand instinctively that big dreams require practical steps and that patience enhances rather than limits growth.
 
 You take calculated risks rather than blind leaps. Your ambitions are realistic, your plans practical. You inspire others with vision while also being able to execute. This combination creates natural leaders and successful achievers.
 

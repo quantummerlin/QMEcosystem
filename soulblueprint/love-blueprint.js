@@ -134,61 +134,61 @@ The magic happens in the dance between how they love and what they desire. ${pat
 
 Their 7th house in ${house7Sign.name} reveals a fascinating pattern: they naturally magnetize ${attracted}. This isn't random - it's their soul seeking perfect mirrors and teachers in relationship. Watch how, even as a child, they're drawn to certain personality types, certain energies that reflect back ${get7thHouseMeaning(house7Sign.name)}.
 
-As they grow into their relationship self, they'll discover that love isn't just one thing - it's the beautiful complexity of wanting (Mars), giving (Venus), and receiving (7th house) all woven together into their own unique love language.`;
+As they grow into their relationship self, they'll discover that love isn't just one thing - it's the beautiful complexity of wanting (Mars), giving (Venus) and receiving (7th house) all woven together into their own unique love language.`;
 
     return synthesis;
 }
 
 function getVenusExpression(sign) {
     const expressions = {
-        'Aries': 'bold gestures, direct affection, and playful competition - they love through action and courage',
-        'Taurus': 'sensual touch, loyal presence, and tangible gifts - they love through physical devotion and stability',
-        'Gemini': 'words, ideas, and playful communication - they love through mental stimulation and variety',
-        'Cancer': 'nurturing care, emotional attunement, and protective tenderness - they love through feeling and safety',
-        'Leo': 'grand romance, creative expression, and generous warmth - they love through radiance and celebration',
-        'Virgo': 'helpful service, thoughtful details, and devoted attention - they love through acts of improvement',
-        'Libra': 'harmony, beauty, and gracious partnership - they love through balance and aesthetic appreciation',
-        'Scorpio': 'intense loyalty, deep merging, and transformative intimacy - they love through powerful emotional fusion',
-        'Sagittarius': 'adventurous companionship, honest expression, and philosophical connection - they love through freedom and truth',
-        'Capricorn': 'committed partnership, responsible devotion, and building together - they love through time and achievement',
-        'Aquarius': 'unique friendship, intellectual freedom, and humanitarian connection - they love through individuality and ideals',
-        'Pisces': 'boundless compassion, romantic fantasy, and spiritual merging - they love through dreams and empathy'
+        'Aries': 'bold gestures, direct affection and playful competition - they love through action and courage',
+        'Taurus': 'sensual touch, loyal presence and tangible gifts - they love through physical devotion and stability',
+        'Gemini': 'words, ideas and playful communication - they love through mental stimulation and variety',
+        'Cancer': 'nurturing care, emotional attunement and protective tenderness - they love through feeling and safety',
+        'Leo': 'grand romance, creative expression and generous warmth - they love through radiance and celebration',
+        'Virgo': 'helpful service, thoughtful details and devoted attention - they love through acts of improvement',
+        'Libra': 'harmony, beauty and gracious partnership - they love through balance and aesthetic appreciation',
+        'Scorpio': 'intense loyalty, deep merging and transformative intimacy - they love through powerful emotional fusion',
+        'Sagittarius': 'adventurous companionship, honest expression and philosophical connection - they love through freedom and truth',
+        'Capricorn': 'committed partnership, responsible devotion and building together - they love through time and achievement',
+        'Aquarius': 'unique friendship, intellectual freedom and humanitarian connection - they love through individuality and ideals',
+        'Pisces': 'boundless compassion, romantic fantasy and spiritual merging - they love through dreams and empathy'
     };
     return expressions[sign];
 }
 
 function getMarsDesire(sign) {
     const desires = {
-        'Aries': 'conquest, challenge, and immediate action - their desire burns hot, fast, and fearlessly',
-        'Taurus': 'sensual pleasure, steady building, and physical satisfaction - their desire moves slow, deep, and sensuously',
-        'Gemini': 'mental stimulation, variety, and playful exchange - their desire lives in curiosity and communication',
-        'Cancer': 'emotional security, protective connection, and nurturing intimacy - their desire flows through feeling and safety',
-        'Leo': 'creative passion, dramatic expression, and admiring attention - their desire radiates with pride and playfulness',
-        'Virgo': 'perfection, helpful service, and thoughtful connection - their desire manifests through analysis and improvement',
-        'Libra': 'harmony, aesthetic pleasure, and gracious partnership - their desire seeks balance and beauty',
-        'Scorpio': 'intense merging, transformative power, and deep truth - their desire plunges into emotional depths',
-        'Sagittarius': 'adventurous exploration, philosophical growth, and freedom - their desire expands through experience and meaning',
-        'Capricorn': 'achievement, mastery, and enduring success - their desire climbs steadily toward ambitious goals',
-        'Aquarius': 'innovation, unique expression, and revolutionary ideals - their desire rebels toward the future',
-        'Pisces': 'spiritual transcendence, artistic creation, and boundless compassion - their desire dissolves into universal love'
+        'Aries': 'conquest, challenge and immediate action - their desire burns hot, fast and fearlessly',
+        'Taurus': 'sensual pleasure, steady building and physical satisfaction - their desire moves slow, deep and sensuously',
+        'Gemini': 'mental stimulation, variety and playful exchange - their desire lives in curiosity and communication',
+        'Cancer': 'emotional security, protective connection and nurturing intimacy - their desire flows through feeling and safety',
+        'Leo': 'creative passion, dramatic expression and admiring attention - their desire radiates with pride and playfulness',
+        'Virgo': 'perfection, helpful service and thoughtful connection - their desire manifests through analysis and improvement',
+        'Libra': 'harmony, aesthetic pleasure and gracious partnership - their desire seeks balance and beauty',
+        'Scorpio': 'intense merging, transformative power and deep truth - their desire plunges into emotional depths',
+        'Sagittarius': 'adventurous exploration, philosophical growth and freedom - their desire expands through experience and meaning',
+        'Capricorn': 'achievement, mastery and enduring success - their desire climbs steadily toward ambitious goals',
+        'Aquarius': 'innovation, unique expression and revolutionary ideals - their desire rebels toward the future',
+        'Pisces': 'spiritual transcendence, artistic creation and boundless compassion - their desire dissolves into universal love'
     };
     return desires[sign];
 }
 
 function get7thHouseMeaning(sign) {
     const meanings = {
-        'Aries': 'their need to develop courage, independence, and self-assertion through partnership',
-        'Taurus': 'their need to learn stability, sensuality, and the value of patience through relationship',
-        'Gemini': 'their need to cultivate communication, curiosity, and mental flexibility through connection',
-        'Cancer': 'their need to embrace emotional vulnerability, nurturing, and home building through love',
-        'Leo': 'their need to step into radiance, creativity, and generous self-expression through partnership',
-        'Virgo': 'their need to develop discernment, service, and practical devotion through relationship',
-        'Libra': 'their need to master harmony, diplomacy, and the art of true partnership',
-        'Scorpio': 'their need to dive into emotional depth, transformation, and authentic power through intimacy',
-        'Sagittarius': 'their need to expand through adventure, truth-seeking, and philosophical growth',
-        'Capricorn': 'their need to build lasting structures, embrace responsibility, and achieve through partnership',
-        'Aquarius': 'their need to innovate, embrace uniqueness, and connect to collective ideals through relationship',
-        'Pisces': 'their need to surrender, develop compassion, and dissolve boundaries through spiritual connection'
+        'Aries': 'their need to develop courage, independence and self-assertion through partnership',
+        'Taurus': 'their need to learn stability, sensuality and the value of patience through relationship',
+        'Gemini': 'their need to cultivate communication, curiosity and mental flexibility through connection',
+        'Cancer': 'their need to embrace emotional vulnerability, nurturing and home building through love',
+        'Leo': 'their need to step into radiance, creativity and generous self-expression through partnership',
+        'Virgo': 'their need to develop discernment, service and practical devotion through relationship',
+        'Libra': 'their need to master harmony, diplomacy and the art of true partnership',
+        'Scorpio': 'their need to dive into emotional depth, transformation and authentic power through intimacy',
+        'Sagittarius': 'their need to expand through adventure, truth-seeking and philosophical growth',
+        'Capricorn': 'their need to build lasting structures, embrace responsibility and achieve through partnership',
+        'Aquarius': 'their need to innovate, embrace uniqueness and connect to collective ideals through relationship',
+        'Pisces': 'their need to surrender, develop compassion and dissolve boundaries through spiritual connection'
     };
     return meanings[sign];
 }
