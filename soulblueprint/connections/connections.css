@@ -3,22 +3,22 @@
 .qm-connections #connections-form { padding: clamp(1.2rem, 4vw, 2rem); }
 .connection-context { max-width: 26rem; margin-bottom: 1rem; }
 .pair-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
-.pair-fields fieldset { display: grid; gap: .7rem; min-width: 0; margin: 0; padding: .85rem; border: 1px solid var(--qm-trim, var(--qm-crimson)); border-radius: .55rem; }
+.pair-fields fieldset { display: grid; gap: .7rem; min-width: 0; margin: 0; padding: .85rem; border: 1px solid var(--qm-trim); border-radius: .55rem; }
 .pair-fields legend,
 .connection-lens strong,
 .connection-values { color: var(--qm-gold); }
 .pair-fields :is(input, select),
-.connection-context select { border-color: var(--qm-trim, var(--qm-crimson)); }
+.connection-context select { border-color: var(--qm-trim); }
 .pair-fields details label + label { margin-top: .5rem; }
 .pair-fields input::-webkit-date-and-time-value { min-width: 0; text-align: start; }
 .connection-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.2rem; }
-.connection-secondary { border: 1px solid var(--qm-trim, var(--qm-crimson)); color: var(--qm-champagne); background: #301d24; }
+.connection-secondary { border: 1px solid var(--qm-trim); color: var(--qm-champagne); background: #301d24; }
 .connection-note, #profile-note { color: #ddcbb4; font-size: .9rem; }
 .qm-connections #form-status { color: #f0c9ae; }
 .qm-connections .connection-profile, .qm-connections .connection-lens, .qm-connections .method {
     padding: .95rem 1rem;
     background: #18191d;
-    border: 1px solid var(--qm-trim, var(--qm-crimson));
+    border: 1px solid var(--qm-trim);
     border-radius: .65rem;
 }
 .qm-connections .connection-lens { margin-block: .75rem; }
