@@ -4,24 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
     <title id="page-title">Free Soul Blueprint Reading · Personalized Cosmic Insights</title>
-    <meta name="description" id="meta-description" content="100% free Soul Blueprint reading · 50-200 personalized astrology & numerology insights based on your chart complexity. No signup, no payment, no data collection.">
+    <meta name="description" id="meta-description" content="Free birth-chart and numerology readings. Your reading is created in your browser with no account required.">
     <meta name="keywords" content="soul blueprint, cosmic reading, birth chart, astrology, numerology, spiritual insights, zodiac, quantum merlin">
     <meta name="author" content="Quantum Merlin">
     <meta name="robots" content="index, follow">
-    
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-VW4LGE7L1T"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-VW4LGE7L1T');
-        // GA4 custom event helper · no PII, behavioural only
-        function sbTrack(name, params) { try { gtag('event', name, params || {}); } catch(e) {} }
-        
-    </script>
-    
-    <!-- Google AdSense (loaded only after cookie consent) -->
-    <script id="adsense-script" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous" data-cookie-consent="required"></script>
     
     <!-- PWA Meta Tags -->
     <meta name="theme-color" content="#0B0B0E">
@@ -77,9 +63,9 @@
     <meta name="twitter:image" content="https://quantummerlin.com/soulblueprint/icon-512.png?v=2">
     
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+
+
     
     <style id="dynamic-styles">
         /* Base styles - will be customized by config */
@@ -4813,7 +4799,16 @@
         #resumeReading strong { font: 1.32rem/1.25 Georgia, serif; }
         #resumeReading span { color: #ebc581; font-size: .93rem; }
         #resumeReading:focus-visible { outline: 2px solid #ebc581; outline-offset: 4px; }
-        #resumeReading:not([hidden]) ~ p { display: none !important; }
+        #resumeReading:not([hidden]) ~ .qm-welcome-first { display: none; }
+        .qm-soul-blueprint #inputSection > .qm-welcome:has(#resumeReading[hidden]) {
+            min-height: calc(100svh - 5.75rem);
+            align-items: end;
+            padding-top: clamp(10rem, 40vw, 19rem);
+        }
+        .qm-welcome-first p { color: var(--qm-champagne); }
+        .qm-welcome-first .qm-welcome-privacy { max-width: 36ch; margin: 1.25rem auto; line-height: 1.55; }
+        .qm-welcome-start { display: inline-grid; min-height: 44px; place-items: center; text-decoration: none; padding-inline: 1.3rem; }
+        .qm-welcome-sample { display: block; width: fit-content; margin: .75rem auto 0; padding: .45rem 0; color: var(--qm-champagne); }
         .qm-reading-intro { max-width: 55ch; margin: 0 auto 1.5rem; text-align: center; }
         .qm-reading-intro h2 { margin: 0 0 .65rem; }
         .qm-reading-intro p, .qm-reading-intro dd { line-height: 1.55; }
@@ -4846,7 +4841,7 @@
 
     <!-- Input Section -->
     <section class="input-section" id="inputSection">
-        <header class="header qm-art-hero">
+        <header class="header qm-art-hero qm-welcome">
             <div class="qm-art-copy">
                 <p class="qm-brand-name">Quantum Merlin</p>
                 <h1 id="brandName">Soul Blueprint</h1>
@@ -4854,9 +4849,13 @@
                     <strong id="resumeTitle"></strong>
                     <span id="resumeProgress"></span>
                 </button>
-                <p class="tagline" id="tagline">A reading based on the moment you were born</p>
-                <p class="sub-tagline" id="subTagline">Explore your birth chart and numbers for a fresh way to think about what feels familiar and where you might want to grow.</p>
-                <p class="qm-free-reading">Free reading. No account needed. Calculated on your device.</p>
+                <div class="qm-welcome-first">
+                    <p class="tagline" id="tagline">Take a moment for yourself</p>
+                    <p class="sub-tagline" id="subTagline">Explore what your birth chart and numbers might say about the patterns you notice in your life.</p>
+                    <p class="qm-welcome-privacy">Your birth details stay in this browser. Your reading is created here too. It’s free and there’s no account or AI service.</p>
+                    <a class="qm-gold-button qm-welcome-start" href="#readingForm">Begin my reading</a>
+                    <a class="qm-welcome-sample" href="/soulblueprint/?sample=avery">Look around with a sample</a>
+                </div>
             </div>
             <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-entrance"></div></div>
         </header>
@@ -4866,7 +4865,6 @@
                 <a href="/soulblueprint/today/">Today’s reading</a>
                 <a href="/soulblueprint/connections/">Connections</a>
                 <a href="#myReadingsSection">My Readings</a>
-                <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
             </div>
             <form class="input-form qm-ornate-panel" id="readingForm" tabindex="-1" aria-labelledby="start-reading-heading">
                 <div class="qm-reading-intro">
@@ -4912,7 +4910,7 @@
                 </div>
                 
                 <button type="submit" class="submit-btn qm-gold-button" id="submitBtn">Generate Your Reading</button>
-                <p class="qm-form-note">Your reading saves in this browser so you can pick up where you left off.</p>
+                <p class="qm-form-note">Your details and progress save in this browser so you can pick up where you left off. If you choose to send a gift link, a copy of that reading is uploaded to make the link work.</p>
                 <p class="qm-form-note" id="draftStatus" role="status"></p>
             </form>
             
@@ -5200,24 +5198,13 @@
                 <p style="font-size:1rem;margin-bottom:6px;"><strong> Explore More from Quantum Merlin</strong></p>
                 <p style="font-size:0.88rem;color:#636e72;margin-bottom:16px;">What would you like to explore next?</p>
                 <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-                    <a href="https://quantummerlin.com/chinesezodiac/" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('cross_product_click',{product:'chinese_zodiac'});" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Chinese Zodiac</a>
-                    <a href="https://quantummerlin.com/tarot/" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('cross_product_click',{product:'tarot'});" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Tarot Reading</a>
-                    <a href="https://quantummerlin.com/crystals/" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('cross_product_click',{product:'crystals'});" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Crystal Guide</a>
-                    <a href="https://quantummerlin.com/" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('cross_product_click',{product:'hub'});" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> All Tools</a>
+                    <a href="https://quantummerlin.com/chinesezodiac/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Chinese Zodiac</a>
+                    <a href="https://quantummerlin.com/tarot/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Tarot Reading</a>
+                    <a href="https://quantummerlin.com/crystals/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Crystal Guide</a>
+                    <a href="https://quantummerlin.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> All Tools</a>
                 </div>
             </div>
 
-            <!-- Email Capture -->
-            <div id="emailCapturePanel" style="margin:24px 0;padding:22px 20px;background:linear-gradient(135deg,rgba(255,215,0,0.06),rgba(200,150,255,0.06));border:1.5px solid rgba(255,215,0,0.18);border-radius:16px;text-align:center;">
-                <p style="font-size:0.95rem;font-weight:700;margin:0 0 4px;color:#2d1b4e;"> Get new guides & free mini-readings by email</p>
-                <p style="font-size:0.8rem;opacity:0.65;margin:0 0 14px;">One or two emails a month. No spam. Unsubscribe any time.</p>
-                <form onsubmit="handleEmailCapture(event)" style="display:flex;gap:8px;max-width:380px;margin:0 auto;flex-wrap:wrap;justify-content:center;">
-                    <input type="email" id="emailCaptureInput" placeholder="your@email.com" required style="flex:1;min-width:180px;padding:10px 14px;border:1px solid rgba(102,126,234,0.25);border-radius:25px;font-size:0.88rem;background:rgba(255,255,255,0.85);outline:none;font-family:inherit;">
-                    <button type="submit" style="padding:10px 20px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:25px;font-size:0.88rem;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;">Subscribe</button>
-                </form>
-                <div id="emailCaptureSuccess" style="display:none;font-size:0.85rem;color:#5a8a5a;margin-top:10px;font-weight:600;"> You're in! Check your inbox for a welcome note.</div>
-            </div>
-            
             <!-- Reading Summary & Closing -->
             <div id="readingClosing" class="reading-closing">
                 <!-- Populated by JavaScript -->
@@ -5225,7 +5212,7 @@
 
             <!-- Post-Reading Action Panel -->
             <div id="postReadingActions" style="display:none;margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
-                <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" target="_blank" rel="noopener" onclick="if(typeof sbTrack==='function')sbTrack('prompt_builder_cta_clicked',{source:'post_reading'});" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px;background:linear-gradient(135deg,rgba(102,126,234,0.12),rgba(118,75,162,0.12));border:1.5px solid rgba(102,126,234,0.25);border-radius:16px;text-decoration:none;color:inherit;text-align:center;transition:all 0.2s;cursor:pointer;">
+                <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px;background:linear-gradient(135deg,rgba(102,126,234,0.12),rgba(118,75,162,0.12));border:1.5px solid rgba(102,126,234,0.25);border-radius:16px;text-decoration:none;color:inherit;text-align:center;transition:all 0.2s;cursor:pointer;">
                     <span style="font-size:1.8rem;"></span>
                     <span style="font-weight:700;font-size:0.95rem;color:#2d1b4e;">Build AI Prompts</span>
                     <span style="font-size:0.78rem;opacity:0.65;line-height:1.4;">Turn your reading into personalised AI prompts for reflection, journaling & guidance</span>
@@ -5576,7 +5563,7 @@
         
         // Load a saved reading
         function loadSavedReading(readingId) {
-            sbTrack('saved_reading_loaded');
+
             const reading = getReading(readingId);
             if (!reading) {
                 alert('Reading not found');
@@ -5632,7 +5619,6 @@
             const dotsSpan = brandEl.querySelector('.title-dots');
             brandEl.textContent = config.brandName;
             if (dotsSpan) brandEl.appendChild(dotsSpan);
-            document.getElementById('tagline').textContent = 'A reading based on the moment you were born';
             
             // Apply form labels
             document.getElementById('nameLabel').innerHTML = config.inputLabels.name;
@@ -5755,7 +5741,7 @@
             const userData = birthDetailsFromForm();
             const savedZone = editingProfile?.birthPlace === userData.birthPlace ? editingProfile?.birthZone : null;
             userData.birthZone = window.QMEphemeris?.birthZoneFor(userData) || savedZone || null;
-            sbTrack('reading_started');
+
             const issue = window.QMEphemeris?.birthInputIssue(userData);
             if (issue) {
                 const input = document.getElementById(issue.field === 'birthTimeInput' ? 'birthTimeInput' : 'birthPlaceInput');
@@ -5777,38 +5763,12 @@
         // EMAIL CAPTURE
         // ============================================
 
-        function handleEmailCapture(e) {
-            e.preventDefault();
-            const email = document.getElementById('emailCaptureInput').value.trim();
-            if (!email) return;
-            // Store locally so we don't ask again
-            readingStorage.setItem('sb-email-captured', email);
-            // Track
-            if (typeof sbTrack === 'function') sbTrack('email_captured', { source: 'results_panel' });
-            // Show success, hide form
-            e.target.style.display = 'none';
-            const success = document.getElementById('emailCaptureSuccess');
-            if (success) success.style.display = 'block';
-        }
-
-        // Hide email capture if already subscribed
-        (function() {
-            if (readingStorage.getItem('sb-email-captured')) {
-                document.addEventListener('DOMContentLoaded', function() {
-                    const p = document.getElementById('emailCapturePanel');
-                    if (p) p.style.display = 'none';
-                });
-            }
-        })();
-
         // ============================================
         // READING GENERATION
         // ============================================
         
         async function generateReading(userData, { example = false } = {}) {
             const generatedAt = new Date();
-            if (window.QRC_ANALYTICS) QRC_ANALYTICS.trackTool('Soul Blueprint Reading', 'generate_reading');
-            try { if (typeof gtag === 'function') gtag('event', 'reading_generate', { tool_name: 'soulblueprint', user_name: (userData && userData.name) ? 'provided' : 'anonymous' }); } catch(e) {}
             // Show loading
             const overlay = document.getElementById('loadingOverlay');
             const progressBar = document.getElementById('loadingProgressBar');
@@ -5895,7 +5855,7 @@
 
                 displayResults(userData, readings);
                 showSaveStatus(saved);
-                sbTrack('reading_completed', { sections: totalSectionCount });
+
                 
                 
                 // Save the total section count to the reading
@@ -5912,7 +5872,7 @@
                 overlay.classList.remove('active');
                 setTimeout(() => { progressBar.style.width = '0%'; }, 500);
                 alert('Something went wrong while generating the reading. Please try again or refresh the page.');
-                sbTrack('reading_error');
+
             }
         }
         
@@ -10222,7 +10182,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             event.stopPropagation();
             const card = document.getElementById(cardId);
             if (!card) return;
-            sbTrack('transform_this_clicked', { reading_card: cardId });
+
             
             // Get reading text
             const title = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
@@ -10341,7 +10301,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
                 showCopyToast('Select a reading first by clicking "Transform This" on any card');
                 return;
             }
-            sbTrack('quick_transform', { transform_type: type });
+
             
             // Highlight active button
             document.querySelectorAll('.quick-transform-btn').forEach(b => b.classList.remove('active'));
@@ -10363,7 +10323,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
         function copyQuickPrompt() {
             const text = document.getElementById('quickPromptText');
             if (!text) return;
-            sbTrack('prompt_copied', { source: 'quick_transform' });
+
             
             const copyBtn = document.querySelector('.quick-prompt-copy');
             
@@ -10428,7 +10388,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
         }
         
         function copyAllReadings() {
-            sbTrack('copy_complete_blueprint');
+
             copyBatchBySelector('#readingsContainer', 'Complete Blueprint');
         }
         
@@ -10608,7 +10568,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
             editingReadingId = null;
             syncReadingUrl('#readingForm');
             if (!editing) readingStorage.removeItem(DRAFT_KEY);
-            sbTrack('new_reading_clicked');
+
             // Clear current reading ID (but keep saved readings)
             currentReadingId = null;
             
@@ -10650,7 +10610,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
         }
         
         function shareReading() {
-            sbTrack('share_reading');
+
             const config = BRAND_CONFIG;
             const name = document.getElementById('subjectName').textContent;
             const text = `${config.sharing.defaultMessage} Check out ${config.brandName}!`;
@@ -10805,7 +10765,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
         
         async function giftReading() {
             if (isCreatingGift) return;
-            sbTrack('gift_reading_started');
+
             
             // Try multiple sources for userData
             const userData = window.lastUserData || JSON.parse(readingStorage.getItem('lastReading') || '{}');
@@ -11021,7 +10981,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Soul Blueprint for ${userData.name} - A Gift from the Stars</title>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -11177,7 +11137,6 @@ Together, these three create a soul signature that is entirely unique to ${name}
 
 <script src="/shared/js/quantum-explore.js" defer><\/script>
 
-<script src="/shared/js/quantum-email-capture.js" defer><\/script>
 </body>
 </html>`;
             
@@ -11286,57 +11245,5 @@ Together, these three create a soul signature that is entirely unique to ${name}
         });
   </script>
 
-    <!-- Cookie Consent Banner -->
-    <div id="cookieConsent" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:99999;background:#1a0a2e;color:#e0d6f0;padding:14px 20px;font-size:0.88rem;line-height:1.5;box-shadow:0 -4px 20px rgba(0,0,0,0.3);font-family:Inter,'Segoe UI',sans-serif;">
-        <div style="max-width:900px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;">
-            <p style="margin:0;flex:1;min-width:250px;">We use cookies for analytics (Google Analytics) and advertising (Google AdSense). Your reading data stays on your device. <a href="/soulblueprint/privacy.html" style="color:#D8B5FF;text-decoration:underline;">Privacy Policy</a></p>
-            <div style="display:flex;gap:10px;flex-shrink:0;">
-                <button onclick="acceptCookies()" style="padding:8px 22px;border-radius:20px;border:none;background:linear-gradient(135deg,#D8B5FF,#B19CD9);color:#1a0a2e;font-weight:600;cursor:pointer;font-size:0.88rem;">Accept</button>
-                <button onclick="declineCookies()" style="padding:8px 22px;border-radius:20px;border:1px solid rgba(216,181,255,0.4);background:transparent;color:#D8B5FF;font-weight:600;cursor:pointer;font-size:0.88rem;">Decline</button>
-            </div>
-        </div>
-    </div>
-    <script>
-    // AdSense initializer · only loads after cookie consent
-    function initializeAdSense() {
-        var adScript = document.getElementById('adsense-script');
-        if (adScript && adScript.getAttribute('src').indexOf('XXXXXXXXXXXXXXXX') > -1) {
-            // Replace placeholder with real publisher ID
-            adScript.src = adScript.src.replace('ca-pub-XXXXXXXXXXXXXXXX', 'ca-pub-XXXXXXXXXXXXXXXX');
-        }
-        // Push ads to AdSense
-        try {
-            var ads = document.querySelectorAll('.adsbygoogle');
-            ads.forEach(function(ad) {
-                (window.adsbygoogle = window.adsbygoogle || []).push({});
-            });
-        } catch(e) { console.warn('AdSense init error:', e); }
-    }
-    // Auto-init if consent already given
-    (function(){
-        if (readingStorage.getItem('sb-cookie-consent') === 'accepted') {
-            initializeAdSense();
-        }
-        if (!readingStorage.getItem('sb-cookie-consent')) {
-            document.getElementById('cookieConsent').style.display = 'block';
-        }
-    })();
-    function acceptCookies() {
-        readingStorage.setItem('sb-cookie-consent', 'accepted');
-        document.getElementById('cookieConsent').style.display = 'none';
-        // Initialize AdSense after consent
-        initializeAdSense();
-    }
-    function declineCookies() {
-        readingStorage.setItem('sb-cookie-consent', 'declined');
-        document.getElementById('cookieConsent').style.display = 'none';
-        // Disable GA4 tracking
-        window['ga-disable-G-VW4LGE7L1T'] = true;
-    }
-    // If previously declined, disable GA4
-    if (readingStorage.getItem('sb-cookie-consent') === 'declined') {
-        window['ga-disable-G-VW4LGE7L1T'] = true;
-    }
-    </script>
-<script src=languages.js></script><script src=ai-assistant.js></script></body>
+<script src=languages.js></script></body>
 </html>
