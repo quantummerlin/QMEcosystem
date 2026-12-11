@@ -1,6 +1,12 @@
 (() => {
     'use strict';
 
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/soulblueprint/sw.js').catch(error => {
+            console.warn('Soul Blueprint offline setup failed.', error);
+        });
+    }
+
     const form = document.getElementById('daily-form');
     const fields = form.elements;
     const byId = id => document.getElementById(id);
