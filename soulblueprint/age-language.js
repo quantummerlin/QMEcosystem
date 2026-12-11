@@ -196,7 +196,7 @@ var AGE_PHRASE_SUBSTITUTIONS = {
 };
 
 var AGE_WORD_SUBSTITUTIONS = {
-    // Third-person → second-person for adults, keep third for children
+    // Other pronouns may refer to friends or family. Keep those references intact.
     "This soul": {
         baby:       "Your little one",
         child:      "Your child",
@@ -212,86 +212,6 @@ var AGE_WORD_SUBSTITUTIONS = {
         youngAdult: "you",
         adult:      "you",
         elder:      "you"
-    },
-    "They are": {
-        baby:       "They are",
-        child:      "They are",
-        teen:       "They are",
-        youngAdult: "You are",
-        adult:      "You are",
-        elder:      "You are"
-    },
-    "they are": {
-        baby:       "they are",
-        child:      "they are",
-        teen:       "they are",
-        youngAdult: "you are",
-        adult:      "you are",
-        elder:      "you are"
-    },
-    "They have": {
-        baby:       "They have",
-        child:      "They have",
-        teen:       "They have",
-        youngAdult: "You have",
-        adult:      "You have",
-        elder:      "You have"
-    },
-    "they have": {
-        baby:       "they have",
-        child:      "they have",
-        teen:       "they have",
-        youngAdult: "you have",
-        adult:      "you have",
-        elder:      "you have"
-    },
-    "They will": {
-        baby:       "They will",
-        child:      "They will",
-        teen:       "They will",
-        youngAdult: "You will",
-        adult:      "You will",
-        elder:      "You will"
-    },
-    "they will": {
-        baby:       "they will",
-        child:      "they will",
-        teen:       "they will",
-        youngAdult: "you will",
-        adult:      "you will",
-        elder:      "you will"
-    },
-    "Their": {
-        baby:       "Their",
-        child:      "Their",
-        teen:       "Their",
-        youngAdult: "Your",
-        adult:      "Your",
-        elder:      "Your"
-    },
-    "their": {
-        baby:       "their",
-        child:      "their",
-        teen:       "their",
-        youngAdult: "your",
-        adult:      "your",
-        elder:      "your"
-    },
-    "them": {
-        baby:       "them",
-        child:      "them",
-        teen:       "them",
-        youngAdult: "you",
-        adult:      "you",
-        elder:      "you"
-    },
-    "themselves": {
-        baby:       "themselves",
-        child:      "themselves",
-        teen:       "themselves",
-        youngAdult: "yourself",
-        adult:      "yourself",
-        elder:      "yourself"
     }
 };
 
@@ -516,7 +436,7 @@ function applyAgeLanguage(text) {
         const replacement = replacements[cat];
         if (replacement === undefined || replacement === null) continue;
         // Exact case match only (these are case-sensitive pairs)
-        const regex = new RegExp(escapeRegExp(original), 'g');
+        const regex = new RegExp('\\b' + escapeRegExp(original) + '\\b', 'g');
         result = result.replace(regex, replacement);
     }
 

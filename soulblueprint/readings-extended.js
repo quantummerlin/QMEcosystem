@@ -2689,8 +2689,6 @@ var COSMIC_WRAPUP = {
  const northNode = data.northNode;
  const chineseZodiac = data.chineseZodiac;
  const moonPhase = data.moonPhase || 'Unknown';
- const sunElement = data.sunElement || getElement(sunSign);
- const moonElement = data.moonElement || getElement(moonSign);
  const mercurySign = data.mercurySign;
  const venusSign = data.venusSign;
  const marsSign = data.marsSign;
@@ -2700,132 +2698,65 @@ var COSMIC_WRAPUP = {
  const deepMoon = (typeof DEEP_MOON_READINGS !== 'undefined') ? DEEP_MOON_READINGS[moonSign] : null;
  const deepRising = (typeof DEEP_RISING_READINGS !== 'undefined') ? DEEP_RISING_READINGS[risingSign] : null;
  
- const opening = `FROM THE STARS TO YOUR ARMS
+ const forParent = typeof shouldShowParentClosingCard === 'function' && shouldShowParentClosingCard();
+ const opening = forParent
+     ? `Think of a moment this week when ${name} surprised you. It might be a new sound, a sudden burst of confidence or a quiet refusal to do something they usually love. Start there.`
+     : 'Think of someone who knows you well. What would they recognise straight away in this reading? What might you have to explain to them?';
 
- On the day ${name} took your first breath, the cosmos aligned in a pattern that has never existed before and will never exist again. This isn't metaphor. It's mathematical precision. The exact positions of Sun, Moon, planets and stars at that moment created a celestial fingerprint as unique as the lines on ${name}'s tiny hands.
+ const aim = deepSun?.aim || 'to follow your own interests';
+ const need = deepMoon?.need || 'time to feel settled';
+ const firstMeeting = deepRising
+     ? `Think about how your ${risingSign} Rising might come across to someone meeting you for the first time. What would surprise them if they knew what you needed afterwards?`
+     : 'A birth time and recognised birthplace would let us look at first impressions through the Rising sign too.';
+ const coreEssence = forParent
+     ? `Think of the ${sunSign} Sun as a way of asking what catches your child’s interest. The ${moonSign} Moon invites a second question. What helps them feel secure enough to explore it?`
+     : `With a ${sunSign} Sun you might want ${aim}. Even when you get exactly what you wanted, you may still need ${need}. That’s where the ${moonSign} Moon comes in.
 
- What follows is ${name}'s energetic birth certificate, the Soul Blueprint that describes not who you must become, but who you already ARE at your deepest level. These patterns don't limit; you illuminate. You don't predict; you empower.`;
- 
- const coreEssence = `THE THREE PILLARS OF SELF
+${firstMeeting}`;
 
- Every human operates from three interconnected energy centers. In ${name}, these are:
+ const soulPath = `Life Path ${lifePath} · ${getLifePathTitle(lifePath)}
 
- THE SUN IN ${sunSign.toUpperCase()}: The Core Light
-${deepSun ? deepSun.hook : getSunSummary(sunSign)}
-This is ${name}'s life force, the energy you're here to radiate into the world. Every ${sunSign} Sun is born with a mission: ${deepSun ? deepSun.lifeLesson : 'to shine your unique light'}. Your greatest power lies in ${deepSun ? deepSun.creativeExpression : 'expressing your authentic self'}.
-
-${(typeof shouldShowParentGuidance !== 'function' || shouldShowParentGuidance()) && deepSun ? `The ${sunSign} Sun needs: ` + deepSun.parentGuidance : ''}
-
-THE MOON IN ${moonSign.toUpperCase()}: The Inner Sanctuary 
-${deepMoon ? deepMoon.hook : getMoonSummary(moonSign)}
-This is ${name}'s emotional operating system, how you process feelings, what makes you feel safe and how you'll need to be comforted. When ${name} cries, you're speaking in ${moonSign} Moon language. ${(typeof shouldShowParentGuidance !== 'function' || shouldShowParentGuidance()) && deepMoon ? deepMoon.parentGuidance : ''}
-
-${risingSign !== 'Unknown' ? `${risingSign.toUpperCase()} RISING: The Outer Expression` : 'THE ASCENDANT'}
-${risingSign !== 'Unknown' ? (deepRising ? deepRising.firstImpression : getRisingSummary(risingSign)) : 'Unknown at birth, requires birth time.'}
-${risingSign !== 'Unknown' ? `This is how the world will first perceive ${name}. As you grow, you'll develop this persona as your interface with the world. ${deepRising ? deepRising.lifeApproach : ''}` : 'The Rising Sign reveals how others first perceive you.'}`;
- 
- const soulPath = `THE SOUL'S JOURNEY
-
-LIFE PATH ${lifePath}: ${getLifePathTitle(lifePath)}
-${name}'s entire life will be shaped by the lessons and gifts of the number ${lifePath}. This isn't random. It's calculated from the precise mathematics of your birthdate. ${getLifePathPurpose(lifePath)}.
-
-This means ${name} is here to:
+Which of these feels familiar right now?
 • ${getLifePathLesson1(lifePath)}
-• ${getLifePathLesson2(lifePath)} 
+• ${getLifePathLesson2(lifePath)}
 • ${getLifePathLesson3(lifePath)}
 
-THE NORTH NODE IN ${northNode.toUpperCase()}: The Soul's Growth Edge
-While the Life Path shows the journey, the North Node reveals WHERE that journey leads. ${name}'s soul is evolving toward ${getNorthNodePurpose(northNode)}. This is uncomfortable territory. It's the edge of growth. The opposite sign represents familiar patterns you're learning to balance.
+The North Node in ${northNode} brings up the idea of ${getNorthNodePurpose(northNode)}. What would one small step in that direction look like?
 
-THE YEAR OF THE ${chineseZodiac.toUpperCase()}: Eastern Wisdom
-${name} carries the ancient energy of the ${chineseZodiac}. ${getChineseSummary(chineseZodiac)}. In Chinese astrology, this influences personality, compatibility and fortune throughout life.
+In the Chinese zodiac, ${chineseZodiac} is the animal for this birth date. ${getChineseSummary(chineseZodiac)}.
 
-${moonPhase !== 'Unknown' ? `BORN UNDER THE ${moonPhase.toUpperCase()} MOON
-The lunar phase at birth carries significance: ${getMoonPhaseMeaning(moonPhase)}.` : ''}`;
- 
- const gifts = `THE GIFTS ${name.toUpperCase()} BRINGS
+${moonPhase !== 'Unknown' ? 'The Moon was in its ' + moonPhase + ' phase. Which part of the lunar reading would you like to come back to?' : ''}`;
 
- ${name} didn't arrive empty-handed. The Soul Blueprint reveals specific gifts:
+ const gifts = `Think of a recent conversation that mattered.
 
-From your ${sunSign} Sun: ${deepSun ? deepSun.affirmation : 'The gift of authentic self-expression'}
+Mercury in ${mercurySign} · ${getMercurySummary(mercurySign)}
+Venus in ${venusSign} · ${getVenusSummary(venusSign)}
+Mars in ${marsSign} · ${getMarsSummary(marsSign)}
 
-From your ${moonSign} Moon: ${deepMoon ? 'The power of ' + deepMoon.power : 'Deep emotional wisdom'}
+${forParent ? 'How did your child let you know what they wanted? A glance or a gesture can tell you as much as words.' : 'What did you say easily? Was there something you wanted the other person to understand that you never quite put into words?'}`;
 
-From your ${risingSign !== 'Unknown' ? risingSign : 'Rising'} Ascendant: ${deepRising ? 'The gift of ' + deepRising.gift : 'Unique presence in the world'}
+ const closing = forParent
+     ? `Write down one detail from that moment with ${name} while it’s fresh. A few years from now you may be glad you kept the exact words or the look on their face.`
+     : `If you come back to this reading a year from now, you might disagree with a part that feels right today. Leave yourself a note about what’s happening in your life while you read it.`;
 
-From Life Path ${lifePath}: ${getLifePathGift(lifePath)}
+ const parentGuidance = forParent ? [
+     `You know ${name} in ways a birth chart never could. Here are a few things to try if they fit the child in front of you.`,
+     deepSun?.parentGuidance,
+     deepMoon?.parentGuidance,
+     deepRising?.parentGuidance,
+     'Try one idea at a time. What did they enjoy? What would you do differently next time?'
+ ].filter(Boolean).join('\n\n') : '';
 
-THE ELEMENTAL BALANCE
-${name} carries ${sunElement} at your core (Sun) and ${moonElement} in your emotional nature (Moon). ${getElementCombination(sunElement, moonElement)}
-
-INNER PLANET SIGNATURES
-• Mercury in ${mercurySign}: ${getMercurySummary(mercurySign)} (how you think and communicate)
-• Venus in ${venusSign}: ${getVenusSummary(venusSign)} (how you love and create beauty)
-• Mars in ${marsSign}: ${getMarsSummary(marsSign)} (how you act and assert yourself)`;
- 
- const closing = `THE SACRED BLESSING
-
-Dear ${name},
-
-Before you could speak, before you could walk, before you knew your own name, you were already complete. The stars arranged yourself to witness your arrival. The planets moved to your positions to greet you. The numbers aligned to create your unique frequency.
-
-You are not an accident. You are not random. You are a precise event in the cosmic story, a note in the universal symphony that only you can play.
-
-Your ${sunSign} Sun will illuminate the world. Your ${moonSign} Moon will guide you home to yourself. Your Life Path ${lifePath} will reveal your purpose. And all of it together, the aspects, the houses, the numbers, the elements, creates a being who has never existed before and will never exist again.
-
-The challenges in your chart aren't punishments; you're invitations to grow. The squares and oppositions are diamonds in the rough. The difficult placements are strengths disguised, waiting for you to discover you.
-
-You chose this time.
-You chose these parents.
-You chose this blueprint.
-
-And now the adventure begins.
-
-Welcome to Earth, beloved ${name}. The universe has been waiting for you.`;
- 
- const parentGuidance = `FOR ${name.toUpperCase()}'S PARENTS & GUARDIANS
-
- Understanding this Soul Blueprint is a gift, not a cage. Here's how to use it:
-
-THE ${sunSign} SUN NEEDS:
-${getSunNeed(sunSign)}. Honor your core nature by providing ${getSunNeedSpecific(sunSign)}.
-
-THE ${moonSign} MOON NEEDS:
-${getMoonNeed(moonSign)}. When you're upset, you'll respond best to ${getMoonComfortSpecific(moonSign)}.
-
-${risingSign !== 'Unknown' ? `THE ${risingSign} RISING NEEDS:
-Understanding that the way you present may differ from your inner nature. Your ${risingSign} outer expression is how you learn to navigate the world.` : ''}
-
-LIFE PATH ${lifePath} NEEDS:
-Opportunities to ${getLifePathNeed(lifePath)}. Your soul is oriented toward ${getLifePathPurpose(lifePath)}.
-
-REMEMBER:
-• This reading illuminates. It doesn't determine
-• Free will always supersedes cosmic patterns 
-• ${name} is more than any chart can capture
-• Trust what you observe directly in your unique child
-• The stars incline; you do not compel
-
-Your job isn't to change who ${name} is. It's to create the conditions where who you already are can flourish.
-
-You were chosen for this sacred role. Trust yourself. Trust ${name}. Trust the cosmos that brought you together.`;
- 
  return {
  title: `The Complete Soul Blueprint for ${name}`,
- keywords: ['Soul Essence', 'Life Purpose', 'Celestial Gifts', 'Celestial Design'],
- opening: opening,
- coreEssence: coreEssence,
- soulPath: soulPath,
- gifts: gifts,
- closing: closing,
- parentGuidance: parentGuidance,
- affirmations: [
- `${name} is exactly who you were meant to be`,
- `Every aspect of ${name}'s chart is a gift`,
- `The universe designed ${name} with perfect intention`,
- `${name}'s challenges are superpowers in disguise`,
- `${name} chose this time, these people, this life`
- ]
+ keywords: ['Reflection', 'Everyday life'],
+ opening,
+ coreEssence,
+ soulPath,
+ gifts,
+ closing,
+ parentGuidance,
+ affirmations: forParent ? [] : [deepMoon?.power, deepRising?.gift].filter(Boolean)
  };
  }
 };

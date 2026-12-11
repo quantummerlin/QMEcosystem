@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v83';
+const CACHE_NAME = 'soul-blueprint-v84';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -25,7 +25,7 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/deep-house-readings.js?v=51',
     '/soulblueprint/aspect-readings.js?v=51',
     '/soulblueprint/advanced-readings.js?v=52',
-    '/soulblueprint/deep-readings.js?v=51',
+    '/soulblueprint/deep-readings.js?v=52',
     '/soulblueprint/deep-planet-readings.js?v=51',
     '/soulblueprint/deep-planet-readings-outer.js?v=51',
     '/soulblueprint/deep-numerology-readings.js?v=51',
@@ -34,9 +34,9 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/deep-lilith-readings.js?v=51',
     '/soulblueprint/deep-node-readings.js?v=51',
     '/soulblueprint/deep-transformative-planet-readings.js?v=51',
-    '/soulblueprint/readings-extended.js?v=55',
+    '/soulblueprint/readings-extended.js?v=56',
     '/soulblueprint/love-blueprint.js?v=51',
-    '/soulblueprint/age-language.js?v=51',
+    '/soulblueprint/age-language.js?v=52',
     '/soulblueprint/life-pattern-readings.js?v=51',
     '/soulblueprint/config.js?v=55',
     '/soulblueprint/book-generator.js?v=53',

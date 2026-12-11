@@ -5236,7 +5236,7 @@
     <script src="deep-house-readings.js?v=51"></script>
     <script src="aspect-readings.js?v=51"></script>
     <script src="advanced-readings.js?v=52"></script>
-    <script src="deep-readings.js?v=51"></script>
+    <script src="deep-readings.js?v=52"></script>
     <script src="deep-planet-readings.js?v=51"></script>
     <script src="deep-planet-readings-outer.js?v=51"></script>
     <script src="deep-numerology-readings.js?v=51"></script>
@@ -5245,9 +5245,9 @@
     <script src="deep-lilith-readings.js?v=51"></script>
     <script src="deep-node-readings.js?v=51"></script>
     <script src="deep-transformative-planet-readings.js?v=51"></script>
-    <script src="readings-extended.js?v=55"></script>
+    <script src="readings-extended.js?v=56"></script>
     <script src="love-blueprint.js?v=51"></script>
-    <script src="age-language.js?v=51"></script>
+    <script src="age-language.js?v=52"></script>
     <script src="life-pattern-readings.js?v=51"></script>
     <script src="/soulblueprint/reading-storage.js?v=1"></script>
     <script src="save-share.js?v=51"></script>
@@ -5998,31 +5998,34 @@
             const aspectsSubSection = createSubSection('aspects', '', 'Aspects & Connections');
             const specialSubSection = createSubSection('special', '', 'Special Features');
             
+            const readingForChild = typeof shouldShowParentClosingCard === 'function' && shouldShowParentClosingCard();
+
+            function signStory(intro, scene, contrast, practice, guidance, affirmation) {
+                const paragraphs = [
+                    '<strong>' + intro + '</strong>',
+                    scene,
+                    contrast,
+                    practice
+                ];
+                if (affirmation) paragraphs.push('<em>' + affirmation + '</em>');
+                if (_showParentContent && !readingForChild) paragraphs.push('<em>Parenting Guidance:</em> ' + guidance);
+                return paragraphs.map(paragraph => '<p>' + paragraph + '</p>').join('');
+            }
+
             // Sun Sign - DEEP READING
             const deepSun = (typeof DEEP_SUN_READINGS !== 'undefined') ? DEEP_SUN_READINGS[sunSign.name] : null;
             
             if (deepSun) {
-                const sunContent = `<strong>${deepSun.hook}</strong>
-
-<em>Core Identity:</em> ${deepSun.coreIdentity}
-
-<em>Life Force:</em> ${deepSun.lifeForce}
-
-<em>Creative Expression:</em> ${deepSun.creativeExpression}
-
-<em>Ego Pattern:</em> ${deepSun.egoPattern}
-
-<em>Leadership Style:</em> ${deepSun.leadership}
-
-<em>Life Lesson:</em> ${deepSun.lifeLesson}
-
-<em>Shadow to Watch:</em> ${deepSun.shadow}
-
-<em>Integration Path:</em> ${deepSun.integration}
-
-${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepSun.parentGuidance : ''}
-
-<em>Affirmation:</em> "${deepSun.affirmation}"`.replace(/\n\n/g, '</p><p>').replace(/^/, '<p>').replace(/$/, '</p>');
+                const sunContent = (readingForChild
+                    ? '<p><em>These passages are written for your child to read as they grow. You’ll find ideas for parents at the end.</em></p>'
+                    : '') + signStory(
+                    deepSun.hook,
+                    deepSun.coreIdentity,
+                    deepSun.shadow,
+                    deepSun.lifeLesson,
+                    deepSun.parentGuidance,
+                    deepSun.affirmation
+                );
                 
                 // Get actionable enhancements for this Sun sign
                 const sunEnhancements = getReadingEnhancements('sunSign', sunSign.name);
@@ -6030,7 +6033,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepSun.parentGuidance 
                 celestialSection.appendChild(createReadingCard(
                     deepSun.title,
                     `Sun in ${sunSign.name}`,
-                    ['Core Identity', 'Life Purpose', 'Ego Expression', 'Vitality'],
+                    ['What matters to you', 'Choices'],
                     sunContent,
                     [],
                     [],
@@ -6056,36 +6059,18 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepSun.parentGuidance 
             
             if (deepMoon) {
                 // Create comprehensive Moon reading from deep content
-                const moonContent = `<strong>${deepMoon.hook}</strong>
-
-<em>Core Emotional Identity:</em> ${deepMoon.coreIdentity}
-
-<em>How Others Experience Them:</em> ${deepMoon.external}
-
-<em>Emotional Behavior Patterns:</em> ${deepMoon.behavior}
-
-<em>Greatest Emotional Strength:</em> ${deepMoon.strength}
-
-<em>Shadow Pattern to Watch:</em> ${deepMoon.shadow}
-
-<em>Path to Integration:</em> ${deepMoon.integration}
-
-<em>Under Stress:</em> ${deepMoon.stress}
-
-<em>In Relationships:</em> ${deepMoon.relationships}
-
-<em>Emotional Growth Edge:</em> ${deepMoon.growth}
-
-<em>Physical Expression:</em> ${deepMoon.somatic}
-
-${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepMoon.parentGuidance : ''}
-
-<em>Affirmation:</em> "${deepMoon.affirmation}"`.replace(/\n\n/g, '</p><p>').replace(/^/, '<p>').replace(/$/, '</p>');
+                const moonContent = signStory(
+                    deepMoon.hook,
+                    deepMoon.coreIdentity,
+                    deepMoon.shadow,
+                    deepMoon.integration,
+                    deepMoon.parentGuidance
+                );
                 
                 celestialSection.appendChild(createReadingCard(
                     deepMoon.title,
                     `Moon in ${moonSign.name}`,
-                    ['Emotional Nature', 'Inner Needs', 'Comfort Style', 'Instinctual Response'],
+                    ['Feelings', 'What helps'],
                     moonContent,
                     [`${deepMoon.power}`],
                     [],
@@ -6110,28 +6095,18 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepMoon.parentGuidance
                 const deepRising = (typeof DEEP_RISING_READINGS !== 'undefined') ? DEEP_RISING_READINGS[risingSign.name] : null;
                 
                 if (deepRising) {
-                    const risingContent = `<strong>${deepRising.firstImpression}</strong>
-
-<em>Approach to Life:</em> ${deepRising.lifeApproach}
-
-<em>${_showParentContent ? 'How Others Perceive This Child' : 'How Others Perceive You'}:</em> ${deepRising.howOthersSee}
-
-<em>Physical Expression:</em> ${deepRising.physicalExpression}
-
-<em>Life Path Theme:</em> ${deepRising.lifePath}
-
-<em>${_showParentContent ? 'The Gift This Child Brings' : 'Your Unique Gift'}:</em> ${deepRising.gift}
-
-<em>Growth Challenge:</em> ${deepRising.challenge}
-
-${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepRising.parentGuidance : ''}
-
-<em>Synthesis:</em> ${deepRising.synthesis}`.replace(/\n\n/g, '</p><p>').replace(/^/, '<p>').replace(/$/, '</p>');
+                    const risingContent = signStory(
+                        deepRising.firstImpression,
+                        deepRising.lifeApproach,
+                        deepRising.challenge,
+                        deepRising.synthesis,
+                        deepRising.parentGuidance
+                    );
                     
                     celestialSection.appendChild(createReadingCard(
                         deepRising.title,
                         `${risingSign.name} Rising`,
-                        ['First Impressions', 'Life Approach', 'Outer Expression', 'Physical Presence'],
+                        ['First impressions', 'Meeting people'],
                         risingContent,
                         [],
                         []
@@ -6833,117 +6808,37 @@ When integrated, this configuration produces someone with unusual range and dept
                 const sunSign = readings.astrology.sunSign;
                 const moonSign = readings.astrology.moonSign;
                 
-                const paradoxTitle = "Core Integration - Sun & Moon";
-                let paradoxReading = '';
-                
-                // Define element needs for rich interpretation
-                const elementNeeds = {
-                    Fire: { sun: 'recognition, action, self-expression and the freedom to lead', moon: 'passionate emotional expression, excitement and enthusiasm', stress: 'through action and physical movement', decision: 'quickly and instinctively, trusting gut reactions', safety: 'feeling admired, respected and free to be themselves' },
-                    Earth: { sun: 'stability, tangible results, material security and practical achievement', moon: 'predictable emotional security, physical comfort and routine', stress: 'through physical grounding and practical problem-solving', decision: 'slowly and deliberately, needing time and evidence', safety: 'in stable environments with clear expectations and material security' },
-                    Air: { sun: 'mental stimulation, communication, variety and intellectual freedom', moon: 'mental understanding of feelings, space to process and social connection', stress: 'through talking, analysing and reframing thoughts', decision: 'through discussion, weighing options and seeking multiple perspectives', safety: 'with intellectual rapport and freedom from emotional pressure' },
-                    Water: { sun: 'emotional depth, meaningful connection and intuitive expression', moon: 'deep emotional bonding, nurturing and feeling truly understood', stress: 'through emotional expression, solitude and creative outlets', decision: 'based on feelings and intuition rather than logic alone', safety: 'when emotionally connected and free to feel without judgment' }
-                };
-                
-                const sunNeeds = elementNeeds[sunSign.element];
-                const moonNeeds = elementNeeds[moonSign.element];
-                
-                if (sunMoonAspect.nature === 'harmonious') {
-                    paradoxReading = `<strong>The Psychological Spine of This Chart:</strong>
+                const aim = deepSun?.aim || 'to do something that feels worthwhile';
+                const need = deepMoon?.need || 'time to settle';
+                const aspect = sunMoonAspect.aspect;
+                const connection = {
+                    conjunction: 'The Sun and Moon sit close together in the chart. An idea can feel so right in the moment that you only discover what it asks of you once you’ve said yes.',
+                    opposition: 'These positions face each other across the chart. You might be quite sure of your choice in the morning and just as sure of the other side by evening.',
+                    square: 'A square is a quarter turn around the chart. You may notice the tension most when someone wants an answer before you’ve had time to consider both needs.',
+                    trine: 'A trine spans a third of the chart. The two needs may fit together so easily on a good day that you hardly notice what made it work.',
+                    sextile: 'A sextile spans a sixth of the chart. A small change in how you go about something may make space for both needs.'
+                }[String(aspect).toLowerCase()] || 'Think about how these two needs show up when you have a choice to make.';
+                const invitation = {
+                    Fire: 'You might love the idea of going away with friends and dread having every hour planned for you. What happens if you say yes to the trip and keep one morning to yourself?',
+                    Earth: 'Imagine being asked to help with a project you’d love to see finished. Would it feel easier to say yes if you knew what you were taking on and when you could put it down?',
+                    Air: 'A friend suggests a weekend away. You can think of half a dozen places to go. Which one still appeals when you picture the people you’ll be with and how you’ll spend the evening?',
+                    Water: 'Someone you care about asks you to come over. You want to see them and you’re tired. How would it feel to go for a cup of tea and head home before dinner?'
+                }[sunSign.element];
+                const reflection = readingForChild
+                    ? `<p>Watch what happens when a familiar activity changes. Your child might want ${aim}. They might also need ${need}.</p>
+                       <p>A child can ask to join in and still want you close by. Give them a way to pause and try again. Watch what they actually do before deciding what helped.</p>`
+                    : `<p>Think of the last invitation you nearly turned down. Your ${sunSign.name} Sun suggests you might want ${aim}. Your ${moonSign.name} Moon brings in another consideration. How much does it matter to have ${need}?</p>
+                       <p>${connection}</p>
+                       ${invitation ? `<p>${invitation}</p>` : ''}
+                       <p>Try finishing both halves of this sentence about a choice you’re facing. “I’d love to … and I’d feel better about it if …”</p>`;
 
-${userData.name} has a harmonious ${sunMoonAspect.aspect} between their ${sunSign.name} Sun and ${moonSign.name} Moon · and this is one of the most significant blessings a chart can contain. What they consciously want and what they emotionally need are fundamentally aligned.
-
-<strong>What This Means Internally:</strong>
-
-Most people live with some degree of internal conflict between who they're trying to become (Sun) and what they need to feel safe (Moon). ${userData.name} has unusual coherence here. Their conscious identity and their emotional foundation support rather than undermine each other.
-
-This doesn't mean life is easy · it means their inner resources are unified rather than divided. When challenges come, they can draw on both their ${sunSign.element} will and their ${moonSign.element} emotional resilience without one sabotaging the other.
-
-<strong>Identity & Emotional Needs:</strong>
-
-Their ${sunSign.name} Sun seeks ${sunNeeds.sun}. Their ${moonSign.name} Moon needs ${moonNeeds.moon}.
-
-With ${sunSign.element} and ${moonSign.element} in harmony, these drives naturally support each other. When they pursue their Sun's goals, their Moon feels nurtured. When they honour their Moon's needs, their Sun feels expressed. This creates a virtuous cycle that builds confidence and self-trust.
-
-<strong>Relationship Patterns:</strong>
-
-This integration makes them relatively easy to love · what you see is close to what you get. They're not hiding major contradictions that emerge only in intimacy. Partners don't have to navigate dramatic splits between their public and private selves.
-
-They tend to attract and be attracted to people who appreciate both their ${sunSign.element} identity and their ${moonSign.element} emotional nature, because these aren't in conflict.
-
-<strong>Decision-Making Style:</strong>
-
-They process decisions ${sunNeeds.decision.replace('quickly', 'relatively quickly')} because their gut (Moon) and their conscious will (Sun) usually agree. When they feel conflicted, it's worth paying attention · something genuinely complex may be occurring.
-
-<strong>Stress Response:</strong>
-
-Under stress, they can access both their ${sunSign.element} coping strategies (${sunNeeds.stress}) and their ${moonSign.element} emotional processing (${moonNeeds.stress}) without one approach blocking the other.
-
-<strong>What Makes Them Feel Safe:</strong>
-
-${userData.name} feels most secure ${moonNeeds.safety}. Because their Sun supports rather than contradicts this need, they can usually create these conditions for themselves rather than depending entirely on others to provide them.
-
-<strong>Integration Affirmation:</strong>
-<em>"My conscious will and emotional truth are allies. What I want and what I need support each other. I trust my unified inner guidance."</em>`;
-                } else {
-                    paradoxReading = `<strong>The Psychological Spine of This Chart:</strong>
-
-${userData.name} has a ${sunMoonAspect.aspect} between their ${sunSign.name} Sun and ${moonSign.name} Moon · creating one of the most important growth dynamics in their chart. What they consciously want and what they emotionally need don't naturally align, creating creative tension that shapes their entire development.
-
-<strong>This Is Not a Flaw · It's a Power Source:</strong>
-
-The tension between ${sunSign.element} Sun and ${moonSign.element} Moon creates internal complexity that, when understood, becomes the engine of profound self-awareness. People with harmonious Sun-Moon aspects often coast through life without examining themselves deeply. ${userData.name} doesn't have that luxury · and ultimately, that's a gift.
-
-<strong>The Core Tension:</strong>
-
-Their ${sunSign.name} Sun seeks ${sunNeeds.sun}. Their ${moonSign.name} Moon needs ${moonNeeds.moon}.
-
-These drives can feel contradictory. When they pursue their Sun's goals, their Moon may feel unsettled or unsafe. When they honour their Moon's needs, their Sun may feel frustrated or unexpressed. Growth comes from learning to alternate between these needs rather than trying to satisfy both simultaneously.
-
-<strong>Identity vs. Emotional Needs:</strong>
-
-You may notice ${userData.name} sometimes feels pulled in two directions · what they think they should want versus what actually makes them feel okay. This isn't weakness or confusion; it's the Sun-Moon square or opposition doing its work.
-
-The ${sunSign.element} part of them wants to ${sunSign.element === 'Fire' ? 'act boldly and be recognised' : sunSign.element === 'Earth' ? 'build something tangible and stable' : sunSign.element === 'Air' ? 'think freely and communicate widely' : 'connect deeply and express creatively'}. The ${moonSign.element} part needs ${moonNeeds.moon}. Both are valid. Both deserve attention.
-
-<strong>Relationship Patterns:</strong>
-
-In relationships, partners may see different versions of ${userData.name} · the ${sunSign.name} self they present consciously and the ${moonSign.name} self that emerges in emotional intimacy. This isn't deception; it's complexity.
-
-Successful partners learn to love both versions and help them integrate rather than forcing a choice. ${userData.name}'s growth edge is letting both parts be seen without shame.
-
-<strong>Decision-Making Style:</strong>
-
-Decisions can feel difficult because their head (Sun) and heart (Moon) often disagree. They may ${sunNeeds.decision}, but then find their ${moonSign.element} emotional truth pulling them another direction.
-
-The key is recognising that both voices contain wisdom. Neither should consistently override the other.
-
-<strong>Stress Response:</strong>
-
-Under stress, these two parts may fragment rather than cooperate. They might try to cope ${sunNeeds.stress} when their Moon actually needs ${moonNeeds.stress}. Learning to ask "which part of me needs attention right now?" is crucial.
-
-<strong>What Makes Them Feel Safe:</strong>
-
-${userData.name}'s ${moonSign.name} Moon feels most secure ${moonNeeds.safety}. But their ${sunSign.name} Sun may resist these conditions as too limiting or contrary to their conscious goals. The work is finding creative ways to honour both.
-
-<strong>The Integration Path:</strong>
-
-Growth doesn't come from eliminating this tension · it comes from using it consciously. The friction between Sun and Moon creates the heat that forges character. People with this aspect often become deeply self-aware precisely because they had to be.
-
-<strong>Integration Affirmation:</strong>
-<em>"I contain creative tensions that make me complex and interesting. I learn to honour both my conscious will and my emotional truth, knowing that I am large enough to hold both."</em>`;
-                }
-                
                 celestialSection.appendChild(createReadingCard(
-                    paradoxTitle,
-                    `${sunSign.symbol} ${sunSign.name} ${sunMoonAspect.symbol} ${moonSign.symbol} ${moonSign.name}`,
-                    ['Psychological Foundation', 'Identity-Emotion Dynamic', 'Inner Landscape', 'Self-Understanding'],
-                    paradoxReading,
-                    sunMoonAspect.nature === 'harmonious' 
-                        ? ['Unified inner resources', 'Authentic self-expression', 'Emotional-identity coherence', 'Natural self-trust']
-                        : ['Depth through complexity', 'Creative inner tension', 'Capacity for profound self-awareness', 'Understanding of human contradiction'],
-                    sunMoonAspect.nature === 'challenging' 
-                        ? ['Requires conscious integration work', 'May feel internally divided at times', 'Partners must appreciate complexity'] 
-                        : []
+                    'When you want two things at once',
+                    `${sunSign.name} Sun · ${aspect} · ${moonSign.name} Moon`,
+                    ['Sun and Moon', 'Decisions'],
+                    reflection,
+                    [],
+                    []
                 ));
             }
             
@@ -8987,7 +8882,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                 
                 wrapupSection.appendChild(createReadingCard(
                     wrapup.title,
-                    `${userData.name}'s Energetic Blueprint`,
+                    'Putting the pieces together',
                     wrapup.keywords,
                     wrapup.opening + '\n\n' + wrapup.coreEssence + '\n\n' + wrapup.soulPath + '\n\n' + wrapup.gifts + '\n\n' + wrapup.closing,
                     wrapup.affirmations || [],
@@ -9000,7 +8895,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     const parentLabel = typeof getParentGuidanceLabel === 'function' ? getParentGuidanceLabel() : 'Guidance for Parents & Caregivers';
                     wrapupSection.appendChild(createReadingCard(
                         parentLabel,
-                        `Nurturing ${userData.name}'s Potential`,
+                        'Things to try together',
                         ['Parenting', 'Support', 'Understanding'],
                         wrapup.parentGuidance,
                         [],
@@ -9974,13 +9869,14 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             }
             
             // Convert newlines to paragraphs and add line breaks after sentences for mobile readability
-            // First, add line breaks after sentences (period followed by space and capital letter or end)
-            let formattedContent = readingContent
-                .replace(/\.\s+(?=[A-Z])/g, '.<br>')  // Break after period + space + capital letter
-                .replace(/\?\s+(?=[A-Z])/g, '?<br>')  // Break after question mark + space + capital
-                .replace(/!\s+(?=[A-Z])/g, '!<br>');  // Break after exclamation + space + capital
-            const contentParagraphs = formattedContent.replace(/\s*\uFFFD\s*/g, ' · ').split('\n\n').map(p => `<p>${p}</p>`).join('');
-            
+            // Keep authored paragraphs together when reading or copying a card.
+            const contentParagraphs = readingContent.replace(/\s*\uFFFD\s*/g, ' · ')
+                .split(/\n\s*\n/)
+                .map(paragraph => /^\s*<(?:p|div|ul|ol|h[1-6]|table)\b/i.test(paragraph)
+                    ? paragraph
+                    : `<p>${paragraph}</p>`)
+                .join('\n');
+
             // Generate actionable content blocks if enhancements provided
             let enhancementsHtml = '';
             if (enhancements) {
