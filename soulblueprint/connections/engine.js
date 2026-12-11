@@ -19,10 +19,12 @@
         7: 'reflect', 8: 'build', 9: 'connect', 11: 'reflect', 22: 'build', 33: 'connect'
     };
     const contexts = {
+        general: { label: 'General connection', focus: [], question: 'When do you feel most in sync, and when is a different perspective helpful?' },
+        creative: { label: 'Creative collaboration', focus: ['explore', 'start'], question: 'How could we make room for a new idea while still finishing what we started?' },
         friendship: { label: 'Friendship', focus: ['explore', 'connect'], question: 'What would we enjoy doing regularly, and where would we each like more freedom?' },
         family: { label: 'Family', focus: ['connect', 'ground'], question: 'Which familiar routine helps us feel close, and where could we make room for different needs?' },
         romance: { label: 'Romance', focus: ['connect', 'reflect'], question: 'When we need closeness or space, how can we ask for it clearly?' },
-        collaboration: { label: 'Work or creative collaboration', focus: ['build', 'start'], question: 'What should we agree on up front, and which decisions can we leave open to experiment?' }
+        collaboration: { label: 'Professional', focus: ['build', 'start'], question: 'What should we agree on up front, and which decisions can we leave open to experiment?' }
     };
     const complementary = [
         ['start', 'build'], ['start', 'reflect'], ['ground', 'connect'],
@@ -110,5 +112,9 @@
         return selected;
     }
 
-    window.QMConnections = { contexts, describeProfile, compare, within, topPatterns };
+    function signals(person) {
+        return lenses.map(lens => lens.style(person) || null);
+    }
+
+    globalThis.QMConnections = { contexts, signals, styles, kind, describeProfile, compare, within, topPatterns };
 })();

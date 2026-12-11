@@ -32,3 +32,17 @@
     .pair-fields { grid-template-columns: minmax(0,1fr); }
     .connection-actions > button { width: 100%; }
 }
+
+.qm-connections [hidden] { display: none !important; }
+.pair-fields fieldset { align-content: start; }
+.pair-fields select, #other-details { min-width: 0; width: 100%; }
+#other-details { display: grid; gap: .7rem; }
+#share-panel { border-top: 1px solid var(--qm-trim); padding-top: .8rem; min-width: 0; }
+#share-panel summary { color: var(--qm-champagne); cursor: pointer; }
+#share-panel button { min-height: 44px; }
+#my-code { display: block; color: var(--qm-gold); font: 600 1.05rem/1.5 monospace; margin-block: 1rem; overflow-wrap: anywhere; user-select: all; }
+#share-result { text-align: center; }
+#share-result .connection-actions { justify-content: center; }
+#code-qr { max-width: 100%; height: auto; border-radius: .35rem; }
+#share-status:empty { margin: 0; }
+#code-field span { display: block; margin-top: .5rem; }

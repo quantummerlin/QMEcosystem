@@ -107,13 +107,236 @@
         heading.focus();
     }
 
-    function run(patternsOnly) {
+    const codes = window.QMCodes;
+    const shareStatus = view('share-status');
+    const codeInput = view('their-code');
+    const expiry = view('expiry');
+    const comparisonMode = view('compare-by');
+    const inviteKey = 'qm-active-invite';
+    let active;
+    let revision = 0;
+
+    async function request(action, data) {
+        const response = await fetch('/api/qm-connect/' + action, {
+            method: 'POST', cache: 'no-store', credentials: 'omit',
+            headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        });
+        if (response.status === 410) throw Object.assign(new RangeError('This code has expired, been used or been revoked.'), { status: 410 });
+        if (response.status === 429) throw new RangeError('Please wait a minute before trying again.');
+        if (!response.ok) throw new Error();
+        return response.json();
+    }
+
+    function shareURL() {
+        return location.origin + '/soulblueprint/connections/#connect=' + active.code;
+    }
+
+    function showInvite(invite) {
+        active = invite;
+        const single = Boolean(invite?.revoke);
+        expiry.disabled = single;
+        if (single) {
+            view('share-info').textContent = 'This one-use code belongs to the profile used when it was created. Revoke it or clear a spent code before creating another.';
+            view('revoke-code').textContent = 'Revoke or clear code';
+        } else {
+            shareInfo();
+        }
+        view('make-code').disabled = single;
+        view('share-result').hidden = !invite;
+        view('revoke-code').hidden = !single;
+        view('my-code').textContent = invite?.code || '';
+        const canvas = view('code-qr');
+        canvas.hidden = true;
+        if (!invite) return;
+        view('code-detail').textContent = single
+            ? 'One use. Expires ' + new Date(invite.expires).toLocaleString() + '. Revoke on this browser.'
+            : 'Shared themes · ' + codes.readBlend(invite.code).map(key => engine.styles[key].label).join(' · ');
+        if (window.QMQRCode) {
+            QMQRCode.toCanvas(canvas, shareURL(), { width: 208, margin: 4 })
+                .then(() => { if (active === invite) canvas.hidden = false; }).catch(() => {});
+        }
+    }
+
+    function shareInfo() {
+        view('share-info').textContent = expiry.value === '0'
+            ? 'Anyone with this reusable code can see your combined themes. It works offline and cannot be revoked.'
+            : 'Three broad themes go to Quantum Merlin until first use, revocation or expiry. Anyone with your code can use it once. Keep this browser’s data to revoke it.';
+    }
+
+    async function makeCode() {
+        if (!fields.aDate.reportValidity()) return;
+        shareStatus.textContent = '';
+        view('make-code').disabled = true;
+        try {
+            const signals = engine.signals(engine.describeProfile(profile('a', 'You')));
+            const hours = Number(expiry.value);
+            if (!hours) {
+                showInvite({ code: codes.createBlend(signals) });
+                return;
+            }
+            const existing = JSON.parse(localStorage.getItem(inviteKey));
+            if (existing?.revoke && existing.expires > Date.now()) {
+                showInvite(existing);
+                shareStatus.textContent = 'An active code already exists in this browser. Revoke it to create another.';
+                return;
+            }
+            const invite = await request('create', { signals, hours });
+            showInvite(invite);
+            localStorage.setItem(inviteKey, JSON.stringify(invite));
+        } catch (error) {
+            shareStatus.textContent = error instanceof RangeError ? error.message :
+                'Check your connection and browser storage. Keep this tab open to manage any code shown.';
+        } finally {
+            view('make-code').disabled = Boolean(active?.revoke);
+        }
+    }
+
+    async function revokeCode() {
+        view('revoke-code').disabled = true;
+        try {
+            await request('revoke', { code: codes.normalise(active.code), secret: active.revoke });
+            shareStatus.textContent = 'Code revoked.';
+        } catch (error) {
+            shareStatus.textContent = error instanceof RangeError ? error.message : 'Could not confirm revocation. Try again online.';
+            if (error.status !== 410) return;
+        } finally {
+            view('revoke-code').disabled = false;
+        }
+        const previous = active;
+        showInvite(null);
+        if (localStorage.getItem(inviteKey) === JSON.stringify(previous)) localStorage.removeItem(inviteKey);
+    }
+
+    async function share(link) {
+        try {
+            if (link && navigator.share) {
+                await navigator.share({ title: 'Quantum Merlin Connections', url: shareURL() });
+                return;
+            }
+            await navigator.clipboard.writeText(link ? shareURL() : active.code);
+            shareStatus.textContent = link ? 'Link copied.' : 'Code copied.';
+        } catch (error) {
+            if (error.name !== 'AbortError') shareStatus.textContent = 'Press and hold the code to copy it.';
+        }
+    }
+
+    function compareBlend(signals, other, context) {
+        const mine = [...new Set(signals.filter(Boolean))];
+        const shared = mine.filter(key => other.includes(key));
+        const { panel, heading } = resultPanel('comparison', context.label + ' · Combined themes');
+        const labels = keys => keys.map(key => engine.styles[key].label).join(', ');
+        panel.append(el('p', 'Your themes · ' + labels(mine), 'connection-values'),
+            el('p', 'Their themes · ' + labels(other), 'connection-values'));
+        if (shared.length) {
+            panel.append(el('h3', 'Shared ground'), el('p', 'You may both value ' + labels(shared) +
+                '. Think of a time you each showed it differently.'));
+        }
+        const pairs = mine.flatMap(a => other.map(b => [a, b]));
+        for (const type of ['complement', 'stretch']) {
+            const pair = pairs.find(([a, b]) => engine.kind(a, b) === type &&
+                (!shared.includes(a) || !shared.includes(b)));
+            if (!pair) continue;
+            const [a, b] = pair.map(key => engine.styles[key]);
+            const card = el('article', '', 'connection-lens');
+            card.append(el('h3', classifications[type]), el('p', 'You may want ' + a.need +
+                ' while the other person wants ' + b.need + '. ' + (type === 'stretch'
+                    ? 'What could you agree on before either of you feels pushed?'
+                    : 'How could you make room for both in your next plan?')));
+            panel.append(card);
+        }
+        panel.append(el('p', context.question));
+        heading.focus();
+    }
+
+    async function compareCode(first, context) {
+        const code = codes.normalise(codeInput.value);
+        const signals = engine.signals(first);
+        const blend = codes.readBlend(code);
+        if (blend) return compareBlend(signals, blend, context);
+        if (!/^QC[2-9A-HJ-NP-Z]{16}$/.test(code)) {
+            codeInput.focus();
+            throw new RangeError('Check the connection code and try again.');
+        }
+        const current = revision;
+        const submit = form.querySelector('[type="submit"]');
+        submit.disabled = true;
+        status.textContent = 'Comparing your themes…';
+        try {
+            const { results } = await request('compare', { code, signals });
+            if (current !== revision) {
+                status.textContent = 'Details changed. This code has been used. Request another to compare again.';
+                return;
+            }
+            const { panel, heading } = resultPanel('comparison', context.label + ' reading');
+            const prompts = [
+                ['Everyday pace', 'How quickly do you each like to make plans?'],
+                ['Change', 'What helps each of you adapt when plans shift?'],
+                ['Priorities', 'What would each of you protect time for this week?']
+            ];
+            results.forEach((type, i) => {
+                const card = el('article', '', 'connection-lens');
+                card.append(el('h3', prompts[i][0]), el('strong', classifications[type]), el('p', prompts[i][1]));
+                panel.append(card);
+            });
+            panel.append(el('p', context.question));
+            status.textContent = 'Code used.';
+            heading.focus();
+        } catch (error) {
+            throw error instanceof RangeError ? error : new RangeError('Could not confirm the comparison. Check your connection. You may need a fresh code.');
+        } finally {
+            submit.disabled = false;
+        }
+    }
+
+    function selectMode() {
+        const usingCode = comparisonMode.value === 'code';
+        view('other-details').hidden = usingCode;
+        view('code-field').hidden = !usingCode;
+        for (const input of view('other-details').querySelectorAll('input')) input.disabled = usingCode;
+        codeInput.disabled = !usingCode;
+        codeInput.required = usingCode;
+    }
+
+    expiry.addEventListener('change', shareInfo);
+    comparisonMode.addEventListener('change', selectMode);
+    view('make-code').addEventListener('click', makeCode);
+    view('copy-code').addEventListener('click', () => share(false));
+    view('send-code').addEventListener('click', () => share(true));
+    view('revoke-code').addEventListener('click', revokeCode);
+    form.addEventListener('input', event => {
+        revision++;
+        view('comparison').hidden = true;
+        view('patterns').hidden = true;
+        status.textContent = '';
+        if (event.target.name?.startsWith('a') || event.target === expiry) {
+            if (!active?.revoke) showInvite(null);
+            shareStatus.textContent = active?.revoke ? 'The existing code still uses its original themes. Revoke it to create a new one.' : '';
+        }
+    });
+    if (location.hash.startsWith('#connect=')) {
+        comparisonMode.value = 'code';
+        codeInput.value = location.hash.slice(9, 57);
+        history.replaceState(null, '', location.pathname);
+    }
+    selectMode();
+    try {
+        const invite = JSON.parse(localStorage.getItem(inviteKey));
+        if (invite?.revoke && invite.expires > Date.now()) showInvite(invite);
+    } catch { /* Reusable codes also work without browser storage. */ }
+    fetch('/api/qm-connect/status', { cache: 'no-store', credentials: 'omit' })
+        .then(response => response.ok ? response.json() : null)
+        .then(data => { if (data?.version === 1) view('code-type').hidden = false; })
+        .catch(() => { /* Only show reusable codes offline. */ });
+
+    async function run(patternsOnly) {
+        revision++;
+        const usingCode = comparisonMode.value === 'code';
         status.textContent = '';
         view('comparison').hidden = true;
         view('patterns').hidden = true;
         const mode = fields.context.value;
         if (!fields.aDate.reportValidity()) return;
-        if (!patternsOnly && !fields.bDate.value) {
+        if (!patternsOnly && !usingCode && !fields.bDate.value) {
             status.textContent = 'Enter the other person’s birth date to compare.';
             fields.bDate.focus();
             return;
@@ -121,6 +344,7 @@
         try {
             const first = engine.describeProfile(profile('a', 'You'));
             if (patternsOnly) renderPatterns(first, mode);
+            else if (usingCode) await compareCode(first, engine.contexts[mode]);
             else renderComparison(first, engine.describeProfile(profile('b', 'The other person')), engine.contexts[mode]);
         } catch (error) {
             status.textContent = error instanceof RangeError ? error.message : 'The reading could not be generated. Check the birth details and try again.';

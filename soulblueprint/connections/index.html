@@ -8,20 +8,21 @@
 <meta name="description" content="Explore relationships through Western zodiac, Chinese zodiac and Life Path numerology in Soul Blueprint.">
 <title>Connections | Quantum Merlin</title>
 <link rel="stylesheet" href="/soulblueprint/today/today.css?v=2">
-<link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=10">
-<link rel="stylesheet" href="connections.css?v=1">
+<link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=11">
+<link rel="stylesheet" href="connections.css?v=2">
 <script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
 <script src="/soulblueprint/calculations.js?v=54" defer></script>
 <script src="/soulblueprint/ephemeris.js?v=4" defer></script>
 <script src="/soulblueprint/reading-storage.js?v=1" defer></script>
 <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
-<script src="engine.js?v=1" defer></script>
-<script src="connections.js?v=1" defer></script>
+<script src="engine.js?v=2" defer></script>
+<script src="codes.js?v=1" defer></script>
+<script src="/soulblueprint/vendor/qrcode.min.js?v=1" defer></script>
+<script src="connections.js?v=2" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-today qm-connections">
 <header class="qm-art-hero">
     <div class="qm-art-copy">
-        <span class="qm-sacred-geometry" aria-hidden="true"></span>
         <p class="brand">Quantum Merlin</p>
         <h1>Connections</h1>
         <p>Explore what brings you together and what pulls in different directions.</p>
@@ -35,7 +36,9 @@
                 <option value="friendship">Friendship</option>
                 <option value="family">Family</option>
                 <option value="romance">Romance</option>
-                <option value="collaboration">Work or creative collaboration</option>
+                <option value="collaboration">Professional</option>
+                <option value="creative">Creative collaboration</option>
+                <option value="general">General connection</option>
             </select>
         </label>
         <p id="profile-note" hidden></p>
@@ -49,9 +52,45 @@
                     <label>Birth time <input name="aTime" type="time"></label>
                     <label>Birthplace <input name="aPlace" list="known-places" autocomplete="off" placeholder="City, country"></label>
                 </details>
+                <details id="share-panel">
+                    <summary>My Connection Code</summary>
+                    <p class="connection-note">Your name, birth date, time and place stay on this device.</p>
+                    <label id="code-type" hidden>Sharing
+                        <select id="expiry">
+                            <option value="0">Reusable theme code</option>
+                            <option value="1">One use within an hour</option>
+                            <option value="24">One use within a day</option>
+                            <option value="168">One use within a week</option>
+                        </select>
+                    </label>
+                    <p id="share-info" class="connection-note">Anyone with this reusable code can see your combined themes. It works offline and cannot be revoked.</p>
+                    <button type="button" id="make-code" class="connection-secondary">Create my code</button>
+                    <div id="share-result" hidden>
+                        <output id="my-code"></output>
+                        <canvas id="code-qr" hidden aria-label="Scan to open Connections with this code"></canvas>
+                        <p id="code-detail" class="connection-note"></p>
+                        <div class="connection-actions">
+                            <button type="button" id="copy-code" class="connection-secondary">Copy code</button>
+                            <button type="button" id="send-code" class="connection-secondary">Share link</button>
+                            <button type="button" id="revoke-code" class="connection-secondary" hidden>Revoke code</button>
+                        </div>
+                    </div>
+                    <p id="share-status" role="status"></p>
+                </details>
             </fieldset>
             <fieldset>
                 <legend>The other person</legend>
+                <label>Compare using
+                    <select id="compare-by">
+                        <option value="details">Birth details</option>
+                        <option value="code">Connection code</option>
+                    </select>
+                </label>
+                <label id="code-field" hidden>Connection code
+                    <input id="their-code" maxlength="48" placeholder="Paste or type a code" autocomplete="off" spellcheck="false" autocapitalize="characters">
+                    <span class="connection-note">A one-use code sends three broad themes for comparison and is spent when used. Reusable codes work on this device.</span>
+                </label>
+                <div id="other-details">
                 <label>Name <input name="bName" maxlength="60" autocomplete="off" placeholder="Optional"></label>
                 <label>Birth date <input name="bDate" type="date" min="1924-01-01"></label>
                 <details id="b-extra">
@@ -59,6 +98,7 @@
                     <label>Birth time <input name="bTime" type="time"></label>
                     <label>Birthplace <input name="bPlace" list="known-places" autocomplete="off" placeholder="City, country"></label>
                 </details>
+                </div>
             </fieldset>
         </div>
         <datalist id="known-places"></datalist>
@@ -66,7 +106,7 @@
             <button type="submit" class="qm-gold-button">Compare two people</button>
             <button type="button" id="find-patterns" class="connection-secondary">Explore your five patterns</button>
         </div>
-        <p class="connection-note">Optional birth time and place help resolve Sun-sign boundaries. Details entered here stay in this tab.</p>
+        <p class="connection-note">Optional birth time and place help resolve Sun-sign boundaries. Birth details are processed on this device.</p>
         <p id="form-status" role="status"></p>
     </form>
     <div id="comparison" hidden></div>
@@ -75,6 +115,7 @@
         <summary>How Connections works</summary>
         <p>Birth details calculate a tropical Sun sign, the Chinese zodiac animal and year element using Chinese New Year, and a Life Path using Soul Blueprint’s numerology convention. The interpretations are symbolic prompts for reflection.</p>
         <p>The Sun-sign lens represents everyday pace, the animal lens how you respond to change, and Life Path what you make time for. Each lens can suggest shared ground, a complementary approach, or a difference to discuss. The same person can express all three in different settings.</p>
+        <p>Reusable codes blend your themes without identifying which calculation produced each one. Shared themes and differences are compared across the whole blend. People who know other details about you may still draw inferences.</p>
         <p>The five patterns favour a mix of shared ground and differences, with a small emphasis on the selected relationship. They are hypothetical combinations, with varied Sun signs and animals. They are not a verdict about anyone or a list of actual people.</p>
     </details>
 </main>

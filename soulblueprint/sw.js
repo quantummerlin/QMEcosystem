@@ -1,13 +1,17 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v77';
+const CACHE_NAME = 'soul-blueprint-v78';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
-    '/soulblueprint/quantum-merlin.css?v=10',
+    '/soulblueprint/quantum-merlin.css?v=11',
     '/soulblueprint/connections/',
-    '/soulblueprint/connections/connections.css?v=1',
-    '/soulblueprint/connections/connections.js?v=1',
-    '/soulblueprint/connections/engine.js?v=1',
+    '/soulblueprint/connections/codes.js?v=1',
+    '/soulblueprint/vendor/qrcode.min.js?v=1',
+    '/soulblueprint/today/today.css?v=2',
+    '/soulblueprint/bottom-nav.js?v=1',
+    '/soulblueprint/connections/connections.css?v=2',
+    '/soulblueprint/connections/connections.js?v=2',
+    '/soulblueprint/connections/engine.js?v=2',
     '/soulblueprint/art/enchanted-gateway.webp',
     '/soulblueprint/art/celestial-scenes.webp',
     '/soulblueprint/reading-storage.js?v=1',
@@ -78,6 +82,8 @@ self.addEventListener('fetch', (event) => {
     
     const url = new URL(event.request.url);
     
+    if (url.pathname.startsWith('/api/qm-connect/')) return;
+
     // Special handling for API calls to get reading data
     if (url.pathname.includes('/api/get-reading')) {
         event.respondWith(handleReadingApiRequest(event.request));
