@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v97';
+const CACHE_NAME = 'soul-blueprint-v98';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -10,14 +10,14 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/vendor/qrcode.min.js?v=1',
     '/soulblueprint/today/today.css?v=3',
     '/soulblueprint/today/',
-    '/soulblueprint/today/today.css?v=4',
+    '/soulblueprint/today/today.css?v=5',
     '/soulblueprint/today/synthesis.js?v=1',
     '/soulblueprint/today/today.js?v=8',
     '/js/qm-profiles.js',
     '/soulblueprint/bottom-nav.js?v=2',
     '/soulblueprint/bottom-nav.js?v=3',
-    '/soulblueprint/connections/connections.css?v=5',
-    '/soulblueprint/connections/connections.js?v=3',
+    '/soulblueprint/connections/connections.css?v=6',
+    '/soulblueprint/connections/connections.js?v=4',
     '/soulblueprint/connections/engine.js?v=2',
     '/soulblueprint/art/enchanted-gateway.webp',
     '/soulblueprint/art/celestial-scenes.webp',

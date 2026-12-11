@@ -57,32 +57,44 @@
         return { panel, heading };
     }
 
+    function connectionLead(title, insight, question) {
+        const lead = el('section', '', 'connection-lens connection-lead');
+        lead.append(el('h3', title), el('p', insight), el('h4', 'Ask each other'), el('p', question));
+        return lead;
+    }
+
     function renderComparison(first, second, context) {
         const { panel, heading } = resultPanel('comparison', context.label + ' reading');
+        const lines = engine.compare(first, second);
+        const shared = lines.find(line => line.kind === 'shared');
+        const different = lines.find(line => line.kind === 'stretch' || line.kind === 'complement');
+
+        let title = 'Start with a conversation';
+        let insight = 'Think of a recent moment you handled together. What made it easy or difficult to understand each other?';
+        if (shared && different) {
+            title = 'Something you share and something to explore';
+            insight = 'You may share an instinct for ' + shared.firstStyle.label + '. When it comes to ' +
+                different.subject.toLowerCase() + ', ' + first.name + ' may want ' + different.firstStyle.need +
+                ' while ' + second.name + ' may want ' + different.secondStyle.need + '.';
+        } else if (shared || different) {
+            const key = shared || different;
+            title = classifications[key.kind];
+            insight = describeLine(key, first.name, second.name);
+        }
+        panel.append(connectionLead(title, insight, context.question));
+
+        const details = el('details', '', 'connection-breakdown');
+        details.append(el('summary', 'Explore the full comparison'));
         const profiles = el('div', '', 'pair-fields');
         profiles.append(profileCard(first), profileCard(second));
-        panel.append(profiles);
-        const lines = engine.compare(first, second);
+        details.append(profiles);
         for (const line of lines) {
             const card = el('article', '', 'connection-lens');
             card.append(el('h3', line.label + ' · ' + line.subject), el('p', line.firstValue + ' and ' + line.secondValue, 'connection-values'),
                 el('strong', classifications[line.kind]), el('p', describeLine(line, first.name, second.name)));
-            panel.append(card);
+            details.append(card);
         }
-        const different = lines.filter(line => line.kind === 'stretch' || line.kind === 'complement');
-        const overlap = lines.find(line => line.kind === 'shared');
-        const close = el('div', '', 'connection-lens');
-        close.append(el('h3', 'What can be true at the same time'));
-        if (overlap && different.length) {
-            const contrast = different[0];
-            close.append(el('p', 'You may share an instinct for ' + overlap.firstStyle.label + ' and still need different things in another moment. ' + first.name + ' may want ' + contrast.firstStyle.need + ', while ' + second.name + ' may want ' + contrast.secondStyle.need + '.'));
-        } else if (different.length) {
-            close.append(el('p', 'You may bring different needs to the same moment. Try giving each person a turn to say what they need and one thing they are willing to adjust.'));
-        } else {
-            close.append(el('p', 'Even when the lenses point in a similar direction, each of you has your own way of expressing it. Try sharing an example of what it looks like for you in real life.'));
-        }
-        close.append(el('h4', 'A question to take with you'), el('p', context.question));
-        panel.append(close);
+        panel.append(details);
         heading.focus();
     }
 
@@ -225,13 +237,20 @@
         const shared = mine.filter(key => other.includes(key));
         const { panel, heading } = resultPanel('comparison', context.label + ' · Combined themes');
         const labels = keys => keys.map(key => engine.styles[key].label).join(', ');
-        panel.append(el('p', 'Your themes · ' + labels(mine), 'connection-values'),
-            el('p', 'Their themes · ' + labels(other), 'connection-values'));
-        if (shared.length) {
-            panel.append(el('h3', 'Shared ground'), el('p', 'You may both value ' + labels(shared) +
-                '. Think of a time you each showed it differently.'));
-        }
         const pairs = mine.flatMap(a => other.map(b => [a, b]));
+        const different = pairs.find(([a, b]) => a !== b && (!shared.includes(a) || !shared.includes(b)));
+        let insight = shared.length
+            ? 'You may both value ' + labels(shared) + '. Think of a time you each showed it differently.'
+            : 'You may bring different instincts to the same moment.';
+        if (different) {
+            const [a, b] = different.map(key => engine.styles[key]);
+            insight += ' You may want ' + a.need + ' while they want ' + b.need + '.';
+        }
+        panel.append(connectionLead(shared.length ? 'What you might have in common' : 'What you might bring to each other', insight, context.question));
+        const details = el('details', '', 'connection-breakdown');
+        details.append(el('summary', 'Explore both sets of themes'));
+        details.append(el('p', 'Your themes · ' + labels(mine), 'connection-values'),
+            el('p', 'Their themes · ' + labels(other), 'connection-values'));
         for (const type of ['complement', 'stretch']) {
             const pair = pairs.find(([a, b]) => engine.kind(a, b) === type &&
                 (!shared.includes(a) || !shared.includes(b)));
@@ -242,9 +261,9 @@
                 ' while the other person wants ' + b.need + '. ' + (type === 'stretch'
                     ? 'What could you agree on before either of you feels pushed?'
                     : 'How could you make room for both in your next plan?')));
-            panel.append(card);
+            details.append(card);
         }
-        panel.append(el('p', context.question));
+        panel.append(details);
         heading.focus();
     }
 
@@ -273,12 +292,19 @@
                 ['Change', 'What helps each of you adapt when plans shift?'],
                 ['Priorities', 'What would each of you protect time for this week?']
             ];
+            const primary = results.findIndex(type => type === 'shared');
+            const secondary = results.findIndex(type => type === 'complement' || type === 'stretch');
+            const index = primary >= 0 ? primary : secondary;
+            if (index >= 0) {
+                panel.append(connectionLead(classifications[results[index]], 'Start with ' + prompts[index][0].toLowerCase() + '.', prompts[index][1]));
+            } else {
+                panel.append(connectionLead('Start with a conversation', 'Think of one thing you’d like to understand about each other.', context.question));
+            }
             results.forEach((type, i) => {
                 const card = el('article', '', 'connection-lens');
                 card.append(el('h3', prompts[i][0]), el('strong', classifications[type]), el('p', prompts[i][1]));
                 panel.append(card);
             });
-            panel.append(el('p', context.question));
             status.textContent = 'Code used.';
             heading.focus();
         } catch (error) {

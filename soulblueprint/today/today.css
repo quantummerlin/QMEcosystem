@@ -64,3 +64,19 @@ ul { padding-left: 1.35rem; }
 .qm-moment .reading-note { font-size: .9rem; }
 .qm-moment #calculations { overflow-wrap: anywhere; }
 .qm-moment #calculations ul { text-align: start; max-width: 54ch; margin-inline: auto; }
+
+.qm-moment #reading .daily-essence-label {
+    margin: 0 auto .25rem;
+    color: var(--gold);
+    font-weight: 650;
+}
+.qm-moment #reading .qm-daily-full > summary {
+    padding: 1rem;
+    margin-block: 1rem;
+    border: 1px solid var(--qm-trim);
+    border-radius: .65rem;
+    background: var(--qm-raised);
+    color: var(--gold);
+    font-weight: 650;
+}
+.qm-moment #reading .qm-daily-full > section { margin-bottom: 1.1rem; }

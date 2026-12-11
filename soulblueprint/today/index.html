@@ -9,7 +9,7 @@
 <link rel="icon" href="/soulblueprint/icon-192.png?v=2">
 <meta name="description" content="A date-specific Soul Blueprint reading with personal numerology, lunar phase and natal transits.">
 <title>A Moment Today | Quantum Merlin</title>
-<link rel="stylesheet" href="today.css?v=4">
+<link rel="stylesheet" href="today.css?v=5">
 <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=16">
 <script src="/soulblueprint/bottom-nav.js?v=2" defer></script>
 <script src="/soulblueprint/calculations.js?v=54" defer></script>
@@ -52,104 +52,109 @@
     </details>
     <div id="reading" hidden>
         <section class="qm-ornate-panel" aria-labelledby="theme">
+            <p class="daily-essence-label">Daily Essence</p>
             <p id="reading-date"></p>
             <h2 id="theme" tabindex="-1"></h2>
             <p id="reflection"></p>
             <h3>Try this today</h3>
             <p id="action"></p>
-            <a class="qm-return-tonight" href="#evening-reflection">See tonight’s reflection</a>
-            <details>
-                <summary>Choose an area to reflect on</summary>
-                <label>Today’s focus
-                    <select id="daily-focus">
-                        <option value="">Open reflection</option>
-                        <option value="work">Work and business</option>
-                        <option value="money">Money</option>
-                        <option value="relationships">Relationships</option>
-                        <option value="family">Family</option>
-                        <option value="creativity">Creativity</option>
-                        <option value="wellbeing">Wellbeing</option>
-                        <option value="growth">Personal growth</option>
-                    </select>
-                </label>
-                <p id="focus-prompt" hidden></p>
-            </details>
-            <details>
-                <summary>What shaped this reading?</summary>
-                <ul id="synthesis-evidence"></ul>
-                <p id="agreement" hidden></p>
-            </details>
-        </section>
-        <section class="qm-ornate-panel">
-            <h2>Where things meet</h2>
-            <p id="long-view"></p>
-            <p id="crossroads"></p>
-            <div id="second-theme" hidden>
-                <h3 id="second-title"></h3>
-                <p id="second-reading"></p>
-            </div>
-        </section>
-        <section class="qm-ornate-panel" aria-labelledby="encounters">
-            <h2 id="encounters">Who you might click with today</h2>
-            <h3 id="draw-number"></h3>
-            <strong id="draw-dates"></strong>
-            <p id="draw-note"></p>
-            <h3 id="contrast-number"></h3>
-            <strong id="contrast-dates"></strong>
-            <p id="contrast-note"></p>
-            <div id="animal-pairings" hidden>
-                <h3 id="animal-heading"></h3>
-                <p id="animal-ease"></p>
-                <p id="animal-contrast"></p>
-                <h3>When the clues disagree</h3>
-                <p id="mixed-signals"></p>
-            </div>
-            <details>
-                <summary>How to read these pairings</summary>
-                <p id="encounter-method"></p>
-                <p>The number pairings are Quantum Merlin’s own prompts for reflection. Someone’s birthday can’t tell you whether you’ll get along.</p>
-                <p>We use Chinese New Year to find your birth animal. The two signs four places away on the wheel form a trio with yours. The one six places away sits opposite.</p>
-                <p>Trust how someone treats you over any number or sign.</p>
-            </details>
-            <p><a href="/soulblueprint/connections/">Explore a connection</a></p>
-        </section>
-        <section id="lunar-reading" class="qm-ornate-panel" hidden>
-            <div class="qm-art-chapter">
-                <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
-                <div class="qm-chapter-copy"><h2 id="moon-heading"></h2></div>
-            </div>
-            <p id="moon-note"></p>
-            <p id="contact"></p>
-        </section>
-        <section class="qm-ornate-panel">
-            <h2 tabindex="-1" id="evening-reflection">Before you go to sleep</h2>
+            <h3>Tonight, ask yourself</h3>
             <p id="evening"></p>
-            <h3>Today’s affirmation</h3>
-            <p id="affirmation"></p>
         </section>
-        <details class="qm-ornate-panel" id="outlook">
-            <summary>Your next seven days</summary>
-            <p>A numerology outlook based on your birthday cycle.</p>
-            <ul id="week-ahead"></ul>
-        </details>
-        <p class="reading-note">These are symbolic reflections. Keep what fits your day.</p>
-        <details id="calculations">
-            <summary>See the numbers and sky calculations</summary>
-            <h3>Numerology</h3>
-            <p id="personal"></p>
-            <p id="universal"></p>
-            <p id="cycle"></p>
-            <ul id="formulas"></ul>
-            <h3>Today’s sky</h3>
-            <p id="sky-time"></p>
-            <p id="phase"></p>
-            <details id="natal-details" hidden>
-                <summary>Your natal placements</summary>
-                <ul id="natal-placements"></ul>
+        <details class="qm-daily-full">
+            <summary>Explore the full daily reading</summary>
+            <section class="qm-ornate-panel" aria-label="Personalise the reading">
+                <details>
+                    <summary>Choose an area to reflect on</summary>
+                    <label>Today’s focus
+                        <select id="daily-focus">
+                            <option value="">Open reflection</option>
+                            <option value="work">Work and business</option>
+                            <option value="money">Money</option>
+                            <option value="relationships">Relationships</option>
+                            <option value="family">Family</option>
+                            <option value="creativity">Creativity</option>
+                            <option value="wellbeing">Wellbeing</option>
+                            <option value="growth">Personal growth</option>
+                        </select>
+                    </label>
+                    <p id="focus-prompt" hidden></p>
+                </details>
+                <details>
+                    <summary>What shaped this reading?</summary>
+                    <ul id="synthesis-evidence"></ul>
+                    <p id="agreement" hidden></p>
+                </details>
+            </section>
+            <section class="qm-ornate-panel">
+                <h2>Where things meet</h2>
+                <p id="long-view"></p>
+                <p id="crossroads"></p>
+                <div id="second-theme" hidden>
+                    <h3 id="second-title"></h3>
+                    <p id="second-reading"></p>
+                </div>
+            </section>
+            <section class="qm-ornate-panel" aria-labelledby="encounters">
+                <h2 id="encounters">Who you might click with today</h2>
+                <h3 id="draw-number"></h3>
+                <strong id="draw-dates"></strong>
+                <p id="draw-note"></p>
+                <h3 id="contrast-number"></h3>
+                <strong id="contrast-dates"></strong>
+                <p id="contrast-note"></p>
+                <div id="animal-pairings" hidden>
+                    <h3 id="animal-heading"></h3>
+                    <p id="animal-ease"></p>
+                    <p id="animal-contrast"></p>
+                    <h3>When the clues disagree</h3>
+                    <p id="mixed-signals"></p>
+                </div>
+                <details>
+                    <summary>How to read these pairings</summary>
+                    <p id="encounter-method"></p>
+                    <p>The number pairings are Quantum Merlin’s own prompts for reflection. Someone’s birthday can’t tell you whether you’ll get along.</p>
+                    <p>We use Chinese New Year to find your birth animal. The two signs four places away on the wheel form a trio with yours. The one six places away sits opposite.</p>
+                    <p>Trust how someone treats you over any number or sign.</p>
+                </details>
+                <p><a href="/soulblueprint/connections/">Explore a connection</a></p>
+            </section>
+            <section id="lunar-reading" class="qm-ornate-panel" hidden>
+                <div class="qm-art-chapter">
+                    <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
+                    <div class="qm-chapter-copy"><h2 id="moon-heading"></h2></div>
+                </div>
+                <p id="moon-note"></p>
+                <p id="contact"></p>
+            </section>
+            <section class="qm-ornate-panel">
+                <h2>Today’s affirmation</h2>
+                <p id="affirmation"></p>
+            </section>
+            <details class="qm-ornate-panel" id="outlook">
+                <summary>Your next seven days</summary>
+                <p>A numerology outlook based on your birthday cycle.</p>
+                <ul id="week-ahead"></ul>
             </details>
-            <h3>Transits to natal planets</h3>
-            <p id="sky-status"></p>
-            <ul id="transits" hidden></ul>
+            <p class="reading-note">These are symbolic reflections. Keep what fits your day.</p>
+            <details id="calculations">
+                <summary>See the numbers and sky calculations</summary>
+                <h3>Numerology</h3>
+                <p id="personal"></p>
+                <p id="universal"></p>
+                <p id="cycle"></p>
+                <ul id="formulas"></ul>
+                <h3>Today’s sky</h3>
+                <p id="sky-time"></p>
+                <p id="phase"></p>
+                <details id="natal-details" hidden>
+                    <summary>Your natal placements</summary>
+                    <ul id="natal-placements"></ul>
+                </details>
+                <h3>Transits to natal planets</h3>
+                <p id="sky-status"></p>
+                <ul id="transits" hidden></ul>
+            </details>
         </details>
     </div>
     <noscript><p>Enable JavaScript to calculate your reading on this device.</p></noscript>

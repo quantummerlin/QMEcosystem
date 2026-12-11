@@ -56,3 +56,17 @@
 @media (max-width: 39rem) {
     .connection-invite-options { grid-template-columns: minmax(0, 1fr); }
 }
+
+.qm-connections .connection-lead {
+    padding: clamp(1.15rem, 4vw, 1.8rem);
+    border-color: var(--qm-gold);
+    background: linear-gradient(145deg, #2b241c, #18191d 70%);
+}
+.qm-connections .connection-lead h4 { color: var(--qm-gold); }
+.qm-connections .connection-breakdown > summary {
+    margin: 1rem 0;
+    padding: .8rem .9rem;
+    color: var(--qm-champagne);
+    border: 1px solid var(--qm-trim);
+    border-radius: .65rem;
+}
