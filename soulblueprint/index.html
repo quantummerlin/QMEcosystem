@@ -4809,6 +4809,12 @@
         .qm-welcome-first .qm-welcome-privacy { max-width: 36ch; margin: 1.25rem auto; line-height: 1.55; }
         .qm-welcome-start { display: inline-grid; min-height: 44px; place-items: center; text-decoration: none; padding-inline: 1.3rem; }
         .qm-welcome-sample { display: block; width: fit-content; margin: .75rem auto 0; padding: .45rem 0; color: var(--qm-champagne); }
+        .qm-offline-guide { max-width: 38ch; margin: .6rem auto 0; color: var(--qm-champagne); }
+        .qm-offline-guide summary { cursor: pointer; padding: .65rem .25rem; }
+        .qm-offline-guide p { line-height: 1.55; margin: .55rem 0; }
+        @media (display-mode: standalone) {
+            .qm-offline-guide { display: none; }
+        }
         .qm-reading-intro { max-width: 55ch; margin: 0 auto 1.5rem; text-align: center; }
         .qm-reading-intro h2 { margin: 0 0 .65rem; }
         .qm-reading-intro p, .qm-reading-intro dd { line-height: 1.55; }
@@ -4856,6 +4862,11 @@
                     <a class="qm-gold-button qm-welcome-start" href="#readingForm">Begin my reading</a>
                     <a class="qm-welcome-sample" href="/soulblueprint/?sample=avery">Look around with a sample</a>
                 </div>
+                <details class="qm-offline-guide">
+                    <summary>Add to Home Screen for offline use</summary>
+                    <p>On iPhone, open this page in Safari. Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. Turn on <strong>Open as Web App</strong> if you see it, then tap <strong>Add</strong>.</p>
+                    <p>Open the new icon while you’re online so it can download what it needs. Once that’s done, you can open Soul Blueprint and generate a fresh reading in Today without internet.</p>
+                </details>
             </div>
             <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-entrance"></div></div>
         </header>
@@ -10885,7 +10896,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
                         
                         <p class="expiry-note">
                             This link expires on ${expiryDate}<br>
-                            <small>Recipients can save to homescreen for permanent offline access</small>
+                            <small>Recipients can reopen the gift offline after it has loaded and been cached on their device</small>
                         </p>
                         
                         <div class="dialog-actions">
