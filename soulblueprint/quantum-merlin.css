@@ -692,7 +692,7 @@ body.qm-soul-blueprint.dark-theme {
     margin-inline: auto;
     padding: 0 .8rem;
     background: var(--qm-obsidian);
-    border: 1px solid #d4a65b66;
+    border: 1px solid var(--qm-trim, var(--qm-crimson));
     border-radius: .75rem;
 }
 .qm-soul-blueprint .qm-entry-content .qm-start-actions a { color: var(--qm-champagne) !important; }
@@ -723,18 +723,18 @@ body.qm-soul-blueprint.dark-theme {
 }
 
 @media screen {
-    /* Gold keylines, graphite panels and a small amount of crimson. */
+    /* Crimson trim with brighter edges for focus on dark panels. */
     :is(.qm-soul-blueprint, .qm-today) {
-        --qm-trim: #ba90566b;
-        --qm-corner: #d4a65b;
-        --qm-inset: #ba905629;
+        --qm-trim: #9e0f1eb3;
+        --qm-corner: var(--qm-crimson);
+        --qm-inset: #9e0f1e30;
         --qm-panel-wash: #9747241a;
         --qm-panel-shadow: #08060922;
     }
     :is(.qm-soul-blueprint.dark-theme, .qm-today) {
-        --qm-trim: #d4a65b73;
-        --qm-corner: #dfb677;
-        --qm-inset: #d4a65b30;
+        --qm-trim: var(--qm-crimson);
+        --qm-corner: #e45562;
+        --qm-inset: #9e0f1e66;
         --qm-panel-wash: #bb70251a;
         --qm-panel-shadow: #0006;
     }
@@ -751,7 +751,7 @@ body.qm-soul-blueprint.dark-theme {
     }
     .qm-art-hero {
         border-bottom: 1px solid var(--qm-corner);
-        box-shadow: 0 2px 0 #9e0f1e89, 0 5px 0 #d4a65b26;
+        box-shadow: 0 2px 0 #9e0f1e89, 0 5px 0 var(--qm-inset);
     }
     .qm-art-hero .qm-art-copy > :is(.qm-brand-name, .brand) {
         display: flex;
@@ -800,7 +800,11 @@ body.qm-soul-blueprint.dark-theme {
     }
     :is(.qm-soul-blueprint, .qm-today) .qm-art-chapter {
         border-color: var(--qm-trim);
-        box-shadow: 0 3px 0 #d4a65b29;
+        box-shadow: 0 3px 0 var(--qm-inset);
+    }
+    .qm-soul-blueprint :is(#readingForm, #myReadingsSection):focus {
+        outline: 2px solid var(--qm-corner);
+        outline-offset: 2px;
     }
     .qm-soul-blueprint #readingForm.qm-ornate-panel {
         padding: clamp(1.2rem, 5.5vw, 2.15rem);
@@ -811,8 +815,9 @@ body.qm-soul-blueprint.dark-theme {
         box-shadow: inset 0 1px 3px #0002;
     }
     .qm-soul-blueprint #readingForm .form-group input:focus,
-    .qm-today #daily-form input:focus-visible {
-        outline-color: var(--primary, var(--qm-gold));
+    .qm-today #daily-form input:focus-visible,
+    .qm-today #connections-form :is(input, select):focus-visible {
+        outline-color: var(--qm-corner);
         border-color: var(--qm-corner) !important;
     }
 
