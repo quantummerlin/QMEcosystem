@@ -9,7 +9,7 @@
 <title>Connections | Quantum Merlin</title>
 <link rel="stylesheet" href="/soulblueprint/today/today.css?v=3">
 <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=15">
-<link rel="stylesheet" href="connections.css?v=4">
+<link rel="stylesheet" href="connections.css?v=5">
 <script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
 <script src="/soulblueprint/calculations.js?v=54" defer></script>
 <script src="/soulblueprint/ephemeris.js?v=4" defer></script>
@@ -18,18 +18,33 @@
 <script src="engine.js?v=2" defer></script>
 <script src="codes.js?v=1" defer></script>
 <script src="/soulblueprint/vendor/qrcode.min.js?v=1" defer></script>
-<script src="connections.js?v=2" defer></script>
+<script src="connections.js?v=3" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-today qm-connections">
 <header class="qm-art-hero">
     <div class="qm-art-copy">
         <p class="brand">Quantum Merlin</p>
         <h1>Connections</h1>
-        <p>Explore what brings you together and what pulls in different directions.</p>
+        <p>See where you click, where you differ and what you could learn from each other.</p>
     </div>
     <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-compass"></div></div>
 </header>
 <main>
+    <section class="connection-invite qm-ornate-panel" aria-labelledby="connection-invite-title">
+        <h2 id="connection-invite-title">See how you click with someone</h2>
+        <p>Try it with a friend, someone you’re dating or someone you work with. A Connection Code lets you compare without swapping birth details.</p>
+        <div class="connection-invite-options">
+            <div>
+                <button type="button" id="start-share" class="qm-gold-button">Create my code</button>
+                <p>Use your own birth details to make a code. Send the code or share the link so they can compare it with their own reading.</p>
+            </div>
+            <div>
+                <button type="button" id="start-compare" class="connection-secondary">I have a code</button>
+                <p>Paste their code, add your own birth details and tap <strong>Compare with code</strong>. A shared link can fill in the code for you.</p>
+            </div>
+        </div>
+        <p class="connection-note">The code carries broad themes from the reading. It doesn’t include a name, birthday, birth time or birthplace.</p>
+    </section>
     <form id="connections-form" class="qm-ornate-panel">
         <label class="connection-context">What kind of connection?
             <select name="context">
@@ -54,7 +69,7 @@
                 </details>
                 <details id="share-panel">
                     <summary>My Connection Code</summary>
-                    <p class="connection-note">Your name, birth date, time and place stay on this device.</p>
+                    <p class="connection-note">Create a code from your details above. Copy the code or share the link when it’s ready.</p>
                     <label id="code-type" hidden>Sharing
                         <select id="expiry">
                             <option value="0">Reusable theme code</option>
@@ -64,7 +79,7 @@
                         </select>
                     </label>
                     <p id="share-info" class="connection-note">Anyone with this reusable code can see your combined themes. It works offline and cannot be revoked.</p>
-                    <button type="button" id="make-code" class="connection-secondary">Create my code</button>
+                    <button type="button" id="make-code" class="connection-secondary">Generate code</button>
                     <div id="share-result" hidden>
                         <output id="my-code"></output>
                         <canvas id="code-qr" hidden aria-label="Scan to open Connections with this code"></canvas>
@@ -87,8 +102,8 @@
                     </select>
                 </label>
                 <label id="code-field" hidden>Connection code
-                    <input id="their-code" maxlength="48" placeholder="Paste or type a code" autocomplete="off" spellcheck="false" autocapitalize="characters">
-                    <span class="connection-note">A one-use code sends three broad themes for comparison and is spent when used. Reusable codes work on this device.</span>
+                    <input id="their-code" maxlength="256" placeholder="Paste a code or shared link" autocomplete="off" spellcheck="false" autocapitalize="characters">
+                    <span class="connection-note">You only need their code. Include your own birth details above so we can compare your themes.</span>
                 </label>
                 <div id="other-details">
                 <label>Name <input name="bName" maxlength="60" autocomplete="off" placeholder="Optional"></label>
@@ -103,7 +118,7 @@
         </div>
         <datalist id="known-places"></datalist>
         <div class="connection-actions">
-            <button type="submit" class="qm-gold-button">Compare two people</button>
+            <button type="submit" id="compare-submit" class="qm-gold-button">Compare two people</button>
             <button type="button" id="find-patterns" class="connection-secondary">Explore your five patterns</button>
         </div>
         <p class="connection-note">Optional birth time and place help resolve Sun-sign boundaries. Birth details are processed on this device.</p>

@@ -295,7 +295,26 @@
         for (const input of view('other-details').querySelectorAll('input')) input.disabled = usingCode;
         codeInput.disabled = !usingCode;
         codeInput.required = usingCode;
+        view('compare-submit').textContent = usingCode ? 'Compare with code' : 'Compare two people';
     }
+
+    function openComparisonCode() {
+        comparisonMode.value = 'code';
+        selectMode();
+        codeInput.focus();
+    }
+
+    view('start-share').addEventListener('click', () => {
+        view('share-panel').open = true;
+        const target = fields.aDate.value ? view('make-code') : fields.aDate;
+        target.focus();
+    });
+    view('start-compare').addEventListener('click', openComparisonCode);
+    codeInput.addEventListener('input', () => {
+        const entered = codeInput.value.trim();
+        const link = /^https?:\/\/[^\s#]+\/soulblueprint\/connections\/(?:\?[^#]*)?#connect=([\w-]+)$/i.exec(entered);
+        if (link) codeInput.value = link[1];
+    });
 
     expiry.addEventListener('change', shareInfo);
     comparisonMode.addEventListener('change', selectMode);

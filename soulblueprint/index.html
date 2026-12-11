@@ -4880,7 +4880,7 @@
                             <dt>Today</dt>
                             <dd>Get a fresh reading for today with a short reflection and one thing to try.</dd>
                             <dt>Connections</dt>
-                            <dd>Explore how two people might click or approach things differently. Try it with a friend, partner or family member.</dd>
+                            <dd>Explore how two people might click or approach things differently. Try it with a friend, partner or family member by swapping Connection Codes instead of birth details.</dd>
                         </dl>
                         <p>Use the readings as prompts to think about your own experience. Take what feels useful.</p>
                     </details>
@@ -5319,16 +5319,19 @@
             const stored = readJSON(READINGS_STORAGE_KEY) || {};
             return Object.fromEntries(Object.entries(stored)
                 .filter(([, reading]) => reading?.userData?.birthDate)
-                .map(([id, record]) => [id, { ...record, id }]));
+                .map(([id, record]) => {
+                    // The app calculates the reading again when opened.
+                    const { readings: generatedContent, ...savedProfile } = record;
+                    return [id, { ...savedProfile, id }];
+                }));
         }
 
-        function saveReading(readingId, userData, readings, generatedAt, resetProgress) {
+        function saveReading(readingId, userData, generatedAt, resetProgress) {
             const allReadings = getAllReadings();
             const previous = resetProgress ? null : allReadings[readingId];
             allReadings[readingId] = {
                 id: readingId,
                 userData,
-                readings,
                 createdAt: generatedAt.getTime(),
                 updatedAt: Date.now(),
                 progress: previous?.progress || {},
@@ -5337,6 +5340,17 @@
                 totalSectionCount: previous?.totalSectionCount || 0
             };
             return readingStorage.setItem(READINGS_STORAGE_KEY, JSON.stringify(allReadings));
+        }
+
+        function restoreSavedProfile() {
+            if (Object.keys(getAllReadings()).length) return;
+            const profile = readJSON('lastReading');
+            if (!profile?.name || !profile.birthDate) return;
+
+            // Keep a surviving birth profile available even when its reading record is missing.
+            const id = readingStorage.getItem(ACTIVE_READING_KEY) || crypto.randomUUID();
+            saveReading(id, profile, new Date(), true);
+            activateReading({ id, userData: profile });
         }
 
         function activateReading(reading) {
@@ -5800,7 +5814,7 @@
                     const previous = allReadings[editingReadingId] || Object.values(allReadings).find(reading => sameDetails(reading.userData));
                     currentReadingId = previous?.id || crypto.randomUUID();
                     const changed = !previous || !sameDetails(previous.userData);
-                    saved = saveReading(currentReadingId, userData, readings, generatedAt, changed);
+                    saved = saveReading(currentReadingId, userData, generatedAt, changed);
                     if (saved) readingStorage.removeItem(DRAFT_KEY);
                     clearReadingSessionProgress();
                     if (!changed) {
@@ -11143,7 +11157,8 @@ Together, these three create a soul signature that is entirely unique to ${name}
             removeAdSlots();
             
             
-            // Render the dashboard (shows saved readings)
+            // Restore older birth profiles before showing the saved readings.
+            restoreSavedProfile();
             renderDashboard();
 
             // ============================================
@@ -11194,7 +11209,6 @@ Together, these three create a soul signature that is entirely unique to ${name}
                 document.getElementById('draftStatus').textContent = 'Your unfinished birth details were restored.';
             } else {
                 setBirthFields(recent?.userData || legacy);
-                if (!recent && legacy?.birthDate && legacy?.name && !location.hash) generateReading(legacy);
             }
 
             // Use the brand colour for the browser chrome

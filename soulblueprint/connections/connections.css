@@ -46,3 +46,13 @@
 #code-qr { max-width: 100%; height: auto; border-radius: .35rem; }
 #share-status:empty { margin: 0; }
 #code-field span { display: block; margin-top: .5rem; }
+
+.connection-invite { text-align: center; margin-bottom: 1.25rem; }
+.connection-invite h2 { margin-top: 0; }
+.connection-invite > p { max-width: 54ch; margin-inline: auto; }
+.connection-invite-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.25rem; }
+.connection-invite-options button { min-height: 44px; width: 100%; }
+.connection-invite-options p { margin-bottom: 0; }
+@media (max-width: 39rem) {
+    .connection-invite-options { grid-template-columns: minmax(0, 1fr); }
+}
