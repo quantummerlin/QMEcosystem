@@ -25,6 +25,7 @@
         <div class="qm-art-copy">
             <p class="brand">Quantum Merlin</p>
             <h1>A Moment Today</h1>
+            <p>A little perspective for the day ahead</p>
         </div>
         <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-today"></div></div>
     </header>
@@ -34,15 +35,16 @@
     <summary id="profile-label">Your birth details</summary>
     <form id="daily-form" class="qm-ornate-panel">
         <p id="profile-source" hidden></p>
+        <p id="today-intro">Start with your birthday. You’ll get a theme for today, something to try and a question to come back to tonight.</p>
         <label>Birth date <input name="birthDate" type="date" required></label>
         <details id="settings">
-            <summary>Birth time and place</summary>
+            <summary>Birth time and place (optional)</summary>
             <div class="fields">
                 <label>Birth time <input name="birthTime" type="time"></label>
                 <label>Birthplace <input name="birthPlace" list="dailyBirthplaces" placeholder="City, country" autocomplete="off" aria-describedby="birth-place-note"></label>
             </div>
             <datalist id="dailyBirthplaces"></datalist>
-            <p id="birth-place-note">Birth time and a recognised birthplace enable natal transits.</p>
+            <p id="birth-place-note">If you know both, add them to see how today’s sky relates to your birth chart.</p>
         </details>
         <button type="submit" class="qm-gold-button">Generate daily reading</button>
         <p id="form-status" role="status"></p>

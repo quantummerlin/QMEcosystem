@@ -4814,6 +4814,13 @@
         #resumeReading span { color: #ebc581; font-size: .93rem; }
         #resumeReading:focus-visible { outline: 2px solid #ebc581; outline-offset: 4px; }
         #resumeReading:not([hidden]) ~ p { display: none !important; }
+        .qm-reading-intro { max-width: 55ch; margin: 0 auto 1.5rem; text-align: center; }
+        .qm-reading-intro h2 { margin: 0 0 .65rem; }
+        .qm-reading-intro p, .qm-reading-intro dd { line-height: 1.55; }
+        .qm-reading-intro details { margin-top: .9rem; }
+        .qm-reading-intro summary { cursor: pointer; color: var(--qm-champagne); padding: .5rem; }
+        .qm-reading-intro dt { font-weight: 650; margin: .75rem 0 .2rem; }
+        .qm-reading-intro dd { margin: 0; }
     </style>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint dark-theme">
@@ -4847,8 +4854,8 @@
                     <strong id="resumeTitle"></strong>
                     <span id="resumeProgress"></span>
                 </button>
-                <p class="tagline" id="tagline">Your lifetime reading</p>
-                <p class="sub-tagline" id="subTagline">5 ancient systems. 50-200 readings. One birth moment. Zero fluff.</p>
+                <p class="tagline" id="tagline">A reading based on the moment you were born</p>
+                <p class="sub-tagline" id="subTagline">Explore your birth chart and numbers for a fresh way to think about what feels familiar and where you might want to grow.</p>
                 <p class="qm-free-reading">Free reading. No account needed. Calculated on your device.</p>
             </div>
             <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-entrance"></div></div>
@@ -4856,11 +4863,28 @@
         
         <div class="container qm-entry-content">
             <div class="qm-start-actions">
+                <a href="/soulblueprint/today/">Today’s reading</a>
                 <a href="/soulblueprint/connections/">Connections</a>
                 <a href="#myReadingsSection">My Readings</a>
                 <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
             </div>
-            <form class="input-form qm-ornate-panel" id="readingForm" tabindex="-1">
+            <form class="input-form qm-ornate-panel" id="readingForm" tabindex="-1" aria-labelledby="start-reading-heading">
+                <div class="qm-reading-intro">
+                    <h2 id="start-reading-heading">Start with your birth details</h2>
+                    <p>Enter your name and date of birth to begin. If you know your birth time and place, add them for a more detailed birth chart.</p>
+                    <details>
+                        <summary>What can I do here?</summary>
+                        <dl>
+                            <dt>Read</dt>
+                            <dd>Explore the reading based on your birth chart and numbers. Read one part at a time and mark it as read when you’re ready to move on.</dd>
+                            <dt>Today</dt>
+                            <dd>Get a fresh reading for today with a short reflection and one thing to try.</dd>
+                            <dt>Connections</dt>
+                            <dd>Explore how two people might click or approach things differently. Try it with a friend, partner or family member.</dd>
+                        </dl>
+                        <p>Use the readings as prompts to think about your own experience. Take what feels useful.</p>
+                    </details>
+                </div>
                 <div class="form-group">
                     <label id="nameLabel" for="nameInput">Name</label>
                     <input type="text" id="nameInput" required placeholder="Enter name">
@@ -4888,7 +4912,7 @@
                 </div>
                 
                 <button type="submit" class="submit-btn qm-gold-button" id="submitBtn">Generate Your Reading</button>
-                <p class="qm-form-note">Birth details and readings are saved in this browser.</p>
+                <p class="qm-form-note">Your reading saves in this browser so you can pick up where you left off.</p>
                 <p class="qm-form-note" id="draftStatus" role="status"></p>
             </form>
             
@@ -5529,8 +5553,7 @@
             const dotsSpan = brandEl.querySelector('.title-dots');
             brandEl.textContent = config.brandName;
             if (dotsSpan) brandEl.appendChild(dotsSpan);
-            document.getElementById('tagline').textContent = 'Your lifetime reading';
-            document.getElementById('subTagline').textContent = config.subTagline;
+            document.getElementById('tagline').textContent = 'A reading based on the moment you were born';
             
             // Apply form labels
             document.getElementById('nameLabel').innerHTML = config.inputLabels.name;
