@@ -310,14 +310,61 @@
         set('mixed-signals', 'Imagine someone born in the Year of the ' + opposite + ' on the ' + birthdayList(draw).split(', ')[0] + '. Their birthday fits today’s ' + draw + ' while your animal signs pull in different directions. If you feel that spark and still disagree, try to ' + bridge + '.');
     }
 
-    function writeDay(cycles, sky, aspects) {
+    const focusPrompts = {
+        work: 'Where at work would this make a difference before the day is over?',
+        money: 'Which purchase or money conversation would be easier with this in mind?',
+        relationships: 'Who comes to mind? Think of one thing you could say to them in your own words.',
+        family: 'When will you have a quiet moment with someone at home to try this?',
+        creativity: 'Which unfinished idea could you spend ten minutes with today?',
+        wellbeing: 'What’s one part of the day when you could give yourself a little more breathing room?',
+        growth: 'Where have you met this pattern before? What would you do differently this time?'
+    };
+    const focus = byId('daily-focus');
+    const focusKey = 'qm-today-focus';
+    function updateFocus() {
+        const prompt = focusPrompts[focus.value] || '';
+        set('focus-prompt', prompt);
+        byId('focus-prompt').hidden = !prompt;
+    }
+    focus.value = window.QMReadingStorage.storage.getItem(focusKey) || '';
+    updateFocus();
+    focus.addEventListener('change', () => {
+        window.QMReadingStorage.storage.setItem(focusKey, focus.value);
+        updateFocus();
+    });
+
+    function writeOutlook(birthDate, date, zone) {
+        const start = Date.parse(date + 'T00:00:00Z');
+        const label = new Intl.DateTimeFormat('en-AU', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'short' });
+        const lines = [];
+        for (let offset = 1; offset <= 7; offset++) {
+            const next = new Date(start + offset * 86400000);
+            const { personalDay } = calculateTemporalCycles(birthDate, next.toISOString().slice(0, 10), { convention: 'birthday', timeZone: zone });
+            lines.push(label.format(next) + ' · Day ' + personalDay + ' · A day to ' + dayFocus[personalDay - 1]);
+        }
+        setList('week-ahead', lines);
+    }
+
+    function writeDay(cycles, { sky, aspects, natal }, birthDate) {
         const { personalYear, personalMonth, personalDay, universalDay, targetDate } = cycles;
         const dayIndex = Math.floor(Date.parse(targetDate + 'T00:00:00Z') / 86400000);
         const variant = ((Math.floor(dayIndex / 9) % 3) + 3) % 3;
         const story = stories[personalDay - 1][variant];
-        set('theme', story.title);
-        set('reflection', story.scene);
-        set('action', story.action);
+        const animal = CHINESE_NEW_YEAR_DATES[parseBirthDate(birthDate).year]
+            ? calculateChineseZodiac(birthDate).name : null;
+        const synthesis = window.QMDailySynthesis.synthesise({
+            cycles, lifePath: calculateLifePath(birthDate), animal, natal, aspects, story
+        });
+        set('theme', synthesis.title);
+        set('reflection', synthesis.reading);
+        set('action', synthesis.action);
+        set('affirmation', synthesis.affirmation);
+        set('second-title', synthesis.secondTitle);
+        set('second-reading', synthesis.secondReading);
+        byId('second-theme').hidden = !synthesis.secondTitle;
+        set('agreement', synthesis.agreement);
+        byId('agreement').hidden = !synthesis.agreement;
+        setList('synthesis-evidence', synthesis.evidence);
         set('evening', story.evening);
         const year = yearFocus[personalYear];
         const month = monthFocus[personalMonth - 1];
@@ -410,7 +457,7 @@
     }
 
     function showSky(profile, date, zone) {
-        const observations = { sky: null, aspects: [] };
+        const observations = { sky: null, aspects: [], natal: null };
         set('sky-time', '');
         set('phase', '');
         set('sky-status', '');
@@ -443,6 +490,7 @@
 
         try {
             const natal = window.QMEphemeris.natal(profile).current;
+            observations.natal = natal;
             setList('natal-placements', natal.map(planet => planet.body + ' · ' + planet.sign + ' ' + planet.degree.toFixed(2) + '°'));
             byId('natal-details').hidden = false;
             const aspects = window.QMEphemeris.transits(natal, sky.current);
@@ -496,8 +544,9 @@
             'Personal Month · ' + cycles.calculation.monthFormula,
             'Personal Day · ' + cycles.calculation.dayFormula
         ]);
-        const { sky, aspects } = showSky({ birthDate, birthTime: fields.birthTime.value, birthZone }, date, zone);
-        writeDay(cycles, sky, aspects);
+        const observations = showSky({ birthDate, birthTime: fields.birthTime.value, birthZone }, date, zone);
+        writeDay(cycles, observations, birthDate);
+        writeOutlook(birthDate, date, zone);
         writeEncounters(birthDate, cycles.personalDay);
         byId('profile-panel').open = false;
         byId('reading').hidden = false;

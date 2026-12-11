@@ -15,7 +15,8 @@
 <script src="/soulblueprint/ephemeris.js?v=4" defer></script>
 <script src="/js/qm-profiles.js" defer></script>
 <script src="/soulblueprint/reading-storage.js?v=1" defer></script>
-<script src="today.js?v=6" defer></script>
+<script src="synthesis.js?v=1" defer></script>
+<script src="today.js?v=7" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-today qm-moment">
     <header class="qm-art-hero">
@@ -52,11 +53,36 @@
             <p id="reflection"></p>
             <h3>Try this today</h3>
             <p id="action"></p>
+            <details>
+                <summary>Choose an area to reflect on</summary>
+                <label>Today’s focus
+                    <select id="daily-focus">
+                        <option value="">Open reflection</option>
+                        <option value="work">Work and business</option>
+                        <option value="money">Money</option>
+                        <option value="relationships">Relationships</option>
+                        <option value="family">Family</option>
+                        <option value="creativity">Creativity</option>
+                        <option value="wellbeing">Wellbeing</option>
+                        <option value="growth">Personal growth</option>
+                    </select>
+                </label>
+                <p id="focus-prompt" hidden></p>
+            </details>
+            <details>
+                <summary>What shaped this reading?</summary>
+                <ul id="synthesis-evidence"></ul>
+                <p id="agreement" hidden></p>
+            </details>
         </section>
         <section class="qm-ornate-panel">
             <h2>Where things meet</h2>
             <p id="long-view"></p>
             <p id="crossroads"></p>
+            <div id="second-theme" hidden>
+                <h3 id="second-title"></h3>
+                <p id="second-reading"></p>
+            </div>
         </section>
         <section class="qm-ornate-panel" aria-labelledby="encounters">
             <h2 id="encounters">Who you might click with today</h2>
@@ -93,7 +119,14 @@
         <section class="qm-ornate-panel">
             <h2>Before you go to sleep</h2>
             <p id="evening"></p>
+            <h3>Today’s affirmation</h3>
+            <p id="affirmation"></p>
         </section>
+        <details class="qm-ornate-panel" id="outlook">
+            <summary>Your next seven days</summary>
+            <p>A numerology outlook based on your birthday cycle.</p>
+            <ul id="week-ahead"></ul>
+        </details>
         <p class="reading-note">These are symbolic reflections. Keep what fits your day.</p>
         <details id="calculations">
             <summary>See the numbers and sky calculations</summary>
