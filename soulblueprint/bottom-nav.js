@@ -1,7 +1,5 @@
 (() => {
     const bar = document.querySelector('.qm-bottom-nav');
-    const more = bar.querySelector('.qm-more');
-    const summary = more.querySelector('summary');
     const input = document.getElementById('inputSection');
     const results = document.getElementById('resultsSection');
 
@@ -23,22 +21,11 @@
     bar.addEventListener('click', event => {
         const link = event.target.closest('a');
         if (!link) return;
-        more.open = false;
-        if (!input || !link.hash || !link.classList.contains('qm-tab')) return;
+        if (!input || link.pathname !== '/soulblueprint/' || !link.hash) return;
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (location.hash !== link.hash) history.pushState(null, '', link.hash);
         openPanel(link.hash);
-    });
-
-    document.addEventListener('click', event => {
-        if (more.open && !more.contains(event.target)) more.open = false;
-    });
-
-    document.addEventListener('keydown', event => {
-        if (event.key !== 'Escape' || !more.open) return;
-        more.open = false;
-        summary.focus();
     });
 
     if (input) {

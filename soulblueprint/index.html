@@ -4791,8 +4791,8 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
-    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=11">
-    <script src="/soulblueprint/bottom-nav.js?v=1" defer></script>
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=12">
+    <script src="/soulblueprint/bottom-nav.js?v=2" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint dark-theme">
     <!-- Welcome modal removed · Phase 2: users land directly on input form -->
@@ -4811,18 +4811,7 @@
             <a class="qm-tab" href="/soulblueprint/#readingForm" aria-label="Read: Soul Blueprint generator" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.8-2-5.8-2.4-9-1v14c3.2-1.4 6.2-1 9 1 2.8-2 5.8-2.4 9-1V5c-3.2-1.4-6.2-1-9 1Zm0 0v14"/></svg><span>Read</span></a>
             <a class="qm-tab" href="/soulblueprint/today/" aria-label="Today: A Moment Today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Today</span></a>
             <a class="qm-tab" href="/soulblueprint/#myReadingsSection" aria-label="My Readings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>My Readings</span></a>
-            <details class="qm-more">
-                <summary class="qm-tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></summary>
-                <div class="qm-more-panel">
-                    <a href="/soulblueprint/connections/">Connections</a>
-                    <a href="/soulblueprint/?sample=avery">Try Avery’s sample reading</a>
-                    <a href="/soulblueprint/articles/">Guides</a>
-                    <a href="/soulblueprint/playbooks/">Playbooks</a>
-                    <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html">Prompt Builder</a>
-                    <button type="button" class="qm-display-toggle" data-color-toggle>Dark mode</button>
-                    
-                </div>
-            </details>
+            <a class="qm-tab" href="/soulblueprint/connections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="8.5" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5"/></svg><span>Connections</span></a>
         </div>
     </nav>
 
@@ -4888,8 +4877,8 @@
                 </div>
             </div>
             
-            <div class="footer-links" aria-label="Legal links">
-                <span class="qm-divider" aria-hidden="true">·</span>
+            <div class="footer-links" aria-label="Resources and legal links">
+                <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html">Prompt Builder</a>
                 <a href="/soulblueprint/articles/">Guides</a>
                 <span class="qm-divider" aria-hidden="true">·</span>
                 <a href="/soulblueprint/playbooks/">Playbooks</a>
@@ -5210,7 +5199,7 @@
                 <p class="timestamp" id="timestamp"></p>
                 <div class="footer-actions">
                     <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}" class="action-btn primary" style="text-decoration:none;">Create a Free Reading</a>
-                    <button class="new-reading-btn" onclick="document.getElementById('exampleProfiles')?.scrollIntoView({behavior:'smooth'});">? Explore More Examples</button>
+                    <a href="/soulblueprint/?sample=avery" class="new-reading-btn">Try Avery’s sample reading</a>
                 </div>
                 <div style="text-align:center;margin:16px 0;">
                     <p style="font-size:0.9rem;opacity:0.65;">Optional creative tools: use an external AI service only if you choose. Avoid sharing private birth details. <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" style="color:#667eea;text-decoration:none;" target="_blank">Try the Prompt Builder</a></p>
@@ -5594,12 +5583,19 @@
 
         const readingForm = document.getElementById('readingForm');
         readingForm.addEventListener('input', saveDraft);
-        document.getElementById('readingConnectionsLink').addEventListener('click', () => {
-            if (!window.lastUserData?.birthDate) return;
+        function shareReadingWithConnections(event) {
+            const link = event.currentTarget;
+            if (!window.lastUserData?.birthDate || !document.getElementById('resultsSection').classList.contains('active')) {
+                link.hash = '';
+                return;
+            }
+            link.hash = 'from-reading';
             try {
                 sessionStorage.setItem('sb-connections-profile', JSON.stringify(window.lastUserData));
             } catch { /* Connections also supports manual entry. */ }
-        });
+        }
+        document.getElementById('readingConnectionsLink').addEventListener('click', shareReadingWithConnections);
+        document.querySelector('.qm-tab[href="/soulblueprint/connections/"]').addEventListener('click', shareReadingWithConnections);
         document.getElementById('readingTodayLink').addEventListener('click', () => {
             openToday(window.lastUserData, currentReadingId);
         });
