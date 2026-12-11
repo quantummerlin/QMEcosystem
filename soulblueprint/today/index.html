@@ -7,7 +7,7 @@
 <link rel="icon" href="data:,">
 <meta name="description" content="A date-specific Soul Blueprint reading with personal numerology, lunar phase and natal transits.">
 <title>A Moment Today | Quantum Merlin</title>
-<link rel="stylesheet" href="today.css?v=3">
+<link rel="stylesheet" href="today.css?v=4">
 <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=15">
 <script src="/soulblueprint/bottom-nav.js?v=2" defer></script>
 <script src="/soulblueprint/calculations.js?v=54" defer></script>
@@ -15,19 +15,20 @@
 <script src="/soulblueprint/ephemeris.js?v=4" defer></script>
 <script src="/js/qm-profiles.js" defer></script>
 <script src="/soulblueprint/reading-storage.js?v=1" defer></script>
-<script src="today.js?v=4" defer></script>
+<script src="today.js?v=5" defer></script>
 </head>
-<body class="qm-has-bottom-nav qm-today">
+<body class="qm-has-bottom-nav qm-today qm-moment">
     <header class="qm-art-hero">
         <div class="qm-art-copy">
             <p class="brand">Quantum Merlin</p>
             <h1>A Moment Today</h1>
-            <p>Your daily numerology, today’s sky, and a prompt for reflection.</p>
         </div>
         <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-today"></div></div>
     </header>
 <main>
     <a id="return-to-reading" href="/soulblueprint/" hidden>Back to Soul Blueprint</a>
+    <details id="profile-panel" open>
+    <summary id="profile-label">Your birth details</summary>
     <form id="daily-form" class="qm-ornate-panel">
         <p id="profile-source" hidden></p>
         <label>Birth date <input name="birthDate" type="date" required></label>
@@ -43,27 +44,41 @@
         <button type="submit" class="qm-gold-button">Generate daily reading</button>
         <p id="form-status" role="status"></p>
     </form>
+    </details>
     <div id="reading" hidden>
         <section class="qm-ornate-panel" aria-labelledby="theme">
-            <h2 id="theme" tabindex="-1"></h2>
             <p id="reading-date"></p>
+            <h2 id="theme" tabindex="-1"></h2>
             <p id="reflection"></p>
+            <h3>Try this today</h3>
+            <p id="action"></p>
         </section>
-        <section class="qm-ornate-panel" aria-labelledby="numerology-heading">
-            <h2 id="numerology-heading">Numerology</h2>
-            <p id="personal"></p>
-            <p id="universal"></p>
-            <details>
-                <summary>How these numbers were calculated</summary>
-                <p id="cycle"></p>
-                <ul id="formulas"></ul>
-            </details>
+        <section class="qm-ornate-panel">
+            <h2>Where things meet</h2>
+            <p id="long-view"></p>
+            <p id="crossroads"></p>
         </section>
-        <section class="qm-ornate-panel" aria-labelledby="astronomy-heading">
+        <section id="lunar-reading" class="qm-ornate-panel" hidden>
             <div class="qm-art-chapter">
                 <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
-                <div class="qm-chapter-copy"><h2 id="astronomy-heading">Astronomical observations</h2></div>
+                <div class="qm-chapter-copy"><h2 id="moon-heading"></h2></div>
             </div>
+            <p id="moon-note"></p>
+            <p id="contact"></p>
+        </section>
+        <section class="qm-ornate-panel">
+            <h2>Before you go to sleep</h2>
+            <p id="evening"></p>
+        </section>
+        <p class="reading-note">These are symbolic reflections. Keep what fits your day.</p>
+        <details id="calculations">
+            <summary>See the numbers and sky calculations</summary>
+            <h3>Numerology</h3>
+            <p id="personal"></p>
+            <p id="universal"></p>
+            <p id="cycle"></p>
+            <ul id="formulas"></ul>
+            <h3>Today’s sky</h3>
             <p id="sky-time"></p>
             <p id="phase"></p>
             <details id="natal-details" hidden>
@@ -73,7 +88,7 @@
             <h3>Transits to natal planets</h3>
             <p id="sky-status"></p>
             <ul id="transits" hidden></ul>
-        </section>
+        </details>
     </div>
     <noscript><p>Enable JavaScript to calculate your reading on this device.</p></noscript>
 </main>

@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v84';
+const CACHE_NAME = 'soul-blueprint-v85';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -8,6 +8,10 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/connections/codes.js?v=1',
     '/soulblueprint/vendor/qrcode.min.js?v=1',
     '/soulblueprint/today/today.css?v=3',
+    '/soulblueprint/today/',
+    '/soulblueprint/today/today.css?v=4',
+    '/soulblueprint/today/today.js?v=5',
+    '/js/qm-profiles.js',
     '/soulblueprint/bottom-nav.js?v=2',
     '/soulblueprint/connections/connections.css?v=4',
     '/soulblueprint/connections/connections.js?v=2',
@@ -128,8 +132,7 @@ self.addEventListener('fetch', (event) => {
                 .catch(async () => {
                     const cache = await caches.open(CACHE_NAME);
                     return (await cache.match(event.request)) ||
-                        (readingPage && await cache.match(url.pathname.startsWith('/soulblueprint/connections/')
-                            ? '/soulblueprint/connections/' : '/soulblueprint/index.html')) ||
+                        (readingPage && await cache.match(url.pathname.replace(/index\.html$/, ''))) ||
                         Response.error();
                 })
         );

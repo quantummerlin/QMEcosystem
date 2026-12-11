@@ -46,3 +46,21 @@ ul { padding-left: 1.35rem; }
 }
 #daily-form input::-webkit-date-and-time-value { min-width: 0; text-align: start; }
 #daily-form input::-webkit-datetime-edit { min-width: 0; padding: 0; }
+
+.qm-moment .qm-art-hero { min-height: clamp(12rem, 32vw, 22rem); }
+.qm-moment #profile-label, .qm-moment #calculations > summary {
+    text-align: center;
+    padding: .85rem;
+    color: var(--gold);
+    overflow-wrap: anywhere;
+}
+.qm-moment #reading { scroll-margin-top: 1rem; text-align: center; }
+.qm-moment #reading p { max-width: 52ch; margin: .85rem auto; line-height: 1.7; text-wrap: pretty; }
+.qm-moment #reading h2 { text-wrap: balance; }
+.qm-moment #reading h3, .qm-moment #reading-date { color: var(--gold); }
+.qm-moment #reading h3 { margin: 1.5rem 0 .5rem; }
+.qm-moment #reading #reading-date { margin-top: 0; font-size: .92rem; }
+.qm-moment #reading #evening { font: 1.35rem/1.5 Georgia, serif; text-wrap: balance; }
+.qm-moment .reading-note { font-size: .9rem; }
+.qm-moment #calculations { overflow-wrap: anywhere; }
+.qm-moment #calculations ul { text-align: start; max-width: 54ch; margin-inline: auto; }
