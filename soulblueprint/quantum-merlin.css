@@ -888,3 +888,38 @@ body.qm-soul-blueprint.dark-theme {
         box-shadow: inset 0 0 0 1px var(--qm-inset);
     }
 }
+
+/* Short transitions for new reading content. */
+.qm-read-next {
+    margin: .7rem auto .4rem;
+}
+.qm-read-next[hidden] { display: none; }
+.qm-return-tonight {
+    display: inline-block;
+    margin: 0 0 .7rem;
+    padding: .45rem 0;
+    color: var(--qm-champagne);
+}
+#evening-reflection { scroll-margin-top: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes qm-reading-arrival {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes qm-art-arrival {
+        from { opacity: .72; }
+        to { opacity: 1; }
+    }
+    :is(.qm-soul-blueprint, .qm-moment, .qm-connections) .qm-art-hero .qm-art-backdrop {
+        animation: qm-art-arrival 480ms ease-out both;
+    }
+    .qm-soul-blueprint .reading-card.expanded .reading-card-body,
+    .qm-moment #reading:not([hidden]) > .qm-ornate-panel:first-child,
+    .qm-connections #comparison:not([hidden]) {
+        animation: qm-reading-arrival 210ms ease-out both;
+    }
+    .qm-soul-blueprint :is(.hero-progress-fill, .sticky-progress-bar .progress-fill) {
+        transition: width 260ms ease-out;
+    }
+}

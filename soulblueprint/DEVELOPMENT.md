@@ -40,3 +40,14 @@ Use this file to track the Soul Blueprint app. The older ecosystem plans in `Exp
 - Keep backup format versions independent of service-worker cache versions. Version 1 includes saved reading profiles, progress, active reading and supported display and daily focus preferences. Files contain birth details. The browser keeps existing records and imports missing reading IDs.
 - Review live artwork against the approved palette before adding any new visual exports. The master emblem requires explicit approval for any redesign.
 - Keep claims about symbolic meaning separate from calculations. Known gaps in accuracy or scope belong in the relevant reading screen or method notes.
+
+## Immersion appraisal
+
+The artwork, device-local profiles and direct resume are already useful entry points. The main friction is choosing where to begin in a long lifetime reading and keeping momentum after finishing a part. The lifetime view now opens the first unread part from its title area and advances from the current card when readers choose to mark it read. They can still explore out of order with Contents. Today offers a direct link from its suggested action to the evening reflection.
+
+The next usability check is a first visit on a small phone. Watch whether a reader can start, finish one part and explain how they would act on it. Then test whether they can share or enter a Connection Code without coaching. Use those results to order follow-up changes.
+
+- **Today:** Provide a one-minute Essence view followed by optional deeper sections. Keep the day's action near the top.
+- **Lifetime:** Add a short reflection question to selected cards before expanding the content library. Review the usefulness of legacy prompt and tool links.
+- **Connections:** Carry the two clear starting choices through to the result. Make the first shared insight and a question worth asking easy to spot.
+- **Visuals:** Keep animation brief and respect reduced-motion preferences. Put new artwork and slideshow work behind the shared reading data model.

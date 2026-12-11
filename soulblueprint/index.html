@@ -4784,7 +4784,7 @@
 <style>
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
-    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=15">
+    <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=16">
     <script src="/soulblueprint/bottom-nav.js?v=3" defer></script>
     <style>
         #resumeReading:not([hidden]) {
@@ -4979,6 +4979,7 @@
                 <p class="subject-name" id="subjectName"></p>
                 <p class="birth-info" id="birthInfo"></p>
                 <p class="birth-info" id="natalTimingNote"></p>
+                <button type="button" class="qm-gold-button qm-read-next" id="readNextPart" onclick="openNextReadingPart()">Read one part</button>
                 <div class="qm-reading-actions">
                     <a id="readingTodayLink" href="/soulblueprint/today/#from-blueprint">A Moment Today</a>
                     <a href="/soulblueprint/connections/#from-reading" id="readingConnectionsLink">Connections</a>
@@ -5959,11 +5960,8 @@
             initSectionToggles();
             initScrollPersistence();
             updateReadingMeter();
-            if (resume) {
-                const cards = document.querySelectorAll('#readingsContainer .reading-card[data-card-id]');
-                const next = Array.from(cards).find(card => !card.classList.contains('is-read'));
-                if (next || cards.length) jumpToSection(next || cards[0], true);
-            } else if (!isExampleReading) restoreReadingPosition();
+            if (resume) openNextReadingPart(true);
+            else if (!isExampleReading) restoreReadingPosition();
         }
         
         function buildTableOfContents(readings) {
@@ -10069,7 +10067,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                                  Transform This
                             </button>
                             <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" aria-pressed="${isRead}" onclick="markCardAsRead(event)">
-                                ${isRead ? ' Read' : 'Mark as Read'}
+                                ${isRead ? 'Mark as unread' : 'Mark read and continue'}
                             </button>
                         </div>
                     </div>
@@ -10119,7 +10117,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                                  Transform This
                             </button>
                             <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" aria-pressed="${isRead}" onclick="markCardAsRead(event)">
-                                ${isRead ? ' Read' : 'Mark as Read'}
+                                ${isRead ? 'Mark as unread' : 'Mark read and continue'}
                             </button>
                         </div>
                     </div>
@@ -10432,6 +10430,18 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
             });
         }
 
+        function nextUnreadCard(after) {
+            const cards = Array.from(document.querySelectorAll('#readingsContainer .reading-card[data-card-id]'));
+            const split = after ? cards.indexOf(after) + 1 : 0;
+            return cards.slice(split).find(card => !card.classList.contains('is-read'))
+                || cards.slice(0, split).find(card => !card.classList.contains('is-read'));
+        }
+
+        function openNextReadingPart(instant = false) {
+            const card = nextUnreadCard() || document.querySelector('#readingsContainer .reading-card[data-card-id]');
+            if (card) jumpToSection(card, instant);
+        }
+
         function jumpToSection(card, instant = false) {
             const section = card.closest('.section-content');
             if (section?.classList.contains('collapsed')) toggleSection(section.dataset.sectionId);
@@ -10488,7 +10498,10 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
                 card.classList.add('expanded');
                 // Scroll the card into view with some offset
                 setTimeout(() => {
-                    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    card.scrollIntoView({
+                        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+                        block: 'nearest'
+                    });
                 }, 100);
             }
         }
@@ -10505,7 +10518,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
             card.querySelector('.read-badge')?.classList.toggle('is-read', isRead);
             button.classList.toggle('is-read', isRead);
             button.setAttribute('aria-pressed', String(isRead));
-            button.textContent = isRead ? 'Read' : 'Mark as Read';
+            button.textContent = isRead ? 'Mark as unread' : 'Mark read and continue';
             readSectionIds = isRead ? [...new Set([...readSectionIds, id])] : readSectionIds.filter(value => value !== id);
 
             if (currentReadingId && !isExampleReading) {
@@ -10514,16 +10527,25 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
                 renderDashboard();
             }
 
-            if (isRead) card.classList.remove('expanded');
             updateProgressDisplay();
             updateSectionCounts();
             checkCompletion();
+            if (isRead) {
+                const next = nextUnreadCard(card);
+                if (next) {
+                    card.classList.remove('expanded');
+                    jumpToSection(next);
+                }
+            }
         }
 
         function updateProgressDisplay() {
             const readCount = document.querySelectorAll('#readingsContainer .reading-card.is-read').length;
             const percent = totalSectionCount > 0 ? Math.round((readCount / totalSectionCount) * 100) : 0;
             const remaining = totalSectionCount - readCount;
+            const nextButton = document.getElementById('readNextPart');
+            nextButton.hidden = !totalSectionCount;
+            nextButton.textContent = !remaining ? 'Revisit from the start' : readCount ? 'Read the next part' : 'Read one part';
             
             // Update sticky header progress bar
             const progressFill = document.querySelector('.sticky-progress-bar .progress-fill');
