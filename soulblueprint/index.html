@@ -2,6 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <script>
+        // Start at the welcome on fresh visits, including old links to the birth form.
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (location.hash === '#readingForm') {
+            history.replaceState(history.state, '', location.pathname + location.search);
+        }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0, user-scalable=yes">
     <title id="page-title">Free Soul Blueprint Reading · Personalized Cosmic Insights</title>
     <meta name="description" id="meta-description" content="Free birth-chart and numerology readings. Your reading is created in your browser with no account required.">
@@ -4778,7 +4785,7 @@
 .ai-transform-banner,.ai-transform-callout,.quick-transform-section,.playbook-navigation,.transform-btn,#postReadingActions a[href*="prompt-builder"],.discover-link[href*="turn-reading-into"] {display:none!important;}
 </style>
     <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=15">
-    <script src="/soulblueprint/bottom-nav.js?v=2" defer></script>
+    <script src="/soulblueprint/bottom-nav.js?v=3" defer></script>
     <style>
         #resumeReading:not([hidden]) {
             display: grid;
@@ -10577,7 +10584,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
         function startNewReading({ editing = false } = {}) {
             editingProfile = null;
             editingReadingId = null;
-            syncReadingUrl('#readingForm');
+            syncReadingUrl();
             if (!editing) readingStorage.removeItem(DRAFT_KEY);
 
             // Clear current reading ID (but keep saved readings)
@@ -11183,8 +11190,6 @@ Together, these three create a soul signature that is entirely unique to ${name}
         // ============================================
         
         document.addEventListener('DOMContentLoaded', function() {
-            // Let explicit reading links and the resume button control the initial position.
-            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
             window.scrollTo(0, 0);
             
             applyBrandConfig();

@@ -18,13 +18,20 @@
         if (moveFocus) panel.focus({ preventScroll: true });
     }
 
-    bar.addEventListener('click', event => {
+    document.addEventListener('click', event => {
         const link = event.target.closest('a');
         if (!link) return;
-        if (!input || link.pathname !== '/soulblueprint/' || !link.hash) return;
+        if (!input || link.origin !== location.origin || link.search !== location.search) return;
+        if (link.pathname !== '/soulblueprint/' && link.pathname !== location.pathname) return;
+        if (!['#readingForm', '#myReadingsSection'].includes(link.hash)) return;
+        if (!bar.contains(link) && !link.classList.contains('qm-welcome-start')) return;
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        if (link.hash === '#readingForm') {
+            if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+        } else if (location.hash !== link.hash) {
+            history.pushState(null, '', link.hash);
+        }
         openPanel(link.hash);
     });
 
