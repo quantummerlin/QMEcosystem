@@ -256,6 +256,60 @@
             '. ' + link + ' ' + natalQuestions[natal];
     }
 
+    // Editorial contrasts for each Personal Day. These are prompts, not scores.
+    const encounters = {
+        1: [8, 2, 'You may click with someone who can turn your first move into a firm plan.', 'If someone wants to check with everyone first, give them a chance to tell you whose voice is missing.', 'decide who gets the final say before you get too far'],
+        2: [6, 1, 'Notice who remembers the little thing you mentioned last week. That kind of attention might draw you in.', 'Someone quick to decide might think your silence means yes. Say what you’re still weighing up.', 'ask for a minute to think before you agree'],
+        3: [5, 7, 'You might be drawn to someone who takes a throwaway remark and runs with it. See where the conversation goes.', 'A quiet reply can feel like a flat one. Leave a little space before you change the subject.', 'give the other person time to find their words'],
+        4: [8, 5, 'There’s a particular relief in hearing someone say when they’ll be there and what they’ll bring.', 'A last-minute suggestion might sound like more work for you. Ask who’s going to sort out the details.', 'agree on the one part of the plan that needs to stay put'],
+        5: [3, 4, 'You might find yourself drawn to whoever makes you laugh halfway through a serious conversation.', 'Someone asking for a firm time might feel like they’re boxing you in. They may just need to know when to leave home.', 'settle on a meeting time and leave the rest open'],
+        6: [2, 5, 'Look for the person who notices you’re still clearing the table and quietly picks up a tea towel.', 'If someone changes plans while you’re already getting ready, tell them what it took to make the time.', 'ask how much notice you can give each other'],
+        7: [2, 3, 'The easiest company today might be someone you can sit beside without having to fill the quiet.', 'A stream of questions can feel like pressure when you’re still thinking. Pick the one you actually want to answer.', 'say when you’d like to pick up the conversation again'],
+        8: [4, 9, 'You may warm to the person who spots the missing piece and offers to take care of it.', 'If you’re keen to finish and someone wants to walk away, ask what changed for them. They might have spotted a cost you missed.', 'compare what finishing would cost you both'],
+        9: [6, 1, 'You might be grateful for the person who stays for the last awkward job after everyone else has gone.', 'A fresh idea might land badly when you still have loose ends. Tell them what you’d like to finish first.', 'make room for a proper goodbye before starting something new']
+    };
+    const oppositePrompts = [
+        'One of you might want a backup plan while the other is already out the door. What could you safely decide on the way?',
+        'A routine that feels reassuring to one person can feel restrictive to the other. Which part could you change for a day?',
+        'A joke can take the heat out of a disagreement or make someone feel dismissed. Check how it landed.',
+        'One of you may go straight to the detail that needs fixing. Ask whether the other person wants suggestions yet.',
+        'A big idea and a blunt question about what could go wrong can belong in the same conversation. Give each a hearing.',
+        'One person might be ready to talk about something the other still considers private. Check before you share it.'
+    ];
+
+    function birthdayList(number) {
+        const dates = [];
+        for (let day = number; day <= 31; day += 9) {
+            const suffix = day >= 11 && day <= 13 ? 'th' : ({1:'st', 2:'nd', 3:'rd'}[day % 10] || 'th');
+            dates.push(day + suffix);
+        }
+        const last = dates.pop();
+        return dates.join(', ') + ' or ' + last;
+    }
+
+    function writeEncounters(birthDate, personalDay) {
+        const [draw, contrast, ease, friction, bridge] = encounters[personalDay];
+        set('draw-number', 'Drawn to ' + draw);
+        set('contrast-number', 'Take a little care with ' + contrast);
+        set('draw-dates', 'Born on the ' + birthdayList(draw));
+        set('contrast-dates', 'Born on the ' + birthdayList(contrast));
+        set('draw-note', ease);
+        set('contrast-note', friction);
+        set('encounter-method', 'For Personal Day ' + personalDay + ' we’ve picked a quality that might feel welcome and one that could test your patience. Add the digits of a birthday until you get one number, e.g. 29 becomes 11 then 2. Only the day of the month counts here.');
+        const supported = Boolean(CHINESE_NEW_YEAR_DATES[parseBirthDate(birthDate).year]);
+        byId('animal-pairings').hidden = !supported;
+        if (!supported) return;
+        const animal = calculateChineseZodiac(birthDate).name;
+        const index = CHINESE_ZODIAC.findIndex(item => item.name === animal);
+        const sign = offset => CHINESE_ZODIAC[(index + offset) % 12].name;
+        const partner = CHINESE_ZODIAC[(13 - index) % 12].name;
+        const opposite = sign(6);
+        set('animal-heading', 'Your Chinese zodiac · ' + animal);
+        set('animal-ease', 'Your traditional harmony partner is ' + partner + '. You also share a group of three with ' + sign(4) + ' and ' + sign(8) + '.');
+        set('animal-contrast', opposite + ' sits opposite ' + animal + ' on the zodiac wheel. ' + oppositePrompts[index % 6]);
+        set('mixed-signals', 'Imagine someone born in the Year of the ' + opposite + ' on the ' + birthdayList(draw).split(', ')[0] + '. Their birthday fits today’s ' + draw + ' while your animal signs pull in different directions. If you feel that spark and still disagree, try to ' + bridge + '.');
+    }
+
     function writeDay(cycles, sky, aspects) {
         const { personalYear, personalMonth, personalDay, universalDay, targetDate } = cycles;
         const dayIndex = Math.floor(Date.parse(targetDate + 'T00:00:00Z') / 86400000);
@@ -444,6 +498,7 @@
         ]);
         const { sky, aspects } = showSky({ birthDate, birthTime: fields.birthTime.value, birthZone }, date, zone);
         writeDay(cycles, sky, aspects);
+        writeEncounters(birthDate, cycles.personalDay);
         byId('profile-panel').open = false;
         byId('reading').hidden = false;
         if (!automatic) {
