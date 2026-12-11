@@ -453,7 +453,7 @@ body.qm-soul-blueprint.dark-theme {
     min-width: 0;
     max-width: 100%;
     width: 100%;
-    min-height: 48px;
+    height: max(48px, 2.75rem);
     padding: .56rem .75rem;
     color: var(--text);
     background: var(--background) !important;
@@ -466,6 +466,17 @@ body.qm-soul-blueprint.dark-theme {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
     box-shadow: none;
+}
+/* Grid stretch accounts for native picker padding on narrow Safari screens. */
+.qm-soul-blueprint #readingForm .qm-native-field input,
+.qm-today :is(#daily-form, #connections-form) input:is([type="date"], [type="time"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    justify-self: stretch;
+    margin: 0;
 }
 .qm-native-field input::-webkit-date-and-time-value { min-width: 0; text-align: start; }
 .qm-native-field input::-webkit-datetime-edit { min-width: 0; padding: 0; }

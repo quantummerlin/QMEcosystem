@@ -1,9 +1,9 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v79';
+const CACHE_NAME = 'soul-blueprint-v80';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
-    '/soulblueprint/quantum-merlin.css?v=12',
+    '/soulblueprint/quantum-merlin.css?v=13',
     '/soulblueprint/connections/',
     '/soulblueprint/connections/codes.js?v=1',
     '/soulblueprint/vendor/qrcode.min.js?v=1',
