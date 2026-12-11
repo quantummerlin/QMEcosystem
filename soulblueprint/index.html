@@ -4793,6 +4793,28 @@
 </style>
     <link rel="stylesheet" href="/soulblueprint/quantum-merlin.css?v=15">
     <script src="/soulblueprint/bottom-nav.js?v=2" defer></script>
+    <style>
+        #resumeReading:not([hidden]) {
+            display: grid;
+            gap: .25rem;
+            width: min(100%, 21rem);
+            margin: 1.15rem auto .7rem;
+            padding: .9rem 1rem;
+            border: 1px solid #d4a65b;
+            border-radius: 1rem;
+            background: linear-gradient(130deg, #262320f5, #0b0b0ef5);
+            color: #f8ebd4;
+            font: inherit;
+            text-align: center;
+            overflow-wrap: anywhere;
+            cursor: pointer;
+            box-shadow: 0 6px 24px #0005, inset 0 0 0 4px #d4a65b12;
+        }
+        #resumeReading strong { font: 1.32rem/1.25 Georgia, serif; }
+        #resumeReading span { color: #ebc581; font-size: .93rem; }
+        #resumeReading:focus-visible { outline: 2px solid #ebc581; outline-offset: 4px; }
+        #resumeReading:not([hidden]) ~ p { display: none !important; }
+    </style>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint dark-theme">
     <!-- Welcome modal removed · Phase 2: users land directly on input form -->
@@ -4821,6 +4843,10 @@
             <div class="qm-art-copy">
                 <p class="qm-brand-name">Quantum Merlin</p>
                 <h1 id="brandName">Soul Blueprint</h1>
+                <button type="button" id="resumeReading" hidden>
+                    <strong id="resumeTitle"></strong>
+                    <span id="resumeProgress"></span>
+                </button>
                 <p class="tagline" id="tagline">Your lifetime reading</p>
                 <p class="sub-tagline" id="subTagline">5 ancient systems. 50-200 readings. One birth moment. Zero fluff.</p>
                 <p class="qm-free-reading">Free reading. No account needed. Calculated on your device.</p>
@@ -5376,8 +5402,29 @@
             return { read: readCount, total: total > 0 ? total : readCount };
         }
         
+        function renderResume(readings) {
+            const button = document.getElementById('resumeReading');
+            const activeId = readingStorage.getItem(ACTIVE_READING_KEY);
+            const reading = readings.find(item => item.id === activeId) || readings[0];
+            button.hidden = !reading;
+            button.onclick = null;
+            const title = document.getElementById('resumeTitle');
+            const progress = document.getElementById('resumeProgress');
+            title.textContent = progress.textContent = '';
+            if (!reading) return;
+            const read = Object.values(reading.progress || {}).filter(Boolean).length;
+            const total = reading.totalSectionCount;
+            const complete = total > 0 && read >= total;
+            title.textContent = (complete ? 'Revisit' : 'Continue') + ' · ' + (reading.userData.name || 'My reading');
+            progress.textContent = complete ? 'All parts read · Open from the start'
+                : total ? read + ' of ' + total + ' parts read · ' + (read ? 'Next unread part' : 'Begin reading')
+                : 'Open saved reading';
+            button.onclick = () => loadSavedReading(reading.id);
+        }
+
         function renderDashboard() {
             const readings = Object.values(getAllReadings()).sort((a, b) => b.updatedAt - a.updatedAt);
+            renderResume(readings);
             const list = document.getElementById('readingsList');
             document.getElementById('readingCount').textContent = readings.length;
             document.getElementById('readingsEmpty').hidden = readings.length > 0;
@@ -5448,7 +5495,8 @@
             const targetDate = reading.createdAt ? new Date(reading.createdAt) : new Date();
             const refreshed = calculateAllReadings(reading.userData, { targetDate, convention: 'birthday' });
             window.lastGeneratedReadings = refreshed;
-            displayResults(reading.userData, refreshed);
+            displayResults(reading.userData, refreshed, { resume: true });
+            renderDashboard();
             showSaveStatus(readingStorage.isPersistent(READINGS_STORAGE_KEY));
         }
         
@@ -5770,7 +5818,7 @@
         // DISPLAY RESULTS
         // ============================================
         
-        function displayResults(userData, readings) {
+        function displayResults(userData, readings, { resume = false } = {}) {
             const config = BRAND_CONFIG;
             
             // Always scroll to top on page load
@@ -5831,7 +5879,11 @@
             initSectionToggles();
             initScrollPersistence();
             updateReadingMeter();
-            if (!isExampleReading) restoreReadingPosition();
+            if (resume) {
+                const cards = document.querySelectorAll('#readingsContainer .reading-card[data-card-id]');
+                const next = Array.from(cards).find(card => !card.classList.contains('is-read'));
+                if (next || cards.length) jumpToSection(next || cards[0], true);
+            } else if (!isExampleReading) restoreReadingPosition();
         }
         
         function buildTableOfContents(readings) {
@@ -10300,7 +10352,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
             });
         }
 
-        function jumpToSection(card) {
+        function jumpToSection(card, instant = false) {
             const section = card.closest('.section-content');
             if (section?.classList.contains('collapsed')) toggleSection(section.dataset.sectionId);
             const subSection = card.closest('.sub-section');
@@ -10308,7 +10360,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
             card.classList.add('expanded');
             toggleReadingNav(false);
             card.focus({ preventScroll: true });
-            card.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+            card.scrollIntoView({ block: 'start', behavior: instant || matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         }
 
         function buildReadingNav() {
@@ -11059,7 +11111,8 @@ Together, these three create a soul signature that is entirely unique to ${name}
         // ============================================
         
         document.addEventListener('DOMContentLoaded', function() {
-            // Always scroll to top on page load/refresh
+            // Let explicit reading links and the resume button control the initial position.
+            if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
             window.scrollTo(0, 0);
             
             applyBrandConfig();
@@ -11116,8 +11169,6 @@ Together, these three create a soul signature that is entirely unique to ${name}
                 editingProfile = readings[editingReadingId]?.userData || null;
                 setBirthFields(draft.userData);
                 document.getElementById('draftStatus').textContent = 'Your unfinished birth details were restored.';
-            } else if (recent && !['#readingForm', '#myReadingsSection'].includes(location.hash)) {
-                loadSavedReading(recent.id);
             } else {
                 setBirthFields(recent?.userData || legacy);
                 if (!recent && legacy?.birthDate && legacy?.name && !location.hash) generateReading(legacy);
