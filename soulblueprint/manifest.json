@@ -3,6 +3,7 @@
   "short_name": "Soul Blueprint",
   "description": "Discover your Soul Blueprint with 65+ personalized cosmic readings. Birth chart astrology, numerology insights, and spiritual guidance.",
   "start_url": "/soulblueprint/",
+  "scope": "/soulblueprint/",
   "lang": "en",
   "id": "soul-blueprint-cosmic-reading",
   "display": "standalone",
@@ -31,7 +32,6 @@
   ],
   "screenshots": [],
   "categories": ["lifestyle", "entertainment"],
-  "lang": "en",
   "dir": "ltr",
   "prefer_related_applications": false
 }
