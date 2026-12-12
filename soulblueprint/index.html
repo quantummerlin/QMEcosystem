@@ -4832,6 +4832,26 @@
         .qm-reading-intro dt { font-weight: 650; margin: .75rem 0 .2rem; }
         .qm-reading-intro dd { margin: 0; }
     </style>
+    <style>
+        .qm-soul-blueprint .reading-card .qm-mark-read-top {
+            min-height: 44px;
+            padding: .3rem .55rem;
+            max-width: 6rem;
+            font-size: .8rem;
+            line-height: 1.15;
+            border: 1px solid var(--qm-trim);
+            border-radius: .55rem;
+            flex: 0 0 auto;
+            text-align: center;
+        }
+        .qm-soul-blueprint .reading-card .qm-mark-read-top.is-read {
+            color: var(--qm-gold) !important;
+            border-color: var(--qm-gold) !important;
+        }
+        @media (max-width: 26rem) {
+            .qm-soul-blueprint .reading-card .qm-mark-read-top { max-width: 4.85rem; }
+        }
+    </style>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint dark-theme">
     <!-- Welcome modal removed · Phase 2: users land directly on input form -->
@@ -10035,7 +10055,9 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                         </div>
                     </div>
                     <div class="reading-card-right">
-                        <span class="read-badge ${isRead ? 'is-read' : ''}" title="Mark as read">${isRead ? '' : ''}</span>
+                        <button type="button" class="mark-read-btn qm-mark-read-top ${isRead ? 'is-read' : ''}" aria-label="Mark this part as read" aria-pressed="${isRead}" onclick="markCardAsRead(event)">
+                            ${isRead ? '✓ Read' : 'Mark as read'}
+                        </button>
                         <span class="expand-icon" aria-hidden="true"></span>
                     </div>
                 </div>
@@ -10054,7 +10076,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                             <button type="button" class="transform-btn" onclick="showTransformOptions(event, '${cardId}')">
                                  Transform This
                             </button>
-                            <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" aria-pressed="${isRead}" onclick="markCardAsRead(event)">
+                            <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" onclick="markCardAsRead(event, true)">
                                 ${isRead ? 'Mark as unread' : 'Mark read and continue'}
                             </button>
                         </div>
@@ -10090,7 +10112,9 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                         </div>
                     </div>
                     <div class="reading-card-right">
-                        <span class="read-badge ${isRead ? 'is-read' : ''}" title="Mark as read">${isRead ? '' : ''}</span>
+                        <button type="button" class="mark-read-btn qm-mark-read-top ${isRead ? 'is-read' : ''}" aria-label="Mark this part as read" aria-pressed="${isRead}" onclick="markCardAsRead(event)">
+                            ${isRead ? '✓ Read' : 'Mark as read'}
+                        </button>
                         <span class="expand-icon" aria-hidden="true"></span>
                     </div>
                 </div>
@@ -10104,7 +10128,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                             <button type="button" class="transform-btn" onclick="showTransformOptions(event, '${cardId}')">
                                  Transform This
                             </button>
-                            <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" aria-pressed="${isRead}" onclick="markCardAsRead(event)">
+                            <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" onclick="markCardAsRead(event, true)">
                                 ${isRead ? 'Mark as unread' : 'Mark read and continue'}
                             </button>
                         </div>
@@ -10494,7 +10518,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
             }
         }
         
-        function markCardAsRead(event) {
+        function markCardAsRead(event, advance = false) {
             event.stopPropagation();
             const button = event.currentTarget;
             const card = button.closest('.reading-card[data-card-id]');
@@ -10503,10 +10527,15 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
             const id = card.dataset.cardId;
             const isRead = !card.classList.contains('is-read');
             card.classList.toggle('is-read', isRead);
-            card.querySelector('.read-badge')?.classList.toggle('is-read', isRead);
-            button.classList.toggle('is-read', isRead);
-            button.setAttribute('aria-pressed', String(isRead));
-            button.textContent = isRead ? 'Mark as unread' : 'Mark read and continue';
+            for (const control of card.querySelectorAll('.mark-read-btn')) {
+                control.classList.toggle('is-read', isRead);
+                if (control.classList.contains('qm-mark-read-top')) {
+                    control.setAttribute('aria-pressed', String(isRead));
+                    control.textContent = isRead ? '✓ Read' : 'Mark as read';
+                } else {
+                    control.textContent = isRead ? 'Mark as unread' : 'Mark read and continue';
+                }
+            }
             readSectionIds = isRead ? [...new Set([...readSectionIds, id])] : readSectionIds.filter(value => value !== id);
 
             if (currentReadingId && !isExampleReading) {
@@ -10518,7 +10547,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
             updateProgressDisplay();
             updateSectionCounts();
             checkCompletion();
-            if (isRead) {
+            if (isRead && advance) {
                 const next = nextUnreadCard(card);
                 if (next) {
                     card.classList.remove('expanded');
