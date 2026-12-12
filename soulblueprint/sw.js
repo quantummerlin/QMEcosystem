@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v103';
+const CACHE_NAME = 'soul-blueprint-v104';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -58,7 +58,8 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/icon-192.png?v=3',
     '/soulblueprint/icon-512.png?v=3',
     '/soulblueprint/favicon.ico',
-    '/soulblueprint/favicon.ico?v=3'
+    '/soulblueprint/favicon.ico?v=3',
+    '/soulblueprint/hourglass-tab-32.png'
 ];
 
 // Cache for shared readings (stored separately for offline access)
