@@ -4852,6 +4852,37 @@
             .qm-soul-blueprint .reading-card .qm-mark-read-top { max-width: 4.85rem; }
         }
     </style>
+    <style>
+        .qm-highlights-link {
+            display: inline-grid;
+            min-height: 44px;
+            place-items: center;
+            padding-inline: .9rem;
+            text-decoration: none;
+        }
+        #readingHighlights { margin-block: 1.4rem; text-align: center; }
+        #readingHighlights, #fullReadingHeading { scroll-margin-top: 5rem; }
+        #readingHighlights[hidden] { display: none; }
+        #highlightsSnapshot, #highlightsGuide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+            gap: .7rem;
+            margin-block: 1rem;
+        }
+        #highlightsSnapshot > div, #highlightsGuide > article {
+            min-width: 0;
+            padding: .75rem;
+            border: 1px solid var(--qm-trim);
+            border-radius: .65rem;
+        }
+        #highlightsSnapshot dd { margin: .25rem 0 0; color: var(--qm-gold); font-weight: 700; }
+        #highlightsGuide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+        #highlightsGuide > article { padding: 1rem; }
+        #highlightsGuide h3 { margin-top: 0; }
+        #highlightsCloser > summary { cursor: pointer; padding: .7rem; font-weight: 700; color: var(--qm-champagne); }
+        .qm-highlights-browse { display: inline-block; padding: .55rem; color: var(--qm-champagne); }
+        #fullReadingHeading { text-align: center; }
+    </style>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint dark-theme">
     <!-- Welcome modal removed · Phase 2: users land directly on input form -->
@@ -5002,6 +5033,7 @@
                 <p class="subject-name" id="subjectName"></p>
                 <p class="birth-info" id="birthInfo"></p>
                 <p class="birth-info" id="natalTimingNote"></p>
+                <a href="#readingHighlights" class="qm-gold-button qm-highlights-link">My highlights</a>
                 <button type="button" class="qm-gold-button qm-read-next" id="readNextPart" onclick="openNextReadingPart()">Read one part</button>
                 <div class="qm-reading-actions">
                     <a id="readingTodayLink" href="/soulblueprint/today/#from-blueprint">A Moment Today</a>
@@ -5033,6 +5065,17 @@
             </div>
             
             <!-- Opening Letter -->
+            <section id="readingHighlights" class="qm-ornate-panel" aria-labelledby="highlightsHeading" tabindex="-1" hidden>
+                <h2 id="highlightsHeading">Your highlights</h2>
+                <p>Start with the placements and numbers that anchor your reading.</p>
+                <dl id="highlightsSnapshot"></dl>
+                <p id="highlightsTiming" hidden></p>
+                <details id="highlightsCloser">
+                    <summary>Take a closer look</summary>
+                    <div id="highlightsGuide"></div>
+                </details>
+                <a href="#fullReadingHeading" class="qm-highlights-browse">Browse the full reading</a>
+            </section>
             <div class="opening-letter qm-ornate-panel">
                 <div class="opening-letter-header qm-art-chapter">
                     <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-book"></div></div>
@@ -5114,6 +5157,7 @@
             </div>
 
             <!-- Reading Sections -->
+            <h2 id="fullReadingHeading" tabindex="-1">Your full reading</h2>
             <div id="readingsContainer">
                 <!-- Populated by JavaScript -->
             </div>
@@ -5953,6 +5997,7 @@
 
             // Build Reading Sections
             buildReadingSections(userData, readings);
+            renderReadingHighlights(readings);
             
             // Build Reading Closing Summary
             buildReadingClosing(userData, readings);
@@ -6191,6 +6236,8 @@
                 ));
             }
             
+            celestialSection.lastElementChild.dataset.highlight = 'sun';
+
             // Moon Sign - DEEP READING (moonSign already declared in blueprint section)
             const deepMoon = (typeof DEEP_MOON_READINGS !== 'undefined') ? DEEP_MOON_READINGS[moonSign.name] : null;
             const moonEnhancements = getReadingEnhancements('moonSign', moonSign.name);
@@ -6228,6 +6275,8 @@
                 ));
             }
             
+            celestialSection.lastElementChild.dataset.highlight = 'moon';
+
             // Rising Sign - DEEP READING (risingSign already declared in blueprint section)
             if (risingSign.name && risingSign.name !== 'Unknown') {
                 const deepRising = (typeof DEEP_RISING_READINGS !== 'undefined') ? DEEP_RISING_READINGS[risingSign.name] : null;
@@ -6261,6 +6310,8 @@
                 }
             }
             
+            if (risingSign.name && risingSign.name !== 'Unknown') celestialSection.lastElementChild.dataset.highlight = 'rising';
+
             // Chinese Zodiac - Enhanced with deep readings and elemental influences
             const chineseReading = CHINESE_ZODIAC_READINGS[chineseZodiac.name];
             const deepChinese = typeof DEEP_CHINESE_ZODIAC_READINGS !== 'undefined' ? DEEP_CHINESE_ZODIAC_READINGS[chineseZodiac.name] : null;
@@ -7654,6 +7705,8 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                 ));
             }
             
+            numbersSection.lastElementChild.dataset.highlight = 'life-path';
+
             // Destiny Number - DEEP READING
             const destiny = readings.numerology.destiny;
             const deepDestiny = (typeof DEEP_DESTINY_READINGS !== 'undefined') ? DEEP_DESTINY_READINGS[destiny] : null;
@@ -10440,6 +10493,64 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
                 });
                 category.hidden = !matches;
             });
+        }
+
+        function renderReadingHighlights(readings) {
+            const panel = document.getElementById('readingHighlights');
+            const snapshot = document.getElementById('highlightsSnapshot');
+            const guide = document.getElementById('highlightsGuide');
+            const timingNote = document.getElementById('highlightsTiming');
+            document.getElementById('highlightsCloser').open = false;
+            snapshot.replaceChildren();
+            guide.replaceChildren();
+
+            const { sunSign, moonSign, risingSign, natalTiming } = readings.astrology;
+            const lifePath = readings.numerology.lifePath;
+            const entries = [
+                { key: 'sun', label: 'Sun sign', value: sunSign?.name, question: 'When do you feel most like yourself?' },
+                { key: 'moon', label: natalTiming?.exact ? 'Moon sign' : 'Moon sign (estimated)', value: moonSign?.name,
+                    question: 'What helps you feel settled when the day takes a turn?' },
+                { key: 'rising', label: 'Rising sign', value: risingSign?.name, question: 'What do people tend to notice when they first meet you?' },
+                { key: 'life-path', label: 'Life Path', value: lifePath, question: 'Where do you recognise this theme in a choice you’ve made?' }
+            ];
+
+            function textElement(tag, text) {
+                const element = document.createElement(tag);
+                element.textContent = text;
+                return element;
+            }
+
+            for (const entry of entries) {
+                if (!entry.value || entry.value === 'Unknown') continue;
+                const card = document.querySelector('#readingsContainer [data-highlight="' + entry.key + '"]');
+                if (!card) continue;
+                const tile = document.createElement('div');
+                tile.append(textElement('dt', entry.label), textElement('dd', entry.value));
+                snapshot.append(tile);
+
+                const stop = document.createElement('article');
+                stop.append(textElement('h3', entry.label + ' · ' + entry.value));
+                const paragraphs = Array.from(card.querySelectorAll('.reading-content p'));
+                const opening = paragraphs.map(p => p.textContent.trim())
+                    .find(text => text.length > 35 && !text.startsWith('These passages are written'));
+                if (opening) {
+                    const excerpt = opening.match(/^.*?[.!?](?=\s|$)/)?.[0] || opening;
+                    if (excerpt.length <= 280) stop.append(textElement('p', excerpt));
+                }
+                stop.append(textElement('p', entry.question));
+                const link = textElement('a', 'Go deeper into this part');
+                link.href = '#' + card.id;
+                link.setAttribute('aria-label', 'Go deeper into ' + entry.label.toLowerCase());
+                link.addEventListener('click', event => {
+                    event.preventDefault();
+                    jumpToSection(card);
+                });
+                stop.append(link);
+                guide.append(stop);
+            }
+            timingNote.hidden = Boolean(natalTiming?.exact);
+            timingNote.textContent = timingNote.hidden ? '' : 'The Moon sign is an estimate. Birth time and place can help narrow it down.';
+            panel.hidden = !snapshot.childElementCount;
         }
 
         function nextUnreadCard(after) {
