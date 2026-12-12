@@ -102,7 +102,7 @@ const TEMPLATE_DIVIDERS = {
 // Image assets per template, loaded at generation time and embedded as base64
 const TEMPLATE_IMAGES = {
     'cosmic-classic': {
-        cover:   { file: 'Cosmic Classic.jpg',        opacity: 0.40, blend: 'screen' },
+        tree:    { file: '/soulblueprint/art/celestial-scenes.webp' },
         divider: { file: 'Section Divider.jpg',       height: '8mm' },
     },
     'art-deco': {
@@ -671,6 +671,20 @@ function _buildImageCSS(im, isBuiltin) {
 }\n`;
     }
 
+    if (im.tree) {
+        c += `.cover-tree {
+  position: relative; z-index: 1;
+  width: min(52mm, 58%); aspect-ratio: 479 / 529; margin: 3mm auto 5mm;
+  border: .5pt solid #d4a65b; border-radius: 3mm;
+  background-image: url("${im.tree.uri}");
+  background-size: 320.6681% 193.5728%;
+  background-position: 50.0473% 96.7677%;
+  background-repeat: no-repeat;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}\n`;
+    }
+
     if (im.divider) {
         const s = isBuiltin ? '.section-sep' : '.heart-divider';
         c += `${s}{
@@ -700,6 +714,8 @@ function _injectImages(html, im, isBuiltin) {
     if (!im || !Object.keys(im).length) return html;
     html = html.replace('</style>', _buildImageCSS(im, isBuiltin) + '</style>');
     if (im.cover)  html = html.replace(/(<div[^>]*class="[^"]*\bcover\b[^"]*"[^>]*>)/, '$1<div class="cover-img-layer"></div>');
+    if (im.tree) html = html.replace('<div class="cover-subtitle">A Complete Cosmic Portrait</div>',
+        '$&<div class="cover-tree" role="img" aria-label="An illuminated tree rising from an open book"></div>');
     if (im.opener) html = html.replace(/(<div[^>]*class="[^"]*\bchapter-opener\b[^"]*"[^>]*>)/g, '$1<div class="chapter-opener-img"></div>');
     return html;
 }

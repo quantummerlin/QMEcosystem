@@ -785,7 +785,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            z-index: 1000;
+            z-index: 100000;
             place-items: center;
             overflow: auto;
             isolation: isolate;
@@ -4838,7 +4838,7 @@
 
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
-        <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
+        <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div></div>
         <div class="qm-loading-copy" role="status" aria-live="polite" aria-atomic="true">
             <div class="qm-loading-orbit" id="loadingOrbit" aria-hidden="true"></div>
             <p class="qm-loading-title" id="loadingTitle">Bringing your reading into focus</p>
@@ -4878,7 +4878,7 @@
                     <p>Open the new icon while you’re online so it can download what it needs. Once that’s done, you can open Soul Blueprint and generate a fresh reading in Today without internet.</p>
                 </details>
             </div>
-            <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-entrance"></div></div>
+            <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div></div>
         </header>
         
         <div class="container qm-entry-content">
@@ -4995,7 +4995,7 @@
                     <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="color:#ffd700;font-weight:600;text-decoration:none;margin-left:6px;">Create a Free Reading</a>
                 </div>
             </div>
-            <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div></div>
+            <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-book"></div></div>
         </div>
         
         <div class="container">
@@ -5319,7 +5319,7 @@
     <script src="/soulblueprint/reading-storage.js?v=1"></script>
     <script src="/soulblueprint/reading-backup.js?v=1"></script>
     <script src="save-share.js?v=51"></script>
-    <script src="book-generator.js?v=53"></script>
+    <script src="book-generator.js?v=54"></script>
     <script>
         // ============================================
         // MULTI-READING STORAGE SYSTEM
@@ -5592,26 +5592,28 @@
                 return;
             }
             
-            currentReadingId = readingId;
-            isExampleReading = false;
-            readSectionIds = Object.keys(reading.progress || {}).filter(id => reading.progress[id]);
-            readingStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(reading.progress || {}));
-            readingStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(reading.sectionCollapseState || {}));
-            readingStorage.setItem(SCROLL_POSITION_KEY, String(reading.scrollPosition || 0));
-            readingStorage.removeItem(SCROLL_SECTION_KEY);
-
-            window.lastUserData = reading.userData;
-            activateReading(reading);
-            syncReadingUrl();
-            setBirthFields(reading.userData);
-            const targetDate = reading.createdAt ? new Date(reading.createdAt) : new Date();
-            const refreshed = calculateAllReadings(reading.userData, { targetDate, convention: 'birthday' });
-            window.lastGeneratedReadings = refreshed;
-            displayResults(reading.userData, refreshed, { resume: true });
-            renderDashboard();
-            showSaveStatus(readingStorage.isPersistent(READINGS_STORAGE_KEY));
+            return withReadingReveal(reading.userData, () => {
+                const targetDate = reading.createdAt ? new Date(reading.createdAt) : new Date();
+                const refreshed = calculateAllReadings(reading.userData, { targetDate, convention: 'birthday' });
+                currentReadingId = readingId;
+                isExampleReading = false;
+                readSectionIds = Object.keys(reading.progress || {}).filter(id => reading.progress[id]);
+                readingStorage.setItem(READ_PROGRESS_KEY, JSON.stringify(reading.progress || {}));
+                readingStorage.setItem(SECTION_COLLAPSE_KEY, JSON.stringify(reading.sectionCollapseState || {}));
+                readingStorage.setItem(SCROLL_POSITION_KEY, String(reading.scrollPosition || 0));
+                readingStorage.removeItem(SCROLL_SECTION_KEY);
+    
+                window.lastUserData = reading.userData;
+                activateReading(reading);
+                syncReadingUrl();
+                setBirthFields(reading.userData);
+                window.lastGeneratedReadings = refreshed;
+                displayResults(reading.userData, refreshed, { resume: true });
+                renderDashboard();
+                showSaveStatus(readingStorage.isPersistent(READINGS_STORAGE_KEY));
+            }, { resume: true });
         }
-        
+
         // ============================================
         // APPLY BRAND CONFIGURATION
         // ============================================
@@ -5788,20 +5790,19 @@
         // READING GENERATION
         // ============================================
         
-        async function generateReading(userData, { example = false } = {}) {
+        async function withReadingReveal(userData, showReading, { resume = false } = {}) {
             const overlay = document.getElementById('loadingOverlay');
             if (overlay.classList.contains('active')) return;
             const submit = document.getElementById('submitBtn');
             const loadingText = document.getElementById('loadingText');
-            const generatedAt = new Date();
             const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
             const startedAt = performance.now();
             const orbit = document.getElementById('loadingOrbit');
 
             submit.disabled = true;
             document.getElementById('loadingTitle').textContent = userData.name
-                ? 'A reading for ' + userData.name : 'Bringing your reading into focus';
-            loadingText.textContent = 'Working out your birth chart and numbers';
+                ? (resume ? 'Opening the reading for ' : 'A reading for ') + userData.name : 'Bringing your reading into focus';
+            loadingText.textContent = resume ? 'Finding where you left off' : 'Working out your birth chart and numbers';
             overlay.classList.add('active');
 
             try {
@@ -5817,7 +5818,28 @@
                     star.style.setProperty('--star-delay', (index * 38) + 'ms');
                     return star;
                 }));
-                await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                showReading(loadingText);
+                const remaining = reducedMotion ? 0 : 950 - (performance.now() - startedAt);
+                if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+                if (!resume) {
+                    const title = document.getElementById('resultTitle');
+                    title.tabIndex = -1;
+                    title.focus({ preventScroll: true });
+                }
+            } catch (error) {
+                console.error('Error generating reading:', error);
+                overlay.classList.remove('active');
+                alert(resume ? 'The saved reading couldn’t be opened. Please try again.' : 'The reading couldn’t be created. Please try again.');
+            } finally {
+                overlay.classList.remove('active');
+                submit.disabled = false;
+            }
+        }
+
+        function generateReading(userData, { example = false } = {}) {
+            const generatedAt = new Date();
+            return withReadingReveal(userData, loadingText => {
                 const readings = calculateAllReadings(userData, { targetDate: generatedAt, convention: 'birthday' });
                 loadingText.textContent = 'Putting your reading together';
 
@@ -5858,22 +5880,9 @@
                 }
                 
                 renderDashboard();
-                // Allow a brief reveal when generation is fast.
-                const remaining = reducedMotion ? 0 : 740 - (performance.now() - startedAt);
-                if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
-                const title = document.getElementById('resultTitle');
-                title.tabIndex = -1;
-                title.focus({ preventScroll: true });
-            } catch (error) {
-                console.error('Error generating reading:', error);
-                overlay.classList.remove('active');
-                alert('Something went wrong while generating the reading. Please try again or refresh the page.');
-            } finally {
-                overlay.classList.remove('active');
-                submit.disabled = false;
-            }
+            });
         }
-        
+
         // ============================================
         // DISPLAY RESULTS
         // ============================================

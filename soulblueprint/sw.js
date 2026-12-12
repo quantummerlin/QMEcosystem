@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v99';
+const CACHE_NAME = 'soul-blueprint-v100';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -47,7 +47,7 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/age-language.js?v=52',
     '/soulblueprint/life-pattern-readings.js?v=51',
     '/soulblueprint/config.js?v=55',
-    '/soulblueprint/book-generator.js?v=53',
+    '/soulblueprint/book-generator.js?v=54',
     '/soulblueprint/save-share.js?v=51',
     '/soulblueprint/manifest.json',
     '/soulblueprint/manifest.json?v=5',
