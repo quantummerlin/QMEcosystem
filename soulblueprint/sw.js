@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v98';
+const CACHE_NAME = 'soul-blueprint-v99';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',

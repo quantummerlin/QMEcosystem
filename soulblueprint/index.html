@@ -782,62 +782,86 @@
         
         /* Loading State */
         .loading-overlay {
-            display: flex;
+            display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0,0,0,0.85);
+            inset: 0;
             z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.4s ease;
+            place-items: center;
+            overflow: auto;
+            isolation: isolate;
+            background: #0b0b0e;
+            color: #f6e6c6;
+            padding: 1.25rem;
         }
-        
-        .loading-overlay.active {
-            opacity: 1;
-            pointer-events: auto;
+        .loading-overlay.active { display: grid; }
+        .loading-overlay .qm-art-backdrop { z-index: -1; inset: 0; }
+        .loading-overlay .qm-art-backdrop::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 42%, #0b0b0e28 0%, #0b0b0edb 67%, #0b0b0e 100%);
         }
-        
-        .loading-spinner {
-            width: 60px;
-            height: 60px;
-            border: 4px solid rgba(255,255,255,0.2);
-            border-top-color: var(--primary);
+        .qm-loading-copy {
+            display: grid;
+            justify-items: center;
+            text-align: center;
+            max-width: 26rem;
+            overflow-wrap: anywhere;
+            padding: 1.35rem clamp(1rem, 5vw, 2.2rem);
+            border-radius: 1.25rem;
+            background: #0b0b0eea;
+            border: 1px solid #d4a65b70;
+        }
+        .qm-loading-title {
+            margin: .75rem 0 .45rem;
+            font: 500 clamp(1.55rem, 5.5vw, 2.25rem)/1.15 Georgia, serif;
+        }
+        .loading-text { color: #efc980; line-height: 1.5; }
+        .qm-loading-orbit {
+            position: relative;
+            width: clamp(5rem, 24vw, 8rem);
+            aspect-ratio: 1;
+            border: 1px solid #d4a65b72;
             border-radius: 50%;
-            animation: spin 1s linear infinite;
+            background: radial-gradient(circle, #d4a65b40, #d4a65b0a 55%, #0b0b0e00 70%);
+            box-shadow: 0 0 2.4rem #d4a65b22;
         }
-        
-        @keyframes spin {
-            to { transform: rotate(360deg); }
+        .qm-loading-orbit::after {
+            content: "";
+            position: absolute;
+            inset: 24%;
+            border: 1px solid #d4a65b60;
+            border-radius: 50%;
         }
-        
-        .loading-text {
-            color: white;
-            margin-top: 20px;
-            font-size: 1.2rem;
+        .qm-loading-star {
+            position: absolute;
+            left: var(--star-x);
+            top: var(--star-y);
+            width: .32rem;
+            height: .32rem;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: #fff0cf;
+            box-shadow: 0 0 .6rem .1rem #d4a65bab;
         }
-        
-        .loading-progress {
-            width: 200px;
-            height: 6px;
-            background: rgba(255,255,255,0.2);
-            border-radius: 3px;
-            margin-top: 15px;
-            overflow: hidden;
+        @media (prefers-reduced-motion: no-preference) {
+            .loading-overlay.active .qm-loading-orbit {
+                animation: qm-loader-orbit 700ms ease-out both;
+            }
+            .loading-overlay.active .qm-loading-star {
+                animation: qm-loader-star 340ms ease-out both;
+                animation-delay: var(--star-delay);
+            }
+            @keyframes qm-loader-orbit {
+                from { transform: scale(.76) rotate(-18deg); opacity: .4; }
+                to { transform: scale(1) rotate(0); opacity: 1; }
+            }
+            @keyframes qm-loader-star {
+                from { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+                to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            }
         }
-        
-        .loading-progress-bar {
-            height: 100%;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            width: 0%;
-            transition: width 0.3s ease;
-        }
-        
+
         /* Results Section */
         .results-section {
             display: none;
@@ -4391,28 +4415,6 @@
             }
         }
         
-        /* Smooth loading enhancements */
-        .loading-spinner {
-            animation: spin 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-        }
-        
-        .loading-text {
-            transition: opacity 0.4s ease;
-        }
-        
-        .loading-progress-bar {
-            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        @keyframes loadPulse {
-            0%, 100% { opacity: 0.7; }
-            50% { opacity: 1; }
-        }
-        
-        .loading-overlay.active .loading-text {
-            animation: loadPulse 2s ease-in-out infinite;
-        }
-
         /* ========== Phase 1: Blueprint Playbook Features ========== */
         
         /* Transform button on reading cards */
@@ -4836,13 +4838,14 @@
 
     <!-- Loading Overlay -->
     <div class="loading-overlay" id="loadingOverlay">
-        <div class="loading-spinner"></div>
-        <div class="loading-text" id="loadingText">Discovering the soul's story...</div>
-        <div class="loading-progress">
-            <div class="loading-progress-bar" id="loadingProgressBar"></div>
+        <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
+        <div class="qm-loading-copy" role="status" aria-live="polite" aria-atomic="true">
+            <div class="qm-loading-orbit" id="loadingOrbit" aria-hidden="true"></div>
+            <p class="qm-loading-title" id="loadingTitle">Bringing your reading into focus</p>
+            <p class="loading-text" id="loadingText">Working out your birth chart and numbers</p>
         </div>
     </div>
-    
+
     <nav class="qm-bottom-nav" aria-label="Soul Blueprint navigation">
         <div class="qm-tab-bar">
             <a class="qm-tab" href="/soulblueprint/#readingForm" aria-label="Read: Soul Blueprint generator" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.8-2-5.8-2.4-9-1v14c3.2-1.4 6.2-1 9 1 2.8-2 5.8-2.4 9-1V5c-3.2-1.4-6.2-1-9 1Zm0 0v14"/></svg><span>Read</span></a>
@@ -5655,7 +5658,6 @@
             
             
             document.getElementById('submitBtn').textContent = config.ctaButton;
-            document.getElementById('loadingText').textContent = config.loadingMessage;
             
             // Apply result page text
             document.getElementById('resultTitle').textContent = config.resultTitle;
@@ -5787,65 +5789,38 @@
         // ============================================
         
         async function generateReading(userData, { example = false } = {}) {
-            const generatedAt = new Date();
-            // Show loading
             const overlay = document.getElementById('loadingOverlay');
-            const progressBar = document.getElementById('loadingProgressBar');
+            if (overlay.classList.contains('active')) return;
+            const submit = document.getElementById('submitBtn');
             const loadingText = document.getElementById('loadingText');
-            progressBar.style.width = '0%';
+            const generatedAt = new Date();
+            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const startedAt = performance.now();
+            const orbit = document.getElementById('loadingOrbit');
+
+            submit.disabled = true;
+            document.getElementById('loadingTitle').textContent = userData.name
+                ? 'A reading for ' + userData.name : 'Bringing your reading into focus';
+            loadingText.textContent = 'Working out your birth chart and numbers';
             overlay.classList.add('active');
-            
-            // Cycling loading messages
-            const userName = userData.name || 'your';
-            const loadingMessages = [
-                `Mapping the stars at ${userName}'s moment of birth`,
-                `Calculating ${userName}'s planetary positions`,
-                `Analyzing celestial patterns`,
-                `Reading the numerology in ${userName}'s name`,
-                `Building ${userName}'s complete reading`,
-                'Almost there'
-            ];
-            let msgIndex = 0;
-            loadingText.textContent = loadingMessages[0];
-            const messageInterval = setInterval(() => {
-                msgIndex = (msgIndex + 1) % loadingMessages.length;
-                loadingText.style.opacity = '0';
-                setTimeout(() => {
-                    loadingText.textContent = loadingMessages[msgIndex];
-                    loadingText.style.opacity = '1';
-                }, 400);
-            }, 2800);
-            
-            // Smooth progress curve (deliberate pacing · slows near end for anticipation)
-            let progress = 0;
-            const progressInterval = setInterval(() => {
-                const remaining = 90 - progress;
-                progress += remaining * 0.04 + 0.3;
-                if (progress > 90) progress = 90;
-                progressBar.style.width = progress + '%';
-            }, 200);
-            
-            await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
 
             try {
-                // Calculate all readings
+                // The lights are a motif inspired by the Life Path number, not a sky map.
+                const lifePath = calculateLifePath(userData.birthDate);
+                const starCount = 3 + lifePath % 7;
+                orbit.replaceChildren(...Array.from({ length: starCount }, (_, index) => {
+                    const angle = (index / starCount - .25) * 2 * Math.PI;
+                    const star = document.createElement('span');
+                    star.className = 'qm-loading-star';
+                    star.style.setProperty('--star-x', (50 + 50 * Math.cos(angle)) + '%');
+                    star.style.setProperty('--star-y', (50 + 50 * Math.sin(angle)) + '%');
+                    star.style.setProperty('--star-delay', (index * 38) + 'ms');
+                    return star;
+                }));
+                await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
                 const readings = calculateAllReadings(userData, { targetDate: generatedAt, convention: 'birthday' });
-                
-                // Complete progress
-                clearInterval(progressInterval);
-                clearInterval(messageInterval);
-                loadingText.style.opacity = '0';
-                setTimeout(() => {
-                    loadingText.textContent = 'Your reading is ready';
-                    loadingText.style.opacity = '1';
-                }, 300);
-                progressBar.style.width = '100%';
-                
-                // Hide loading
-                overlay.classList.remove('active');
-                // Reset for next time
-                setTimeout(() => { progressBar.style.width = '0%'; }, 500);
-                
+                loadingText.textContent = 'Putting your reading together';
+
                 isExampleReading = example;
                 currentReadingId = null;
                 window.lastUserData = userData;
@@ -5882,16 +5857,20 @@
                     updateReadingTotalCount(currentReadingId, totalSectionCount);
                 }
                 
-                // Update dashboard
                 renderDashboard();
+                // Allow a brief reveal when generation is fast.
+                const remaining = reducedMotion ? 0 : 740 - (performance.now() - startedAt);
+                if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+                const title = document.getElementById('resultTitle');
+                title.tabIndex = -1;
+                title.focus({ preventScroll: true });
             } catch (error) {
                 console.error('Error generating reading:', error);
-                clearInterval(progressInterval);
-                clearInterval(messageInterval);
                 overlay.classList.remove('active');
-                setTimeout(() => { progressBar.style.width = '0%'; }, 500);
                 alert('Something went wrong while generating the reading. Please try again or refresh the page.');
-
+            } finally {
+                overlay.classList.remove('active');
+                submit.disabled = false;
             }
         }
         
