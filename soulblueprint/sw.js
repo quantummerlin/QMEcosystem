@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v100';
+const CACHE_NAME = 'soul-blueprint-v101';
 const ASSETS_TO_CACHE = [
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -50,14 +50,15 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/book-generator.js?v=54',
     '/soulblueprint/save-share.js?v=51',
     '/soulblueprint/manifest.json',
-    '/soulblueprint/manifest.json?v=5',
+    '/soulblueprint/manifest.json?v=6',
     '/soulblueprint/icon-512.png',
     '/soulblueprint/icon-192.png',
     '/soulblueprint/icon-180.png',
-    '/soulblueprint/icon-180.png?v=2',
-    '/soulblueprint/icon-192.png?v=2',
-    '/soulblueprint/icon-512.png?v=2',
-    '/soulblueprint/favicon.ico'
+    '/soulblueprint/icon-180.png?v=3',
+    '/soulblueprint/icon-192.png?v=3',
+    '/soulblueprint/icon-512.png?v=3',
+    '/soulblueprint/favicon.ico',
+    '/soulblueprint/favicon.ico?v=3'
 ];
 
 // Cache for shared readings (stored separately for offline access)
