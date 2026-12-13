@@ -5235,149 +5235,15 @@
                 <!-- Populated by JavaScript -->
             </div>
             
-            <!-- Completion Celebration -->
-            <div class="completion-celebration">
-                <div class="celebration-icon"></div>
-                <h3>Reading Complete! </h3>
-                <p>You've explored all the cosmic insights in this reading.</p>
-                <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(118,75,162,0.06)); border-radius: 16px; border: 1px solid rgba(255,215,0,0.2); text-align:center;">
-                    <p style="font-size: 1rem; margin-bottom: 12px;"><strong> Want Your Own Personalised Reading?</strong></p>
-                    <p style="font-size: 0.95rem; margin-bottom: 16px;">Generate readings for yourself, friends & family with printable books and options to copy or share a link to Soul Blueprint.</p>
-                    <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="display:inline-block;padding:13px 36px;background:linear-gradient(135deg,#ffd700,#e6ac00);color:#1a0a2e;border:none;border-radius:25px;font-weight:700;font-size:0.98rem;cursor:pointer;text-decoration:none;box-shadow:0 4px 20px rgba(255,215,0,0.25);">Create a Free Reading</a>
-                    
-                </div>
-
-                <!-- Discover More Section -->
-                <div style="margin-top: 24px; padding: 20px; background: rgba(255,255,255,.5); border-radius: 16px; border: 1px solid rgba(102,126,234,0.1);">
-                    <p style="font-size: 1rem; margin-bottom: 4px;"><strong> Go Deeper</strong></p>
-                    <p style="font-size: .9rem; color: #636e72; margin-bottom: 14px;">Guides to understand and use your reading:</p>
-                    <div class="discover-links">
-                        <a href="/soulblueprint/articles/turn-reading-into-infographic/" class="discover-link">
-                            <span class="discover-link-icon"></span>
-                            <span>Turn This Into an Infographic</span>
-                        </a>
-                        <a href="/soulblueprint/articles/how-ai-reads-birth-charts/" class="discover-link">
-                            <span class="discover-link-icon"></span>
-                            <span>How AI Reads Your Chart</span>
-                        </a>
-                        <a href="/soulblueprint/articles/best-ai-prompts-self-discovery/" class="discover-link">
-                            <span class="discover-link-icon"></span>
-                            <span>25 Self-Discovery Prompts</span>
-                        </a>
-                        <a href="/soulblueprint/articles/ai-tools-journaling-reflection/" class="discover-link">
-                            <span class="discover-link-icon"></span>
-                            <span>AI Journaling Guide</span>
-                        </a>
-                        
-                        <a href="/soulblueprint/articles/" class="discover-link">
-                            <span class="discover-link-icon"></span>
-                            <span>All 70+ Guides</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="action-buttons" id="action-buttons" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:20px 0;"><button class="action-btn primary qm-gold-button" type="button" onclick="exportPDFBook()">Create Free Keepsake Book</button><button class="action-btn" type="button" onclick="copyAllReadings()">Copy Complete Blueprint</button><button class="action-btn" type="button" onclick="shareReading()">Share Reading</button><button class="action-btn" type="button" onclick="startNewReading()">New Reading</button></div>
-
-            <!-- Quick Transform Section -->
-            <div class="quick-transform-section" id="quickTransformSection">
-                <h3> Transform Your Reading</h3>
-                <p class="qt-subtitle">Pick what you want to create:</p>
-                <div class="quick-transform-grid">
-                    <button class="quick-transform-btn" onclick="quickTransform('portrait')"> AI Portrait</button>
-                    <button class="quick-transform-btn" onclick="quickTransform('infographic')"> Infographic</button>
-                    <button class="quick-transform-btn" onclick="quickTransform('story')"> Story</button>
-                    <button class="quick-transform-btn" onclick="quickTransform('affirmation')"> Affirmations</button>
-                    <button class="quick-transform-btn" onclick="quickTransform('meditation')"> Meditation</button>
-                    <button class="quick-transform-btn" onclick="quickTransform('routine')"> Daily Routine</button>
-                </div>
-                <div class="quick-prompt-output" id="quickPromptOutput">
-                    <div class="qt-instruction-bar"> <strong>Copy this prompt</strong> and paste it into <strong>ChatGPT</strong> or <strong>Gemini</strong></div>
-                    <pre id="quickPromptText"></pre>
-                    <button class="quick-prompt-copy" onclick="copyQuickPrompt()"> Copy Prompt · Then Paste Into ChatGPT or Gemini</button>
-                </div>
-                <p style="text-align:center;margin-top:14px;font-size:0.88rem;opacity:0.75;">Want more control? <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" style="color:#667eea;text-decoration:none;font-weight:600;" target="_blank">Open the Prompt Builder</a></p>
-            </div>
-            
-            <!-- Playbook Navigation -->
-            <div class="playbook-navigation" id="playbookNavigation">
-                <h3>Go Deeper with the Playbooks</h3>
-                <p class="pb-subtitle">Full step-by-step guides for each transformation type</p>
-                <div class="playbook-grid">
-                    <a href="/soulblueprint/playbooks/visual-art.html" target="_blank" class="playbook-card">
-                        <span class="pb-icon"></span>
-                        <div class="pb-info">
-                            <h4>Visual Art</h4>
-                            <p>Create 40-60 AI-generated images from your readings</p>
-                        </div>
-                    </a>
-                    <a href="/soulblueprint/playbooks/infographics.html" target="_blank" class="playbook-card">
-                        <span class="pb-icon"></span>
-                        <div class="pb-info">
-                            <h4>Infographics</h4>
-                            <p>Design 15-20 data visualizations of your cosmic profile</p>
-                        </div>
-                    </a>
-                    <a href="/soulblueprint/playbooks/stories.html" target="_blank" class="playbook-card">
-                        <span class="pb-icon"></span>
-                        <div class="pb-info">
-                            <h4>Stories</h4>
-                            <p>Transform readings into hero's journeys, myths and fairy tales</p>
-                        </div>
-                    </a>
-                    <a href="/soulblueprint/playbooks/practical.html" target="_blank" class="playbook-card">
-                        <span class="pb-icon"></span>
-                        <div class="pb-info">
-                            <h4>Practical Tools</h4>
-                            <p>Daily routines, career guides, relationship insights</p>
-                        </div>
-                    </a>
-                    <a href="/soulblueprint/playbooks/spiritual.html" target="_blank" class="playbook-card">
-                        <span class="pb-icon"></span>
-                        <div class="pb-info">
-                            <h4>Spiritual Tools</h4>
-                            <p>Meditations, affirmations, rituals, journal prompts</p>
-                        </div>
-                    </a>
-                    <a href="/soulblueprint/playbooks/language.html" target="_blank" class="playbook-card">
-                        <span class="pb-icon"></span>
-                        <div class="pb-info">
-                            <h4>Language</h4>
-                            <p>Rewrite your readings in different voices and perspectives</p>
-                        </div>
-                    </a>
-                </div>
-                <p style="text-align:center;margin-top:14px;font-size:0.9rem;">
-                    <a href="/soulblueprint/playbooks/" style="color:#667eea;text-decoration:none;font-weight:600;">Browse All Playbooks</a>
-                </p>
-            </div>
-            
-            <!-- Cross-Product Bridge -->
-            <div style="margin:30px 0;padding:24px;background:linear-gradient(135deg,rgba(102,126,234,0.04),rgba(118,75,162,0.04));border-radius:16px;border:1px solid rgba(102,126,234,0.1);text-align:center;">
-                <p style="font-size:1rem;margin-bottom:6px;"><strong> Explore More from Quantum Merlin</strong></p>
-                <p style="font-size:0.88rem;color:#636e72;margin-bottom:16px;">What would you like to explore next?</p>
-                <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
-                    <a href="https://quantummerlin.com/chinesezodiac/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Chinese Zodiac</a>
-                    <a href="https://quantummerlin.com/tarot/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Tarot Reading</a>
-                    <a href="https://quantummerlin.com/crystals/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> Crystal Guide</a>
-                    <a href="https://quantummerlin.com/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:10px 18px;background:rgba(255,255,255,0.8);border:1px solid rgba(102,126,234,0.15);border-radius:12px;text-decoration:none;color:#333;font-size:0.9rem;font-weight:500;transition:all 0.2s;"> All Tools</a>
-                </div>
-            </div>
-
-            <!-- Reading Summary & Closing -->
             <div id="readingClosing" class="reading-closing">
                 <!-- Populated by JavaScript -->
             </div>
 
-            <!-- Post-Reading Action Panel -->
-            <div id="postReadingActions" style="display:none;margin:28px 0;">
-                <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px;background:linear-gradient(135deg,rgba(102,126,234,0.12),rgba(118,75,162,0.12));border:1.5px solid rgba(102,126,234,0.25);border-radius:16px;text-decoration:none;color:inherit;text-align:center;transition:all 0.2s;cursor:pointer;">
-                    <span style="font-size:1.8rem;"></span>
-                    <span style="font-weight:700;font-size:0.95rem;color:#2d1b4e;">Build AI Prompts</span>
-                    <span style="font-size:0.78rem;opacity:0.65;line-height:1.4;">Turn your reading into personalised AI prompts for reflection, journaling & guidance</span>
-                </a>
+            <div class="completion-celebration">
+                <h3>Reading complete</h3>
+                <p>You’ve finished your Soul Blueprint.</p>
             </div>
-            
+
             <!-- Reading Nav Float -->
             <div class="reading-nav-float" id="readingNavFloat">
                 <button type="button" class="nav-toggle-btn" id="readingNavToggle" onclick="toggleReadingNav()" aria-controls="readingNavPanel" aria-expanded="false">
@@ -6076,9 +5942,6 @@
             // Build Reading Closing Summary
             buildReadingClosing(userData, readings);
 
-            // Show post-reading action panel
-            const postActions = document.getElementById('postReadingActions');
-            if (postActions) postActions.style.display = 'grid';
             
             updateProgressDisplay();
             
@@ -9189,30 +9052,12 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             
             // ========== Phase 1: Post-build setup ==========
             
-            // Add master batch copy button (pro only)
-            if (window.SB_PRO) {
-                const masterBatch = document.createElement('div');
-                masterBatch.className = 'batch-copy-section';
-                masterBatch.innerHTML = '<button class="batch-copy-btn master" onclick="copyAllReadings()"> Copy Complete Blueprint</button>';
-                container.appendChild(masterBatch);
-            }
-            
-            // Show playbook navigation
-            const pbNav = document.getElementById('playbookNavigation');
-            if (pbNav) pbNav.style.display = 'block';
-            
             // Show reading nav float and build nav
             const navFloat = document.getElementById('readingNavFloat');
             if (navFloat) navFloat.style.display = 'block';
             buildReadingNav();
             
-            // Show quick transform section
-            const qtSection = document.getElementById('quickTransformSection');
-            if (qtSection) qtSection.style.display = 'block';
-            
-            // Show expand-all section
-            const eaSection = document.getElementById('expandAllSection');
-            if (eaSection) eaSection.style.display = 'block';
+
         }
         
         // Update section headers with reading progress (read/total format)
@@ -10199,12 +10044,6 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                         ${strengthsChallengesHtml}
                         ${enhancementsHtml}
                         <div class="card-actions">
-                            <button type="button" class="copy-reading-btn" onclick="copyReadingText(event, '${cardId}')">
-                                 Copy Reading
-                            </button>
-                            <button type="button" class="transform-btn" onclick="showTransformOptions(event, '${cardId}')">
-                                 Transform This
-                            </button>
                             <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" onclick="markCardAsRead(event, true)">
                                 ${isRead ? 'Mark as unread' : 'Mark read and continue'}
                             </button>
@@ -10253,12 +10092,6 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     <div class="reading-card-content">
                         ${bodyHtml}
                         <div class="card-actions">
-                            <button type="button" class="copy-reading-btn" onclick="copyReadingText(event, '${cardId}')">
-                                 Copy Reading
-                            </button>
-                            <button type="button" class="transform-btn" onclick="showTransformOptions(event, '${cardId}')">
-                                 Transform This
-                            </button>
                             <button type="button" class="mark-read-btn ${isRead ? 'is-read' : ''}" onclick="markCardAsRead(event, true)">
                                 ${isRead ? 'Mark as unread' : 'Mark read and continue'}
                             </button>
