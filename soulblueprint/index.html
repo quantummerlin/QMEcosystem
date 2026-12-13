@@ -795,6 +795,38 @@
             padding: 1.25rem;
         }
         .loading-overlay.active { display: grid; }
+        .loading-overlay.is-revealing { pointer-events: none; }
+        .qm-loading-hourglass {
+            position: absolute;
+            inset: 14%;
+            width: 72%;
+            height: 72%;
+            border-radius: 50%;
+            object-fit: contain;
+            mix-blend-mode: screen;
+        }
+        .qm-loading-lights {
+            position: absolute;
+            inset: 0;
+        }
+        .qm-welcome-dialog {
+            box-sizing: border-box;
+            width: min(27rem, calc(100% - 2rem));
+            max-height: calc(100% - 2rem);
+            overflow: auto;
+            padding: clamp(1.3rem, 5vw, 2rem);
+            border: 1px solid #d4a65b;
+            border-radius: 1.2rem;
+            background: #181613;
+            color: #f6e6c6;
+            text-align: center;
+        }
+        .qm-welcome-dialog::backdrop { background: #0b0b0ed9; }
+        .qm-welcome-dialog img { display: block; width: 4.5rem; height: 4.5rem; margin: 0 auto .7rem; border-radius: .85rem; }
+        .qm-welcome-dialog h2 { color: #f6e6c6; margin: .4rem 0; }
+        .qm-welcome-dialog p { line-height: 1.55; margin: .65rem 0 .9rem; }
+        .qm-welcome-dialog .qm-welcome-gift { color: #e6cfa4; font-size: .88rem; }
+        .qm-welcome-dialog button { min-height: 44px; padding-inline: 1.15rem; }
         .loading-overlay .qm-art-backdrop { z-index: -1; inset: 0; }
         .loading-overlay .qm-art-backdrop::after {
             content: "";
@@ -820,7 +852,7 @@
         .loading-text { color: #efc980; line-height: 1.5; }
         .qm-loading-orbit {
             position: relative;
-            width: clamp(5rem, 24vw, 8rem);
+            width: clamp(8rem, 38vw, 12rem);
             aspect-ratio: 1;
             border: 1px solid #d4a65b72;
             border-radius: 50%;
@@ -847,15 +879,23 @@
         }
         @media (prefers-reduced-motion: no-preference) {
             .loading-overlay.active .qm-loading-orbit {
-                animation: qm-loader-orbit 700ms ease-out both;
+                animation: qm-loader-orbit 1.35s ease-out both;
             }
+            .loading-overlay.active .qm-loading-lights {
+                animation: qm-loader-turn 1.65s ease-out both;
+            }
+            .loading-overlay.is-revealing {
+                animation: qm-loader-uncover 340ms ease-in-out both;
+            }
+            @keyframes qm-loader-turn { from { transform: rotate(-125deg); } to { transform: rotate(55deg); } }
+            @keyframes qm-loader-uncover { to { opacity: 0; } }
             .loading-overlay.active .qm-loading-star {
                 animation: qm-loader-star 340ms ease-out both;
                 animation-delay: var(--star-delay);
             }
             @keyframes qm-loader-orbit {
-                from { transform: scale(.76) rotate(-18deg); opacity: .4; }
-                to { transform: scale(1) rotate(0); opacity: 1; }
+                from { transform: scale(.72); opacity: .55; }
+                to { transform: scale(1); opacity: 1; }
             }
             @keyframes qm-loader-star {
                 from { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
@@ -4889,10 +4929,21 @@
     <!-- Welcome modal removed · Phase 2: users land directly on input form -->
 
     <!-- Loading Overlay -->
+    <dialog class="qm-welcome-dialog" id="firstVisitWelcome" aria-labelledby="firstVisitHeading">
+        <img src="/soulblueprint/icon-180.png?v=3" alt="" width="180" height="180">
+        <h2 id="firstVisitHeading">Welcome to Soul Blueprint</h2>
+        <p>It’s free to explore. There’s no account to create.</p>
+        <p>Your reading is made here in your browser. Your birth details and reading progress stay on this device.</p>
+        <p class="qm-welcome-gift">If you choose to create a gift link, we upload a copy of that reading so the recipient can open it.</p>
+        <form method="dialog"><button class="qm-gold-button" type="submit">Explore Soul Blueprint</button></form>
+    </dialog>
     <div class="loading-overlay" id="loadingOverlay">
         <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div></div>
         <div class="qm-loading-copy" role="status" aria-live="polite" aria-atomic="true">
-            <div class="qm-loading-orbit" id="loadingOrbit" aria-hidden="true"></div>
+            <div class="qm-loading-orbit" aria-hidden="true">
+                <img class="qm-loading-hourglass" src="/soulblueprint/icon-180.png?v=3" alt="" width="180" height="180">
+                <div class="qm-loading-lights" id="loadingOrbit"></div>
+            </div>
             <p class="qm-loading-title" id="loadingTitle">Bringing your reading into focus</p>
             <p class="loading-text" id="loadingText">Working out your birth chart and numbers</p>
         </div>
@@ -5861,7 +5912,6 @@
             const submit = document.getElementById('submitBtn');
             const loadingText = document.getElementById('loadingText');
             const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            const startedAt = performance.now();
             const orbit = document.getElementById('loadingOrbit');
 
             submit.disabled = true;
@@ -5884,9 +5934,16 @@
                     return star;
                 }));
                 await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                const paintedAt = performance.now();
+                // Leave enough time for the lights to move before building the reading.
+                if (!reducedMotion) await new Promise(resolve => setTimeout(resolve, 650));
                 showReading(loadingText);
-                const remaining = reducedMotion ? 0 : 950 - (performance.now() - startedAt);
-                if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+                if (!reducedMotion) {
+                    const remaining = 1650 - (performance.now() - paintedAt);
+                    if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+                    overlay.classList.add('is-revealing');
+                    await new Promise(resolve => setTimeout(resolve, 340));
+                }
                 if (!resume) {
                     const title = document.getElementById('resultTitle');
                     title.tabIndex = -1;
@@ -5897,7 +5954,7 @@
                 overlay.classList.remove('active');
                 alert(resume ? 'The saved reading couldn’t be opened. Please try again.' : 'The reading couldn’t be created. Please try again.');
             } finally {
-                overlay.classList.remove('active');
+                overlay.classList.remove('active', 'is-revealing');
                 submit.disabled = false;
             }
         }
@@ -10539,7 +10596,7 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
                     if (excerpt.length <= 280) stop.append(textElement('p', excerpt));
                 }
                 stop.append(textElement('p', entry.question));
-                const link = textElement('a', 'Go deeper into this part');
+                const link = textElement('a', 'Go deeper');
                 link.href = '#' + card.id;
                 link.setAttribute('aria-label', 'Go deeper into ' + entry.label.toLowerCase());
                 link.addEventListener('click', event => {
@@ -11360,6 +11417,15 @@ Together, these three create a soul signature that is entirely unique to ${name}
             const paramDate = urlParams.get('date');
             const paramTime = urlParams.get('time');
             const paramPlace = urlParams.get('place');
+
+            if (!location.hash && !urlParams.has('sample') && !(paramName && paramDate)) {
+                const welcome = document.getElementById('firstVisitWelcome');
+                const welcomeKey = 'sb-privacy-welcome-seen';
+                if (!readingStorage.getItem(welcomeKey) && typeof welcome.showModal === 'function') {
+                    welcome.addEventListener('close', () => readingStorage.setItem(welcomeKey, '1'), { once: true });
+                    welcome.showModal();
+                }
+            }
             
             if (urlParams.get('sample') === 'avery') {
                 generateReading({
