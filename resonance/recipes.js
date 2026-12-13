@@ -1,0 +1,6 @@
+(function(root){
+const key="qm.resonance.recipes.v1";
+function validate(r){if(!r||typeof r.name!=="string"||!r.name.trim()||r.name.length>80||!Array.isArray(r.layers)||r.layers.length<1||r.layers.length>9||![60,300,900,1800].includes(r.duration))throw Error("Invalid recipe.");return {name:r.name.trim(),duration:r.duration,layers:r.layers.map(l=>{if(!l||typeof l.frequency!=="number"||!Number.isFinite(l.frequency)||l.frequency<20||l.frequency>18000||typeof l.weight!=="number"||!Number.isFinite(l.weight)||l.weight<0||l.weight>1||!["sine","triangle","square","sawtooth"].includes(l.waveform))throw Error("Invalid layer.");return {frequency:l.frequency,weight:l.weight,waveform:l.waveform}})}}
+class Store{constructor(storage){this.storage=storage}list(){const raw=this.storage.getItem(key);if(!raw)return [];const items=JSON.parse(raw);if(!Array.isArray(items)||items.length>100)throw Error("Invalid saved library.");return items.map(validate)}save(r){r=validate(r);const items=this.list().filter(x=>x.name!==r.name);if(items.length>=100)throw Error("Saved library is full.");items.unshift(r);this.storage.setItem(key,JSON.stringify(items));return items}remove(name){const items=this.list().filter(x=>x.name!==name);this.storage.setItem(key,JSON.stringify(items));return items}}
+root.ResonanceRecipes={validate,Store};
+})(typeof globalThis!=="undefined"?globalThis:this);
