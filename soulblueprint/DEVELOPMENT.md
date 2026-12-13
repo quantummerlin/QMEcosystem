@@ -51,3 +51,7 @@ The next usability check is a first visit on a small phone. Watch whether a read
 - **Lifetime:** Add a short reflection question to selected cards before expanding the content library. Review the usefulness of legacy prompt and tool links.
 - **Connections:** Carry the two clear starting choices through to the result. Make the first shared insight and a question worth asking easy to spot.
 - **Visuals:** Keep animation brief and respect reduced-motion preferences. Put new artwork and slideshow work behind the shared reading data model.
+
+## Reading copy and layout
+
+In on-screen Quantum Merlin readings, begin each new sentence on a fresh line and let long sentences wrap naturally on narrow screens. Give short statements and questions space to stand on their own. Keep punctuation inside abbreviations and numbers intact. When someone opens a deeper reading, show the interpretation first. Put focus settings, method notes and optional navigation after the reading content.

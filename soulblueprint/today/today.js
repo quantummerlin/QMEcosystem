@@ -10,7 +10,30 @@
     const form = document.getElementById('daily-form');
     const fields = form.elements;
     const byId = id => document.getElementById(id);
-    const set = (id, value) => { byId(id).textContent = value; };
+    const sentenceSegmenter = typeof Intl.Segmenter === 'function'
+        ? new Intl.Segmenter('en-AU', { granularity: 'sentence' }) : null;
+
+    function readingLines(text) {
+        // Older Safari needs a fallback for sentence breaks. Keep common abbreviations together.
+        const lines = sentenceSegmenter
+            ? Array.from(sentenceSegmenter.segment(text), part => part.segment.trim())
+            : text.trim().replace(/([.!?][”"’']?)\s+(?=[“"'‘(]*[A-Z])/g, '$1\n').split('\n');
+        const grouped = [];
+        for (const line of lines) {
+            const previous = grouped[grouped.length - 1];
+            if (previous && /(?:\b(?:Mr|Mrs|Ms|Dr|Prof|St|vs|etc)\.|\b(?:e\.g|i\.e)\.|\b[A-Z]\.)$/i.test(previous)) {
+                grouped[grouped.length - 1] += ' ' + line;
+            } else if (line) {
+                grouped.push(line);
+            }
+        }
+        return grouped.join('\n');
+    }
+
+    function set(id, value) {
+        const element = byId(id);
+        element.textContent = element.classList.contains('daily-prose') ? readingLines(value) : value;
+    }
     const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
     // Each Personal Day has three scenes. Rotate the scene on successive nine-day cycles.
     const stories = [

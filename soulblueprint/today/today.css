@@ -80,3 +80,5 @@ ul { padding-left: 1.35rem; }
     font-weight: 650;
 }
 .qm-moment #reading .qm-daily-full > section { margin-bottom: 1.1rem; }
+
+.qm-moment #reading .daily-prose { white-space: pre-line; }
