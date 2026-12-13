@@ -13,18 +13,21 @@ Updated 2026-12-13
 - [x] Local named recipe save/load/delete and JSON export
 - [x] Audio-reactive geometric immersion, exit and reduced motion
 
+- [x] Stereo binaural mode and smooth rhythmic amplitude modulation
+- [x] Validated recipe JSON import and file-based sharing
+
 ## Verification
 - [x] JavaScript syntax validation
 - [x] Audio engine simulated oscillator, cleanup and volume checks
 - [x] Recipe storage round-trip, replacement, deletion and invalid input checks
+- [x] Simulated stereo channel routing, pulse oscillator and cleanup checks
+- [x] Backward-compatible recipe schema and JSON round-trip checks
 - [ ] Real browser and mobile Safari playback and UI QA
 - [ ] Accessibility and visual inspection
 
 ## Next work
 - [ ] Verify exact approved dragon emblem asset
 - [ ] Original production artwork
-- [ ] Genuine binaural and isochronic modes
-- [ ] Recipe JSON import and sharing
 - [ ] Research encyclopaedia with evidence classification
 - [ ] Verified Spotify artist and recording URLs
 - [ ] Original local production studio and WAV metadata recovery
