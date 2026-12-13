@@ -825,6 +825,8 @@
         .qm-welcome-dialog img { display: block; width: 4.5rem; height: 4.5rem; margin: 0 auto .7rem; border-radius: .85rem; }
         .qm-welcome-dialog h2 { color: #f6e6c6; margin: .4rem 0; }
         .qm-welcome-dialog p { line-height: 1.55; margin: .65rem 0 .9rem; }
+        .qm-welcome-sentence { display: block; text-wrap: balance; }
+        .qm-welcome-sentence + .qm-welcome-sentence { margin-top: .2rem; }
         .qm-welcome-dialog button { min-height: 44px; padding-inline: 1.15rem; }
         .loading-overlay .qm-art-backdrop { z-index: -1; inset: 0; }
         .loading-overlay .qm-art-backdrop::after {
@@ -4931,8 +4933,14 @@
     <dialog class="qm-welcome-dialog" id="firstVisitWelcome" aria-labelledby="firstVisitHeading">
         <img src="/soulblueprint/icon-180.png?v=3" alt="" width="180" height="180">
         <h2 id="firstVisitHeading">Welcome to Soul Blueprint</h2>
-        <p>It’s free to explore. There’s no account to create.</p>
-        <p>Your reading is made here in your browser. Your birth details and reading progress stay on this device.</p>
+        <p>
+            <span class="qm-welcome-sentence">It’s free to explore.</span>
+            <span class="qm-welcome-sentence">There’s no account to create.</span>
+        </p>
+        <p>
+            <span class="qm-welcome-sentence">Your reading is made here in your browser.</span>
+            <span class="qm-welcome-sentence">Your birth details and reading progress stay on this device.</span>
+        </p>
         <form method="dialog"><button class="qm-gold-button" type="submit">Explore Soul Blueprint</button></form>
     </dialog>
     <div class="loading-overlay" id="loadingOverlay">
@@ -4969,7 +4977,11 @@
                 <div class="qm-welcome-first">
                     <p class="tagline" id="tagline">Take a moment for yourself</p>
                     <p class="sub-tagline" id="subTagline">Use your birth chart and numbers as a starting point to spot patterns, understand your reactions and try something different.</p>
-                    <p class="qm-welcome-privacy">Your birth details stay in this browser. Your reading is created here too. It’s free and there’s no account or AI service.</p>
+                    <p class="qm-welcome-privacy">
+                        <span class="qm-welcome-sentence">Your birth details stay in this browser.</span>
+                        <span class="qm-welcome-sentence">Your reading is created here too.</span>
+                        <span class="qm-welcome-sentence">It’s free and there’s no account or AI service.</span>
+                    </p>
                     <a class="qm-gold-button qm-welcome-start" href="#readingForm">Begin my reading</a>
                     <a class="qm-welcome-sample" href="/soulblueprint/?sample=avery">Look around with a sample</a>
                 </div>
