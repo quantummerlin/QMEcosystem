@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "tracks": [
+    {
+      "id": "laser-focus",
+      "title": "Laser Focus",
+      "category": "focus",
+      "frequencies": [
+        16,
+        37,
+        73
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Laser%20Focus",
+      "verification": "pending",
+      "source": "prior catalogue audit; verify release metadata"
+    },
+    {
+      "id": "working-memory",
+      "title": "Working Memory",
+      "category": "focus",
+      "frequencies": [
+        18,
+        40,
+        741
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Working%20Memory",
+      "verification": "pending",
+      "source": "prior catalogue audit; verify release metadata"
+    },
+    {
+      "id": "earth-grounding",
+      "title": "Earth Grounding",
+      "category": "relax",
+      "frequencies": [
+        7.83
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Earth%20Grounding",
+      "verification": "pending",
+      "source": "prior catalogue audit; verify release metadata"
+    },
+    {
+      "id": "sleep-sanctuary",
+      "title": "Sleep Sanctuary",
+      "category": "sleep",
+      "frequencies": [
+        4.5,
+        7.83,
+        432
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Sleep%20Sanctuary",
+      "verification": "pending",
+      "source": "prior catalogue audit; verify release metadata"
+    },
+    {
+      "id": "reconnect",
+      "title": "Reconnect",
+      "category": "connect",
+      "frequencies": [
+        639,
+        37,
+        73
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Reconnect",
+      "verification": "pending",
+      "source": "prior catalogue audit; verify release metadata"
+    },
+    {
+      "id": "prosperity-code",
+      "title": "Prosperity Code",
+      "category": "abundance",
+      "frequencies": [
+        8,
+        417,
+        741
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Prosperity%20Code",
+      "verification": "pending",
+      "source": "prior catalogue audit; verify release metadata"
+    },
+    {
+      "id": "full-moon-reset",
+      "title": "Full Moon Reset",
+      "category": "reflect",
+      "frequencies": [
+        108,
+        37,
+        73
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Full%20Moon%20Reset",
+      "verification": "pending",
+      "source": "prior catalogue audit; verify release metadata"
+    },
+    {
+      "id": "divine-self",
+      "title": "Divine Self",
+      "category": "reflect",
+      "frequencies": [
+        963,
+        528,
+        852
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Divine%20Self",
+      "verification": "pending",
+      "source": "prior catalogue audit; verify release metadata"
+    },
+    {
+      "id": "amplified-abundance",
+      "title": "Amplified Abundance",
+      "category": "abundance",
+      "frequencies": [
+        37,
+        73,
+        888,
+        432,
+        528
+      ],
+      "spotifyUrl": null,
+      "spotifySearch": "https://open.spotify.com/search/Quantum%20Merlin%20Amplified%20Abundance",
+      "verification": "pending",
+      "source": "Expand/genesis/js/frequency-database-backup.js"
+    }
+  ]
+}
