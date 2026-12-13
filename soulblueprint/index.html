@@ -825,7 +825,6 @@
         .qm-welcome-dialog img { display: block; width: 4.5rem; height: 4.5rem; margin: 0 auto .7rem; border-radius: .85rem; }
         .qm-welcome-dialog h2 { color: #f6e6c6; margin: .4rem 0; }
         .qm-welcome-dialog p { line-height: 1.55; margin: .65rem 0 .9rem; }
-        .qm-welcome-dialog .qm-welcome-gift { color: #e6cfa4; font-size: .88rem; }
         .qm-welcome-dialog button { min-height: 44px; padding-inline: 1.15rem; }
         .loading-overlay .qm-art-backdrop { z-index: -1; inset: 0; }
         .loading-overlay .qm-art-backdrop::after {
@@ -4934,7 +4933,6 @@
         <h2 id="firstVisitHeading">Welcome to Soul Blueprint</h2>
         <p>It’s free to explore. There’s no account to create.</p>
         <p>Your reading is made here in your browser. Your birth details and reading progress stay on this device.</p>
-        <p class="qm-welcome-gift">If you choose to create a gift link, we upload a copy of that reading so the recipient can open it.</p>
         <form method="dialog"><button class="qm-gold-button" type="submit">Explore Soul Blueprint</button></form>
     </dialog>
     <div class="loading-overlay" id="loadingOverlay">
@@ -5034,7 +5032,7 @@
                 </div>
                 
                 <button type="submit" class="submit-btn qm-gold-button" id="submitBtn">Generate Your Reading</button>
-                <p class="qm-form-note">Your details and progress save in this browser so you can pick up where you left off. If you choose to send a gift link, a copy of that reading is uploaded to make the link work.</p>
+                <p class="qm-form-note">Your details and progress save in this browser so you can pick up where you left off.</p>
                 <p class="qm-form-note" id="draftStatus" role="status"></p>
             </form>
             
@@ -5221,7 +5219,7 @@
                 <p>You've explored all the cosmic insights in this reading.</p>
                 <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(118,75,162,0.06)); border-radius: 16px; border: 1px solid rgba(255,215,0,0.2); text-align:center;">
                     <p style="font-size: 1rem; margin-bottom: 12px;"><strong> Want Your Own Personalised Reading?</strong></p>
-                    <p style="font-size: 0.95rem; margin-bottom: 16px;">Generate readings for yourself, friends & family with printable books, copy & share features, gift cards and more.</p>
+                    <p style="font-size: 0.95rem; margin-bottom: 16px;">Generate readings for yourself, friends & family with printable books and options to copy or share a link to Soul Blueprint.</p>
                     <a href="/soulblueprint/" onclick="if(typeof startNewReading==='function'){startNewReading();return false;}"  style="display:inline-block;padding:13px 36px;background:linear-gradient(135deg,#ffd700,#e6ac00);color:#1a0a2e;border:none;border-radius:25px;font-weight:700;font-size:0.98rem;cursor:pointer;text-decoration:none;box-shadow:0 4px 20px rgba(255,215,0,0.25);">Create a Free Reading</a>
                     
                 </div>
@@ -5349,17 +5347,12 @@
             </div>
 
             <!-- Post-Reading Action Panel -->
-            <div id="postReadingActions" style="display:none;margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+            <div id="postReadingActions" style="display:none;margin:28px 0;">
                 <a href="/soulblueprint/soulprism/site/tools/prompt-builder.html" target="_blank" rel="noopener" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px;background:linear-gradient(135deg,rgba(102,126,234,0.12),rgba(118,75,162,0.12));border:1.5px solid rgba(102,126,234,0.25);border-radius:16px;text-decoration:none;color:inherit;text-align:center;transition:all 0.2s;cursor:pointer;">
                     <span style="font-size:1.8rem;"></span>
                     <span style="font-weight:700;font-size:0.95rem;color:#2d1b4e;">Build AI Prompts</span>
                     <span style="font-size:0.78rem;opacity:0.65;line-height:1.4;">Turn your reading into personalised AI prompts for reflection, journaling & guidance</span>
                 </a>
-                <button onclick="if(typeof giftReading==='function'){document.getElementById('readingClosing').scrollIntoView({behavior:'smooth'});setTimeout(()=>giftReading(),300);}if(typeof sbTrack==='function')sbTrack('gift_cta_clicked',{source:'post_reading'});" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px 16px;background:linear-gradient(135deg,rgba(255,180,100,0.12),rgba(255,100,150,0.12));border:1.5px solid rgba(255,160,80,0.25);border-radius:16px;color:inherit;text-align:center;transition:all 0.2s;cursor:pointer;font-family:inherit;">
-                    <span style="font-size:1.8rem;"></span>
-                    <span style="font-weight:700;font-size:0.95rem;color:#2d1b4e;">Create a Gift</span>
-                    <span style="font-size:0.78rem;opacity:0.65;line-height:1.4;">Generate a printable gift version of this reading for someone special</span>
-                </button>
             </div>
             
             <!-- Reading Nav Float -->
