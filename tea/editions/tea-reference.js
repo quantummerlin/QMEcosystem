@@ -1,9 +1,9 @@
 // Partner-owned configuration point. This independent prototype is not affiliated with T2.
 // Product descriptions are paraphrases of linked product pages checked Dec 19, 2026.
 globalThis.QM_EDITION = {
-  id:'steeped-tea', name:'Steeped in You', tagline:'Find yourself in a cup.',
+  id:'steeped-tea', name:'Steeped in Time', tagline:'Find yourself in a cup.',
   resultTitle:'Your tea portrait', catalogueName:'T2', action:'Discover my tea portrait',
-  seo:{title:'Steeped in You | A personal tea journey',description:'Discover your personal tea rituals through astrology and numerology.'},
+  seo:{title:'Steeped in Time | A personal tea journey',description:'Discover your personal tea rituals through astrology and numerology.'},
   colours:{primary:'#17655e',secondary:'#33584c',accent:'#9b245b',background:'#fffcf5',backgroundDark:'#182820'},
   disclosure:'Independent concept featuring references to T2 products. Not affiliated with T2.',
   sections:{

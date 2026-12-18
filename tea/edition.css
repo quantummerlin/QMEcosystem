@@ -65,7 +65,7 @@ body .qm-art-hero #resultTitle:focus:not(:focus-visible){outline:none}
 @media(max-width:500px){body .tea-portrait .tea-preferences{align-items:flex-start}}
 html body #teaPortrait .tea-card a,html body #daily-tea .tea-card a,html body #comparison .tea-card a{color:#83422c!important;text-decoration:underline;text-underline-offset:3px}
 
-/* Steeped in You, edition 3: a lively, independent tea-discovery identity. */
+/* Steeped in Time, edition 3: a lively, independent tea-discovery identity. */
 :root {
   --tea-ink:#202721; --tea-paper:#fffcf5; --tea-surface:#fff;
   --tea-citrus:#ffce43; --tea-orange:#f16b35; --tea-berry:#9b245b;
@@ -344,3 +344,6 @@ html body #resultsSection #sampleReadingBanner a {color:#ffe7a5!important}
   html body #resultsSection .tea-timing-details{margin-bottom:.85rem}
   html body #resultsSection .qm-reading-actions :is(a,button){font-size:.88rem!important}
 }
+
+/* Longer connection name keeps the same touch target on small screens. */
+@media(max-width: 600px){body .qm-bottom-nav .qm-tab[href="/tea/connections/"] span{max-width:6.5rem;text-align:center;line-height:1.1;font-size:.72rem;white-space:normal}}
