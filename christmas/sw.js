@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'christmas-soul-blueprint-v141';
+const CACHE_NAME = 'christmas-soul-blueprint-v142';
 const ASSETS_TO_CACHE = [
     '/christmas/festive-atmosphere.js?v=2',
     '/christmas/art/scene-connections-720.webp',
@@ -12,10 +12,10 @@ const ASSETS_TO_CACHE = [
     '/christmas/art/scene-reading-1440.webp',
     '/christmas/art/scene-today-720.webp',
     '/christmas/art/scene-today-1440.webp',
-    '/christmas/edition.js?v=2',
+    '/christmas/edition.js?v=3',
     '/christmas/editions/tea-reference.js?v=4',
     '/christmas/art/tea-hero.webp',
-    '/christmas/edition.css?v=9',
+    '/christmas/edition.css?v=10',
     '/christmas/',
     '/christmas/index.html',
     '/christmas/quantum-merlin.css?v=15',

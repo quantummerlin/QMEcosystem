@@ -7,8 +7,8 @@
   "lang": "en",
   "id": "christmas",
   "display": "standalone",
-  "background_color": "#15372A",
-  "theme_color": "#15372A",
+  "background_color": "#39252B",
+  "theme_color": "#39252B",
   "orientation": "portrait-primary",
   "icons": [
     {

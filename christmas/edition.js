@@ -16,10 +16,16 @@ function card(m){
  if(!e.festiveMotion)return content;
  const front=el('div','','festive-flip-front'), back=el('div','','festive-flip-back'), inner=el('div','','festive-flip-inner'), wrapper=el('article','','festive-flip-card');
  const gift=el('span','','festive-gift');gift.setAttribute('aria-hidden','true');gift.append(el('i'),el('b'),el('em'));
- front.append(gift,el('p',m.role,'festive-flip-role'),el('p','A little gift for you','festive-flip-hint'));
- const toggle=el('button','Unwrap gift','festive-flip-toggle');toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Unwrap '+m.role);
+ front.append(gift,el('p',m.role,'festive-flip-role'),el('p','Your personal reflection awaits','festive-flip-hint'));
+ const toggle=el('button','Reveal my reflection','festive-flip-toggle');toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Reveal my reflection: '+m.role);
  back.append(content);back.inert=true;back.setAttribute('aria-hidden','true');inner.append(front,back);wrapper.append(inner,toggle);
- toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';wrapper.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Wrap again':'Unwrap gift';toggle.setAttribute('aria-label',(open?'Wrap again: ':'Unwrap ')+m.role);front.inert=open;front.setAttribute('aria-hidden',String(open));back.inert=!open;back.setAttribute('aria-hidden',String(!open));});
+ toggle.addEventListener('click',()=>{
+  if(toggle.getAttribute('aria-expanded')==='true')return;
+  wrapper.classList.toggle('is-open',true);toggle.setAttribute('aria-expanded','true');
+  front.inert=true;front.setAttribute('aria-hidden','true');back.inert=false;back.setAttribute('aria-hidden','false');
+  // A revealed reflection stays open; do not make the reader rewrap a gift.
+  content.setAttribute('tabindex','-1');content.focus?.({preventScroll:true});toggle.hidden=true;
+ });
  return wrapper;
 }
 let revealing=false;
