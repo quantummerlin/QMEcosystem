@@ -82,3 +82,16 @@ ul { padding-left: 1.35rem; }
 .qm-moment #reading .qm-daily-full > section { margin-bottom: 1.1rem; }
 
 .qm-moment #reading .daily-prose { white-space: pre-line; }
+
+/* Date-aware practical guidance. Uses the edition's own theme tokens. */
+.qm-moment #reading .qm-day-date-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:.8rem auto 1.25rem;max-width:29rem}
+.qm-moment #reading .qm-day-date-nav button{min-height:44px;padding:.4rem .2rem;font-size:.85rem;font-weight:700;border:1px solid var(--qm-trim,var(--gold));background:var(--qm-raised,#25282b);color:var(--text,#f5eadd);border-radius:.6rem}
+.qm-moment #reading .qm-day-date-nav button:disabled{opacity:.65;cursor:default}
+.qm-moment #reading .daily-guidance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1.2rem auto;text-align:left}
+.qm-moment #reading .daily-guidance-card{border:1px solid var(--qm-trim,var(--gold));border-top:3px solid var(--gold);border-radius:.8rem;background:var(--qm-raised,#25282b);padding:1rem}
+.qm-moment #reading .daily-guidance-card h3{margin:0 0 .6rem;font-size:1.05rem}
+.qm-moment #reading .daily-guidance-card p{margin:0;line-height:1.55}
+.qm-moment #reading .daily-guidance-details{margin:.7rem 0;border:1px solid var(--qm-trim,var(--gold));border-radius:.7rem;padding:.55rem .9rem;text-align:left}
+.qm-moment #reading .daily-guidance-details summary{font-weight:700;color:var(--gold);min-height:44px;align-content:center}
+.qm-moment #reading .daily-guidance-details li{margin:.4rem 0;line-height:1.45}
+@media(max-width:540px){.qm-moment #reading .daily-guidance-grid{grid-template-columns:1fr}}

@@ -43,7 +43,14 @@ async function reveal(title,work,form){
 
 function panel(target,title,byPreference,chapter=false){if(!target)return;target.replaceChildren(el('h2',title),el('p',e.disclosure));const label=el('label','Preference','tea-flavour-select'),select=el('select'),grid=el('div','','tea-grid');for(const [value,text] of [['any','All suggestions'],['expressive','Expressive'],['caring','Caring'],['curious','Curious'],['grounded','Grounded']]){const o=el('option',text);o.value=value;select.append(o)}label.append(select);target.append(label,grid);const redraw=()=>{const matches=byPreference(select.value);grid.replaceChildren(...matches.map(card));if(chapter)for(const [id,section] of Object.entries(e.chapters)){const block=document.getElementById('section-'+id);if(!block)continue;block.querySelector('.tea-chapter-ritual')?.remove();const m=matches.find(x=>x.key===section.role);if(!m)continue;const header=block.querySelector('.section-header');if(!header)continue;const heading=header.querySelector('h2');if(heading){const count=heading.querySelector('.section-reading-count');heading.replaceChildren(document.createTextNode(section.heading));if(count)heading.append(count)}const description=header.querySelector('.description');if(description)description.textContent=section.description;const ritual=el('aside','','tea-chapter-ritual');ritual.append(el('p',section.title,'tea-eyebrow'),el('h3',m.product.name),el('p',section.prompt));header.insertAdjacentElement('afterend',ritual)}};select.addEventListener('change',redraw);redraw()}
 function render(r){panel(document.getElementById('teaPortrait'),labels.discovery,p=>recommend(r,p),true)}
-function renderDaily(n,c){panel(n,labels.today,p=>[recommendDaily(c,p)])}
+function renderDaily(n,c){
+ if(e.festiveMotion&&c.dailyStory){
+  const story=c.dailyStory;
+  const item={role:'A little gift for today',product:{name:story.title,description:story.action},why:'Personal Day '+c.personalDay+' is the symbolic starting point for this extra exercise.',prompt:story.evening};
+  if(n)n.replaceChildren(el('h2','Your extra reflection'),el('div','','tea-grid'));if(n)n.children[1].append(card(item));return;
+ }
+ panel(n,labels.today,p=>[recommendDaily(c,p)])
+}
 function renderPair(n,a,b){if(!n)return;const x=el('section','','tea-portrait tea-pair');n.append(x);panel(x,labels.pair,p=>recommendPair(a,b,p))}
 if(typeof BRAND_CONFIG!=='undefined'){Object.assign(BRAND_CONFIG,{brandName:e.name,tagline:e.tagline,resultTitle:e.resultTitle,resultSubtitle:'A portrait of',generatedBy:e.name,ctaButton:e.action,loadingMessage:'Preparing your reading…',colors:{...BRAND_CONFIG.colors,...e.colours}});Object.assign(BRAND_CONFIG.seo,e.seo);for(const [k,v] of Object.entries(e.sections))if(BRAND_CONFIG.sections[k])Object.assign(BRAND_CONFIG.sections[k],v)}
 globalThis.WhiteLabelEdition={edition:e,catalogue:cat,recommend,recommendDaily,recommendPair,render,renderDaily,renderPair,reveal};

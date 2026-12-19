@@ -7,7 +7,7 @@
 <link rel="manifest" href="/christmas/manifest.json?v=8">
 <meta name="description" content="A date-specific A Christmas in Time reading with personal numerology, lunar phase and natal transits.">
 <title>Today’s Spark | A Christmas in Time</title>
-<link rel="stylesheet" href="today.css?v=6">
+<link rel="stylesheet" href="today.css?v=7">
 <link rel="stylesheet" href="/christmas/quantum-merlin.css?v=16">
 <script src="/christmas/bottom-nav.js?v=4" defer></script>
 <script src="/christmas/calculations.js?v=54" defer></script>
@@ -15,10 +15,10 @@
 <script src="/christmas/ephemeris.js?v=4" defer></script>
 <script src="/christmas/qm-profiles.js" defer></script>
 <script src="/christmas/reading-storage.js?v=1" defer></script>
-<script src="synthesis.js?v=1" defer></script>
+<script src="synthesis.js?v=2" defer></script>
 <script src="../editions/tea-reference.js?v=4" defer></script>
-<script src="../edition.js?v=3" defer></script>
-<script src="today.js?v=11" defer></script>
+<script src="../edition.js?v=4" defer></script>
+<script src="today.js?v=21" defer></script>
 <link rel="stylesheet" href="/christmas/edition.css?v=10">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/christmas/tea-favicon-16.png">
@@ -76,11 +76,27 @@
     <div id="reading" hidden>
         <section class="qm-ornate-panel" aria-labelledby="theme">
             <p class="daily-essence-label">Daily Essence</p>
-            <p id="reading-date"></p>
+            <p id="reading-date" aria-live="polite"></p>
+            <nav class="qm-day-date-nav" aria-label="Reading date">
+                <button type="button" id="daily-date-previous">‹ Previous</button>
+                <button type="button" id="daily-date-today">Today</button>
+                <button type="button" id="daily-date-next">Next ›</button>
+            </nav>
             <h2 id="theme" tabindex="-1"></h2>
             <p id="reflection" class="daily-prose"></p>
             <h3>Try this today</h3>
             <p id="action" class="daily-prose"></p>
+            <div class="daily-guidance-grid">
+                <div class="daily-guidance-card"><h3>What to watch for</h3><p id="watch-out" class="daily-prose"></p></div>
+                <div class="daily-guidance-card"><h3>Before making a decision</h3><p id="decision-check" class="daily-prose"></p></div>
+            </div>
+            <details class="daily-guidance-details" open>
+                <summary>What changed since yesterday?</summary><ul id="daily-changes"></ul>
+            </details>
+            <details class="daily-guidance-details" id="daily-sky" hidden>
+                <summary>Today’s sky in practice</summary><p id="daily-sky-note" class="daily-prose"></p>
+            </details>
+            <p class="reading-note">Use these as reflection prompts, not predictions. Base important choices on evidence, your circumstances and sound advice.</p>
             <h3>Tonight, ask yourself</h3><div class="world-chapter-scene festive-scene-frame" data-festive-effects="twinkle"><img src="/christmas/art/scene-hearth-720.webp" srcset="/christmas/art/scene-hearth-720.webp 720w, /christmas/art/scene-hearth-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="festive-weather" aria-hidden="true"></span><span class="festive-lights" aria-hidden="true"></span></div>
             <p id="evening" class="daily-prose"></p>
         </section>
@@ -90,6 +106,7 @@
             <section class="qm-ornate-panel">
                 <h2>Where things meet</h2>
                 <p id="long-view" class="daily-prose"></p>
+                <p id="daily-background" class="daily-prose" hidden></p>
                 <p id="crossroads" class="daily-prose"></p>
                 <div id="second-theme" hidden>
                     <h3 id="second-title"></h3>
@@ -97,20 +114,20 @@
                 </div>
             </section>
             <section class="qm-ornate-panel" aria-labelledby="encounters">
-                <h2 id="encounters">Who you might click with today</h2>
+                <h2 id="encounters">How to approach people today</h2>
                 <h3 id="draw-number"></h3>
                 <strong id="draw-dates"></strong>
                 <p id="draw-note" class="daily-prose"></p>
                 <h3 id="contrast-number"></h3>
                 <strong id="contrast-dates"></strong>
                 <p id="contrast-note" class="daily-prose"></p>
-                <div id="animal-pairings" hidden>
+                <details id="animal-pairings" hidden><summary>Your fixed Chinese zodiac context</summary>
                     <h3 id="animal-heading"></h3>
                     <p id="animal-ease" class="daily-prose"></p>
                     <p id="animal-contrast" class="daily-prose"></p>
                     <h3>When the clues disagree</h3>
                     <p id="mixed-signals" class="daily-prose"></p>
-                </div>
+                </details>
                 <details>
                     <summary>How to read these pairings</summary>
                     <p id="encounter-method" class="daily-prose"></p>

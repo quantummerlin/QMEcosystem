@@ -318,8 +318,8 @@
 
     function writeEncounters(birthDate, personalDay) {
         const [draw, contrast, ease, friction, bridge] = encounters[personalDay];
-        set('draw-number', 'Drawn to ' + draw);
-        set('contrast-number', 'Take a little care with ' + contrast);
+        set('draw-number', 'A quality to welcome · ' + draw);
+        set('contrast-number', 'A quality to navigate · ' + contrast);
         set('draw-dates', 'Born on the ' + birthdayList(draw));
         set('contrast-dates', 'Born on the ' + birthdayList(contrast));
         set('draw-note', ease);
@@ -336,7 +336,7 @@
         set('animal-heading', 'Your Chinese zodiac · ' + animal);
         set('animal-ease', 'Your traditional harmony partner is ' + partner + '. You also share a group of three with ' + sign(4) + ' and ' + sign(8) + '.');
         set('animal-contrast', opposite + ' sits opposite ' + animal + ' on the zodiac wheel. ' + oppositePrompts[index % 6]);
-        set('mixed-signals', 'Imagine someone born in the Year of the ' + opposite + ' on the ' + birthdayList(draw).split(', ')[0] + '. Their birthday fits today’s ' + draw + ' while your animal signs pull in different directions. If you feel that spark and still disagree, try to ' + bridge + '.');
+        set('mixed-signals', 'If a conversation feels difficult today, try to ' + bridge + '. Judge the person by their behaviour and the specifics of the situation, not their birthday.');
     }
 
     const focusPrompts = {
@@ -374,6 +374,43 @@
         setList('week-ahead', lines);
     }
 
+    function shiftDate(date, days) {
+        return new Date(Date.parse(date + 'T12:00:00Z') + days * 86400000).toISOString().slice(0, 10);
+    }
+
+    function writeChanges(cycles, observations, birthDate, zone) {
+        const yesterday = shiftDate(cycles.targetDate, -1);
+        const lines = [];
+        if (yesterday >= birthDate) {
+            const prior = calculateTemporalCycles(birthDate, yesterday, { convention: 'birthday', timeZone: zone });
+            const guide = window.QMDailySynthesis.dailyGuide(prior);
+            lines.push('Personal Day: ' + prior.personalDay + ' → ' + cycles.personalDay + '. Yesterday’s focus: ' + guide.title + '.');
+            if (prior.personalMonth !== cycles.personalMonth || prior.personalYear !== cycles.personalYear)
+                lines.push('Your longer cycle changed: Personal Year ' + prior.personalYear + ' → ' + cycles.personalYear + ', Month ' + prior.personalMonth + ' → ' + cycles.personalMonth + '.');
+            if (observations.sky) {
+                try {
+                    const previousSky = window.QMEphemeris.sky({}, yesterday, zone);
+                    const before = previousSky.current.find(p => p.body === 'Moon');
+                    const now = observations.sky.current.find(p => p.body === 'Moon');
+                    if (before && now) lines.push('Moon: ' + before.sign + ' ' + before.degree.toFixed(1) + '° → ' + now.sign + ' ' + now.degree.toFixed(1) + '° at local noon.');
+                    if (previousSky.phase !== observations.sky.phase) lines.push('Lunar phase: ' + previousSky.phase + ' → ' + observations.sky.phase + '.');
+                    if (observations.natal) {
+                        const priorAspects = window.QMEphemeris.transits(observations.natal, previousSky.current);
+                        const currentAspects = window.QMEphemeris.transits(observations.natal, observations.sky.current);
+                        const key = a => a.transiting + '/' + a.aspect + '/' + a.natal;
+                        const oldKeys = new Set(priorAspects.map(key));
+                        const entered = currentAspects.filter(a => !oldKeys.has(key(a)));
+                        if (entered.length) {
+                            const a = entered[0];
+                            lines.push('New within the 2° comparison window: ' + a.transiting + ' ' + a.aspect + ' natal ' + a.natal + ' (' + a.orb.toFixed(2) + '° orb).');
+                        } else lines.push('No new major natal contacts within the 2° window at the two noon samples.');
+                    }
+                } catch { lines.push('Yesterday’s sky comparison was unavailable.'); }
+            }
+        } else lines.push('This is the first date available for this birth profile.');
+        setList('daily-changes', lines);
+    }
+
     function writeDay(cycles, { sky, aspects, natal }, birthDate) {
         const { personalYear, personalMonth, personalDay, universalDay, targetDate } = cycles;
         const dayIndex = Math.floor(Date.parse(targetDate + 'T00:00:00Z') / 86400000);
@@ -394,7 +431,23 @@
         set('agreement', synthesis.agreement);
         byId('agreement').hidden = !synthesis.agreement;
         setList('synthesis-evidence', synthesis.evidence);
-        set('evening', story.evening);
+        set('evening', synthesis.evening);
+        set('watch-out', synthesis.watch);
+        set('decision-check', synthesis.decision);
+        set('daily-background', synthesis.background);
+        byId('daily-background').hidden = !synthesis.background;
+        const contact = aspects.find(a => a.transiting === 'Moon') || aspects[0];
+        const skyAdvice = {
+            conjunction:'Give this theme focused attention and check how it affects your actual priorities.',
+            square:'If two priorities conflict, identify the trade-off before choosing.',
+            opposition:'Hear both sides and avoid treating the choice as all-or-nothing.',
+            trine:'Notice an approach that already works; use it deliberately rather than assuming success.',
+            sextile:'Look for a small, practical opportunity to act and check whether it is worth pursuing.'
+        };
+        set('daily-sky-note', contact ? skyReflection([contact]) + ' ' + (skyAdvice[contact.aspect] || '') :
+            sky ? sky.phase + ' in ' + sky.current.find(p => p.body === 'Moon').sign + '. ' + phases[sky.phase] :
+            'Sky details are unavailable. Use the practical prompts on their own.');
+        byId('daily-sky').hidden = !sky;
         const year = yearFocus[personalYear];
         const month = monthFocus[personalMonth - 1];
         const today = dayFocus[personalDay - 1];
@@ -428,6 +481,7 @@
             set('contact', skyReflection(aspects));
             byId('contact').hidden = !aspects.length;
         }
+        return story;
     }
 
     const fromBlueprint = location.hash === '#from-blueprint';
@@ -540,7 +594,8 @@
         return observations;
     }
 
-    function renderReading(generatedAt, automatic = false) {
+    let viewDate = null, followsToday = true;
+    function renderReading(generatedAt, automatic = false, requestedDate = null) {
         byId('reading').hidden = true;
         set('form-status', '');
         const birthDate = fields.birthDate.value;
@@ -548,7 +603,8 @@
         const birthPlace = fields.birthPlace.value.trim();
         const birthZone = window.QMEphemeris.birthZoneFor({ birthPlace })
             || (birthPlace === (profile.birthPlace || '') ? profile.birthZone : null);
-        const date = readingCivilDate(generatedAt, zone);
+        const localToday = readingCivilDate(generatedAt, zone);
+        const date = requestedDate || localToday;
         if (date < birthDate) {
             set('form-status', 'Enter a birth date on or before today.');
             fields.birthDate.focus();
@@ -562,9 +618,12 @@
             return;
         }
         const prettyDate = new Intl.DateTimeFormat('en-AU', {
-            timeZone: zone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
+            timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
         });
-        set('reading-date', prettyDate.format(generatedAt));
+        set('reading-date', prettyDate.format(new Date(date + 'T12:00:00Z')));
+        viewDate = date; followsToday = date === localToday;
+        byId('daily-date-previous').disabled = date <= birthDate;
+        byId('daily-date-today').disabled = followsToday;
         set('personal', 'Personal Year ' + cycles.personalYear + ' · Month ' + cycles.personalMonth + ' · Day ' + cycles.personalDay);
         set('universal', 'Universal Year ' + cycles.universalYear + ' · Month ' + cycles.universalMonth + ' · Day ' + cycles.universalDay);
         set('cycle', 'Birthday to birthday · ' + cycles.cycleStart + ' to ' + cycles.cycleEnd);
@@ -574,8 +633,9 @@
             'Personal Day · ' + cycles.calculation.dayFormula
         ]);
         const observations = showSky({ birthDate, birthTime: fields.birthTime.value, birthZone }, date, zone);
-        writeDay(cycles, observations, birthDate);
-        WhiteLabelEdition.renderDaily(byId('daily-tea'), cycles);
+        const dailyStory = writeDay(cycles, observations, birthDate);
+        writeChanges(cycles, observations, birthDate, zone);
+        WhiteLabelEdition.renderDaily(byId('daily-tea'), { ...cycles, dailyStory });
         writeOutlook(birthDate, date, zone);
         writeEncounters(birthDate, cycles.personalDay);
         byId('profile-panel').open = false;
@@ -587,6 +647,15 @@
     }
 
     const profile = savedProfile();
+    byId('daily-date-previous').addEventListener('click', () => { if (viewDate) renderReading(new Date(), true, shiftDate(viewDate, -1)); });
+    byId('daily-date-next').addEventListener('click', () => { if (viewDate) renderReading(new Date(), true, shiftDate(viewDate, 1)); });
+    byId('daily-date-today').addEventListener('click', () => renderReading(new Date(), true));
+    function refreshIfNewDay() {
+        if (followsToday && viewDate && !byId('reading').hidden && readingCivilDate(new Date(), deviceZone) !== viewDate) renderReading(new Date(), true);
+    }
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshIfNewDay(); });
+    window.addEventListener('focus', refreshIfNewDay);
+    setInterval(refreshIfNewDay, 60000);
     fields.birthDate.value = profile.birthDate || '';
     fields.birthTime.value = profile.birthTime || '';
     fields.birthPlace.value = profile.birthPlace || '';
