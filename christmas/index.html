@@ -4917,7 +4917,7 @@
         .qm-highlights-browse { display: inline-block; padding: .55rem; color: var(--qm-champagne); }
         #fullReadingHeading { text-align: center; }
     </style>
-<link rel="stylesheet" href="/christmas/edition.css?v=7">
+<link rel="stylesheet" href="/christmas/edition.css?v=8">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/christmas/tea-favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/christmas/tea-favicon-32.png">
@@ -4939,6 +4939,7 @@
 <meta name="twitter:description" content="Explore your birth chart, numerology and personalised symbolic suggestions. Free to discover, no account required.">
 <meta name="twitter:image" content="https://quantummerlin.com/christmas/tea-share-time.jpg">
 <meta name="twitter:image:alt" content="A Christmas in Time – Every heart has a little Christmas magic.">
+<script src="/christmas/festive-atmosphere.js?v=1" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-soul-blueprint">
     <!-- Welcome modal removed · Phase 2: users land directly on input form -->
@@ -4958,7 +4959,7 @@
         <form method="dialog"><button class="qm-gold-button" type="submit">Explore A Christmas in Time</button></form>
     </dialog>
     <div class="loading-overlay" id="loadingOverlay">
-        <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div></div>
+        <div class="qm-art-backdrop festive-scene-backdrop" data-festive-effects="snow" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div><span class="festive-weather" aria-hidden="true"></span><span class="festive-lights" aria-hidden="true"></span></div>
         <div class="qm-loading-copy" role="status" aria-live="polite" aria-atomic="true">
             <div class="qm-loading-orbit" aria-hidden="true">
                 <img class="qm-loading-hourglass" src="/christmas/icon-180.png?v=4" alt="" width="180" height="180">
@@ -5005,7 +5006,7 @@
                     <p>Open the new icon while you’re online so it can download what it needs. Once that’s done, you can open A Christmas in Time and generate a fresh reading in Today without internet.</p>
                 </details>
             </div>
-            <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div></div>
+            <div class="qm-art-backdrop festive-scene-backdrop" data-festive-effects="snow" aria-hidden="true"><div class="qm-art-scene qm-art-lifetime"></div><span class="festive-weather" aria-hidden="true"></span><span class="festive-lights" aria-hidden="true"></span></div>
         </header>
         
         <div class="container qm-entry-content">
@@ -5098,7 +5099,7 @@
     
     <!-- Results Section -->
     <section class="results-section" id="resultsSection">
-        <div class="results-header qm-art-hero"><img class="world-hero-scene" src="/christmas/art/scene-reading-720.webp" srcset="/christmas/art/scene-reading-720.webp 720w, /christmas/art/scene-reading-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async">
+        <div class="results-header qm-art-hero"><div class="world-hero-scene festive-scene-frame" data-festive-effects="twinkle"><img src="/christmas/art/scene-reading-720.webp" srcset="/christmas/art/scene-reading-720.webp 720w, /christmas/art/scene-reading-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="festive-weather" aria-hidden="true"></span><span class="festive-lights" aria-hidden="true"></span></div>
             <div class="qm-art-copy">
                 <p class="qm-brand-name">YOUR FESTIVE JOURNEY</p>
                 <h1 id="resultTitle">A Christmas in Time</h1>
@@ -5164,7 +5165,7 @@
                 <a href="#fullReadingHeading" class="qm-highlights-browse">Browse the full reading</a>
             </section>
             <div class="opening-letter qm-ornate-panel">
-                <div class="opening-letter-header qm-art-chapter"><img class="world-chapter-scene" src="/christmas/art/scene-journey-720.webp" srcset="/christmas/art/scene-journey-720.webp 720w, /christmas/art/scene-journey-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async">
+                <div class="opening-letter-header qm-art-chapter"><div class="world-chapter-scene festive-scene-frame" data-festive-effects="snow"><img src="/christmas/art/scene-journey-720.webp" srcset="/christmas/art/scene-journey-720.webp 720w, /christmas/art/scene-journey-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="festive-weather" aria-hidden="true"></span><span class="festive-lights" aria-hidden="true"></span></div>
                     <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-book"></div></div>
                     <div class="qm-chapter-copy">
                         <h1>Your complete personal portrait</h1>
@@ -10810,7 +10811,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
             const chineseLine = chineseZodiac ? `<p>Looking back at the ${chineseZodiac} in your Chinese zodiac reading, which quality reminds you of someone in your family?</p>` : '';
 
             closingContainer.innerHTML = `
-                <div class="closing-card qm-ornate-panel"><img class="world-chapter-scene" src="/christmas/art/scene-hearth-720.webp" srcset="/christmas/art/scene-hearth-720.webp 720w, /christmas/art/scene-hearth-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async">
+                <div class="closing-card qm-ornate-panel"><div class="world-chapter-scene festive-scene-frame" data-festive-effects="twinkle"><img src="/christmas/art/scene-hearth-720.webp" srcset="/christmas/art/scene-hearth-720.webp 720w, /christmas/art/scene-hearth-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="festive-weather" aria-hidden="true"></span><span class="festive-lights" aria-hidden="true"></span></div>
                     <div class="qm-art-chapter">
                         <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
                         <div class="qm-chapter-copy"><h3>${userData.name}'s Complete Portrait</h3></div>

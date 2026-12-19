@@ -464,3 +464,50 @@ body .qm-start-actions .world-card-copy small{font-size:.9rem}
  body .qm-start-actions a:has(.world-card-image):hover .world-card-image{filter:saturate(1.12)}
 }
 @media print{body :is(.world-hero-scene,.world-chapter-scene,.world-card-image){display:none!important}body :is(.qm-art-hero,.results-header):has(>.world-hero-scene){display:block!important}}
+
+/* Quiet scene-only ambience. No moving layers over reading text or controls. */
+body .festive-scene-frame{position:relative;overflow:hidden;isolation:isolate}
+body .festive-scene-frame>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+body .festive-scene-backdrop{overflow:hidden;isolation:isolate}
+.festive-weather{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2;display:none;border-radius:inherit}
+.festive-weather::before,.festive-weather::after{content:"";position:absolute;pointer-events:none;will-change:transform,opacity}
+.festive-effects-on:not(.festive-page-hidden) .festive-in-view>.festive-weather{display:block}
+[data-festive-effects="snow"]>.festive-weather::before{
+ inset:-160px 0 0;
+ background-image:radial-gradient(circle at 15px 28px,#fff 0 1.6px,transparent 2.5px),radial-gradient(circle at 78px 93px,#fffdf3 0 1.1px,transparent 2px),radial-gradient(circle at 122px 48px,#fffc 0 1.8px,transparent 3px);
+ background-size:160px 160px;opacity:.66;animation:festive-fall-near 14s linear infinite;
+}
+[data-festive-effects="snow"]>.festive-weather::after{
+ inset:-220px 0 0;
+ background-image:radial-gradient(circle at 40px 26px,#fff8e8 0 2.4px,#fff2 3px,transparent 5px),radial-gradient(circle at 152px 138px,#fff 0 2px,transparent 3.4px),radial-gradient(circle at 99px 199px,#fff 0 1px,transparent 2.4px);
+ background-size:220px 220px;opacity:.48;animation:festive-fall-far 21s linear infinite;
+}
+[data-festive-effects="twinkle"]>.festive-weather::before,
+[data-festive-effects="twinkle"]>.festive-weather::after{
+ inset:0;background-repeat:no-repeat;mix-blend-mode:screen;
+}
+[data-festive-effects="twinkle"]>.festive-weather::before{
+ background-image:radial-gradient(circle at 9% 16%,#fff5c3 0%,#ffdb77a8 .6%,transparent 3.7%),radial-gradient(circle at 87% 21%,#fff9da 0%,#ffc860aa .5%,transparent 3%),radial-gradient(circle at 14% 77%,#fff0a2 0%,#ffd28480 .5%,transparent 3.4%),radial-gradient(circle at 78% 86%,#fff4c0 0%,#ffbb6880 .7%,transparent 3.2%);
+ animation:festive-glow 4.8s ease-in-out infinite alternate;
+}
+[data-festive-effects="twinkle"]>.festive-weather::after{
+ background-image:radial-gradient(circle at 25% 10%,#fff7ca 0%,#ffdf6ba0 .6%,transparent 3.2%),radial-gradient(circle at 94% 58%,#fff8cd 0%,#ffc760a0 .7%,transparent 3.7%),radial-gradient(circle at 7% 54%,#fff8c1 0%,#ffd388a0 .7%,transparent 3.5%);
+ animation:festive-glow 5.7s ease-in-out -3s infinite alternate;
+}
+@keyframes festive-fall-near{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,160px,0)}}
+@keyframes festive-fall-far{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,220px,0)}}
+@keyframes festive-glow{from{opacity:.20}to{opacity:.88}}
+body .festive-effects-toggle{
+ display:inline-flex;align-items:center;justify-content:center;margin:.8rem auto 0;padding:.45rem .9rem;min-height:44px;border-radius:2rem;border:1px solid #ffffff90;
+ background:#15372A;color:#fff!important;font:600 .82rem/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:none;
+}
+body .festive-effects-toggle[aria-pressed="false"]{background:#fff;color:#15372A!important;border-color:#15372A}
+body .festive-effects-toggle:focus-visible{outline:3px solid #D5EE64;outline-offset:3px}
+body .festive-effects-toggle:disabled{cursor:default;opacity:.85}
+@media(prefers-reduced-motion:reduce){.festive-weather{display:none!important}.festive-weather::before,.festive-weather::after{animation:none!important}}
+@media print{.festive-weather,.festive-effects-toggle{display:none!important}}
+/* Outdoor scenes also have a very slow, warm fairy-light shimmer. */
+.festive-lights{display:none;position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:3;mix-blend-mode:screen;background-image:radial-gradient(circle at 7% 30%,#fff3ba 0%,#ffc66e99 .55%,transparent 3%),radial-gradient(circle at 88% 15%,#fff6d3 0%,#ffd27788 .55%,transparent 3.2%),radial-gradient(circle at 92% 69%,#fff7d1 0%,#ffd16b88 .5%,transparent 3.4%);animation:festive-glow 5.3s ease-in-out -1.2s infinite alternate}
+.festive-effects-on:not(.festive-page-hidden) [data-festive-effects="snow"].festive-in-view>.festive-lights{display:block}
+@media(prefers-reduced-motion:reduce){.festive-lights{display:none!important;animation:none!important}}
+@media print{.festive-lights{display:none!important}}
