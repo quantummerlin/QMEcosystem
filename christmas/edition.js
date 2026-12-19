@@ -9,11 +9,36 @@ function recommend(r,p='any'){const s=r.astrology.sunSign.name,m=r.astrology.moo
 function recommendDaily(c,p='any'){return match('today',labels.today,numberThemes[c.personalDay]||'grounded','Personal Day '+c.personalDay+' is a birthday-based numerology prompt.',p)}
 function recommendPair(a,b,p='any'){return [a,b].map(x=>match('pair',x.name+'’s suggestion',Array.isArray(x.signs)&&x.signs.length>1?numberThemes[x.lifePath]||'grounded':signThemes[x.western]||'grounded','A creative reflection based on '+(Array.isArray(x.signs)&&x.signs.length>1?'Life Path '+x.lifePath:'Sun sign '+x.western)+'.',p))}
 const el=(tag,t,cls)=>{const n=document.createElement(tag);if(t)n.textContent=t;if(cls)n.className=cls;return n};
-function card(m){const x=el('article','','tea-card');x.append(el('p',m.role,'tea-eyebrow'),el('h3',m.product.name),el('p',m.product.description,'tea-flavour'),el('p',m.why),el('p',m.prompt,'tea-practice'));if(m.product.source){const a=el('a','View product');a.href=m.product.source;a.rel='noopener noreferrer';a.target='_blank';x.append(a)}return x}
+function plainCard(m){const x=el('article','','tea-card');x.append(el('p',m.role,'tea-eyebrow'),el('h3',m.product.name),el('p',m.product.description,'tea-flavour'),el('p',m.why),el('p',m.prompt,'tea-practice'));if(m.product.source){const a=el('a','View product');a.href=m.product.source;a.rel='noopener noreferrer';a.target='_blank';x.append(a)}return x}
+
+function card(m){
+ const content=plainCard(m);
+ if(!e.festiveMotion)return content;
+ const front=el('div','','festive-flip-front'), back=el('div','','festive-flip-back'), inner=el('div','','festive-flip-inner'), wrapper=el('article','','festive-flip-card');
+ const gift=el('span','','festive-gift');gift.setAttribute('aria-hidden','true');gift.append(el('i'),el('b'),el('em'));
+ front.append(gift,el('p',m.role,'festive-flip-role'),el('p','A little gift for you','festive-flip-hint'));
+ const toggle=el('button','Unwrap gift','festive-flip-toggle');toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Unwrap '+m.role);
+ back.append(content);back.inert=true;back.setAttribute('aria-hidden','true');inner.append(front,back);wrapper.append(inner,toggle);
+ toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';wrapper.classList.toggle('is-open',open);toggle.setAttribute('aria-expanded',String(open));toggle.textContent=open?'Wrap again':'Unwrap gift';toggle.setAttribute('aria-label',(open?'Wrap again: ':'Unwrap ')+m.role);front.inert=open;front.setAttribute('aria-hidden',String(open));back.inert=!open;back.setAttribute('aria-hidden',String(!open));});
+ return wrapper;
+}
+let revealing=false;
+async function reveal(title,work,form){
+ if(!e.festiveMotion)return work();
+ if(revealing)return;
+ revealing=true;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const overlay=el('div','','festive-mini-loader'),box=el('div','','festive-mini-loader-box'),img=el('img');img.src='/'+e.id+'/icon-180.png?v=4';img.alt='';img.width=180;img.height=180;
+ const text=el('h2',title);box.append(img,text,el('p','A moment while your reading is prepared.'));overlay.setAttribute('role','status');overlay.setAttribute('aria-live','polite');overlay.append(box);
+ form?.setAttribute('aria-busy','true');document.body.append(overlay);
+ try{await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const start=performance.now();await work();const remaining=reduce?0:850-(performance.now()-start);if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));}
+ finally{overlay.remove();form?.removeAttribute('aria-busy');revealing=false;}
+}
+
 function panel(target,title,byPreference,chapter=false){if(!target)return;target.replaceChildren(el('h2',title),el('p',e.disclosure));const label=el('label','Preference','tea-flavour-select'),select=el('select'),grid=el('div','','tea-grid');for(const [value,text] of [['any','All suggestions'],['expressive','Expressive'],['caring','Caring'],['curious','Curious'],['grounded','Grounded']]){const o=el('option',text);o.value=value;select.append(o)}label.append(select);target.append(label,grid);const redraw=()=>{const matches=byPreference(select.value);grid.replaceChildren(...matches.map(card));if(chapter)for(const [id,section] of Object.entries(e.chapters)){const block=document.getElementById('section-'+id);if(!block)continue;block.querySelector('.tea-chapter-ritual')?.remove();const m=matches.find(x=>x.key===section.role);if(!m)continue;const header=block.querySelector('.section-header');if(!header)continue;const heading=header.querySelector('h2');if(heading){const count=heading.querySelector('.section-reading-count');heading.replaceChildren(document.createTextNode(section.heading));if(count)heading.append(count)}const description=header.querySelector('.description');if(description)description.textContent=section.description;const ritual=el('aside','','tea-chapter-ritual');ritual.append(el('p',section.title,'tea-eyebrow'),el('h3',m.product.name),el('p',section.prompt));header.insertAdjacentElement('afterend',ritual)}};select.addEventListener('change',redraw);redraw()}
 function render(r){panel(document.getElementById('teaPortrait'),labels.discovery,p=>recommend(r,p),true)}
 function renderDaily(n,c){panel(n,labels.today,p=>[recommendDaily(c,p)])}
 function renderPair(n,a,b){if(!n)return;const x=el('section','','tea-portrait tea-pair');n.append(x);panel(x,labels.pair,p=>recommendPair(a,b,p))}
 if(typeof BRAND_CONFIG!=='undefined'){Object.assign(BRAND_CONFIG,{brandName:e.name,tagline:e.tagline,resultTitle:e.resultTitle,resultSubtitle:'A portrait of',generatedBy:e.name,ctaButton:e.action,loadingMessage:'Preparing your reading…',colors:{...BRAND_CONFIG.colors,...e.colours}});Object.assign(BRAND_CONFIG.seo,e.seo);for(const [k,v] of Object.entries(e.sections))if(BRAND_CONFIG.sections[k])Object.assign(BRAND_CONFIG.sections[k],v)}
-globalThis.WhiteLabelEdition={edition:e,catalogue:cat,recommend,recommendDaily,recommendPair,render,renderDaily,renderPair};
+globalThis.WhiteLabelEdition={edition:e,catalogue:cat,recommend,recommendDaily,recommendPair,render,renderDaily,renderPair,reveal};
 })();

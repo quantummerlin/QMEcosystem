@@ -377,3 +377,57 @@ body .tea-portrait h2,body .tea-card h3{font-family:Georgia,serif;letter-spacing
 body .qm-art-chapter{border-radius:1.2rem;background:var(--tea-teal)!important}
 body.qm-today .qm-art-hero{border-radius:0 0 1.75rem 1.75rem}
 @media(max-width:47.99rem){body #inputSection .qm-welcome .qm-art-backdrop{min-height:clamp(15rem,65vw,23rem)}body #inputSection .qm-welcome .qm-art-scene{background-position:80% 54%!important}body #inputSection #brandName{font-size:clamp(2.8rem,11vw,4rem)}}
+
+/* A tactile, animated festive experience. Motion is optional. */
+body #firstVisitWelcome .festive-welcome-mark{display:block!important;width:7rem;height:7rem;border-radius:1.35rem;box-shadow:0 5px 0 #c7e5d4;margin:0 auto 1rem}
+body .qm-bottom-nav .festive-nav-icon{width:1.75rem;height:1.75rem;filter:drop-shadow(0 2px 0 #082d2150)}
+body .qm-bottom-nav .qm-tab{transition:background-color .18s}
+body .qm-bottom-nav .qm-tab:active .festive-nav-icon{transform:scale(.88)}
+body .loading-overlay{background:#083b2b!important;color:#fff!important}
+body .loading-overlay .qm-art-backdrop{opacity:.45}
+body .loading-overlay .qm-art-backdrop::after{background:radial-gradient(ellipse,#0b453753,#052b22ed)!important}
+body .loading-overlay .qm-loading-copy{background:#0c513ce8!important;border:2px solid #e9d2a2!important;border-radius:2rem;box-shadow:0 12px 0 #042c256e;padding:1.6rem 1.8rem}
+body .loading-overlay .qm-loading-orbit{border:3px dashed #f8d983!important;background:#0e3f2b!important;box-shadow:0 0 2rem #d5ee6470!important}
+body .loading-overlay .qm-loading-orbit::after{display:none}
+body .loading-overlay .qm-loading-hourglass{display:block!important;mix-blend-mode:normal;inset:8%;width:84%;height:84%;border-radius:50%;object-fit:cover}
+body .loading-overlay .qm-loading-star{background:#fff4ac;box-shadow:0 0 12px #fff4ac;width:.6rem;height:.6rem}
+body .loading-overlay .qm-loading-title,body .loading-overlay .loading-text{color:#fff!important}
+.festive-mini-loader{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:1rem;background:#072f25f4;overflow:auto}
+.festive-mini-loader-box{width:min(100%,26rem);box-sizing:border-box;padding:2rem 1rem;background:#146448;border:2px solid #ffe4a0;border-radius:2rem;text-align:center;box-shadow:0 8px 0 #04251f}
+.festive-mini-loader-box img{display:block;margin:0 auto 1.2rem;width:8rem;height:8rem;border-radius:50%;border:3px dashed #ffe4a0;box-shadow:0 0 2rem #e3ed8c66}
+.festive-mini-loader-box :is(h2,p){color:white!important;text-shadow:none!important}
+body .tea-grid:has(.festive-flip-card){grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1.25rem;align-items:start}
+.festive-flip-card{display:grid;gap:.65rem;min-width:0;perspective:1100px;--gift-red:#B2202D;--gift-ribbon:#FFE4A0}
+.festive-flip-card:nth-child(even){--gift-red:#146448;--gift-ribbon:#D5EE64}
+.festive-flip-inner{display:grid;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.75,.2,1)}
+.festive-flip-card.is-open .festive-flip-inner{transform:rotateY(180deg)}
+.festive-flip-inner>div{grid-area:1/1;min-width:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:1.25rem}
+.festive-flip-front{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:16rem;padding:1.4rem 1rem;text-align:center;background:radial-gradient(circle at 50% 30%,#ffffff24,transparent 65%),var(--gift-red);border:3px solid var(--gift-ribbon);box-shadow:0 5px 0 #98bdab}
+.festive-flip-card.is-open .festive-flip-front{pointer-events:none}
+.festive-flip-back{display:grid;transform:rotateY(180deg);pointer-events:none}
+.festive-flip-card.is-open .festive-flip-back{pointer-events:auto}
+body .festive-flip-back .tea-card{margin:0;height:100%;box-sizing:border-box;box-shadow:none!important;border:2px solid #b6d8c5!important;border-top:7px solid var(--gift-red)!important}
+body .festive-flip-front :is(p,.festive-flip-role){color:white!important;text-align:center;margin:.5rem 0 0}
+body .festive-flip-front .festive-flip-role{font:700 1.35rem/1.15 Georgia,serif;text-wrap:balance}
+body .festive-flip-front .festive-flip-hint{font-size:.9rem;color:#fff8dc!important}
+.festive-gift{display:block;position:relative;width:7.2rem;height:6.1rem;margin:1.5rem 0 .6rem;border-radius:.7rem;background:linear-gradient(90deg,#f8f1c9 0 40%,#dca53e 40% 58%,#f8f1c9 58%);box-shadow:inset 0 -6px 0 #c4a661,0 6px 0 #0002}
+.festive-gift i{position:absolute;inset:-.1rem -.3rem auto;height:1.55rem;border-radius:.35rem;background:linear-gradient(90deg,#fff7da 0 42%,#dca53e 42% 58%,#fff7da 58%);box-shadow:0 3px 0 #4b271c35}
+.festive-gift b,.festive-gift em{position:absolute;top:-1.75rem;width:2.75rem;height:1.8rem;border:5px solid var(--gift-ribbon);border-radius:90% 80% 12% 80%;transform:rotate(18deg);left:.85rem}
+.festive-gift em{left:auto;right:.85rem;transform:scaleX(-1) rotate(18deg)}
+.festive-flip-toggle{min-height:48px;width:100%;border:0;border-radius:1rem;background:var(--tea-teal);color:#fff!important;font:700 1rem/1.25 Arial,sans-serif;cursor:pointer;padding:.8rem 1rem;box-shadow:0 3px 0 #113f30}
+.festive-flip-toggle:focus-visible{outline:3px solid #B2202D;outline-offset:3px}
+.festive-flip-toggle:active{transform:translateY(2px);box-shadow:0 1px 0 #113f30}
+@media(prefers-reduced-motion:no-preference){
+ body .loading-overlay.active .qm-loading-hourglass,.festive-mini-loader-box img{animation:festive-bob 1.1s ease-in-out infinite alternate}
+ body .loading-overlay.active .qm-loading-lights{animation:festive-turn 2s linear infinite}
+ .festive-mini-loader-box{animation:festive-appear .32s ease-out both}
+ .festive-flip-card:not(.is-open) .festive-gift{animation:festive-appear .5s ease-out both}
+ body #inputSection .qm-welcome .qm-art-copy{animation:festive-appear .55s ease-out both}
+ body #reading:not([hidden]),body #comparison:not([hidden]),body #patterns:not([hidden]){animation:festive-appear .4s ease-out both}
+ @keyframes festive-bob{from{transform:rotate(-5deg) scale(.96)}to{transform:rotate(5deg) scale(1.02)}}
+ @keyframes festive-turn{to{transform:rotate(360deg)}}
+ @keyframes festive-appear{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){.festive-flip-inner{transition:none;transform:none!important}.festive-flip-back{transform:none}.festive-flip-card:not(.is-open) .festive-flip-back,.festive-flip-card.is-open .festive-flip-front{display:none}.festive-flip-toggle,.festive-nav-icon{transition:none;transform:none!important}}
+@media print{.festive-flip-inner{transform:none!important;display:block}.festive-flip-front,.festive-flip-toggle,.festive-mini-loader{display:none!important}.festive-flip-back{transform:none!important;display:block!important;backface-visibility:visible}.festive-flip-card{break-inside:avoid}}
+body .loading-overlay .qm-art-backdrop .qm-art-scene{background:url('./art/tea-hero.webp') center / cover no-repeat!important}

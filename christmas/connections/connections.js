@@ -367,6 +367,7 @@
 
 
     async function run(patternsOnly) {
+        if (form.getAttribute('aria-busy') === 'true') return;
         revision++;
         const usingCode = comparisonMode.value === 'code';
         status.textContent = '';
@@ -379,6 +380,7 @@
             fields.bDate.focus();
             return;
         }
+        await WhiteLabelEdition.reveal(patternsOnly ? 'Finding festive connections' : 'Discovering your shared spark', async () => {
         try {
             const first = engine.describeProfile(profile('a', 'You'));
             if (patternsOnly) renderPatterns(first, mode);
@@ -387,6 +389,7 @@
         } catch (error) {
             status.textContent = error instanceof RangeError ? error.message : 'The reading could not be generated. Check the birth details and try again.';
         }
+        }, form);
     }
 
     let saved = null;

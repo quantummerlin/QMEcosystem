@@ -4917,7 +4917,7 @@
         .qm-highlights-browse { display: inline-block; padding: .55rem; color: var(--qm-champagne); }
         #fullReadingHeading { text-align: center; }
     </style>
-<link rel="stylesheet" href="/christmas/edition.css?v=5">
+<link rel="stylesheet" href="/christmas/edition.css?v=6">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/christmas/tea-favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/christmas/tea-favicon-32.png">
@@ -4945,7 +4945,7 @@
 
     <!-- Loading Overlay -->
     <dialog class="qm-welcome-dialog" id="firstVisitWelcome" aria-labelledby="firstVisitHeading">
-        <span class="tea-welcome-mark" aria-hidden="true">☕</span>
+        <img class="festive-welcome-mark" src="/christmas/icon-180.png?v=4" alt="" width="180" height="180">
         <h2 id="firstVisitHeading">Welcome to A Christmas in Time</h2>
         <p>
             <span class="qm-welcome-sentence">It’s free to explore.</span>
@@ -4971,10 +4971,10 @@
 
     <nav class="qm-bottom-nav" aria-label="A Christmas in Time navigation">
         <div class="qm-tab-bar">
-            <a class="qm-tab" href="/christmas/#readingForm" aria-label="Read: A Christmas in Time generator" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.8-2-5.8-2.4-9-1v14c3.2-1.4 6.2-1 9 1 2.8-2 5.8-2.4 9-1V5c-3.2-1.4-6.2-1-9 1Zm0 0v14"/></svg><span>Read</span></a>
-            <a class="qm-tab" href="/christmas/today/" aria-label="Today: Today’s Spark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Today</span></a>
-            <a class="qm-tab" href="/christmas/#myReadingsSection" aria-label="My Readings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>My Readings</span></a>
-            <a class="qm-tab" href="/christmas/connections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="8.5" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5"/></svg><span>Christmas Together</span></a>
+            <a class="qm-tab" href="/christmas/#readingForm" aria-label="Read: A Christmas in Time generator" aria-current="page"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#15372A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#D5EE64" stroke="currentColor" d="M12 3l8 3v14l-8 2-8-2V6z"/><path d="M12 3v19M4 6l8 3 8-3"/><path stroke="#B2202D" stroke-width="3" d="M8 5v14"/></svg><span>Read</span></a>
+            <a class="qm-tab" href="/christmas/today/" aria-label="Today: Today’s Spark"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#15372A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#FFE4A0" stroke="currentColor" d="m12 2 2.8 6.2 6.7.8-5 4.6 1.3 6.9-5.8-3.6-5.8 3.6 1.3-6.9-5-4.6 6.7-.8Z"/></svg><span>Today</span></a>
+            <a class="qm-tab" href="/christmas/#myReadingsSection" aria-label="My Readings"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#15372A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#F5CDCB" stroke="currentColor" d="M5 8h14v12H5zM3 5h18v4H3z"/><path stroke="#B2202D" stroke-width="3" d="M12 5v15"/><path stroke="currentColor" d="M12 5C4 5 5 0 9 2l3 3c8 0 7-5 3-3z" fill="#FFE4A0"/></svg><span>My Readings</span></a>
+            <a class="qm-tab" href="/christmas/connections/"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#15372A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#F5CDCB" stroke="currentColor" d="M12 21 3.6 12.9C-1 8.2 5.5 2 10 6.5L12 9l2-2.5C18.5 2 25 8.2 20.4 12.9Z"/><path fill="#D5EE64" stroke="currentColor" d="m19 1 1.3 2.7L23 5l-2.7 1.3L19 9l-1.3-2.7L15 5l2.7-1.3z"/></svg><span>Christmas Together</span></a>
         </div>
     </nav>
 
@@ -5282,7 +5282,7 @@
     <script>window.SB_PRO = true; // All features are free.</script>
     <script src="config.js?v=55"></script>
     <script src="editions/tea-reference.js?v=4"></script>
-    <script src="edition.js"></script>
+    <script src="edition.js?v=2"></script>
     <script src="/christmas/vendor/astronomy.browser.min.js"></script>
     <script src="/christmas/ephemeris.js?v=4"></script>
     <script src="calculations.js?v=54"></script>
@@ -5788,8 +5788,8 @@
 
             submit.disabled = true;
             document.getElementById('loadingTitle').textContent = userData.name
-                ? (resume ? 'Opening the reading for ' : 'A reading for ') + userData.name : 'Preparing your story';
-            loadingText.textContent = resume ? 'Finding where you left off' : 'Working out your birth chart and numbers';
+                ? (resume ? 'Opening the reading for ' : 'A reading for ') + userData.name : 'Unwrapping your story';
+            loadingText.textContent = resume ? 'Finding where you left off' : 'Discovering your birth chart and numbers';
             overlay.classList.add('active');
 
             try {
@@ -5811,7 +5811,7 @@
                 if (!reducedMotion) await new Promise(resolve => setTimeout(resolve, 650));
                 showReading(loadingText);
                 if (!reducedMotion) {
-                    const remaining = 1650 - (performance.now() - paintedAt);
+                    const remaining = 2000 - (performance.now() - paintedAt);
                     if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
                     overlay.classList.add('is-revealing');
                     await new Promise(resolve => setTimeout(resolve, 340));
@@ -5835,7 +5835,7 @@
             const generatedAt = new Date();
             return withReadingReveal(userData, loadingText => {
                 const readings = calculateAllReadings(userData, { targetDate: generatedAt, convention: 'birthday' });
-                loadingText.textContent = 'Preparing your personal portrait';
+                loadingText.textContent = 'Wrapping your Christmas reading';
 
                 isExampleReading = example;
                 currentReadingId = null;

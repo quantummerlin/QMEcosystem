@@ -612,6 +612,6 @@
     }
     form.addEventListener('submit', event => {
         event.preventDefault();
-        renderReading(new Date());
+        WhiteLabelEdition.reveal('Preparing today’s spark', () => renderReading(new Date()), form);
     });
 })();
