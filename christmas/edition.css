@@ -498,16 +498,14 @@ body .festive-scene-backdrop{overflow:hidden;isolation:isolate}
 @keyframes festive-fall-far{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,220px,0)}}
 @keyframes festive-glow{from{opacity:.20}to{opacity:.88}}
 body .festive-effects-toggle{
- display:inline-flex;align-items:center;justify-content:center;margin:.8rem auto 0;padding:.45rem .9rem;min-height:44px;border-radius:2rem;border:1px solid #ffffff90;
- background:#15372A;color:#fff!important;font:600 .82rem/1.2 system-ui,sans-serif;cursor:pointer;box-shadow:none;
+ display:flex;align-items:center;justify-content:center;margin:.85rem auto;padding:.75rem 1.2rem;min-height:48px;max-width:100%;border-radius:.65rem;border:2px solid #15372A!important;
+ background:#fff;color:#15372A!important;font:700 .95rem/1.25 system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #15372A;touch-action:manipulation;position:relative;z-index:4;
 }
-body .festive-effects-toggle[aria-pressed="false"]{background:#fff;color:#15372A!important;border-color:#15372A}
+body .festive-effects-toggle[aria-pressed="false"]{background:#D5EE64;color:#15372A!important;border-color:#15372A}
+body .festive-effects-toggle:active{transform:translateY(2px);box-shadow:0 1px 0 #15372A}
 body .festive-effects-toggle:focus-visible{outline:3px solid #D5EE64;outline-offset:3px}
-body .festive-effects-toggle:disabled{cursor:default;opacity:.85}
-@media(prefers-reduced-motion:reduce){.festive-weather{display:none!important}.festive-weather::before,.festive-weather::after{animation:none!important}}
 @media print{.festive-weather,.festive-effects-toggle{display:none!important}}
 /* Outdoor scenes also have a very slow, warm fairy-light shimmer. */
 .festive-lights{display:none;position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:3;mix-blend-mode:screen;background-image:radial-gradient(circle at 7% 30%,#fff3ba 0%,#ffc66e99 .55%,transparent 3%),radial-gradient(circle at 88% 15%,#fff6d3 0%,#ffd27788 .55%,transparent 3.2%),radial-gradient(circle at 92% 69%,#fff7d1 0%,#ffd16b88 .5%,transparent 3.4%);animation:festive-glow 5.3s ease-in-out -1.2s infinite alternate}
 .festive-effects-on:not(.festive-page-hidden) [data-festive-effects="snow"].festive-in-view>.festive-lights{display:block}
-@media(prefers-reduced-motion:reduce){.festive-lights{display:none!important;animation:none!important}}
 @media print{.festive-lights{display:none!important}}

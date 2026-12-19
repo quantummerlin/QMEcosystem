@@ -5,26 +5,27 @@
  const base=new URL(script.src,location.href).pathname.split('/').slice(0,-1).join('/');
  const key=base+':festive-effects';
  const preference=matchMedia('(prefers-reduced-motion: reduce)');
- let enabled=true;
- try{enabled=localStorage.getItem(key)!=='off'}catch{}
+ let choice=null;
+ try{choice=localStorage.getItem(key+':v2')}catch{}
+ const enabled=()=>choice===null?!preference.matches:choice==='on';
  const controls=[];
  const root=document.documentElement;
- const effective=()=>enabled&&!preference.matches;
+ const effective=enabled;
  function sync(){
   root.classList.toggle('festive-effects-on',effective());
   root.classList.toggle('festive-page-hidden',document.hidden);
   for(const button of controls){
    button.setAttribute('aria-pressed',String(effective()));
-   button.disabled=preference.matches;
-   button.textContent=preference.matches?'Festive effects: off (reduced motion)':effective()?'❄ Festive effects: on':'❄ Festive effects: off';
+   button.textContent=effective()?'❄ Turn Christmas animations off':'❄ Turn Christmas animations on';
   }
  }
  // Use a single preference across welcome, reading, daily and connections.
- for(const copy of document.querySelectorAll('.qm-art-hero .qm-art-copy')){
+ for(const copy of document.querySelectorAll('.qm-art-hero .qm-art-copy, .qm-reading-intro')){
   const b=document.createElement('button');b.type='button';b.className='festive-effects-toggle';
-  b.setAttribute('aria-label','Festive effects');
-  b.addEventListener('click',()=>{enabled=!enabled;try{localStorage.setItem(key,enabled?'on':'off')}catch{}sync()});
-  copy.append(b);controls.push(b);
+  b.setAttribute('aria-label','Christmas animations');
+  b.addEventListener('click',()=>{choice=effective()?'off':'on';try{localStorage.setItem(key+':v2',choice)}catch{}sync()});
+  const heading=copy.querySelector('h1,h2');
+  if(heading)heading.insertAdjacentElement('afterend',b);else copy.append(b);controls.push(b);
  }
  const selector='[data-festive-effects]';
  const observed=new WeakSet();
@@ -51,3 +52,4 @@
  document.addEventListener('visibilitychange',sync);
  sync();
 })();
+
