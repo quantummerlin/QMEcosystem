@@ -4917,7 +4917,7 @@
         .qm-highlights-browse { display: inline-block; padding: .55rem; color: var(--qm-champagne); }
         #fullReadingHeading { text-align: center; }
     </style>
-<link rel="stylesheet" href="/christmas/edition.css?v=6">
+<link rel="stylesheet" href="/christmas/edition.css?v=7">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/christmas/tea-favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/christmas/tea-favicon-32.png">
@@ -5010,9 +5010,9 @@
         
         <div class="container qm-entry-content">
             <div class="qm-start-actions">
-                <a href="/christmas/today/">Today’s Spark<small>A little inspiration for your day.</small></a>
-                <a href="/christmas/connections/">Christmas Together<small>Discover the magic you share with someone.</small></a>
-                <a href="#myReadingsSection">My Christmas readings<small>Return to your saved readings.</small></a>
+                <a href="/christmas/today/"><img class="world-card-image" src="/christmas/art/scene-today-720.webp" srcset="/christmas/art/scene-today-720.webp 720w, /christmas/art/scene-today-1440.webp 1440w" sizes="(max-width: 600px) 120px, 400px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="world-card-copy"><strong>Today’s Spark</strong><small>A little inspiration for your day.</small></span></a>
+                <a href="/christmas/connections/"><img class="world-card-image" src="/christmas/art/scene-connections-720.webp" srcset="/christmas/art/scene-connections-720.webp 720w, /christmas/art/scene-connections-1440.webp 1440w" sizes="(max-width: 600px) 120px, 400px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="world-card-copy"><strong>Christmas Together</strong><small>Discover the magic you share with someone.</small></span></a>
+                <a href="#myReadingsSection"><img class="world-card-image" src="/christmas/art/scene-hearth-720.webp" srcset="/christmas/art/scene-hearth-720.webp 720w, /christmas/art/scene-hearth-1440.webp 1440w" sizes="(max-width: 600px) 120px, 400px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="world-card-copy"><strong>My Christmas readings</strong><small>Return to your saved readings.</small></span></a>
             </div>
             <form class="input-form qm-ornate-panel" id="readingForm" tabindex="-1" aria-labelledby="start-reading-heading">
                 <div class="qm-reading-intro">
@@ -5098,7 +5098,7 @@
     
     <!-- Results Section -->
     <section class="results-section" id="resultsSection">
-        <div class="results-header qm-art-hero">
+        <div class="results-header qm-art-hero"><img class="world-hero-scene" src="/christmas/art/scene-reading-720.webp" srcset="/christmas/art/scene-reading-720.webp 720w, /christmas/art/scene-reading-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async">
             <div class="qm-art-copy">
                 <p class="qm-brand-name">YOUR FESTIVE JOURNEY</p>
                 <h1 id="resultTitle">A Christmas in Time</h1>
@@ -5164,7 +5164,7 @@
                 <a href="#fullReadingHeading" class="qm-highlights-browse">Browse the full reading</a>
             </section>
             <div class="opening-letter qm-ornate-panel">
-                <div class="opening-letter-header qm-art-chapter">
+                <div class="opening-letter-header qm-art-chapter"><img class="world-chapter-scene" src="/christmas/art/scene-journey-720.webp" srcset="/christmas/art/scene-journey-720.webp 720w, /christmas/art/scene-journey-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async">
                     <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-book"></div></div>
                     <div class="qm-chapter-copy">
                         <h1>Your complete personal portrait</h1>
@@ -5172,8 +5172,8 @@
                     </div>
                 </div>
                 <div class="opening-letter-body" id="openingLetterBody">
-                    <p>A good tea has more than one note. So does your story. You may be drawn to change and still treasure the familiar. Both can be true.</p>
-                    <p><strong>Pour yourself a cup and open a chapter that catches your eye.</strong> If two parts of the reading seem to disagree, think about when each one feels true for you.</p>
+                    <p>Your story has more than one chapter. You may be drawn to change and still treasure the familiar. Both can be true.</p>
+                    <p><strong>Find a cosy spot and open a chapter that catches your eye.</strong> If two parts of the reading seem to disagree, think about when each one feels true for you.</p>
                     <p style="font-size:0.85rem;color:#636e72;margin-top:8px;"> <em>You can pick up where you left off in My Readings.</em></p>
                     <div class="ai-transform-callout">
                         <p> <strong>See something you love?</strong> Hit the <strong> Transform This</strong> button on any reading to turn it into AI-generated art, stories, meditations and more with ChatGPT or Gemini.</p>
@@ -10810,7 +10810,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
             const chineseLine = chineseZodiac ? `<p>Looking back at the ${chineseZodiac} in your Chinese zodiac reading, which quality reminds you of someone in your family?</p>` : '';
 
             closingContainer.innerHTML = `
-                <div class="closing-card qm-ornate-panel">
+                <div class="closing-card qm-ornate-panel"><img class="world-chapter-scene" src="/christmas/art/scene-hearth-720.webp" srcset="/christmas/art/scene-hearth-720.webp 720w, /christmas/art/scene-hearth-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="lazy" decoding="async">
                     <div class="qm-art-chapter">
                         <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
                         <div class="qm-chapter-copy"><h3>${userData.name}'s Complete Portrait</h3></div>

@@ -431,3 +431,36 @@ body .festive-flip-front .festive-flip-hint{font-size:.9rem;color:#fff8dc!import
 @media(prefers-reduced-motion:reduce){.festive-flip-inner{transition:none;transform:none!important}.festive-flip-back{transform:none}.festive-flip-card:not(.is-open) .festive-flip-back,.festive-flip-card.is-open .festive-flip-front{display:none}.festive-flip-toggle,.festive-nav-icon{transition:none;transform:none!important}}
 @media print{.festive-flip-inner{transform:none!important;display:block}.festive-flip-front,.festive-flip-toggle,.festive-mini-loader{display:none!important}.festive-flip-back{transform:none!important;display:block!important;backface-visibility:visible}.festive-flip-card{break-inside:avoid}}
 body .loading-overlay .qm-art-backdrop .qm-art-scene{background:url('./art/tea-hero.webp') center / cover no-repeat!important}
+
+/* Reusable visual storytelling slots. Artwork stays separate from reading text. */
+body .world-hero-scene,body .world-chapter-scene,body .world-card-image{
+ display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:1.15rem;
+}
+body :is(.qm-art-hero,.results-header):has(>.world-hero-scene){
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(1rem,3vw,2rem);padding:clamp(1rem,3vw,2.25rem)!important;
+}
+body .qm-art-hero:has(>.world-hero-scene) .qm-art-copy{min-width:0;position:relative;text-align:center;max-width:100%}
+body .qm-art-hero:has(>.world-hero-scene) .world-hero-scene{box-shadow:0 6px 0 #0002;max-height:32rem;object-fit:cover}
+html body #resultsSection .results-header:has(>.world-hero-scene){padding:clamp(1rem,3vw,2.25rem)!important}
+body .world-chapter-scene{margin:0 auto 1rem;max-height:clamp(13rem,37vw,28rem);object-position:center}
+body #reading h3+.world-chapter-scene{margin:.75rem auto 1rem;}
+body .qm-art-chapter:has(>.world-chapter-scene){padding:.65rem .65rem 1.2rem;}
+body .qm-art-chapter:has(>.world-chapter-scene) .qm-chapter-copy{text-align:center;padding:0 .65rem;}
+body .closing-card>.world-chapter-scene{margin-bottom:1rem;}
+body.qm-soul-blueprint .qm-entry-content .qm-start-actions a:has(.world-card-image){padding:.55rem;justify-content:start;align-items:stretch;border-radius:1.15rem;overflow:hidden;gap:0;}
+body .qm-start-actions .world-card-image{border-radius:.8rem;max-height:210px}
+body .qm-start-actions .world-card-copy{display:grid;gap:.35rem;padding:.8rem .4rem .6rem}
+body .qm-start-actions .world-card-copy small{font-size:.9rem}
+@media(max-width:700px){
+ body :is(.qm-art-hero,.results-header):has(>.world-hero-scene){grid-template-columns:minmax(0,1fr);gap:1rem;}
+ body .qm-art-hero:has(>.world-hero-scene) .world-hero-scene{max-height:clamp(12rem,53vw,22rem)}
+ body.qm-soul-blueprint .qm-entry-content .qm-start-actions a:has(.world-card-image){display:grid;grid-template-columns: minmax(90px,35%) minmax(0,1fr);align-items:center;gap:.7rem;min-height:6.1rem;}
+ body .qm-start-actions .world-card-image{height:100%;min-height:5.25rem;max-height:7rem}
+ body .qm-start-actions .world-card-copy{padding:.45rem .25rem .45rem 0;align-content:center}
+}
+@media(prefers-reduced-motion:no-preference){
+ body .world-hero-scene{animation:world-scene-reveal .65s cubic-bezier(.22,.7,.2,1) both;}
+ @keyframes world-scene-reveal{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+ body .qm-start-actions a:has(.world-card-image):hover .world-card-image{filter:saturate(1.12)}
+}
+@media print{body :is(.world-hero-scene,.world-chapter-scene,.world-card-image){display:none!important}body :is(.qm-art-hero,.results-header):has(>.world-hero-scene){display:block!important}}
