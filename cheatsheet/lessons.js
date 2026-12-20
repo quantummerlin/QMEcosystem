@@ -508,5 +508,215 @@ const lessons = [
       }
     ],
     "later": "Make up a price for a fruit box. Can you make enough packs to cover the full cost?"
+  },
+  {
+    "id": "rates",
+    "group": "Learn and think",
+    "title": "What was the chance of winning?",
+    "goal": "Compare two groups of different sizes.",
+    "idea": "Ask “out of how many?” Try to make both groups the same size on paper.",
+    "scene": "At stall A, 3 out of 10 people won a prize. At stall B, 6 out of 30 won.",
+    "example": "Split 30 into three groups of 10. Six wins spread evenly would be 2 per 10. Stall A had more wins per 10. The next game could turn out differently.",
+    "task": "Four out of 20 kids rode to school. How many is that per 10?",
+    "model": "Halve both numbers. That gives 2 out of 10.",
+    "question": "One team scored 5 times in 20 shots. Another scored 3 times in 10 shots. Which team scored more often per shot?",
+    "answers": [
+      {
+        "text": "The first team",
+        "why": "Five goals is more in total, but they took twice as many shots.",
+        "correct": false
+      },
+      {
+        "text": "The second team",
+        "why": "Three in 10 is the same rate as 6 in 20. That beats 5 in 20.",
+        "correct": true
+      },
+      {
+        "text": "They tied",
+        "why": "A tie would mean the same number of goals for every 20 shots.",
+        "correct": false
+      }
+    ],
+    "later": "Find a video with more likes than another. Does it have more likes per 100 views?"
+  },
+  {
+    "id": "coin",
+    "group": "Learn and think",
+    "title": "Is a win due?",
+    "goal": "Tell when past results change the next chance.",
+    "idea": "A fair coin has two equally likely sides. If you flip it the same way each time, the last result gives neither side a boost.",
+    "scene": "Sam flips four heads in a row. Jo says tails must come next.",
+    "example": "The coin has no memory. Both sides still have a one in two chance.",
+    "task": "A bag holds one red and one blue ball. You take out red and keep it. Is the next draw like a coin flip?",
+    "model": "No. Only blue is left. Taking a ball away changed the choices.",
+    "question": "You pick a green bead from a bag with one green and one gold bead. You put it back and mix well. What is the chance of picking green again without looking?",
+    "answers": [
+      {
+        "text": "Zero",
+        "why": "You put the green bead back. It is still there.",
+        "correct": false
+      },
+      {
+        "text": "More than half",
+        "why": "Picking green once did not add any green beads.",
+        "correct": false
+      },
+      {
+        "text": "Half",
+        "why": "Both beads are back in the bag and each has an equal chance.",
+        "correct": true
+      }
+    ],
+    "later": "Think of a game you know. Does the last turn change what is left for the next player?"
+  },
+  {
+    "id": "scale",
+    "group": "Learn and think",
+    "title": "Read the numbers on a chart",
+    "goal": "Spot a small change that looks huge.",
+    "idea": "Look at the number where the bars start. Read both tops and subtract to find the gap.",
+    "scene": "A shop sold 51 apples on Monday and 52 on Tuesday. The bars start at 50.",
+    "example": "The bars look one and two steps high. Sales went up by just one apple.",
+    "task": "A chart starts at 90. One bar ends at 95 and the other at 100. How much did the count grow?",
+    "model": "It grew by 5. The second bar looks twice as tall because the first 90 are hidden.",
+    "question": "A chart starts at 40. It shows 42 votes last week and 46 this week. Which headline fits?",
+    "answers": [
+      {
+        "text": "Four more votes this week",
+        "why": "46 minus 42 is 4.",
+        "correct": true
+      },
+      {
+        "text": "Votes tripled",
+        "why": "The visible bars are 2 and 6 steps high. The vote counts are 42 and 46.",
+        "correct": false
+      },
+      {
+        "text": "Six more votes this week",
+        "why": "Six measures from the bottom of the chart. Last week already had 42 votes.",
+        "correct": false
+      }
+    ],
+    "later": "Check a bar chart. Cover the bars and explain the change using just the labels."
+  },
+  {
+    "id": "waste",
+    "group": "Work and money",
+    "title": "Count the fruit you can sell",
+    "goal": "Find the cost of each good pack after some fruit goes bad.",
+    "idea": "Divide what the whole box cost by the number of packs you can sell. Count the money spent on spoiled fruit too.",
+    "scene": "A box costs $24. You planned to make 12 packs. Bruises leave enough fruit for 8.",
+    "example": "Each good pack now carries $3 of fruit cost. That is $24 divided by 8. Bags and time would cost extra.",
+    "task": "A $30 box makes 10 good packs instead of 15. What is the fruit cost per good pack?",
+    "model": "$30 divided by 10 is $3. Using the old plan would give $2.",
+    "question": "You pay $20 for 10 melons. Two spoil. What did each good melon cost you on average?",
+    "answers": [
+      {
+        "text": "$2",
+        "why": "That spreads the bill over all ten, including the two you lost.",
+        "correct": false
+      },
+      {
+        "text": "$2.20",
+        "why": "Eight times $2.20 is only $17.60. The box cost $20.",
+        "correct": false
+      },
+      {
+        "text": "$2.50",
+        "why": "Eight good melons share the full $20 cost.",
+        "correct": true
+      }
+    ],
+    "later": "Draw ten packs. Cross out two. Share a pretend $16 bill across the packs left."
+  },
+  {
+    "id": "margin",
+    "group": "Work and money",
+    "title": "What share of a sale do you keep?",
+    "goal": "Tell margin and markup apart.",
+    "idea": "A percentage means parts out of 100. Margin compares the gain with the selling price. Markup compares the same gain with the cost.",
+    "scene": "A pack costs $6 and sells for $10. Count only these two amounts.",
+    "example": "The gain is $4. That is 4 out of 10 sale dollars, or a 40% margin. For markup you would compare $4 with $6.",
+    "task": "A box costs $5 and sells for $10. Find both percentages.",
+    "model": "The $5 gain is half the sale price, a 50% margin. It equals the whole cost, a 100% markup.",
+    "question": "A bag costs $8 and sells for $10. What is the margin before other bills?",
+    "answers": [
+      {
+        "text": "25%",
+        "why": "Two out of eight gives the markup.",
+        "correct": false
+      },
+      {
+        "text": "20%",
+        "why": "Two out of ten is the same as 20 out of 100.",
+        "correct": true
+      },
+      {
+        "text": "80%",
+        "why": "Eight out of ten is the share spent on the bag.",
+        "correct": false
+      }
+    ],
+    "later": "Draw ten $1 coins. Circle seven for cost. What share of the sale is left?"
+  },
+  {
+    "id": "planb",
+    "group": "People and health",
+    "title": "Find a fair backup plan",
+    "goal": "Make a clear offer when two people want different things.",
+    "idea": "Ask what each person needs. Pick a backup you can do if they say no. Give them room to choose.",
+    "scene": "You need a quiet table to draw. Your brother wants that table to build a model.",
+    "example": "Ask how much space he needs. Offer to split the table. If that will not work, you can draw on a board outside.",
+    "task": "You want to swap turns in a game so you can leave early. What could you say?",
+    "model": "“Could I go first today? You can go first next time. If that does not work, I can play tomorrow.”",
+    "question": "You want help with a poster. A friend has ten minutes. Which offer gives them a real choice?",
+    "answers": [
+      {
+        "text": "“Could you check the title? I can check it later if you’re busy.”",
+        "why": "That asks for a small job and gives a backup.",
+        "correct": true
+      },
+      {
+        "text": "“You helped last time, so you have to help now.”",
+        "why": "Past help does not mean they agreed today.",
+        "correct": false
+      },
+      {
+        "text": "“Can you stay until the whole poster is done?”",
+        "why": "That misses the ten minutes they have. Ask for one short task.",
+        "correct": false
+      }
+    ],
+    "later": "Before you ask for a favour, think of one thing you can do if the answer is no."
+  },
+  {
+    "id": "checkai",
+    "group": "Building with AI",
+    "title": "Catch a mistake in an AI summary",
+    "goal": "Check names, numbers and small words against the source.",
+    "idea": "Read the original line. Look for words like “may”, “only” or “unless”. They can change the whole meaning.",
+    "scene": "A note says “The club may open on Friday if a coach is free.” An AI summary says “The club opens on Friday.”",
+    "example": "The summary turns a plan into a promise. Keep the part about the coach.",
+    "task": "The poster says “Free for children under 12.” A summary says “Free for ages 12 and under.” Who might be surprised?",
+    "model": "A 12-year-old. Under 12 means younger than 12.",
+    "question": "The note says “Up to six teams can join. Sign up by Monday.” Which summary keeps the meaning?",
+    "answers": [
+      {
+        "text": "Six teams have joined.",
+        "why": "The note gives a limit. It never says how many joined.",
+        "correct": false
+      },
+      {
+        "text": "Teams start playing on Monday.",
+        "why": "Monday is the sign-up deadline. The game date is missing.",
+        "correct": false
+      },
+      {
+        "text": "There is room for at most six teams. Sign up by Monday.",
+        "why": "This keeps both the limit and the deadline.",
+        "correct": true
+      }
+    ],
+    "later": "Check a summary against one line from a video. Which word would change the meaning if it went missing?"
   }
 ];

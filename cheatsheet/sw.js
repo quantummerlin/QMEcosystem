@@ -1,5 +1,5 @@
 const prefix='learning:'+self.registration.scope+':';
-const cacheName=prefix+'20261221.1';
+const cacheName=prefix+'20261221.2';
 const files=['./','index.html','app.js','boot.js','logic.js','lessons.js','guide.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png'];
 const absolute=s=>new URL(s,self.registration.scope).href;
 const local=new Set(files.map(absolute));
