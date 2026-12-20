@@ -1,0 +1,11 @@
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const base=path.resolve(__dirname,'..'),ctx=vm.createContext({console,Date,Intl,Math});ctx.globalThis=ctx;ctx.window=ctx;
+for(const f of ['vendor/astronomy.browser.min.js','ephemeris.js','calculations.js','connections/engine.js','config.js','editions/tea-reference.js','edition.js'])vm.runInContext(fs.readFileSync(path.join(base,f),'utf8'),ctx,{filename:f});
+const e=ctx.WhiteLabelEdition;
+const p={name:'Avery Vale',birthDate:'2000-05-04',birthTime:'14:15',birthPlace:'Melbourne, Australia',birthZone:'Australia/Melbourne'};
+const r=ctx.calculateAllReadings(p,{targetDate:'2026-12-19',convention:'birthday'});
+assert.equal(e.recommend(r).length,4);
+for(const f of ['expressive','caring','curious','grounded'])assert.ok(e.recommend(r,f).every(m=>m.product.family===f));
+assert.ok(e.recommendDaily({personalDay:4}).product.name);
+assert.equal(e.recommendPair(ctx.QMConnections.describeProfile(p),ctx.QMConnections.describeProfile({...p,name:'B',birthDate:'1990-08-02'})).length,2);
+console.log('Edition matching, preference, daily and pair regression passed:',e.edition.name);

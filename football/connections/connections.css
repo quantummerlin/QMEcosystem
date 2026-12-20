@@ -1,0 +1,72 @@
+.qm-connections main { max-width: 58rem; }
+.qm-connections .qm-art-hero { min-height: clamp(19rem, 34vw, 30rem); }
+.qm-connections #connections-form { padding: clamp(1.2rem, 4vw, 2rem); }
+.connection-context { max-width: 26rem; margin-bottom: 1rem; }
+.pair-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
+.pair-fields fieldset { display: grid; gap: .7rem; min-width: 0; margin: 0; padding: .85rem; border: 1px solid var(--qm-trim); border-radius: .55rem; }
+.pair-fields legend,
+.connection-lens strong,
+.connection-values { color: var(--qm-gold); }
+.pair-fields :is(input, select),
+.connection-context select { border-color: var(--qm-trim); }
+.pair-fields details label + label { margin-top: .5rem; }
+.pair-fields input::-webkit-date-and-time-value { min-width: 0; text-align: start; }
+.connection-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.2rem; }
+.connection-secondary { border: 1px solid var(--qm-trim); color: var(--qm-champagne); background: #301d24; }
+.connection-note, #profile-note { color: #ddcbb4; font-size: .9rem; }
+.qm-connections #form-status { color: #f0c9ae; }
+.qm-connections .connection-profile, .qm-connections .connection-lens, .qm-connections .method {
+    padding: .95rem 1rem;
+    background: #18191d;
+    border: 1px solid var(--qm-trim);
+    border-radius: .65rem;
+}
+.qm-connections .connection-lens { margin-block: .75rem; }
+.qm-connections .connection-lens :is(h3, h4), .qm-connections .connection-profile h3 { margin: .25rem 0 .45rem; }
+.qm-connections :is(#comparison, #patterns) { margin: 2.4rem 0 1.5rem; }
+.connection-patterns { list-style-position: inside; padding: 0; }
+.connection-patterns > li::marker { color: var(--qm-gold); font-weight: 750; }
+.connection-patterns > li > h3 { display: inline; }
+.connection-patterns ul { margin-top: .55rem; }
+@media (max-width: 39rem) {
+    .pair-fields { grid-template-columns: minmax(0,1fr); }
+    .connection-actions > button { width: 100%; }
+}
+
+.qm-connections [hidden] { display: none !important; }
+.pair-fields fieldset { align-content: start; }
+.pair-fields select, #other-details { min-width: 0; width: 100%; }
+#other-details { display: grid; gap: .7rem; }
+#share-panel { border-top: 1px solid var(--qm-trim); padding-top: .8rem; min-width: 0; }
+#share-panel summary { color: var(--qm-champagne); cursor: pointer; }
+#share-panel button { min-height: 44px; }
+#my-code { display: block; color: var(--qm-gold); font: 600 1.05rem/1.5 monospace; margin-block: 1rem; overflow-wrap: anywhere; user-select: all; }
+#share-result { text-align: center; }
+#share-result .connection-actions { justify-content: center; }
+#code-qr { max-width: 100%; height: auto; border-radius: .35rem; }
+#share-status:empty { margin: 0; }
+#code-field span { display: block; margin-top: .5rem; }
+
+.connection-invite { text-align: center; margin-bottom: 1.25rem; }
+.connection-invite h2 { margin-top: 0; }
+.connection-invite > p { max-width: 54ch; margin-inline: auto; }
+.connection-invite-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 1.25rem; }
+.connection-invite-options button { min-height: 44px; width: 100%; }
+.connection-invite-options p { margin-bottom: 0; }
+@media (max-width: 39rem) {
+    .connection-invite-options { grid-template-columns: minmax(0, 1fr); }
+}
+
+.qm-connections .connection-lead {
+    padding: clamp(1.15rem, 4vw, 1.8rem);
+    border-color: var(--qm-gold);
+    background: linear-gradient(145deg, #2b241c, #18191d 70%);
+}
+.qm-connections .connection-lead h4 { color: var(--qm-gold); }
+.qm-connections .connection-breakdown > summary {
+    margin: 1rem 0;
+    padding: .8rem .9rem;
+    color: var(--qm-champagne);
+    border: 1px solid var(--qm-trim);
+    border-radius: .65rem;
+}
