@@ -1,9 +1,11 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'squishy-soul-blueprint-v144';
+const CACHE_NAME = 'squishy-soul-blueprint-v145';
 const ASSETS_TO_CACHE = [
     '/squishy/art/scene-today-720.webp',
     '/squishy/art/scene-today-1440.webp',
-    '/squishy/edition.js?v=5',
+    '/squishy/edition.js?v=6',
+    '/squishy/flip-card.js?v=1',
+    '/squishy/flip-card.css?v=1',
     '/squishy/world-effects.js?v=1',
     '/squishy/editions/tea-reference.js?v=4',
     '/squishy/art/tea-hero.webp',

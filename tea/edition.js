@@ -47,7 +47,7 @@
     card.append(el('p',m.role,'tea-eyebrow'),el('h3',m.tea.name),el('p',m.tea.flavour,'tea-flavour'),el('p',m.why),el('p',m.tea.caffeine?'Contains caffeine':'Caffeine-free infusion','tea-meta'),el('p',m.tea.brew,'tea-meta'));
     if(m.prompt)card.append(el('p',m.prompt,'tea-practice'));
     if(m.tea.source){const link=el('a','View blend at '+edition.catalogueName);link.href=m.tea.source;link.target='_blank';link.rel='noopener noreferrer';card.append(link);}
-    return card;};
+    return globalThis.QMFlipCard ? QMFlipCard.wrap(card,{role:m.role,slug:'tea'}) : card;};
   function controls(panel,refresh){
     const form=el('div','','tea-preferences');
     const label=el('label','Caffeine-free only','tea-option'), check=el('input');check.type='checkbox';label.prepend(check);

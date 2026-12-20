@@ -13,21 +13,7 @@ function plainCard(m){const x=el('article','','tea-card');x.append(el('p',m.role
 
 function card(m){
  const content=plainCard(m);
- if(!e.festiveMotion&&!e.worldMotion)return content;
- const front=el('div','','festive-flip-front'), back=el('div','','festive-flip-back'), inner=el('div','','festive-flip-inner'), wrapper=el('article','','festive-flip-card');
- const gift=el('span','','festive-gift');gift.setAttribute('aria-hidden','true');gift.append(el('i'),el('b'),el('em'));
- const artwork=el('img','','world-reveal-art');artwork.src='/'+e.id+'/icon-180.png?v=4';artwork.alt='';artwork.width=112;artwork.height=112;
- front.append(e.festiveMotion?gift:artwork,el('p',m.role,'festive-flip-role'),el('p','Your personal reflection awaits','festive-flip-hint'));
- const toggle=el('button','Reveal my reflection','festive-flip-toggle');toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Reveal my reflection: '+m.role);
- back.append(content);back.inert=true;back.setAttribute('aria-hidden','true');inner.append(front,back);wrapper.append(inner,toggle);
- toggle.addEventListener('click',()=>{
-  if(toggle.getAttribute('aria-expanded')==='true')return;
-  wrapper.classList.toggle('is-open',true);toggle.setAttribute('aria-expanded','true');
-  front.inert=true;front.setAttribute('aria-hidden','true');back.inert=false;back.setAttribute('aria-hidden','false');
-  // A revealed reflection stays open; do not make the reader rewrap a gift.
-  content.setAttribute('tabindex','-1');content.focus?.({preventScroll:true});toggle.hidden=true;
- });
- return wrapper;
+ return globalThis.QMFlipCard ? QMFlipCard.wrap(content,{role:m.role,slug:e.id,mode:e.festiveMotion?'festive':e.worldMotion?'world':'system',gift:!!e.festiveMotion}) : content;
 }
 let revealing=false;
 async function reveal(title,work,form){
