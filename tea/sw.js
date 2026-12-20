@@ -1,9 +1,9 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'steeped-soul-blueprint-v145';
+const CACHE_NAME = 'steeped-soul-blueprint-v147';
 const ASSETS_TO_CACHE = [
     '/tea/edition.js?v=6',
     '/tea/flip-card.js?v=1',
-    '/tea/flip-card.css?v=1',
+    '/tea/flip-card.css?v=2',
     '/tea/editions/tea-reference.js?v=4',
     '/tea/art/tea-hero.webp',
     '/tea/edition.css?v=5',
@@ -14,11 +14,10 @@ const ASSETS_TO_CACHE = [
     '/tea/connections/',
     '/tea/connections/codes.js?v=1',
     '/tea/vendor/qrcode.min.js?v=1',
-    '/tea/today/today.css?v=3',
     '/tea/today/',
-    '/tea/today/today.css?v=7',
+    '/tea/today/today.css?v=8',
     '/tea/today/synthesis.js?v=2',
-    '/tea/today/today.js?v=21',
+    '/tea/today/today.js?v=23',
     '/tea/qm-profiles.js',
     '/tea/bottom-nav.js?v=4',
     '/tea/connections/connections.css?v=6',

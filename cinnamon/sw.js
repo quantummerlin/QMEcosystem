@@ -1,11 +1,11 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'cinnamon-soul-blueprint-v145';
+const CACHE_NAME = 'cinnamon-soul-blueprint-v147';
 const ASSETS_TO_CACHE = [
     '/cinnamon/art/scene-today-720.webp',
     '/cinnamon/art/scene-today-1440.webp',
     '/cinnamon/edition.js?v=6',
     '/cinnamon/flip-card.js?v=1',
-    '/cinnamon/flip-card.css?v=1',
+    '/cinnamon/flip-card.css?v=2',
     '/cinnamon/world-effects.js?v=1',
     '/cinnamon/editions/tea-reference.js?v=4',
     '/cinnamon/art/tea-hero.webp',
@@ -17,11 +17,10 @@ const ASSETS_TO_CACHE = [
     '/cinnamon/connections/',
     '/cinnamon/connections/codes.js?v=1',
     '/cinnamon/vendor/qrcode.min.js?v=1',
-    '/cinnamon/today/today.css?v=3',
     '/cinnamon/today/',
-    '/cinnamon/today/today.css?v=7',
+    '/cinnamon/today/today.css?v=8',
     '/cinnamon/today/synthesis.js?v=2',
-    '/cinnamon/today/today.js?v=22',
+    '/cinnamon/today/today.js?v=23',
     '/cinnamon/qm-profiles.js',
     '/cinnamon/bottom-nav.js?v=4',
     '/cinnamon/connections/connections.css?v=6',

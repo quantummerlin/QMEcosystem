@@ -340,19 +340,90 @@
     }
 
     const focusPrompts = {
-        work: 'Where at work would this make a difference before the day is over?',
-        money: 'Which purchase or money conversation would be easier with this in mind?',
-        relationships: 'Who comes to mind? Think of one thing you could say to them in your own words.',
-        family: 'When will you have a quiet moment with someone at home to try this?',
-        creativity: 'Which unfinished idea could you spend ten minutes with today?',
-        wellbeing: 'What’s one part of the day when you could give yourself a little more breathing room?',
-        growth: 'Where have you met this pattern before? What would you do differently this time?'
-    };
+    "work": [
+        "Pick one task you can start without waiting for anyone else.",
+        "Ask a colleague which part of a shared job needs attention.",
+        "Explain one idea clearly to the person who needs to hear it.",
+        "Put one overdue practical task on your schedule and finish it.",
+        "Try a different approach to a task that keeps getting stuck.",
+        "Make one commitment to someone you can actually keep.",
+        "Take ten quiet minutes to review what is working before acting.",
+        "Review one job where the time spent and the result do not match.",
+        "Close a task that is no longer worth pursuing, or agree its next step."
+    ],
+    "money": [
+        "Choose one small financial task you have put off and begin it.",
+        "If a shared expense needs discussion, ask what the other person expects.",
+        "Write down one question about a purchase before deciding.",
+        "Check one bill or recurring cost against your records.",
+        "Compare two options before making an unplanned purchase.",
+        "Check whether one upcoming expense fits commitments you have already made.",
+        "Pause on an impulse purchase and review whether you need it.",
+        "Look at what you are exchanging for your time: cost, effort and benefit.",
+        "Review one unused subscription or expense and decide whether to keep it."
+    ],
+    "relationships": [
+        "Make the first move with a simple, honest message if it feels appropriate.",
+        "Listen to one person without rushing to supply an answer.",
+        "Say one thing you appreciate in your own words.",
+        "Follow through on one small promise or clarify what you can offer.",
+        "Ask an open question rather than assume you know what someone means.",
+        "Offer a little practical help without taking over.",
+        "Take space to think before replying to a difficult message.",
+        "Notice where your time and energy feel fairly shared, then discuss one boundary if needed.",
+        "Let go of one expectation that is not serving the relationship, without ignoring real concerns."
+    ],
+    "family": [
+        "Suggest one simple plan that would make the day easier together.",
+        "Ask what someone at home needs before deciding for them.",
+        "Share a small story or memory and invite someone to share theirs.",
+        "Sort one household detail that has been causing friction.",
+        "Try a different way of spending a few minutes together.",
+        "Offer help with one task without promising more than you can do.",
+        "Make room for quiet time and respect other people’s need for it.",
+        "Review how household responsibilities are shared and discuss one fair adjustment.",
+        "Finish one lingering household task or let go of a nonessential expectation."
+    ],
+    "creativity": [
+        "Open a blank page and make a rough first version.",
+        "Ask for one piece of specific feedback from someone you trust.",
+        "Make a small experiment with colour, language or form.",
+        "Organise the materials you need for one project and complete one step.",
+        "Try an unusual tool or approach for ten minutes.",
+        "Make something small that someone else might enjoy.",
+        "Look at your unfinished ideas and choose one worth returning to.",
+        "Decide which creative project deserves your limited time today.",
+        "Finish, archive or set aside one idea so you can make room for the next."
+    ],
+    "wellbeing": [
+        "Choose one manageable action that supports how you want to feel today.",
+        "Ask for help with one thing you do not need to manage alone.",
+        "Take a few minutes for an activity you genuinely enjoy.",
+        "Set aside a realistic break in your routine.",
+        "Change one ordinary routine in a way that feels comfortable and safe.",
+        "Give yourself the same reasonable consideration you offer other people.",
+        "Find a quiet moment to notice what you need without judging it.",
+        "Consider whether one commitment is taking more energy than you can spare.",
+        "Release one unnecessary demand on yourself and plan a practical next step."
+    ],
+    "growth": [
+        "Choose one small step toward a goal you have been avoiding.",
+        "Ask someone for a perspective you have not considered.",
+        "Put one thought into words and see whether it still makes sense.",
+        "Practise one useful habit at a specific time today.",
+        "Question one assumption and test it with a low-risk experiment.",
+        "Choose a value you can express through one ordinary action.",
+        "Reflect on one recurring pattern and what actually happens when it appears.",
+        "Review one boundary or commitment against the time and energy available.",
+        "Identify one habit or belief you can reconsider without abandoning what matters."
+    ]
+};
+    let focusDay = null;
     const focus = byId('daily-focus');
     const focusKey = 'qm-today-focus';
     function updateFocus() {
-        const prompt = focusPrompts[focus.value] || '';
-        set('focus-prompt', prompt);
+        const prompt = focusDay && focusPrompts[focus.value]?.[focusDay - 1] || '';
+        set('focus-prompt', prompt ? 'Personal Day ' + focusDay + ' · A practical action\n' + prompt : '');
         byId('focus-prompt').hidden = !prompt;
     }
     focus.value = window.QMReadingStorage.storage.getItem(focusKey) || '';
@@ -369,9 +440,20 @@
         for (let offset = 1; offset <= 7; offset++) {
             const next = new Date(start + offset * 86400000);
             const { personalDay } = calculateTemporalCycles(birthDate, next.toISOString().slice(0, 10), { convention: 'birthday', timeZone: zone });
-            lines.push(label.format(next) + ' · Day ' + personalDay + ' · A day to ' + dayFocus[personalDay - 1]);
+            const item = document.createElement('li');
+            const heading = document.createElement('div');
+            heading.className = 'week-date';
+            const dayLabel = document.createElement('time');
+            dayLabel.dateTime = next.toISOString().slice(0, 10);
+            dayLabel.textContent = label.format(next);
+            heading.append(dayLabel, ' · Day ' + personalDay);
+            const description = document.createElement('span');
+            description.className = 'week-guidance';
+            description.textContent = 'A day to ' + dayFocus[personalDay - 1];
+            item.append(heading, description);
+            lines.push(item);
         }
-        setList('week-ahead', lines);
+        byId('week-ahead').replaceChildren(...lines);
     }
 
     function shiftDate(date, days) {
@@ -634,6 +716,8 @@
         ]);
         const observations = showSky({ birthDate, birthTime: fields.birthTime.value, birthZone }, date, zone);
         writeDay(cycles, observations, birthDate);
+        focusDay = cycles.personalDay;
+        updateFocus();
         writeChanges(cycles, observations, birthDate, zone);
         writeOutlook(birthDate, date, zone);
         writeEncounters(birthDate, cycles.personalDay);

@@ -95,3 +95,11 @@ ul { padding-left: 1.35rem; }
 .qm-moment #reading .daily-guidance-details summary{font-weight:700;color:var(--gold);min-height:44px;align-content:center}
 .qm-moment #reading .daily-guidance-details li{margin:.4rem 0;line-height:1.45}
 @media(max-width:540px){.qm-moment #reading .daily-guidance-grid{grid-template-columns:1fr}}
+
+/* A date and Personal Day on their own line; guidance stays separate. */
+body.qm-moment #reading #week-ahead{list-style:none;margin:1rem auto;padding:0;max-width:38rem;text-align:left;display:grid;gap:0}
+body.qm-moment #reading #week-ahead li{display:grid;gap:.32rem;min-width:0;margin:0;padding:.8rem .15rem;border-bottom:1px solid var(--qm-trim, #8885);line-height:1.45;overflow-wrap:anywhere}
+body.qm-moment #reading #week-ahead li:last-child{border-bottom:0}
+body.qm-moment #reading #week-ahead .week-date{font-size:.93em;font-weight:700;line-height:1.35}
+body.qm-moment #reading #week-ahead .week-guidance{font-size:.95em;line-height:1.5}
+body.qm-moment #reading #focus-prompt{text-align:left;white-space:pre-line;line-height:1.6}

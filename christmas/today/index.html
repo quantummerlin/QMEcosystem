@@ -7,7 +7,7 @@
 <link rel="manifest" href="/christmas/manifest.json?v=8">
 <meta name="description" content="A date-specific A Christmas in Time reading with personal numerology, lunar phase and natal transits.">
 <title>Today’s Spark | A Christmas in Time</title>
-<link rel="stylesheet" href="today.css?v=7">
+<link rel="stylesheet" href="today.css?v=8">
 <link rel="stylesheet" href="/christmas/quantum-merlin.css?v=16">
 <script src="/christmas/bottom-nav.js?v=4" defer></script>
 <script src="/christmas/calculations.js?v=54" defer></script>
@@ -19,9 +19,9 @@
 <script src="../editions/tea-reference.js?v=4" defer></script>
 <script src="/christmas/flip-card.js?v=1" defer></script>
 <script src="../edition.js?v=6" defer></script>
-<script src="today.js?v=21" defer></script>
+<script src="today.js?v=23" defer></script>
 <link rel="stylesheet" href="/christmas/edition.css?v=10">
-<link rel="stylesheet" href="/christmas/flip-card.css?v=1">
+<link rel="stylesheet" href="/christmas/flip-card.css?v=2">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/christmas/tea-favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/christmas/tea-favicon-32.png">
@@ -154,13 +154,13 @@
             <details class="qm-ornate-panel" id="outlook">
                 <summary>Your next seven days</summary>
                 <p>A numerology outlook based on your birthday cycle.</p>
-                <ul id="week-ahead"></ul>
+                <ul id="week-ahead" role="list"></ul>
             </details>
             <p class="reading-note">These are symbolic reflections. Keep what fits your day.</p>
             <section class="qm-ornate-panel" aria-label="Personalise the reading">
                 <details>
-                    <summary>Choose an area to reflect on</summary>
-                    <label>Today’s focus
+                    <summary>Choose a practical focus</summary>
+                    <label>Area of life
                         <select id="daily-focus">
                             <option value="">Open reflection</option>
                             <option value="work">Work and business</option>
@@ -204,10 +204,10 @@
 </main>
     <nav class="qm-bottom-nav" aria-label="A Christmas in Time navigation">
         <div class="qm-tab-bar">
-            <a class="qm-tab" href="/christmas/#readingForm" aria-label="Read: A Christmas in Time generator"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#39252B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#F4D391" stroke="currentColor" d="M12 3l8 3v14l-8 2-8-2V6z"/><path d="M12 3v19M4 6l8 3 8-3"/><path stroke="#B2202D" stroke-width="3" d="M8 5v14"/></svg><span>Read</span></a>
             <a class="qm-tab" href="/christmas/today/" aria-label="Today: Today’s Spark" aria-current="page"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#39252B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#FFE4A0" stroke="currentColor" d="m12 2 2.8 6.2 6.7.8-5 4.6 1.3 6.9-5.8-3.6-5.8 3.6 1.3-6.9-5-4.6 6.7-.8Z"/></svg><span>Today</span></a>
+            <a class="qm-tab" href="/christmas/#readingForm" aria-label="Blueprint: A Christmas in Time generator"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#39252B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#F4D391" stroke="currentColor" d="M12 3l8 3v14l-8 2-8-2V6z"/><path d="M12 3v19M4 6l8 3 8-3"/><path stroke="#B2202D" stroke-width="3" d="M8 5v14"/></svg><span>Blueprint</span></a>
             <a class="qm-tab" href="/christmas/#myReadingsSection" aria-label="My Readings"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#39252B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#F5CDCB" stroke="currentColor" d="M5 8h14v12H5zM3 5h18v4H3z"/><path stroke="#B2202D" stroke-width="3" d="M12 5v15"/><path stroke="currentColor" d="M12 5C4 5 5 0 9 2l3 3c8 0 7-5 3-3z" fill="#FFE4A0"/></svg><span>My Readings</span></a>
-            <a class="qm-tab" href="/christmas/connections/"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#39252B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#F5CDCB" stroke="currentColor" d="M12 21 3.6 12.9C-1 8.2 5.5 2 10 6.5L12 9l2-2.5C18.5 2 25 8.2 20.4 12.9Z"/><path fill="#F4D391" stroke="currentColor" d="m19 1 1.3 2.7L23 5l-2.7 1.3L19 9l-1.3-2.7L15 5l2.7-1.3z"/></svg><span>Christmas Together</span></a>
+            <a class="qm-tab" href="/christmas/connections/"><svg class="festive-nav-icon" viewBox="0 0 24 24" fill="none" stroke="#39252B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="#F5CDCB" stroke="currentColor" d="M12 21 3.6 12.9C-1 8.2 5.5 2 10 6.5L12 9l2-2.5C18.5 2 25 8.2 20.4 12.9Z"/><path fill="#F4D391" stroke="currentColor" d="m19 1 1.3 2.7L23 5l-2.7 1.3L19 9l-1.3-2.7L15 5l2.7-1.3z"/></svg><span>Connections</span></a>
         </div>
     </nav>
 </body>

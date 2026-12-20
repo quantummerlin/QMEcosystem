@@ -40,3 +40,10 @@ html:not(.festive-effects-on) .qm-flip-card[data-motion="festive"]:not(.is-open)
  .qm-flip-back{transform:none!important;display:block!important;backface-visibility:visible}
  .qm-flip-card{break-inside:avoid}
 }
+
+/* Keep the full card face readable even when the host overrides span colours. */
+body .tea-portrait .qm-flip-front .qm-flip-hint,body .tea-portrait .qm-flip-front .qm-flip-hint span{color:#fff!important}
+body .tea-portrait .qm-flip-back .qm-flip-hint,body .tea-portrait .qm-flip-back .qm-flip-hint span{color:var(--tea-ink,#202721)!important}
+body .tea-grid:has(.qm-flip-card){align-items:stretch}
+.qm-flip-card{display:grid}
+.qm-flip-inner{height:100%}
