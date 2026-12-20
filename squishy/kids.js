@@ -1,0 +1,49 @@
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id), slug=document.body.dataset.slug, root=document.documentElement;
+const key='qm-kids:'+slug+':', get=(k,fallback=null)=>{try{return JSON.parse(localStorage.getItem(key+k))??fallback}catch{return fallback}}, set=(k,v)=>{try{localStorage.setItem(key+k,JSON.stringify(v));return true}catch{return false}}, remove=k=>{try{localStorage.removeItem(key+k)}catch{}};
+const civil=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const shift=(d,n)=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+n);return civil(t)};
+const pretty=d=>new Date(d+'T12:00:00').toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+let birth=get('birthday'), date=civil(new Date()), board=get('saved',[]);
+if(typeof birth!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(birth)||birth>date)birth=null;
+if(birth){try{parseBirthDate(birth)}catch{birth=null}}
+if(!Array.isArray(board))board=[];
+board=board.filter(x=>x&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&typeof x.title==='string'&&typeof x.action==='string');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');let enabled=get('motion',true);
+function updateMotion(){const on=enabled&&!motion.matches;root.classList.toggle('world-effects-on',on);$('motion').textContent=on?'Motion on':'Motion off';$('motion').setAttribute('aria-pressed',String(on));$('motion').disabled=motion.matches}
+$('motion').onclick=()=>{enabled=!enabled;set('motion',enabled);updateMotion()};motion.addEventListener?.('change',updateMotion);updateMotion();
+const palMsg={cloud:'Puff says: a little pause is okay!',dumpling:'Bao says: you are enough, just as you are!',blob:'Wobble says: mistakes are part of learning!'};
+document.querySelectorAll('.pal').forEach(b=>{b.onclick=()=>{b.classList.remove('squeezed');void b.offsetWidth;b.classList.add('squeezed');$('pal-msg').textContent=palMsg[b.dataset.pal]};b.addEventListener('animationend',()=>b.classList.remove('squeezed'))});
+function element(tag,txt,cls){const n=document.createElement(tag);if(txt)n.textContent=txt;if(cls)n.className=cls;return n}
+function character(kind){const c=element('span','','character '+kind);c.setAttribute('aria-hidden','true');c.append(element('i','','face'));return c}
+function card(label,title,description,kind){const content=element('div','','kid-card');content.append(element('h3',title),element('p',description));const wrapped=QMFlipCard.wrap(content,{role:label,slug,mode:'world'});const front=wrapped.querySelector('.qm-flip-front');front.querySelector('img')?.remove();front.prepend(character(kind));return wrapped}
+const moods={happy:'Enjoy your happy moment. Can you notice what made it feel good?',calm:'A lovely moment to settle in. You can take your time.',worried:'You do not have to handle a worry alone. Tell a trusted grown-up if you need help.',sad:'It is okay to feel sad. You could ask someone you trust for a hug or a chat.',cross:'It is okay to feel cross. Take a little space if you can, then ask for help with what happened.'};
+document.querySelectorAll('[data-mood]').forEach(btn=>{btn.setAttribute('aria-pressed','false');btn.onclick=()=>{document.querySelectorAll('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));$('mood-note').textContent=moods[btn.dataset.mood]}});
+function updateSetup(){$('birth').max=civil(new Date());$('birth').min='1900-01-01';$('birth').value=birth||'';$('remember').checked=!!get('birthday');$('setup-label').textContent=birth?'personalised':'optional'}
+function current(){return QMKids.model(birth,date)}
+function renderToday(){
+ const m=current();$('date-label').textContent=pretty(date);$('cycle-label').textContent=(m.personal?'Your little number':'Calendar number')+' '+m.num;$('theme-title').textContent=m.title;$('theme-text').textContent=m.text;
+ $('daily-cards').replaceChildren(card('Creative spark',m.title,m.action,'blob'),card('Kindness card','A little kindness',m.kindness,'dumpling'),card('Cosy cloud','A moment for you',m.calm,'cloud'));
+ $('focus-text').textContent=m.focus[$('focus').value];$('back-today').hidden=date===civil(new Date());$('prev').disabled=!!birth&&date<=birth;$('save').textContent=date===civil(new Date())?"Keep today's little adventure":'Keep this little adventure';$('save-msg').textContent='';
+ try{const a=globalThis.Astronomy.MoonPhase(new Date(date+'T12:00:00'));const phases=['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];$('moon-text').textContent=phases[Math.round(a/45)%8]+'. If you can see the moon, notice what its shape looks like.'}catch{$('moon-text').textContent='Look up at the sky with a grown-up. Moon details are unavailable right now.'}
+ $('week-list').replaceChildren(...Array.from({length:7},(_,j)=>{const d=shift(date,j+1), item=QMKids.model(birth,d), row=element('div','','week-row');row.append(element('div',pretty(d)+' · Day '+item.num,'week-date'),element('span',item.title,'week-guidance'));return row}));
+}
+function renderBlueprint(){const p=QMKids.portrait(birth);$('blueprint-intro').textContent=p?'Your birthday number is '+p.life+'. It gives us a fun idea to explore, not a rule about who you are.':'You can add your birthday with a grown-up or explore these ideas without one.';const idea=p?p.idea:'Try something you enjoy';$('blueprint-cards').replaceChildren(card('My little spark',idea,'Try one activity that feels right to you today. You can change your mind any time.','blob'),card('Things I can practise','Growing is for everybody','Choose something you would like to get better at. Practise a little, and ask for help if you need it.','dumpling'),card('My cosy corner','You are allowed to rest','Think of a place, person or activity that helps you feel comfortable.','cloud'))}
+function renderSaved(){const container=$('saved-list');container.replaceChildren();if(!board.length){container.append(element('p','Nothing kept yet. You can save an adventure in Today.','panel'));return}board.forEach((entry,i)=>{const box=element('article','','saved-item');box.append(element('p',pretty(entry.date),'eyebrow'),element('h3',entry.title),element('p',entry.action));const del=element('button','Remove','quiet');del.type='button';del.onclick=()=>{const next=board.filter((_,j)=>j!==i);if(set('saved',next)){board=next;renderSaved()}else{del.textContent='Could not remove; try again'}};box.append(del);container.append(box)})}
+const connection={friend:['Take turns drawing a squishy. Then invent a story together.','Ask what game your friend likes. Agree on a game you both want to play.'],family:['Make two shapes from paper and give them funny names.','Ask someone about their favourite game when they were your age.'],grownup:['Ask a trusted grown-up to show you a favourite craft or game.','Tell them one thing you enjoyed today and one thing you found tricky, if you want to.']};
+function renderConnections(){const pair=connection[$('person').value];$('connection-cards').replaceChildren(card('A little activity','Make something together',pair[0],'blob'),card('A little chat','Listen to each other',pair[1],'dumpling'))}
+$('person').onchange=renderConnections;
+$('focus').onchange=()=>{$('focus-text').textContent=current().focus[$('focus').value]};
+$('birthday-form').onsubmit=e=>{e.preventDefault();const value=$('birth').value;try{parseBirthDate(value);if(value>civil(new Date())||value<'1900-01-01')throw Error();birth=value;if(date<birth)date=civil(new Date());let msg='Your personal adventure is ready!';if($('remember').checked){if(!set('birthday',birth))msg='Ready! This browser could not remember your birthday.'}else remove('birthday');updateSetup();$('setup-msg').textContent=msg;renderToday();renderBlueprint();$('setup').open=false}catch{$('setup-msg').textContent='Please choose a valid birthday with a grown-up.'}};
+$('clear-birth').onclick=()=>{birth=null;remove('birthday');updateSetup();$('setup-msg').textContent='Birthday cleared. You can still play!';renderToday();renderBlueprint()};
+$('prev').onclick=()=>{const d=shift(date,-1);if(!birth||d>=birth){date=d;renderToday()}};$('next').onclick=()=>{date=shift(date,1);renderToday()};$('back-today').onclick=()=>{date=civil(new Date());renderToday()};
+$('save').onclick=()=>{const m=current();const item={date,title:m.title,action:m.action};const newBoard=[item,...board.filter(x=>x.date!==date)].slice(0,100);if(set('saved',newBoard)){board=newBoard;$('save-msg').textContent='Kept in My Readings!';renderSaved()}else $('save-msg').textContent='This browser could not save it. You can still enjoy the card.'};
+const pages=['today','blueprint','saved','connections'];
+function route(){const hash=location.hash.slice(1);const defaultPage=location.pathname.includes('/connections/')?'connections':location.pathname.endsWith('/view.html')?'saved':'today';const target=pages.includes(hash)?hash:defaultPage;pages.forEach(p=>$(p).hidden=p!==target);document.querySelectorAll('[data-page]').forEach(n=>{if(n.dataset.page===target)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')});if(target==='saved')renderSaved()}
+addEventListener('hashchange',()=>{route();window.scrollTo({top:0,behavior:'instant'})});
+let lastDate=civil(new Date());function checkDay(){const now=civil(new Date());if(now!==lastDate){const wasToday=date===lastDate;lastDate=now;if(wasToday){date=now;renderToday()}else $('back-today').hidden=date===now}}
+addEventListener('focus',checkDay);document.addEventListener('visibilitychange',checkDay);setInterval(checkDay,60000);
+updateSetup();renderToday();renderBlueprint();renderSaved();renderConnections();route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/'+slug+'/sw.js').catch(()=>{});
+})();

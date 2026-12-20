@@ -1,14 +1,14 @@
 {
   "name": "Squish and Smile",
   "short_name": "Squish and Smile",
-  "description": "A little softness and a lot of personality.",
+  "description": "A cosy little world of playful reflection, kindness and creativity.",
   "start_url": "/squishy/",
   "scope": "/squishy/",
   "lang": "en",
   "id": "squishy",
   "display": "standalone",
-  "background_color": "#38294B",
-  "theme_color": "#38294B",
+  "background_color": "#fff9f6",
+  "theme_color": "#fff1f7",
   "orientation": "portrait-primary",
   "icons": [
     {

@@ -2,171 +2,67 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0b0e">
-<meta name="description" content="Explore relationships through Western zodiac, Chinese zodiac and Life Path numerology in Squish and Smile.">
-<title>Squishy Friends | Squish and Smile</title>
-<link rel="stylesheet" href="/squishy/today/today.css?v=8">
-<link rel="stylesheet" href="/squishy/quantum-merlin.css?v=16">
-<link rel="stylesheet" href="connections.css?v=6">
-<script src="/squishy/vendor/astronomy.browser.min.js" defer></script>
-<script src="/squishy/calculations.js?v=54" defer></script>
-<script src="/squishy/ephemeris.js?v=4" defer></script>
-<script src="/squishy/reading-storage.js?v=1" defer></script>
-<script src="/squishy/bottom-nav.js?v=4" defer></script>
-<script src="engine.js?v=2" defer></script>
-<script src="codes.js?v=1" defer></script>
-<script src="/squishy/vendor/qrcode.min.js?v=1" defer></script>
-<script src="../editions/tea-reference.js?v=4" defer></script>
-<script src="/squishy/flip-card.js?v=1" defer></script>
-<script src="../edition.js?v=6" defer></script>
-<script src="connections.js?v=6" defer></script>
-<link rel="stylesheet" href="/squishy/edition.css?v=11">
-<link rel="stylesheet" href="/squishy/flip-card.css?v=2">
-
-<link rel="icon" type="image/png" sizes="16x16" href="/squishy/tea-favicon-16.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/squishy/tea-favicon-32.png">
-<link rel="icon" type="image/png" sizes="48x48" href="/squishy/tea-favicon-48.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/squishy/icon-180.png?v=4">
-<meta property="og:title" id="og-title" content="Squishy Friends | Squish and Smile">
-<meta property="og:description" id="og-description" content="Explore the symbolic patterns and personal rituals that bring two people together.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://quantummerlin.com/squishy/connections/">
-<meta property="og:site_name" content="Squish and Smile">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Squish and Smile | Your little world</title>
+<meta name="description" content="A cosy little world of playful reflection, kindness and creativity.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff1f7">
+<meta name="apple-mobile-web-app-title" content="Squish and Smile">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Squish and Smile">
+<meta property="og:description" content="A cosy little world of playful reflection, kindness and creativity.">
 <meta property="og:image" content="https://quantummerlin.com/squishy/tea-share-time.jpg">
-<meta property="og:image:secure_url" content="https://quantummerlin.com/squishy/tea-share-time.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Squish and Smile – A little softness and a lot of personality.">
+<meta property="og:url" content="https://quantummerlin.com/squishy/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Squishy Friends | Squish and Smile">
-<meta name="twitter:description" content="Explore the symbolic patterns and personal rituals that bring two people together.">
+<meta name="twitter:title" content="Squish and Smile">
 <meta name="twitter:image" content="https://quantummerlin.com/squishy/tea-share-time.jpg">
-<meta name="twitter:image:alt" content="Squish and Smile – A little softness and a lot of personality.">
+<link rel="icon" href="/squishy/favicon.ico">
+<link rel="apple-touch-icon" href="/squishy/icon-180.png">
+<link rel="manifest" href="/squishy/manifest.json?v=9">
+<link rel="stylesheet" href="/squishy/flip-card.css?v=2">
+<link rel="stylesheet" href="/squishy/kids.css?v=1">
+<script defer src="/squishy/calculations.js?v=54"></script>
+<script defer src="/squishy/vendor/astronomy.browser.min.js"></script>
+<script defer src="/squishy/flip-card.js?v=1"></script>
+<script defer src="/squishy/kids-model.js?v=1"></script>
+<script defer src="/squishy/kids.js?v=1"></script>
 </head>
-<body class="qm-has-bottom-nav qm-today qm-connections world-squishy">
-<header class="qm-art-hero">
-    <div class="qm-art-copy">
-        <p class="brand">Squish and Smile · Connections</p>
-        <h1>Squishy Friends</h1>
-        <p>See where you click, where you differ and what you could learn from each other.</p>
-    </div>
-    <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-compass"></div></div>
-</header>
-<main>
-    <section class="connection-invite qm-ornate-panel" aria-labelledby="connection-invite-title">
-        <h2 id="connection-invite-title">See how you click with someone</h2>
-        <p>Try it with a friend, someone you’re dating or someone you work with. A Connection Code lets you compare without swapping birth details.</p>
-        <div class="connection-invite-options">
-            <div>
-                <button type="button" id="start-share" class="qm-gold-button">Create my code</button>
-                <p>Use your own birth details to make a code. Send the code or share the link so they can compare it with their own reading.</p>
-            </div>
-            <div>
-                <button type="button" id="start-compare" class="connection-secondary">I have a code</button>
-                <p>Paste their code, add your own birth details and tap <strong>Compare with code</strong>. A shared link can fill in the code for you.</p>
-            </div>
-        </div>
-        <p class="connection-note">The code carries broad themes from the reading. It doesn’t include a name, birthday, birth time or birthplace.</p>
-    </section>
-    <form id="connections-form" class="qm-ornate-panel">
-        <label class="connection-context">What kind of connection?
-            <select name="context">
-                <option value="friendship">Friendship</option>
-                <option value="family">Family</option>
-                <option value="romance">Romance</option>
-                <option value="collaboration">Professional</option>
-                <option value="creative">Creative collaboration</option>
-                <option value="general">General connection</option>
-            </select>
-        </label>
-        <p id="profile-note" hidden></p>
-        <div class="pair-fields">
-            <fieldset>
-                <legend>Your details</legend>
-                <label>Name <input name="aName" maxlength="60" autocomplete="off" placeholder="Optional"></label>
-                <label>Birth date <input name="aDate" type="date" min="1924-01-01" required></label>
-                <details id="a-extra">
-                    <summary>Birth time and place</summary>
-                    <label>Birth time <input name="aTime" type="time"></label>
-                    <label>Birthplace <input name="aPlace" list="known-places" autocomplete="off" placeholder="City, country"></label>
-                </details>
-                <details id="share-panel">
-                    <summary>My Connection Code</summary>
-                    <p class="connection-note">Create a code from your details above. Copy the code or share the link when it’s ready.</p>
-                    <label id="code-type" hidden>Sharing
-                        <select id="expiry">
-                            <option value="0">Reusable theme code</option>
-                            <option value="1">One use within an hour</option>
-                            <option value="24">One use within a day</option>
-                            <option value="168">One use within a week</option>
-                        </select>
-                    </label>
-                    <p id="share-info" class="connection-note">Anyone with this reusable code can see your combined themes. It works offline and cannot be revoked.</p>
-                    <button type="button" id="make-code" class="connection-secondary">Generate code</button>
-                    <div id="share-result" hidden>
-                        <output id="my-code"></output>
-                        <canvas id="code-qr" hidden aria-label="Scan to open Connections with this code"></canvas>
-                        <p id="code-detail" class="connection-note"></p>
-                        <div class="connection-actions">
-                            <button type="button" id="copy-code" class="connection-secondary">Copy code</button>
-                            <button type="button" id="send-code" class="connection-secondary">Share link</button>
-                            <button type="button" id="revoke-code" class="connection-secondary" hidden>Revoke code</button>
-                        </div>
-                    </div>
-                    <p id="share-status" role="status"></p>
-                </details>
-            </fieldset>
-            <fieldset>
-                <legend>The other person</legend>
-                <label>Compare using
-                    <select id="compare-by">
-                        <option value="details">Birth details</option>
-                        <option value="code">Connection code</option>
-                    </select>
-                </label>
-                <label id="code-field" hidden>Connection code
-                    <input id="their-code" maxlength="256" placeholder="Paste a code or shared link" autocomplete="off" spellcheck="false" autocapitalize="characters">
-                    <span class="connection-note">You only need their code. Include your own birth details above so we can compare your themes.</span>
-                </label>
-                <div id="other-details">
-                <label>Name <input name="bName" maxlength="60" autocomplete="off" placeholder="Optional"></label>
-                <label>Birth date <input name="bDate" type="date" min="1924-01-01"></label>
-                <details id="b-extra">
-                    <summary>Birth time and place</summary>
-                    <label>Birth time <input name="bTime" type="time"></label>
-                    <label>Birthplace <input name="bPlace" list="known-places" autocomplete="off" placeholder="City, country"></label>
-                </details>
-                </div>
-            </fieldset>
-        </div>
-        <datalist id="known-places"></datalist>
-        <div class="connection-actions">
-            <button type="submit" id="compare-submit" class="qm-gold-button">Compare two people</button>
-            <button type="button" id="find-patterns" class="connection-secondary">Explore your five patterns</button>
-        </div>
-        <p class="connection-note">Optional birth time and place help resolve Sun-sign boundaries. Birth details are processed on this device.</p>
-        <p id="form-status" role="status"></p>
-    </form>
-    <div id="comparison" hidden></div>
-    <div id="patterns" hidden></div>
-    <details class="method">
-        <summary>How Connections works</summary>
-        <p>Birth details calculate a tropical Sun sign, the Chinese zodiac animal and year element using Chinese New Year, and a Life Path using Squish and Smile’s numerology convention. The interpretations are symbolic prompts for reflection.</p>
-        <p>The Sun-sign lens represents everyday pace, the animal lens how you respond to change, and Life Path what you make time for. Each lens can suggest shared ground, a complementary approach, or a difference to discuss. The same person can express all three in different settings.</p>
-        <p>Reusable codes blend your themes without identifying which calculation produced each one. Shared themes and differences are compared across the whole blend. People who know other details about you may still draw inferences.</p>
-        <p>The five patterns favour a mix of shared ground and differences, with a small emphasis on the selected relationship. They are hypothetical combinations, with varied Sun signs and animals. They are not a verdict about anyone or a list of actual people.</p>
-    </details>
+<body data-slug="squishy">
+<header class="top"><a class="brand" href="/squishy/"><img src="/squishy/icon-180.png" width="45" height="45" alt=""><span>Squish <i>&</i> Smile</span></a><button type="button" id="motion" class="quiet" aria-pressed="true">Motion on</button></header>
+<main id="main">
+<div class="hero"><img src="/squishy/art/tea-hero.webp" alt="Three smiling pastel plush squishies" width="764" height="338"><div class="hero-text"><p class="eyebrow">A little space just for you</p><h1 id="page-title">Hello, little sunshine!</h1><p>Big feelings. Small adventures. Lots of squish.</p></div></div>
+<div class="playground" aria-label="Play with the squishy friends">
+  <button class="pal" data-pal="cloud" type="button" aria-label="Squish Puff the cloud"><span class="character cloud"><i class="face"></i></span><span>Puff</span></button>
+  <button class="pal" data-pal="dumpling" type="button" aria-label="Squish Bao the dumpling"><span class="character dumpling"><i class="face"></i></span><span>Bao</span></button>
+  <button class="pal" data-pal="blob" type="button" aria-label="Squish Wobble the blob"><span class="character blob"><i class="face"></i></span><span>Wobble</span></button>
+</div>
+<p id="pal-msg" class="play-note" aria-live="polite">Give your squishy friends a gentle tap!</p>
+<details class="grownups" id="setup"><summary>Birthday magic <span id="setup-label">optional</span></summary>
+<p>Ask a grown-up to enter your birthday if you want a personal number. You can also play without it. No name or birthplace needed.</p>
+<form id="birthday-form"><label for="birth">Your birthday</label><input type="date" id="birth" required><label class="check"><input id="remember" type="checkbox"> Remember on this device</label><button class="primary" type="submit">Make it mine</button><button class="quiet" id="clear-birth" type="button">Clear birthday</button><p id="setup-msg" role="status"></p></form>
+</details>
+<section id="today" class="page" aria-labelledby="today-heading">
+ <div class="date-row"><button id="prev" class="date-button" type="button" aria-label="Previous day">‹</button><div><h2 id="today-heading">Today's little adventure</h2><p id="date-label"></p></div><button id="next" class="date-button" type="button" aria-label="Next day">›</button></div>
+ <button id="back-today" type="button" class="quiet date-reset" hidden>Back to today</button>
+ <article class="theme"><div class="theme-moon" aria-hidden="true">✦</div><div><p class="eyebrow" id="cycle-label"></p><h3 id="theme-title"></h3><p id="theme-text"></p></div></article>
+ <section class="panel"><h3>How are you feeling?</h3><div class="moods" role="group" aria-label="How are you feeling?"><button type="button" data-mood="happy">Happy</button><button type="button" data-mood="calm">Calm</button><button type="button" data-mood="worried">Worried</button><button type="button" data-mood="sad">Sad</button><button type="button" data-mood="cross">Cross</button></div><p id="mood-note" aria-live="polite">All feelings are welcome here.</p></section>
+ <h3 class="section-title">Little surprises</h3><p class="sub">Tap a card to turn it over. Tap again to flip it back.</p>
+ <div id="daily-cards" class="card-grid"></div>
+ <section class="panel focus-panel"><h3>What would you like help with?</h3><label for="focus" class="sr-only">Pick a focus</label><select id="focus"><option value="friends">Friends</option><option value="feelings">Big feelings</option><option value="learning">Learning something</option><option value="making">Making and playing</option></select><p id="focus-text" aria-live="polite"></p></section>
+ <section class="panel"><h3>Moon watch</h3><p id="moon-text"></p><p class="sub">A real sky fact, just for curiosity.</p></section>
+ <details class="panel week"><summary>Your next seven days</summary><div id="week-list"></div></details>
+ <button type="button" id="save" class="primary wide">Keep today's little adventure</button><p id="save-msg" role="status"></p>
+</section>
+<section id="blueprint" class="page" hidden><h2>My little blueprint</h2><p id="blueprint-intro"></p><div id="blueprint-cards" class="card-grid"></div><p class="sub">Try these ideas on for size. You get to decide who you are, and you can grow in any direction.</p></section>
+<section id="saved" class="page" hidden><h2>My favourite adventures</h2><p class="sub">Only the cards you choose to keep. They stay in this browser.</p><div id="saved-list"></div></section>
+<section id="connections" class="page" hidden><h2>Better together</h2><p class="sub">Fun things to try with a friend or someone you trust. No scores, no personal details needed.</p><section class="panel"><h3>Who are you thinking of?</h3><label for="person" class="sr-only">Choose who to play with</label><select id="person"><option value="friend">A friend</option><option value="family">Someone in my family</option><option value="grownup">A trusted grown-up</option></select><div id="connection-cards" class="card-grid"></div></section></section>
+<footer><p>These are playful ideas inspired by number patterns, not predictions or rules. You can skip anything.</p><details><summary>For grown-ups: privacy &amp; how it works</summary><p>Uses the shared Quantum Merlin birthday-cycle numerology calculator. Moon phase is calculated separately from astronomical data. The reflections are creative suggestions and do not assess a child's personality or future. Only an optional birthday and manually saved adventures are kept locally; there are no accounts, tracking scripts, public profiles, messages or sharing features in this edition. Clear birthday above or remove saved adventures individually. The previous edition's saved data is not modified or displayed here.</p></details></footer>
 </main>
-<nav class="qm-bottom-nav" aria-label="Squish and Smile navigation">
-        <div class="qm-tab-bar">
-            <a class="qm-tab" href="/squishy/today/" aria-label="Today: Today’s Smile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Today</span></a>
-            <a class="qm-tab" href="/squishy/#readingForm" aria-label="Blueprint: Squish and Smile generator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.8-2-5.8-2.4-9-1v14c3.2-1.4 6.2-1 9 1 2.8-2 5.8-2.4 9-1V5c-3.2-1.4-6.2-1-9 1Zm0 0v14"/></svg><span>Blueprint</span></a>
-            <a class="qm-tab" href="/squishy/#myReadingsSection" aria-label="My Readings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>My Readings</span></a>
-            <a class="qm-tab" href="/squishy/connections/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="8.5" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5"/></svg><span>Connections</span></a>
-        </div>
-    </nav>
-<script src="/squishy/world-effects.js?v=1" defer></script>
+<nav class="nav" aria-label="Main navigation">
+<a data-page="today" href="/squishy/#today"><span aria-hidden="true">☀</span>Today</a>
+<a data-page="blueprint" href="/squishy/#blueprint"><span aria-hidden="true">♡</span>Blueprint</a>
+<a data-page="saved" href="/squishy/#saved"><span aria-hidden="true">★</span>My Readings</a>
+<a data-page="connections" href="/squishy/#connections"><span aria-hidden="true">∞</span>Connections</a>
+</nav>
 </body>
 </html>

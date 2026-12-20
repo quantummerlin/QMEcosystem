@@ -1,1 +1,68 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Squish and Smile</title><h1>Shared reading links are not available in this edition.</h1><p><a href="/squishy/">Return to the personal portrait</a></p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Squish and Smile | Your little world</title>
+<meta name="description" content="A cosy little world of playful reflection, kindness and creativity.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fff1f7">
+<meta name="apple-mobile-web-app-title" content="Squish and Smile">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:title" content="Squish and Smile">
+<meta property="og:description" content="A cosy little world of playful reflection, kindness and creativity.">
+<meta property="og:image" content="https://quantummerlin.com/squishy/tea-share-time.jpg">
+<meta property="og:url" content="https://quantummerlin.com/squishy/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Squish and Smile">
+<meta name="twitter:image" content="https://quantummerlin.com/squishy/tea-share-time.jpg">
+<link rel="icon" href="/squishy/favicon.ico">
+<link rel="apple-touch-icon" href="/squishy/icon-180.png">
+<link rel="manifest" href="/squishy/manifest.json?v=9">
+<link rel="stylesheet" href="/squishy/flip-card.css?v=2">
+<link rel="stylesheet" href="/squishy/kids.css?v=1">
+<script defer src="/squishy/calculations.js?v=54"></script>
+<script defer src="/squishy/vendor/astronomy.browser.min.js"></script>
+<script defer src="/squishy/flip-card.js?v=1"></script>
+<script defer src="/squishy/kids-model.js?v=1"></script>
+<script defer src="/squishy/kids.js?v=1"></script>
+</head>
+<body data-slug="squishy">
+<header class="top"><a class="brand" href="/squishy/"><img src="/squishy/icon-180.png" width="45" height="45" alt=""><span>Squish <i>&</i> Smile</span></a><button type="button" id="motion" class="quiet" aria-pressed="true">Motion on</button></header>
+<main id="main">
+<div class="hero"><img src="/squishy/art/tea-hero.webp" alt="Three smiling pastel plush squishies" width="764" height="338"><div class="hero-text"><p class="eyebrow">A little space just for you</p><h1 id="page-title">Hello, little sunshine!</h1><p>Big feelings. Small adventures. Lots of squish.</p></div></div>
+<div class="playground" aria-label="Play with the squishy friends">
+  <button class="pal" data-pal="cloud" type="button" aria-label="Squish Puff the cloud"><span class="character cloud"><i class="face"></i></span><span>Puff</span></button>
+  <button class="pal" data-pal="dumpling" type="button" aria-label="Squish Bao the dumpling"><span class="character dumpling"><i class="face"></i></span><span>Bao</span></button>
+  <button class="pal" data-pal="blob" type="button" aria-label="Squish Wobble the blob"><span class="character blob"><i class="face"></i></span><span>Wobble</span></button>
+</div>
+<p id="pal-msg" class="play-note" aria-live="polite">Give your squishy friends a gentle tap!</p>
+<details class="grownups" id="setup"><summary>Birthday magic <span id="setup-label">optional</span></summary>
+<p>Ask a grown-up to enter your birthday if you want a personal number. You can also play without it. No name or birthplace needed.</p>
+<form id="birthday-form"><label for="birth">Your birthday</label><input type="date" id="birth" required><label class="check"><input id="remember" type="checkbox"> Remember on this device</label><button class="primary" type="submit">Make it mine</button><button class="quiet" id="clear-birth" type="button">Clear birthday</button><p id="setup-msg" role="status"></p></form>
+</details>
+<section id="today" class="page" aria-labelledby="today-heading">
+ <div class="date-row"><button id="prev" class="date-button" type="button" aria-label="Previous day">‹</button><div><h2 id="today-heading">Today's little adventure</h2><p id="date-label"></p></div><button id="next" class="date-button" type="button" aria-label="Next day">›</button></div>
+ <button id="back-today" type="button" class="quiet date-reset" hidden>Back to today</button>
+ <article class="theme"><div class="theme-moon" aria-hidden="true">✦</div><div><p class="eyebrow" id="cycle-label"></p><h3 id="theme-title"></h3><p id="theme-text"></p></div></article>
+ <section class="panel"><h3>How are you feeling?</h3><div class="moods" role="group" aria-label="How are you feeling?"><button type="button" data-mood="happy">Happy</button><button type="button" data-mood="calm">Calm</button><button type="button" data-mood="worried">Worried</button><button type="button" data-mood="sad">Sad</button><button type="button" data-mood="cross">Cross</button></div><p id="mood-note" aria-live="polite">All feelings are welcome here.</p></section>
+ <h3 class="section-title">Little surprises</h3><p class="sub">Tap a card to turn it over. Tap again to flip it back.</p>
+ <div id="daily-cards" class="card-grid"></div>
+ <section class="panel focus-panel"><h3>What would you like help with?</h3><label for="focus" class="sr-only">Pick a focus</label><select id="focus"><option value="friends">Friends</option><option value="feelings">Big feelings</option><option value="learning">Learning something</option><option value="making">Making and playing</option></select><p id="focus-text" aria-live="polite"></p></section>
+ <section class="panel"><h3>Moon watch</h3><p id="moon-text"></p><p class="sub">A real sky fact, just for curiosity.</p></section>
+ <details class="panel week"><summary>Your next seven days</summary><div id="week-list"></div></details>
+ <button type="button" id="save" class="primary wide">Keep today's little adventure</button><p id="save-msg" role="status"></p>
+</section>
+<section id="blueprint" class="page" hidden><h2>My little blueprint</h2><p id="blueprint-intro"></p><div id="blueprint-cards" class="card-grid"></div><p class="sub">Try these ideas on for size. You get to decide who you are, and you can grow in any direction.</p></section>
+<section id="saved" class="page" hidden><h2>My favourite adventures</h2><p class="sub">Only the cards you choose to keep. They stay in this browser.</p><div id="saved-list"></div></section>
+<section id="connections" class="page" hidden><h2>Better together</h2><p class="sub">Fun things to try with a friend or someone you trust. No scores, no personal details needed.</p><section class="panel"><h3>Who are you thinking of?</h3><label for="person" class="sr-only">Choose who to play with</label><select id="person"><option value="friend">A friend</option><option value="family">Someone in my family</option><option value="grownup">A trusted grown-up</option></select><div id="connection-cards" class="card-grid"></div></section></section>
+<footer><p>These are playful ideas inspired by number patterns, not predictions or rules. You can skip anything.</p><details><summary>For grown-ups: privacy &amp; how it works</summary><p>Uses the shared Quantum Merlin birthday-cycle numerology calculator. Moon phase is calculated separately from astronomical data. The reflections are creative suggestions and do not assess a child's personality or future. Only an optional birthday and manually saved adventures are kept locally; there are no accounts, tracking scripts, public profiles, messages or sharing features in this edition. Clear birthday above or remove saved adventures individually. The previous edition's saved data is not modified or displayed here.</p></details></footer>
+</main>
+<nav class="nav" aria-label="Main navigation">
+<a data-page="today" href="/squishy/#today"><span aria-hidden="true">☀</span>Today</a>
+<a data-page="blueprint" href="/squishy/#blueprint"><span aria-hidden="true">♡</span>Blueprint</a>
+<a data-page="saved" href="/squishy/#saved"><span aria-hidden="true">★</span>My Readings</a>
+<a data-page="connections" href="/squishy/#connections"><span aria-hidden="true">∞</span>Connections</a>
+</nav>
+</body>
+</html>
