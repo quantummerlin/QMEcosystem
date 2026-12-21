@@ -720,6 +720,14 @@
         updateFocus();
         writeChanges(cycles, observations, birthDate, zone);
         WhiteLabelEdition.renderDaily(byId('daily-tea'), { ...cycles, dailyStory });
+        try {
+            const detailsProfile = { birthDate, birthTime: fields.birthTime.value, birthPlace, birthZone };
+            const deep = window.QMDeepDaily.build({ cycles, profile: detailsProfile, observations });
+            window.QMDeepDailyView.render(byId('deep-daily'), deep, detailsProfile);
+        } catch (error) {
+            console.warn('Detailed daily reading unavailable.', error);
+            byId('deep-daily').textContent = 'The detailed reading is unavailable. Your daily essentials are still available below.';
+        }
         writeOutlook(birthDate, date, zone);
         writeEncounters(birthDate, cycles.personalDay);
         byId('profile-panel').open = false;
