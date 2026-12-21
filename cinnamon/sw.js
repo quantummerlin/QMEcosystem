@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'cinnamon-soul-blueprint-v151';
+const CACHE_NAME = 'cinnamon-soul-blueprint-v152';
 const ASSETS_TO_CACHE = [
     '/cinnamon/art/scene-today-720.webp',
     '/cinnamon/art/scene-today-1440.webp',

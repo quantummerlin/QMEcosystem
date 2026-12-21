@@ -10,6 +10,9 @@ const OFFLINE_URL = '/offline.html';
 const PRECACHE_ASSETS = [
     '/',
     '/index.html',
+    '/css/qm-worlds.css?v=1',
+    '/js/qm-birth-library.js?v=1',
+    '/js/qm-worlds.js?v=1',
     '/offline.html',
     '/shared/css/quantum-core.css',
     '/shared/css/quantum-variables.css',
@@ -70,7 +73,7 @@ self.addEventListener('activate', (event) => {
             .then((cacheNames) => {
                 return Promise.all(
                     cacheNames
-                        .filter((name) => name !== CACHE_NAME)
+                        .filter((name) => name.startsWith('qm-cache-') && name !== CACHE_NAME)
                         .map((name) => {
                             console.log('[SW] Deleting old cache:', name);
                             return caches.delete(name);
@@ -94,6 +97,9 @@ self.addEventListener('fetch', (event) => {
         return;
     }
     
+    // Individual reading worlds have their own service workers and offline caches.
+    if (/^\/(soulblueprint|tea|christmas|halloween|football|cinnamon|squishy)\//.test(url.pathname) && request.destination !== 'image') return;
+
     // Skip non-GET requests
     if (request.method !== 'GET') {
         return;

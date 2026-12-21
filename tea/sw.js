@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'steeped-soul-blueprint-v151';
+const CACHE_NAME = 'steeped-soul-blueprint-v152';
 const ASSETS_TO_CACHE = [
     '/tea/edition.js?v=6',
     '/tea/flip-card.js?v=1',
