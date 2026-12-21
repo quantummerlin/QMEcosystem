@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'football-soul-blueprint-v152';
+const CACHE_NAME = 'football-soul-blueprint-v153';
 const ASSETS_TO_CACHE = [
     '/football/art/scene-today-720.webp',
     '/football/art/scene-today-1440.webp',
@@ -32,7 +32,7 @@ const ASSETS_TO_CACHE = [
     '/football/connections/engine.js?v=2',
     '/football/art/enchanted-gateway.webp',
     '/football/art/celestial-scenes.webp',
-    '/football/reading-storage.js?v=1',
+    '/football/reading-storage.js?v=2',
     '/football/reading-backup.js?v=1',
     '/football/view.html',
     '/football/calculations.js',
