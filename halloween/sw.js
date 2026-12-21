@@ -1,5 +1,5 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'halloween-soul-blueprint-v150';
+const CACHE_NAME = 'halloween-soul-blueprint-v151';
 const ASSETS_TO_CACHE = [
     '/halloween/art/scene-today-720.webp',
     '/halloween/art/scene-today-1440.webp',
@@ -23,7 +23,7 @@ const ASSETS_TO_CACHE = [
     '/halloween/today/today.js?v=24',
     '/halloween/today/deep-model.js?v=2',
     '/halloween/today/deep-view.js?v=3',
-    '/halloween/today/companion.js?v=1',
+    '/halloween/today/companion.js?v=2',
     '/halloween/today/deep.css?v=2',
     '/halloween/qm-profiles.js',
     '/halloween/bottom-nav.js?v=4',
