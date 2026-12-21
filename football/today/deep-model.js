@@ -45,14 +45,14 @@ function approximateContacts(natal,start,end,A){
 function build({cycles,profile,observations}, api=root){
  const {personalYear:y,personalMonth:m,personalDay:d,universalDay:u,targetDate:date,timeZone:zone}=cycles, n=api.reduceToSingleDigit(y,false), life=api.calculateLifePath(profile.birthDate);
  const dayIndex=Math.floor(Date.parse(date+'T00:00:00Z')/86400000), variant=((Math.floor(dayIndex/9)%3)+3)%3;
- const sky=observations?.sky, natal=observations?.natal, result={date,zone,life,events:[],archetype:archetypes[d],intro:dayIntent[d],yearTheme:labels[n],monthTheme:labels[m],dayTheme:labels[d],universalTheme:labels[u],check:universalCheck[u],shadow:shadows[d],domains:Object.fromEntries(Object.entries(domainActions).map(([k,v])=>[k,v[d-1]])),missions:[],numbers:[],positions:[],contacts:[],aspects:[],houses:[],limits:[],sky:null};
+ const sky=observations?.sky, natal=observations?.natal, result={date,zone,life,natalAvailable:!!natal?.length,events:[],archetype:archetypes[d],intro:dayIntent[d],yearTheme:labels[n],monthTheme:labels[m],dayTheme:labels[d],universalTheme:labels[u],check:universalCheck[u],shadow:shadows[d],domains:Object.fromEntries(Object.entries(domainActions).map(([k,v])=>[k,v[d-1]])),missions:[],numbers:[],positions:[],contacts:[],aspects:[],houses:[],limits:[],sky:null};
  const add=(cycle,calculation,value)=>result.numbers.push({cycle,calculation,value});
  add('Personal Year',cycles.calculation.formula,y);add('Personal Month',cycles.calculation.monthFormula,m);add('Personal Day',cycles.calculation.dayFormula,d);
  add('Universal Year',date.slice(0,4)+' → '+cycles.universalYear,cycles.universalYear);add('Universal Month',cycles.universalYear+' + '+Number(date.slice(5,7))+' → '+cycles.universalMonth,cycles.universalMonth);add('Universal Day',cycles.universalMonth+' + '+Number(date.slice(8))+' → '+u,u);
  add('Life Path','Birth-date numerology',life);
  result.daysToNextYear=Math.round((Date.parse(cycles.nextCycleStart+'T00:00:00Z')-Date.parse(date+'T00:00:00Z'))/86400000);
  const patterns=[api.reduceToSingleDigit(life,false),n,m,d,u];const repeated=[...new Set(patterns)].filter(x=>patterns.filter(y=>y===x).length>=2);
- result.pattern=repeated.length?'Number '+repeated.join(' and ')+' appears more than once across your birth and daily cycles. Use the recurring themes as questions, not predictions.':'The selected birth and timing numbers are distinct. Look for a useful balance rather than forcing a pattern.';
+ result.pattern=repeated.length?(repeated.length===1?'Number '+repeated[0]+' appears':'Numbers '+new Intl.ListFormat('en-AU').format(repeated.map(String))+' appear')+' more than once across your birth and daily cycles. Use the recurring themes as questions, not predictions.':'The selected birth and timing numbers are distinct. Look for a useful balance rather than forcing a pattern.';
  if(patterns.includes(3)&&patterns.includes(6)&&patterns.includes(9))result.pattern+=' The numbers 3, 6 and 9 are present across these cycles: a symbolic invitation to link expression, care and completion.';
  if(sky){
   const at=new Date(sky.timestamp), moon=sky.current.find(x=>x.body==='Moon');result.sky={timestamp:sky.timestamp,phase:sky.phase,moonSign:moon?.sign,illumination:null};
@@ -75,7 +75,7 @@ function build({cycles,profile,observations}, api=root){
   }catch{result.limits.push('Upcoming celestial event calculation unavailable for this date.');}
 
   if(natal?.length){
-   result.aspects=api.QMEphemeris.transits(natal,sky.current).slice(0,8).map(a=>({...a,orb:round(a.orb),reflection:meanings[a.transiting]+' and natal '+meanings[a.natal]+'. '+aspectAdvice[a.aspect]}));
+   result.aspects=api.QMEphemeris.transits(natal,sky.current).slice(0,8).map(a=>({...a,orb:round(a.orb),reflection:'Symbolic focus: '+meanings[a.transiting]+'; your natal emphasis: '+meanings[a.natal]+'. '+aspectAdvice[a.aspect]}));
    try{const start=api.QMEphemeris.instant(date,'00:00',zone),end=api.QMEphemeris.instant(api.shiftCivilDate(date,1),'00:00',zone);result.contacts=approximateContacts(natal,start,end,api.Astronomy).map(p=>({...p,degree:angular(natal.find(n=>n.body===p.body).longitude)}))}catch{result.limits.push('Lunar contact times unavailable for this local date.');}
    try{const location=api.QMEphemeris.birthLocation(profile.birthPlace), birth=api.QMEphemeris.natal(profile);if(!location||!birth?.exact)throw Error('Missing coordinates');
     const angles=api.QMEphemeris.chartAngles(new Date(birth.timestamp),location,natal.find(p=>p.body==='Sun').longitude,natal.find(p=>p.body==='Moon').longitude);
@@ -89,7 +89,7 @@ function build({cycles,profile,observations}, api=root){
  }else result.limits.push('Sky calculations unavailable. Numerology and practical reflection remain available.');
  // Shift the mission order on successive cycles; the content follows daily and universal numbers.
  const first=['work','creativity','decisions'][variant];result.missions=[result.domains[first],domainActions.relationships[d-1],domainActions.wellbeing[u-1]];
- result.evening='Where did '+labels[d].toLowerCase()+' and '+labels[u].toLowerCase()+' help you make a more thoughtful choice?';
+ result.evening=d===u?'Where did '+labels[d].toLowerCase()+' help you make a more thoughtful choice?':'Where did '+labels[d].toLowerCase()+' and '+labels[u].toLowerCase()+' help you make a more thoughtful choice?';
  return result;
 }
 const api={build,approximateContacts,angular,domainActions,labels};root.QMDeepDaily=api;if(typeof module!=='undefined')module.exports=api;

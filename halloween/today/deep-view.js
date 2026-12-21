@@ -14,7 +14,7 @@ function render(container,model,profile){
  const context=contexts.get(key)||{focus:'work',goal:''};contexts.set(key,context);
  container.replaceChildren();
  const overview=mkSection('Your archetype for the day');
- overview.append(el('h3',model.archetype),p(model.intro),p('Your Personal Day brings '+model.dayTheme.toLowerCase()+' into the foreground, within a month of '+model.monthTheme.toLowerCase()+' and a year of '+model.yearTheme.toLowerCase()+'. The Universal Day adds '+model.universalTheme.toLowerCase()+' as a second symbolic lens.'),p('Ask yourself: '+model.check));
+ overview.append(el('h3',model.archetype),p(model.intro),p('Your Personal Day brings '+model.dayTheme.toLowerCase()+' into the foreground, within a month of '+model.monthTheme.toLowerCase()+' and a year of '+model.yearTheme.toLowerCase()+'. '+(model.dayTheme===model.universalTheme?'The Universal Day reinforces the same symbolic theme.':'The Universal Day adds '+model.universalTheme.toLowerCase()+' as a second symbolic lens.')),p('Ask yourself: '+model.check));
  if(model.contacts.length){const contacts=model.contacts.map(c=>c.body);overview.append(p('During this local day, the Moon crosses your natal '+new Intl.ListFormat('en-AU').format(contacts)+'. Use '+new Intl.ListFormat('en-AU').format([...new Set(model.contacts.map(c=>c.meaning))])+' as additional lenses for your choices.'));}
  else if(model.aspects.length){const a=model.aspects[0];overview.append(p('Your closest sampled natal aspect is '+a.transiting+' '+a.aspect+' natal '+a.natal+'. '+a.reflection));}
  const cycles=el('div',null,'deep-metrics');for(const [label,n,theme] of [['Personal Year',model.numbers[0].value,model.yearTheme],['Personal Month',model.numbers[1].value,model.monthTheme],['Personal Day',model.numbers[2].value,model.dayTheme],['Universal Day',model.numbers[5].value,model.universalTheme]])cycles.append(append(el('div',null,'deep-metric'),el('strong',n),el('span',label),el('small',theme)));overview.append(cycles);
@@ -24,14 +24,14 @@ function render(container,model,profile){
  if(model.sky){celestial.append(p(model.sky.phase+' Moon in '+model.sky.moonSign+(model.sky.illumination!==null?' · '+model.sky.illumination+'% illuminated':'')+'. Positions sampled at '+prettyTime(model.sky.timestamp,model.zone)+'.'),
  list(model.positions.map(x=>[x.body,x.sign+' '+x.degree])));
  if(model.sky.eveningIllumination!==undefined)celestial.append(p('At 11 pm local time, the calculated lunar illumination is '+model.sky.eveningIllumination+'%. This is not a visibility or weather forecast.'));
- if(model.events.length){title(celestial,'Upcoming celestial events');celestial.append(list(model.events.map(x=>[x.label,new Intl.DateTimeFormat('en-AU',{timeZone:model.zone,weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(x.timestamp))])));}
+ if(model.events.length){title(celestial,'Celestial events today and ahead');celestial.append(list(model.events.map(x=>[x.label,new Intl.DateTimeFormat('en-AU',{timeZone:model.zone,weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(new Date(x.timestamp))])));}
  }
  else celestial.append(p('Sky data unavailable for this date.'));
  const activation=mkSection('Personal planetary activations');
  if(model.contacts.length){title(activation,'Moon crossing your natal placements');activation.append(p('Estimated local times of exact geocentric longitude conjunctions during this civil day. Not times of predicted events.'),list(model.contacts.map(x=>[prettyTime(x.timestamp,model.zone)+' · natal '+x.body,x.sign+' '+x.degree+' · '+x.meaning])));}
- else activation.append(p('No exact natal lunar conjunctions found during this local day, or birth data is incomplete.'));
+ else activation.append(p(!model.natalAvailable?'Add valid birth time and time zone details to calculate personal lunar contacts.':model.limits.some(x=>x.includes('Lunar contact times unavailable'))?'Lunar contact times could not be calculated for this local date.':'No exact natal lunar conjunctions were found during this local day.'));
  if(model.aspects.length){title(activation,'Closest planet-to-planet aspects at local noon');for(const a of model.aspects){const block=el('article',null,'deep-activation');block.append(el('strong',a.transiting+' '+a.aspect+' natal '+a.natal),el('small',a.orb.toFixed(2)+'° orb'),p(a.reflection));activation.append(block);}}
- else activation.append(p('No displayed major natal aspects within 2° at local noon, or natal data is unavailable.'));
+ else activation.append(p(model.natalAvailable?'No displayed major natal aspects within 2° at local noon.':'Natal aspects unavailable without valid birth details.'));
  const house=mkSection('Your personal house activations');
  if(model.houses.length){house.append(p('Tropical zodiac · Whole Sign houses · '+model.ascendant+' rising. Planet positions at local noon.'));for(const a of model.houses){const row=el('article',null,'deep-activation');row.append(el('strong','House '+a.house+' · '+a.title),el('small',a.planets.join(', ')),p(a.reflection));house.append(row);}}
  else house.append(p('Add a recognised birthplace and valid birth time to calculate your houses. No house placements have been assumed.'));
