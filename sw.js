@@ -3,7 +3,7 @@
  * Provides offline support and caching for PWA functionality
  */
 
-const CACHE_NAME = 'qm-cache-v6';
+const CACHE_NAME = 'qm-cache-v7';
 const OFFLINE_URL = '/offline.html';
 
 // Assets to cache immediately on install
@@ -11,7 +11,7 @@ const PRECACHE_ASSETS = [
     '/',
     '/index.html',
     '/css/qm-worlds.css?v=1',
-    '/js/qm-birth-library.js?v=2',
+    '/js/qm-birth-library.js?v=3',
     '/js/qm-worlds.js?v=1',
     '/offline.html',
     '/shared/css/quantum-core.css',
@@ -98,7 +98,7 @@ self.addEventListener('fetch', (event) => {
     }
     
     // Individual reading worlds have their own service workers and offline caches.
-    if (/^\/(soulblueprint|tea|christmas|halloween|football|cinnamon|squishy|kpop-kosmic)\//.test(url.pathname) && request.destination !== 'image') return;
+    if (/^\/(soulblueprint|tea|christmas|halloween|football|cinnamon|squishy|kpop-kosmic|hero-within)\//.test(url.pathname) && request.destination !== 'image') return;
 
     // Skip non-GET requests
     if (request.method !== 'GET') {

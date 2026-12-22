@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 if(root.QMBirthLibrary)return;
-const labels={soulblueprint:'Soul Blueprint',tea:'Steeped in Time',christmas:'A Christmas in Time',halloween:'Midnight Mysteries',football:'Matchday Within',cinnamon:'Swirls of Time','kpop-kosmic':'K-pop Kosmic'};
+const labels={soulblueprint:'Soul Blueprint',tea:'Steeped in Time',christmas:'A Christmas in Time',halloween:'Midnight Mysteries',football:'Matchday Within',cinnamon:'Swirls of Time','kpop-kosmic':'K-pop Kosmic','hero-within':'The Hero Within'};
 const prefixes={'':'soulblueprint',steeped:'tea',christmas:'christmas',halloween:'halloween',football:'football',cinnamon:'cinnamon'};
 const transferKey='qm-birth-library-handoff-v1';
 function safeStore(name){try{return root[name]}catch{return null}}
