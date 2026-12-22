@@ -1,48 +1,83 @@
 {
   "version": 1,
-  "count": 125357,
+  "count": 127202,
   "packs": [
     {
       "file": "cmudict-001.json",
       "count": 25000,
       "category": "Lexicon",
-      "source": "cmudict"
+      "source": "cmudict",
+      "dated": false
     },
     {
       "file": "cmudict-002.json",
       "count": 25000,
       "category": "Lexicon",
-      "source": "cmudict"
+      "source": "cmudict",
+      "dated": false
     },
     {
       "file": "cmudict-003.json",
       "count": 25000,
       "category": "Lexicon",
-      "source": "cmudict"
+      "source": "cmudict",
+      "dated": false
     },
     {
       "file": "cmudict-004.json",
       "count": 25000,
       "category": "Lexicon",
-      "source": "cmudict"
+      "source": "cmudict",
+      "dated": false
     },
     {
       "file": "cmudict-005.json",
       "count": 25000,
       "category": "Lexicon",
-      "source": "cmudict"
+      "source": "cmudict",
+      "dated": false
     },
     {
       "file": "cmudict-006.json",
       "count": 135,
       "category": "Lexicon",
-      "source": "cmudict"
+      "source": "cmudict",
+      "dated": false
+    },
+    {
+      "file": "nobel-people-001.json",
+      "count": 1028,
+      "category": "People",
+      "source": "nobel-people",
+      "dated": true
+    },
+    {
+      "file": "nobel-events-001.json",
+      "count": 639,
+      "category": "Historical events",
+      "source": "nobel-events",
+      "dated": true
+    },
+    {
+      "file": "wikidata-events-001.json",
+      "count": 176,
+      "category": "Astronomy",
+      "source": "wikidata-events",
+      "dated": true
+    },
+    {
+      "file": "historical-milestones-001.json",
+      "count": 10,
+      "category": "Historical events",
+      "source": "historical-milestones",
+      "dated": true
     },
     {
       "file": "qm-editorial-001.json",
-      "count": 222,
+      "count": 214,
       "category": "Other",
-      "source": "qm-editorial"
+      "source": "qm-editorial",
+      "dated": false
     }
   ],
   "sources": {
@@ -51,6 +86,30 @@
       "license": "CMU permissive license (see LICENSE-CMUDICT.txt)",
       "url": "https://github.com/cmusphinx/cmudict",
       "notice": "../LICENSE-CMUDICT.txt"
+    },
+    "nobel-people": {
+      "name": "Nobel Prize Outreach / datasets/nobel-prizes",
+      "license": "CC0 1.0; Nobel Prize API terms apply; no endorsement",
+      "url": "https://github.com/datasets/nobel-prizes",
+      "notice": ""
+    },
+    "nobel-events": {
+      "name": "Nobel Prize Outreach / datasets/nobel-prizes",
+      "license": "CC0 1.0; Nobel Prize API terms apply; no endorsement",
+      "url": "https://github.com/datasets/nobel-prizes",
+      "notice": ""
+    },
+    "wikidata-events": {
+      "name": "Wikidata-derived events / mneedham/wikipedia-onthisday",
+      "license": "CC0 1.0",
+      "url": "https://github.com/mneedham/wikipedia-onthisday",
+      "notice": ""
+    },
+    "historical-milestones": {
+      "name": "Quantum Merlin factual labels from Wikipedia date pages",
+      "license": "Original labels and dates; Wikipedia source linked",
+      "url": "https://github.com/mneedham/wikipedia-onthisday",
+      "notice": ""
     },
     "qm-editorial": {
       "name": "Quantum Merlin editorial seed",
@@ -61,14 +120,15 @@
   },
   "categories": {
     "Lexicon": 125135,
-    "People": 38,
-    "Historical events": 17,
+    "People": 1035,
+    "Organisations": 28,
+    "Historical events": 665,
+    "Astronomy": 197,
     "Places": 24,
     "Film & television": 19,
     "Music": 20,
     "Books": 17,
     "Science": 17,
-    "Astronomy": 25,
     "Sacred texts": 17,
     "Mathematics": 16,
     "Phrases": 12
