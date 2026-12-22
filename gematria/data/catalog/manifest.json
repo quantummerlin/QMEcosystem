@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "count": 125357,
+  "packs": [
+    {
+      "file": "cmudict-001.json",
+      "count": 25000,
+      "category": "Lexicon",
+      "source": "cmudict"
+    },
+    {
+      "file": "cmudict-002.json",
+      "count": 25000,
+      "category": "Lexicon",
+      "source": "cmudict"
+    },
+    {
+      "file": "cmudict-003.json",
+      "count": 25000,
+      "category": "Lexicon",
+      "source": "cmudict"
+    },
+    {
+      "file": "cmudict-004.json",
+      "count": 25000,
+      "category": "Lexicon",
+      "source": "cmudict"
+    },
+    {
+      "file": "cmudict-005.json",
+      "count": 25000,
+      "category": "Lexicon",
+      "source": "cmudict"
+    },
+    {
+      "file": "cmudict-006.json",
+      "count": 135,
+      "category": "Lexicon",
+      "source": "cmudict"
+    },
+    {
+      "file": "qm-editorial-001.json",
+      "count": 222,
+      "category": "Other",
+      "source": "qm-editorial"
+    }
+  ],
+  "sources": {
+    "cmudict": {
+      "name": "Carnegie Mellon University Pronouncing Dictionary",
+      "license": "CMU permissive license (see LICENSE-CMUDICT.txt)",
+      "url": "https://github.com/cmusphinx/cmudict",
+      "notice": "../LICENSE-CMUDICT.txt"
+    },
+    "qm-editorial": {
+      "name": "Quantum Merlin editorial seed",
+      "license": "Original curated factual labels",
+      "url": "https://quantummerlin.com/gematria/",
+      "notice": ""
+    }
+  },
+  "categories": {
+    "Lexicon": 125135,
+    "People": 38,
+    "Historical events": 17,
+    "Places": 24,
+    "Film & television": 19,
+    "Music": 20,
+    "Books": 17,
+    "Science": 17,
+    "Astronomy": 25,
+    "Sacred texts": 17,
+    "Mathematics": 16,
+    "Phrases": 12
+  }
+}
