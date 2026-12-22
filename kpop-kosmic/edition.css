@@ -521,3 +521,28 @@ html body :focus-visible{outline:3px solid #92DFDE!important;outline-offset:3px}
 html body.tea-legal footer{background:#111521!important;color:#C9CBD9!important}
 html body .tea-card a{background:#F5B4E5!important;color:#171322!important}
 html body #teaPortrait .tea-card a,html body #daily-tea .tea-card a,html body #comparison .tea-card a{color:#171322!important}
+
+/* Concert presentation: layered artwork and responsive tiles, zero additional runtime JS. */
+html body.qm-soul-blueprint,html body.qm-today{background:radial-gradient(ellipse at 5% 0%,#302237 0%,transparent 37rem),radial-gradient(ellipse at 100% 35%,#182b3a 0%,transparent 42rem),#0E111A!important;background-repeat:no-repeat!important}
+html body #inputSection .qm-welcome .qm-art-backdrop{overflow:hidden;background:radial-gradient(ellipse at center,#43304f,#111521)}
+html body #inputSection .qm-welcome .kpop-stage-hero{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:64% center}
+html body #inputSection .qm-welcome .qm-art-backdrop::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,transparent 20%,#b4a0f018 42%,transparent 66%);opacity:.35;transform:translateX(-50%)}
+html body #inputSection #brandName{color:#F6F2FB!important;text-shadow:0 0 35px #e7a0dd45}
+html body #inputSection .qm-welcome .qm-welcome-start{background:linear-gradient(105deg,#F5B4E5,#C6AFF1)!important;box-shadow:0 4px 22px #f5b4e533!important}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions{gap:clamp(.65rem,2vw,1.1rem);max-width:70rem;margin:0 auto 2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a.kpop-stage-tile:has(.world-card-image){position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;min-height:0;isolation:isolate;overflow:hidden;padding:0;gap:0;background:linear-gradient(155deg,#30243e,#17212c)!important;border:1px solid #695676;border-radius:1rem;box-shadow:0 8px 22px #0005;color:#F6F2FB!important}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a.kpop-stage-tile:has(.world-card-image):hover{border-color:#92DFDE;box-shadow:0 0 20px #92DFDE29}
+html body .qm-start-actions .kpop-stage-tile .world-card-image{display:block;width:100%;height:clamp(120px,19vw,250px);min-height:0;max-height:none;object-fit:cover;aspect-ratio:auto;border-radius:0;filter:none}
+html body .qm-start-actions .kpop-stage-tile .world-card-copy{display:flex;flex:1;flex-direction:column;gap:.4rem;padding:1rem 2.15rem 1rem 1rem;text-align:left}
+html body .qm-start-actions .kpop-stage-tile .world-card-copy strong{font-size:clamp(1rem,2.1vw,1.55rem);line-height:1.15;text-wrap:balance;letter-spacing:-.025em}
+html body .qm-start-actions .kpop-stage-tile .world-card-copy small{font-size:clamp(.85rem,1.4vw,1rem);line-height:1.42;margin:0;color:#D3CDDF!important}
+html body .qm-start-actions .kpop-tile-arrow{position:absolute;right:.7rem;bottom:1rem;font-size:1.2rem;color:#92DFDE!important}
+html body .qm-start-actions .kpop-stage-tile:active{transform:scale(.98)}
+html body .world-motion-toggle{border-color:#8d6d96!important}
+@keyframes kpop-light-sweep{0%,100%{transform:translateX(-60%);opacity:0}25%,75%{opacity:.45}50%{transform:translateX(60%)}}
+@media(prefers-reduced-motion:no-preference){html.world-effects-on body #inputSection .qm-welcome .qm-art-backdrop::after{animation:kpop-light-sweep 7s ease-in-out infinite}html.world-effects-on body .qm-start-actions .kpop-stage-tile{transition:transform .2s,border-color .2s,box-shadow .2s}}
+@media(max-width:767px){html body #inputSection .qm-welcome .qm-art-backdrop{min-height:clamp(12rem,54vw,18rem)}html body #inputSection .qm-welcome .qm-art-copy{padding:1.6rem 1.15rem 1.7rem}html body .qm-start-actions .kpop-stage-tile .world-card-image{height:clamp(95px,29vw,180px)}html body .qm-start-actions .kpop-stage-tile .world-card-copy{padding:.65rem .7rem 1.6rem}html body .qm-start-actions .kpop-tile-arrow{right:.55rem;bottom:.35rem;font-size:.95rem}}
+@media(max-width:340px){html body.qm-soul-blueprint .qm-entry-content .qm-start-actions{grid-template-columns:1fr}}
+@media print{.kpop-stage-hero,.kpop-tile-arrow{display:none!important}}
+/* No entrance fade on artwork: show it as soon as it decodes. */
+html body.world-kpop .world-hero-scene{animation:none!important;background:#202437}
