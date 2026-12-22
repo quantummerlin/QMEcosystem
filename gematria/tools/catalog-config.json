@@ -1,6 +1,59 @@
 {
- "sources":[
-  {"id":"cmudict","name":"Carnegie Mellon University Pronouncing Dictionary","license":"CMU permissive license (see LICENSE-CMUDICT.txt)","url":"https://github.com/cmusphinx/cmudict","notice":"../LICENSE-CMUDICT.txt","category":"Lexicon","format":"cmudict","file":"cmudict.dict"},
-  {"id":"qm-editorial","name":"Quantum Merlin editorial seed","license":"Original curated factual labels","url":"https://quantummerlin.com/gematria/","category":"Other","format":"jsonl","file":"editorial.jsonl"}
- ]
+  "sources": [
+    {
+      "id": "cmudict",
+      "name": "Carnegie Mellon University Pronouncing Dictionary",
+      "license": "CMU permissive license (see LICENSE-CMUDICT.txt)",
+      "url": "https://github.com/cmusphinx/cmudict",
+      "notice": "../LICENSE-CMUDICT.txt",
+      "category": "Lexicon",
+      "format": "cmudict",
+      "file": "cmudict.dict"
+    },
+    {
+      "id": "nobel-people",
+      "name": "Nobel Prize Outreach / datasets/nobel-prizes",
+      "license": "CC0 1.0; Nobel Prize API terms apply; no endorsement",
+      "url": "https://github.com/datasets/nobel-prizes",
+      "category": "People",
+      "format": "jsonl",
+      "file": "nobel-people.jsonl"
+    },
+    {
+      "id": "nobel-events",
+      "name": "Nobel Prize Outreach / datasets/nobel-prizes",
+      "license": "CC0 1.0; Nobel Prize API terms apply; no endorsement",
+      "url": "https://github.com/datasets/nobel-prizes",
+      "category": "Historical events",
+      "format": "jsonl",
+      "file": "nobel-events.jsonl"
+    },
+    {
+      "id": "wikidata-events",
+      "name": "Wikidata-derived events / mneedham/wikipedia-onthisday",
+      "license": "CC0 1.0",
+      "url": "https://github.com/mneedham/wikipedia-onthisday",
+      "category": "Astronomy",
+      "format": "jsonl",
+      "file": "wikidata-events.jsonl"
+    },
+    {
+      "id": "historical-milestones",
+      "name": "Quantum Merlin factual labels from Wikipedia date pages",
+      "license": "Original labels and dates; Wikipedia source linked",
+      "url": "https://github.com/mneedham/wikipedia-onthisday",
+      "category": "Historical events",
+      "format": "jsonl",
+      "file": "historical-milestones.jsonl"
+    },
+    {
+      "id": "qm-editorial",
+      "name": "Quantum Merlin editorial seed",
+      "license": "Original curated factual labels",
+      "url": "https://quantummerlin.com/gematria/",
+      "category": "Other",
+      "format": "jsonl",
+      "file": "editorial.jsonl"
+    }
+  ]
 }
