@@ -1,0 +1,6 @@
+{
+ "sources":[
+  {"id":"cmudict","name":"Carnegie Mellon University Pronouncing Dictionary","license":"CMU permissive license (see LICENSE-CMUDICT.txt)","url":"https://github.com/cmusphinx/cmudict","notice":"../LICENSE-CMUDICT.txt","category":"Lexicon","format":"cmudict","file":"cmudict.dict"},
+  {"id":"qm-editorial","name":"Quantum Merlin editorial seed","license":"Original curated factual labels","url":"https://quantummerlin.com/gematria/","category":"Other","format":"jsonl","file":"editorial.jsonl"}
+ ]
+}
