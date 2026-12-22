@@ -3,7 +3,7 @@
  * Provides offline support and caching for PWA functionality
  */
 
-const CACHE_NAME = 'qm-cache-v8';
+const CACHE_NAME = 'qm-cache-v9';
 const OFFLINE_URL = '/offline.html';
 
 // Assets to cache immediately on install
@@ -24,7 +24,13 @@ const PRECACHE_ASSETS = [
     '/shared/js/quantum-core.js',
     '/shared/js/quantum-analytics.js',
     '/shared/images/logo.svg',
-    '/manifest.json'
+    '/manifest.json',
+    '/qm-worlds.webmanifest',
+    '/brand/qm-emblem-180-v1.png',
+    '/brand/qm-emblem-192-v1.png',
+    '/brand/qm-emblem-512-v1.png',
+    '/brand/qm-favicon-v1.ico',
+    '/brand/quantum-merlin-social-v1.jpg'
 ];
 
 // Tool pages to cache on first visit
