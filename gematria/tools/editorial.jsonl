@@ -1,0 +1,222 @@
+{"text": "Albert Einstein", "category": "People"}
+{"text": "Isaac Newton", "category": "People"}
+{"text": "Leonardo da Vinci", "category": "People"}
+{"text": "Marie Curie", "category": "People"}
+{"text": "William Shakespeare", "category": "People"}
+{"text": "Nikola Tesla", "category": "People"}
+{"text": "Carl Jung", "category": "People"}
+{"text": "Alan Turing", "category": "People"}
+{"text": "Ada Lovelace", "category": "People"}
+{"text": "Charles Darwin", "category": "People"}
+{"text": "Jane Austen", "category": "People"}
+{"text": "Ludwig van Beethoven", "category": "People"}
+{"text": "Wolfgang Amadeus Mozart", "category": "People"}
+{"text": "Galileo Galilei", "category": "People"}
+{"text": "Johannes Kepler", "category": "People"}
+{"text": "Aristotle", "category": "People"}
+{"text": "Plato", "category": "People"}
+{"text": "Socrates", "category": "People"}
+{"text": "Hypatia", "category": "People"}
+{"text": "Katherine Johnson", "category": "People"}
+{"text": "Rosalind Franklin", "category": "People"}
+{"text": "Michael Faraday", "category": "People"}
+{"text": "Mary Shelley", "category": "People"}
+{"text": "Florence Nightingale", "category": "People"}
+{"text": "Mahatma Gandhi", "category": "People"}
+{"text": "Nelson Mandela", "category": "People"}
+{"text": "Martin Luther King Jr", "category": "People"}
+{"text": "Frida Kahlo", "category": "People"}
+{"text": "Vincent van Gogh", "category": "People"}
+{"text": "Claude Monet", "category": "People"}
+{"text": "Stephen Hawking", "category": "People"}
+{"text": "Richard Feynman", "category": "People"}
+{"text": "Johann Sebastian Bach", "category": "People"}
+{"text": "Carl Sagan", "category": "People"}
+{"text": "Rachel Carson", "category": "People"}
+{"text": "Margaret Hamilton", "category": "People"}
+{"text": "Grace Hopper", "category": "People"}
+{"text": "Emmy Noether", "category": "People"}
+{"text": "French Revolution", "category": "Historical events"}
+{"text": "Industrial Revolution", "category": "Historical events"}
+{"text": "Apollo Moon Landing", "category": "Historical events"}
+{"text": "First Moon Landing", "category": "Historical events"}
+{"text": "Renaissance", "category": "Historical events"}
+{"text": "Invention of the Printing Press", "category": "Historical events"}
+{"text": "First Powered Flight", "category": "Historical events"}
+{"text": "First Human Spaceflight", "category": "Historical events"}
+{"text": "Fall of the Berlin Wall", "category": "Historical events"}
+{"text": "Opening of the Suez Canal", "category": "Historical events"}
+{"text": "Opening of the Panama Canal", "category": "Historical events"}
+{"text": "Discovery of Penicillin", "category": "Historical events"}
+{"text": "First Transatlantic Flight", "category": "Historical events"}
+{"text": "Launch of Sputnik", "category": "Historical events"}
+{"text": "First Space Shuttle Launch", "category": "Historical events"}
+{"text": "First International Space Station Crew", "category": "Historical events"}
+{"text": "First photograph of a black hole", "category": "Historical events"}
+{"text": "Mount Everest", "category": "Places"}
+{"text": "Pacific Ocean", "category": "Places"}
+{"text": "Great Barrier Reef", "category": "Places"}
+{"text": "Stonehenge", "category": "Places"}
+{"text": "Ancient Egypt", "category": "Places"}
+{"text": "Melbourne", "category": "Places"}
+{"text": "London", "category": "Places"}
+{"text": "Abu Dhabi", "category": "Places"}
+{"text": "Sydney", "category": "Places"}
+{"text": "Tokyo", "category": "Places"}
+{"text": "Seoul", "category": "Places"}
+{"text": "Paris", "category": "Places"}
+{"text": "Rome", "category": "Places"}
+{"text": "Athens", "category": "Places"}
+{"text": "Giza", "category": "Places"}
+{"text": "Machu Picchu", "category": "Places"}
+{"text": "Grand Canyon", "category": "Places"}
+{"text": "Antarctica", "category": "Places"}
+{"text": "Sahara Desert", "category": "Places"}
+{"text": "Mount Fuji", "category": "Places"}
+{"text": "Great Wall of China", "category": "Places"}
+{"text": "Niagara Falls", "category": "Places"}
+{"text": "Amazon River", "category": "Places"}
+{"text": "Nile River", "category": "Places"}
+{"text": "The Wizard of Oz", "category": "Film & television"}
+{"text": "Back to the Future", "category": "Film & television"}
+{"text": "The Simpsons", "category": "Film & television"}
+{"text": "Star Wars", "category": "Film & television"}
+{"text": "The Lord of the Rings", "category": "Film & television"}
+{"text": "Stranger Things", "category": "Film & television"}
+{"text": "Interstellar", "category": "Film & television"}
+{"text": "The Matrix", "category": "Film & television"}
+{"text": "Spirited Away", "category": "Film & television"}
+{"text": "The Lion King", "category": "Film & television"}
+{"text": "Toy Story", "category": "Film & television"}
+{"text": "Jurassic Park", "category": "Film & television"}
+{"text": "Finding Nemo", "category": "Film & television"}
+{"text": "The Sound of Music", "category": "Film & television"}
+{"text": "The Truman Show", "category": "Film & television"}
+{"text": "WALL-E", "category": "Film & television"}
+{"text": "Arrival", "category": "Film & television"}
+{"text": "Avatar", "category": "Film & television"}
+{"text": "The Princess Bride", "category": "Film & television"}
+{"text": "The Beatles", "category": "Music"}
+{"text": "BTS", "category": "Music"}
+{"text": "Blackpink", "category": "Music"}
+{"text": "Taylor Swift", "category": "Music"}
+{"text": "David Bowie", "category": "Music"}
+{"text": "Queen", "category": "Music"}
+{"text": "Fleetwood Mac", "category": "Music"}
+{"text": "ABBA", "category": "Music"}
+{"text": "Elton John", "category": "Music"}
+{"text": "Aretha Franklin", "category": "Music"}
+{"text": "Stevie Wonder", "category": "Music"}
+{"text": "Nina Simone", "category": "Music"}
+{"text": "Miles Davis", "category": "Music"}
+{"text": "Ella Fitzgerald", "category": "Music"}
+{"text": "The Rolling Stones", "category": "Music"}
+{"text": "Pink Floyd", "category": "Music"}
+{"text": "Daft Punk", "category": "Music"}
+{"text": "Coldplay", "category": "Music"}
+{"text": "The Beach Boys", "category": "Music"}
+{"text": "Radiohead", "category": "Music"}
+{"text": "Pride and Prejudice", "category": "Books"}
+{"text": "Sense and Sensibility", "category": "Books"}
+{"text": "The Hobbit", "category": "Books"}
+{"text": "The Odyssey", "category": "Books"}
+{"text": "The Iliad", "category": "Books"}
+{"text": "Frankenstein", "category": "Books"}
+{"text": "The Little Prince", "category": "Books"}
+{"text": "Alice in Wonderland", "category": "Books"}
+{"text": "A Christmas Carol", "category": "Books"}
+{"text": "Great Expectations", "category": "Books"}
+{"text": "The Secret Garden", "category": "Books"}
+{"text": "The Time Machine", "category": "Books"}
+{"text": "The Wind in the Willows", "category": "Books"}
+{"text": "Moby Dick", "category": "Books"}
+{"text": "The Great Gatsby", "category": "Books"}
+{"text": "The Art of War", "category": "Books"}
+{"text": "Meditations", "category": "Books"}
+{"text": "Electromagnetic Induction", "category": "Science"}
+{"text": "Conservation of Energy", "category": "Science"}
+{"text": "Photosynthesis", "category": "Science"}
+{"text": "General Relativity", "category": "Science"}
+{"text": "Special Relativity", "category": "Science"}
+{"text": "Quantum Mechanics", "category": "Science"}
+{"text": "Thermodynamics", "category": "Science"}
+{"text": "Natural Selection", "category": "Science"}
+{"text": "Periodic Table", "category": "Science"}
+{"text": "Double Helix", "category": "Science"}
+{"text": "Electromagnetic Spectrum", "category": "Science"}
+{"text": "Gravitational Waves", "category": "Science"}
+{"text": "Electromagnetism", "category": "Science"}
+{"text": "Neuroplasticity", "category": "Science"}
+{"text": "Atomic Theory", "category": "Science"}
+{"text": "Plate Tectonics", "category": "Science"}
+{"text": "Cell Division", "category": "Science"}
+{"text": "Summer Solstice", "category": "Astronomy"}
+{"text": "Winter Solstice", "category": "Astronomy"}
+{"text": "International Space Station", "category": "Astronomy"}
+{"text": "Hubble Space Telescope", "category": "Astronomy"}
+{"text": "James Webb Space Telescope", "category": "Astronomy"}
+{"text": "Mercury", "category": "Astronomy"}
+{"text": "Venus", "category": "Astronomy"}
+{"text": "Earth", "category": "Astronomy"}
+{"text": "Mars", "category": "Astronomy"}
+{"text": "Jupiter", "category": "Astronomy"}
+{"text": "Saturn", "category": "Astronomy"}
+{"text": "Uranus", "category": "Astronomy"}
+{"text": "Neptune", "category": "Astronomy"}
+{"text": "Pluto", "category": "Astronomy"}
+{"text": "Milky Way", "category": "Astronomy"}
+{"text": "Andromeda Galaxy", "category": "Astronomy"}
+{"text": "Orion Nebula", "category": "Astronomy"}
+{"text": "Polaris", "category": "Astronomy"}
+{"text": "Sirius", "category": "Astronomy"}
+{"text": "Betelgeuse", "category": "Astronomy"}
+{"text": "Alpha Centauri", "category": "Astronomy"}
+{"text": "Lunar Eclipse", "category": "Astronomy"}
+{"text": "Solar Eclipse", "category": "Astronomy"}
+{"text": "Full Moon", "category": "Astronomy"}
+{"text": "New Moon", "category": "Astronomy"}
+{"text": "Genesis", "category": "Sacred texts"}
+{"text": "Exodus", "category": "Sacred texts"}
+{"text": "Leviticus", "category": "Sacred texts"}
+{"text": "Numbers", "category": "Sacred texts"}
+{"text": "Deuteronomy", "category": "Sacred texts"}
+{"text": "Psalms", "category": "Sacred texts"}
+{"text": "Proverbs", "category": "Sacred texts"}
+{"text": "Ecclesiastes", "category": "Sacred texts"}
+{"text": "The Book of Job", "category": "Sacred texts"}
+{"text": "The Gospel of John", "category": "Sacred texts"}
+{"text": "Bhagavad Gita", "category": "Sacred texts"}
+{"text": "Tao Te Ching", "category": "Sacred texts"}
+{"text": "Dhammapada", "category": "Sacred texts"}
+{"text": "Upanishads", "category": "Sacred texts"}
+{"text": "בראשית", "category": "Sacred texts"}
+{"text": "שלום", "category": "Sacred texts"}
+{"text": "אהבה", "category": "Sacred texts"}
+{"text": "Fibonacci Sequence", "category": "Mathematics"}
+{"text": "Golden Ratio", "category": "Mathematics"}
+{"text": "Prime Number", "category": "Mathematics"}
+{"text": "Triangular Number", "category": "Mathematics"}
+{"text": "Mersenne Number", "category": "Mathematics"}
+{"text": "Pythagorean Theorem", "category": "Mathematics"}
+{"text": "Platonic Solids", "category": "Mathematics"}
+{"text": "Pascal Triangle", "category": "Mathematics"}
+{"text": "Square Number", "category": "Mathematics"}
+{"text": "Perfect Number", "category": "Mathematics"}
+{"text": "Factorial", "category": "Mathematics"}
+{"text": "Euler Number", "category": "Mathematics"}
+{"text": "Number Theory", "category": "Mathematics"}
+{"text": "Sacred Geometry", "category": "Mathematics"}
+{"text": "Seed of Life", "category": "Mathematics"}
+{"text": "Flower of Life", "category": "Mathematics"}
+{"text": "Christmas Day", "category": "Phrases"}
+{"text": "New Year's Day", "category": "Phrases"}
+{"text": "Ancient Wisdom", "category": "Phrases"}
+{"text": "Advanced Consciousness", "category": "Phrases"}
+{"text": "Quantum Merlin", "category": "Phrases"}
+{"text": "Quantum Reality Codes", "category": "Phrases"}
+{"text": "A Moment in Time", "category": "Phrases"}
+{"text": "A Moment Today", "category": "Phrases"}
+{"text": "Peace of Mind", "category": "Phrases"}
+{"text": "Love and Light", "category": "Phrases"}
+{"text": "Know Thyself", "category": "Phrases"}
+{"text": "Be Here Now", "category": "Phrases"}

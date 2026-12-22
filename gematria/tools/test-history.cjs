@@ -1,0 +1,27 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const C=require('../catalog-core.js'),E=require('../engine.js'),D=require('../date-core.js');
+const dir=path.resolve(__dirname,'../data/catalog'),m=JSON.parse(fs.readFileSync(path.join(dir,'manifest.json')));
+const rows=m.packs.filter(p=>p.dated).flatMap(p=>C.entries(JSON.parse(fs.readFileSync(path.join(dir,p.file))),p));
+assert.equal(rows.length,1853);
+for(const r of rows){assert.ok(r.entityId&&r.reference);for(const d of r.dates)assert.ok(D.parse(d.date),d.date);}
+assert.equal(D.dateInfo('2024-02-29').dayOfYear,60);assert.equal(D.dateInfo('2023-02-29'),null);
+assert.equal(D.compare('2024-02-28','2024-03-01').days,2);assert.equal(D.compare('2024-03-01','2024-02-28').days,-2);
+assert.equal(D.compare('0001-01-01','0001-01-02').days,1);
+assert.equal(D.match('1901','1901-01-01','exact'),false);
+assert.equal(D.match('1901','1901-01-01','anniversary'),false);
+assert.equal(D.match('1901','1901-01-01','year'),true);
+assert.equal(D.match('1901','1901-01-01','digitSum'),false);
+assert.equal(D.match('1981-05-03','2026-05-03','anniversary'),true);
+assert.equal(D.dateInfo('1981-05-03').digitSum,27);
+const einstein=rows.find(r=>r.text==='Albert Einstein');
+assert.ok(einstein&&einstein.dates.some(d=>d.kind==='Birth'&&d.date==='1879-03-14'));
+let result=D.query(rows,'2026-03-14','anniversary',{kind:'Birth',limit:100});
+assert.ok(result.items.some(x=>x.text==='Albert Einstein'));assert.ok(result.items.every(x=>x.matchedDate.date.endsWith('-03-14')));
+result=D.query(rows,'1969-07-20','exact',{kind:'Event date'});
+assert.ok(result.items.some(x=>x.text==='Apollo Moon Landing'));
+result=D.query(rows,'1901-01-01','year',{kind:'Prize year'});
+assert.ok(result.items.some(x=>x.text==='Nobel Prize in Physics 1901'));
+result=C.query(rows,E,'ordinal',153,{category:'People',limit:200});
+assert.ok(result.items.some(x=>x.text==='Albert Einstein'));
+console.log('PASS: 1,853 sourced records, ISO validation, leap days, exact and partial date handling, date arithmetic and sourced name/event matching.');
