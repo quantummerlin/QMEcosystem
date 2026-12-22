@@ -1,0 +1,925 @@
+:root {
+    --qm-obsidian: #0b0b0e;
+    --qm-graphite: #3a4248;
+    --qm-crimson: #9e0f1e;
+    --qm-gold: #d4a65b;
+    --qm-trim: #d4a65b73;
+    --qm-corner: #dfb677;
+    --qm-champagne: #f5eadd;
+}
+
+#inputSection > .header {
+    background: linear-gradient(145deg, var(--qm-graphite), var(--qm-obsidian) 70%);
+    border-bottom: 1px solid var(--qm-trim);
+    color: var(--qm-champagne);
+}
+
+#inputSection #brandName {
+    font-family: Georgia, serif;
+    color: var(--qm-champagne);
+}
+
+#inputSection .header .tagline,
+#inputSection .header .sub-tagline {
+    color: var(--qm-champagne);
+}
+
+#inputSection .header .qm-brand-name {
+    color: var(--qm-gold);
+    margin: 0 0 .5rem;
+}
+
+#inputSection .header .qm-free-reading {
+    font-size: .9rem;
+    margin-top: .5rem;
+}
+
+#inputSection #submitBtn {
+    background: var(--qm-gold);
+    color: var(--qm-obsidian);
+}
+
+#inputSection #submitBtn:focus-visible {
+    outline: 2px solid var(--qm-gold);
+    outline-offset: 3px;
+}
+
+body.qm-has-bottom-nav {
+    --qm-tab-offset: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+    padding-top: 0;
+    padding-bottom: var(--qm-tab-offset);
+}
+
+.qm-bottom-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 900;
+    padding: .3rem max(.5rem, env(safe-area-inset-right, 0px)) calc(.35rem + env(safe-area-inset-bottom, 0px)) max(.5rem, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--qm-graphite);
+    background: rgba(11, 11, 14, .97);
+    color: var(--qm-champagne);
+}
+
+.qm-tab-bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .3rem;
+    max-width: 36rem;
+    margin: 0 auto;
+}
+
+.qm-bottom-nav .qm-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: .22rem;
+    min-height: 3.1rem;
+    padding: .22rem .1rem;
+    border-radius: .65rem;
+    color: var(--qm-champagne);
+    background: transparent;
+    cursor: pointer;
+    font: 650 .75rem/1.2 system-ui, sans-serif;
+    text-align: center;
+    text-decoration: none;
+}
+
+.qm-bottom-nav .qm-tab svg {
+    display: block;
+    width: 1.32rem;
+    height: 1.32rem;
+}
+
+.qm-bottom-nav .qm-tab[aria-current] {
+    background: var(--qm-graphite);
+    color: var(--qm-gold);
+}
+
+@media (max-width: 360px) {
+    .qm-bottom-nav .qm-tab { font-size: .6875rem; }
+}
+
+@media (hover: hover) {
+    .qm-bottom-nav .qm-tab:hover {
+        background: var(--qm-graphite);
+        color: var(--qm-gold);
+    }
+}
+
+.qm-bottom-nav :focus-visible {
+    outline: 2px solid var(--qm-gold);
+    outline-offset: -2px;
+}
+
+.qm-menu-divider {
+    margin-top: .3rem;
+    padding: .65rem .65rem .3rem;
+    border-top: 1px solid var(--qm-graphite);
+}
+
+.qm-menu-divider p {
+    margin: 0 0 .35rem;
+    font: 600 .8rem/1.3 system-ui, sans-serif;
+}
+
+.qm-menu-divider #themeBar {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    gap: .3rem;
+    justify-content: flex-start;
+    background: transparent !important;
+    box-shadow: none;
+}
+
+.qm-menu-divider #themeBar button {
+    min-height: 2.75rem;
+    margin: 0;
+}
+
+.qm-has-bottom-nav .reading-nav-float,
+.qm-has-bottom-nav .copy-toast {
+    bottom: calc(var(--qm-tab-offset) + .5rem);
+}
+
+.qm-has-bottom-nav #cookieConsent {
+    bottom: var(--qm-tab-offset) !important;
+}
+
+.qm-has-bottom-nav #readingForm,
+.qm-has-bottom-nav #myReadingsSection {
+    scroll-margin-top: 1rem;
+}
+
+@media print {
+    .qm-bottom-nav { display: none !important; }
+    body.qm-has-bottom-nav { padding-bottom: 0; }
+}
+
+/* Soul Blueprint reading surfaces and controls */
+body.qm-soul-blueprint {
+    --background: #d5c4ad;
+    --text: #242128;
+    --primary: #81101c;
+    --secondary: #3a4248;
+    --accent: #9e0f1e;
+    --card-bg: #e6d4bc;
+    --card-border: #ab9272;
+    --qm-raised: #ebd9c0;
+    --qm-muted: #453d37;
+    background: var(--background) !important;
+    color: var(--text);
+    color-scheme: light;
+}
+
+body.qm-soul-blueprint.dark-theme {
+    --background: #0b0b0e;
+    --text: #f5eadd;
+    --primary: #e8c586;
+    --secondary: #ead4ad;
+    --accent: #d4a65b;
+    --card-bg: #18191d;
+    --card-border: #4f4333;
+    --qm-raised: #262225;
+    --qm-muted: #cec2b5;
+    color-scheme: dark;
+}
+
+.qm-soul-blueprint .results-header {
+    background: var(--qm-obsidian);
+    border-bottom: 1px solid var(--qm-trim);
+    color: var(--qm-champagne);
+}
+
+.qm-soul-blueprint :is(.header, .results-header) .qm-brand-name {
+    color: var(--qm-gold) !important;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.qm-soul-blueprint :is(.header, .results-header) h1 {
+    color: var(--qm-champagne) !important;
+    font-family: Georgia, serif;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+}
+.qm-soul-blueprint .results-header :is(.subject-name, .birth-info, #sampleReadingBanner span) {
+    color: var(--qm-champagne) !important;
+}
+.qm-soul-blueprint #sampleReadingBanner {
+    background: #222127 !important;
+    border-color: var(--qm-graphite) !important;
+}
+.qm-soul-blueprint .qm-reading-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem;
+    margin-top: .8rem;
+}
+.qm-soul-blueprint .qm-reading-actions :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: .4rem .75rem;
+    background: var(--qm-graphite);
+    border: 1px solid var(--qm-graphite);
+    border-radius: .5rem;
+    color: var(--qm-champagne) !important;
+    font: 600 .9rem/1.25 system-ui, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+.qm-soul-blueprint .qm-reading-actions [hidden],
+.qm-soul-blueprint .reading-nav-panel [hidden] { display: none !important; }
+
+.qm-soul-blueprint :is(.opening-letter, .cosmic-snapshot, .big-three-item,
+    .reading-card, .sticky-progress-header, .sub-section, .sub-section-header,
+    .section-header, .reading-nav-panel, .summary-intro, .example-banner,
+    .calc-methodology, .numerology-explainer, .blueprint-item, .expand-all-section,
+    .my-readings-section, .form-group input, .action-block, .strengths-challenges > div) {
+    background: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+    color: var(--text);
+    box-shadow: none;
+    backdrop-filter: none;
+}
+.qm-soul-blueprint :is(.section-header, .sub-section-header, .reading-card-header):hover {
+    background: var(--qm-raised) !important;
+    transform: none;
+}
+.qm-soul-blueprint .sticky-progress-header { opacity: 1; }
+.qm-soul-blueprint #readingsContainer .reading-section { margin-bottom: .8rem; }
+.qm-soul-blueprint .section-header {
+    position: relative;
+    display: block;
+    padding: 1.1rem 2.55rem;
+    border: 1px solid var(--card-border);
+}
+.qm-soul-blueprint :is(.section-header-content, .sub-section-header-content, .reading-card-left) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .3rem;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+.qm-soul-blueprint :is(.section-header-text, .reading-card-info, .sub-section-header h4) {
+    width: 100%;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.qm-soul-blueprint :is(.section-header h2, .reading-card h3, .sub-section-header h4) {
+    color: var(--primary);
+    margin: 0;
+    line-height: 1.3;
+    text-align: center;
+}
+.qm-soul-blueprint :is(.description, .result-value, .section-reading-count, .sub-count) {
+    display: block;
+    margin: .28rem auto 0;
+    line-height: 1.4;
+    color: var(--qm-muted) !important;
+    opacity: 1;
+    max-width: 55ch;
+}
+.qm-soul-blueprint :is(.section-reading-count, .sub-count) {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: .75rem;
+}
+.qm-soul-blueprint :is(.reading-card-header, .sub-section-header) {
+    position: relative;
+    padding: .85rem 2.55rem;
+    text-align: center;
+    background: var(--card-bg) !important;
+}
+.qm-soul-blueprint .reading-card-right {
+    position: absolute;
+    right: .85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    gap: .45rem;
+}
+
+.qm-soul-blueprint :is(.section-arrow, .sub-section-arrow, .expand-icon) {
+    display: inline-block;
+    width: .52rem;
+    height: .52rem;
+    border: solid var(--qm-corner);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    flex: none;
+    transition: transform .2s ease;
+}
+.qm-soul-blueprint :is(.section-arrow, .sub-section-arrow) {
+    position: absolute;
+    right: 1.15rem;
+    top: calc(50% - .36rem);
+}
+.qm-soul-blueprint :is(.section-content, .sub-section):not(.collapsed) > :is(.section-header, .sub-section-header) > :is(.section-arrow, .sub-section-arrow),
+.qm-soul-blueprint .reading-card.expanded .expand-icon {
+    transform: rotate(225deg);
+}
+.qm-soul-blueprint .reading-card { scroll-margin-top: 5.5rem; }
+.qm-soul-blueprint .reading-content {
+    max-width: 68ch;
+    margin-inline: auto;
+    text-align: left;
+}
+.qm-soul-blueprint .reading-content p { margin-block: 0 .9rem; }
+
+.qm-soul-blueprint .reading-nav-float { left: .8rem; }
+.qm-soul-blueprint .nav-toggle-btn {
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    padding: .6rem .8rem;
+    gap: .45rem;
+    border-radius: .7rem;
+    background: var(--qm-obsidian);
+    border: 1px solid var(--qm-graphite);
+    box-shadow: 0 3px 14px #0004;
+    color: var(--qm-champagne);
+    font: 650 .85rem/1.25 system-ui, sans-serif;
+}
+.qm-soul-blueprint .nav-toggle-btn:hover { transform: none; }
+.qm-soul-blueprint .nav-toggle-btn span { color: var(--qm-champagne); }
+.qm-soul-blueprint .nav-toggle-btn svg { width: 1.2rem; height: 1.2rem; }
+.qm-soul-blueprint .reading-nav-panel {
+    bottom: calc(100% + .5rem);
+    width: min(22rem, calc(100vw - 1.6rem));
+    max-height: min(60vh, 29rem);
+    max-height: min(60dvh, 29rem);
+    border: 1px solid var(--card-border);
+    box-shadow: 0 8px 26px #0004;
+}
+.qm-soul-blueprint .reading-nav-panel input {
+    background: var(--qm-raised);
+    border-color: var(--card-border);
+    color: var(--text);
+    min-height: 44px;
+    font-size: 1rem;
+}
+.qm-soul-blueprint .nav-category h4 { color: var(--qm-muted) !important; }
+.qm-soul-blueprint .nav-category a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--text) !important;
+}
+.qm-soul-blueprint .nav-category a:hover { background: var(--qm-raised); }
+.qm-soul-blueprint :is(.reading-card, button, a, input):focus-visible {
+    outline: 2px solid var(--qm-corner);
+    outline-offset: 2px;
+}
+.qm-soul-blueprint :is(.qm-reading-actions, .reading-nav-float) button:focus-visible {
+    outline-color: var(--qm-gold);
+}
+
+.qm-soul-blueprint .big-three-item .planet-icon {
+    display: block;
+    width: 1.55rem;
+    height: 1.55rem;
+    color: var(--primary);
+    margin: 0 auto .35rem;
+}
+.qm-soul-blueprint :is(.section-divider, .blueprint-category, .reading-breadcrumb, .example-banner, .timing-item) {
+    background: var(--card-bg) !important;
+    border-color: var(--card-border) !important;
+}
+.qm-soul-blueprint :is(.progress-fill, .hero-progress-fill, .loading-progress-bar) { background: var(--qm-gold) !important; }
+@media (prefers-reduced-motion: reduce) {
+    .qm-soul-blueprint :is(.section-header, .reading-card-header, .nav-toggle-btn, .section-arrow, .sub-section-arrow, .expand-icon) {
+        transition: none;
+    }
+}
+
+.qm-soul-blueprint .results-header { text-shadow: none; }
+.qm-soul-blueprint .reading-card .card-icon { background: var(--qm-raised); }
+.qm-soul-blueprint .reading-card .read-badge {
+    width: .62rem;
+    height: .62rem;
+    border-width: 1px;
+}
+.qm-soul-blueprint .reading-card .read-badge.is-read {
+    background: var(--qm-gold);
+    border-color: var(--qm-gold);
+}
+
+.qm-soul-blueprint :is(.progress-text, .hero-progress-text, .helper-text) {
+    color: var(--qm-muted) !important;
+    opacity: 1;
+}
+.qm-soul-blueprint :is(.copy-reading-btn, .mark-read-btn) {
+    min-height: 44px;
+    background: var(--qm-raised) !important;
+    border-color: var(--card-border) !important;
+    color: var(--text) !important;
+}
+.qm-soul-blueprint :is(.copy-reading-btn:hover, .mark-read-btn:hover, .mark-read-btn.is-read) {
+    border-color: var(--qm-corner) !important;
+    color: var(--primary) !important;
+}
+
+/* Birth details, draft and saved-reading controls */
+.qm-soul-blueprint #readingForm,
+.qm-soul-blueprint #myReadingsSection {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 44rem;
+    min-width: 0;
+    margin-inline: auto;
+    padding: clamp(.9rem, 4vw, 2rem);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
+    box-shadow: none;
+}
+.qm-soul-blueprint #readingForm { margin-bottom: 1rem; }
+.qm-soul-blueprint #readingForm .form-group { min-width: 0; }
+.qm-native-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+}
+.qm-soul-blueprint #readingForm .form-group input {
+    box-sizing: border-box;
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    height: max(48px, 2.75rem);
+    padding: .56rem .75rem;
+    color: var(--text);
+    background: var(--background) !important;
+    border: 1px solid var(--card-border) !important;
+    border-radius: .65rem;
+    font: 1rem/1.35 system-ui, sans-serif;
+    accent-color: var(--primary);
+}
+.qm-soul-blueprint #readingForm .form-group input:focus {
+    outline: 2px solid var(--qm-corner);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+/* Grid stretch accounts for native picker padding on narrow Safari screens. */
+.qm-soul-blueprint #readingForm .qm-native-field input,
+.qm-today :is(#daily-form, #connections-form) input:is([type="date"], [type="time"]) {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: auto;
+    min-width: 0;
+    justify-self: stretch;
+    margin: 0;
+}
+.qm-native-field input::-webkit-date-and-time-value { min-width: 0; text-align: start; }
+.qm-native-field input::-webkit-datetime-edit { min-width: 0; padding: 0; }
+.qm-soul-blueprint #readingForm .optional-badge {
+    color: var(--qm-muted);
+    background: var(--qm-raised);
+    border-color: var(--card-border);
+}
+.qm-soul-blueprint .qm-start-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem .85rem;
+    margin: 0 0 1rem;
+    text-align: center;
+}
+.qm-soul-blueprint :is(.qm-start-actions a, .qm-saved-open, .qm-saved-today) {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+}
+.qm-soul-blueprint :is(.qm-form-note, .qm-save-status, #readingsEmpty) {
+    margin: .65rem auto 0;
+    text-align: center;
+    font-size: .875rem;
+    line-height: 1.45;
+    color: var(--qm-muted) !important;
+}
+.qm-soul-blueprint .qm-form-note:empty { display: none; }
+.qm-soul-blueprint .results-header .qm-save-status { color: var(--qm-champagne) !important; }
+.qm-soul-blueprint .my-readings-header { justify-content: center; }
+.qm-soul-blueprint #myReadingsSection .reading-count {
+    background: var(--qm-raised);
+    color: var(--primary) !important;
+}
+.qm-soul-blueprint .saved-reading-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: .35rem;
+    padding: .3rem;
+    border: 1px solid var(--card-border);
+    border-radius: .65rem;
+    box-shadow: none;
+    background: var(--card-bg);
+    cursor: default;
+}
+.qm-soul-blueprint .saved-reading-card:is(:hover, .active) {
+    background: var(--qm-raised);
+    border-color: var(--qm-corner);
+    transform: none;
+}
+.qm-soul-blueprint .qm-saved-open {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .2rem;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: .45rem;
+    text-align: left;
+    font: inherit;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.qm-soul-blueprint .qm-saved-open span { font-size: .8rem; color: var(--qm-muted); }
+.qm-soul-blueprint .qm-saved-today { padding-inline: .65rem; font-size: .875rem; }
+.qm-soul-blueprint .saved-reading-delete {
+    position: static;
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+    background: transparent;
+    color: var(--qm-muted);
+}
+
+/* The artwork sits behind live text, with light and dark reading surfaces below it. */
+.qm-art-hero,
+.qm-art-chapter {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--qm-obsidian) !important;
+    color: var(--qm-champagne) !important;
+}
+.qm-art-hero {
+    display: grid;
+    align-items: center;
+    min-height: clamp(24rem, 43vw, 36rem);
+    padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 7vw, 6rem);
+    border-radius: 0;
+    border-bottom: 1px solid #d4a65b55;
+}
+.qm-soul-blueprint #inputSection > .header.qm-art-hero { margin-bottom: 0; }
+.qm-soul-blueprint .results-header.qm-art-hero { margin-bottom: 0; border-radius: 0; }
+.qm-art-copy {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 29rem);
+    margin-inline: max(0px, calc((100% - 66rem) / 2)) auto;
+    text-align: center;
+}
+.qm-art-hero .qm-art-copy > :is(p, h1),
+.qm-art-chapter .qm-chapter-copy :is(h1, h2, h3, p, strong) {
+    color: var(--qm-champagne) !important;
+    opacity: 1;
+}
+.qm-art-hero .qm-art-copy > :is(.brand, .qm-brand-name) {
+    color: var(--qm-gold) !important;
+    margin: 0 0 .45rem;
+    font-size: .8rem;
+    font-weight: 650;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.qm-art-hero .qm-art-copy > :is(.brand, .qm-brand-name) + h1 {
+    font-size: clamp(2.15rem, 5vw, 4.15rem);
+    line-height: 1.05;
+}
+.qm-art-hero .qm-art-copy > p:last-child { margin-bottom: 0; }
+
+.qm-art-backdrop {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 27%;
+    container-type: size;
+    overflow: hidden;
+    pointer-events: none;
+}
+.qm-art-scene {
+    position: absolute;
+    top: var(--qm-scene-top, 50%);
+    left: 50%;
+    width: max(100%, 31rem);
+    width: max(100cqw, calc(100cqh * var(--qm-crop-ratio)));
+    transform: translate(-50%, -50%);
+    background-repeat: no-repeat;
+    filter: saturate(.83);
+}
+.qm-art-hero::after,
+.qm-art-chapter::after {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    content: "";
+    pointer-events: none;
+}
+.qm-art-hero::after {
+    background: linear-gradient(90deg, #0b0b0e 16%, #0b0b0ef5 32%, #0b0b0e20 72%),
+        linear-gradient(0deg, #0b0b0eda, transparent 45%);
+}
+.qm-art-entrance {
+    background-image: url('/beyond-the-veil/art/enchanted-gateway.webp');
+    --qm-crop-ratio: 1.296703;
+    aspect-ratio: 472 / 364;
+    background-size: 325.4237% 281.3187%;
+    background-position: 98.6842% 1.5152%;
+}
+.qm-art-lifetime, .qm-art-today, .qm-art-book, .qm-art-compass, .qm-art-sky {
+    background-image: url('/beyond-the-veil/art/celestial-scenes.webp');
+}
+.qm-art-lifetime {
+    --qm-crop-ratio: 1.090498;
+    aspect-ratio: 482 / 442;
+    background-size: 318.6722% 231.6742%;
+    background-position: 49.9051% 2.0619%;
+}
+.qm-art-today {
+    --qm-crop-ratio: 1.090498;
+    aspect-ratio: 482 / 442;
+    background-size: 318.6722% 231.6742%;
+    background-position: 98.2922% 2.0619%;
+}
+.qm-art-book {
+    --qm-crop-ratio: 0.905482;
+    aspect-ratio: 479 / 529;
+    background-size: 320.6681% 193.5728%;
+    background-position: 50.0473% 96.7677%;
+}
+.qm-art-compass {
+    --qm-crop-ratio: 0.920605;
+    aspect-ratio: 487 / 529;
+    background-size: 315.4004% 193.5728%;
+    background-position: 1.4299% 96.7677%;
+}
+.qm-art-sky {
+    --qm-crop-ratio: 0.916824;
+    aspect-ratio: 485 / 529;
+    background-size: 316.7010% 193.5728%;
+    background-position: 98.5728% 96.7677%;
+}
+.qm-art-chapter {
+    display: grid;
+    align-items: end;
+    min-height: clamp(8.5rem, 27vw, 13.5rem);
+    padding: 1.2rem;
+    text-align: center;
+    border: 1px solid #d4a65b55;
+    border-radius: .8rem;
+    margin-bottom: 1rem;
+}
+.qm-art-chapter .qm-art-backdrop { inset: 0; }
+.qm-art-chapter .qm-art-scene { --qm-scene-top: 62%; }
+.qm-art-chapter::after { background: linear-gradient(0deg, #0b0b0e 0%, #0b0b0eb0 38%, #0b0b0e0a 90%); }
+.qm-chapter-copy { position: relative; z-index: 1; }
+.qm-art-chapter .qm-chapter-copy :is(h1, h2, h3, p) { margin: .15rem 0; }
+.qm-soul-blueprint .qm-entry-content { position: relative; margin-top: -1.2rem; padding-top: 0; }
+.qm-soul-blueprint .qm-entry-content .qm-start-actions {
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    padding: 0 .8rem;
+    background: var(--qm-obsidian);
+    border: 1px solid var(--qm-trim);
+    border-radius: .75rem;
+}
+.qm-soul-blueprint .qm-entry-content .qm-start-actions a { color: var(--qm-champagne) !important; }
+
+@media (max-width: 46rem) {
+    .qm-art-hero {
+        align-items: end;
+        min-height: 24rem;
+        padding: clamp(7.5rem, 38vw, 14rem) 1rem 2.1rem;
+    }
+    .qm-soul-blueprint .results-header.qm-art-hero { padding-bottom: 1.35rem; }
+    .qm-art-copy { margin-inline: auto; }
+    .qm-art-hero .qm-art-backdrop { inset: 0; }
+    .qm-art-hero .qm-art-scene { --qm-scene-top: 40%; }
+    .qm-art-hero::after {
+        background: linear-gradient(0deg, #0b0b0e 3%, #0b0b0ef0 28%, #0b0b0e91 63%, #0b0b0e10 100%);
+    }
+}
+@media print {
+    .qm-art-backdrop, .qm-art-hero::after, .qm-art-chapter::after { display: none; }
+    .qm-art-hero, .qm-art-chapter {
+        min-height: 0;
+        padding: .8rem;
+        background: white !important;
+    }
+    .qm-art-hero .qm-art-copy > :is(p, h1),
+    .qm-art-chapter .qm-chapter-copy :is(h1, h2, h3, p, strong) { color: black !important; }
+}
+
+@media screen {
+    /* Muted gold edges and brighter focus rings. */
+    :is(.qm-soul-blueprint, .qm-today) {
+        --qm-trim: #88612fc2;
+        --qm-corner: #76501e;
+        --qm-inset: #ba905629;
+        --qm-panel-wash: #9747241a;
+        --qm-panel-shadow: #08060922;
+    }
+    :is(.qm-soul-blueprint.dark-theme, .qm-today) {
+        --qm-trim: #d4a65b73;
+        --qm-corner: #dfb677;
+        --qm-inset: #d4a65b30;
+        --qm-panel-wash: #bb70251a;
+        --qm-panel-shadow: #0006;
+    }
+    body.qm-soul-blueprint {
+        background: radial-gradient(ellipse at 50% 34rem, #82532924, transparent 35rem),
+            linear-gradient(115deg, #6c4e3526, transparent 33%, #714f2420),
+            var(--background) !important;
+    }
+    body.qm-soul-blueprint.dark-theme,
+    body.qm-today {
+        background: radial-gradient(ellipse at 82% 29rem, #71402233, transparent 42rem),
+            radial-gradient(ellipse at 8% 48rem, #3a42484f, transparent 38rem),
+            var(--qm-obsidian) !important;
+    }
+    .qm-art-hero {
+        border-bottom: 1px solid var(--qm-corner);
+        box-shadow: 0 2px 0 var(--qm-inset);
+    }
+    .qm-art-hero .qm-art-copy > :is(.qm-brand-name, .brand) {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .7rem;
+    }
+    .qm-art-copy > :is(.qm-brand-name, .brand)::before,
+    .qm-art-copy > :is(.qm-brand-name, .brand)::after {
+        width: clamp(.95rem, 7vw, 2.8rem);
+        height: 1px;
+        content: '';
+        background: linear-gradient(90deg, transparent, var(--qm-gold));
+    }
+    .qm-art-copy > :is(.qm-brand-name, .brand)::after {
+        background: linear-gradient(90deg, var(--qm-gold), transparent);
+    }
+
+    :is(.qm-soul-blueprint, .qm-today) .qm-ornate-panel {
+        position: relative;
+        border: 1px solid var(--qm-trim) !important;
+        border-radius: .95rem;
+        background: linear-gradient(145deg, var(--qm-panel-wash), transparent 58%), var(--card-bg, #17181c) !important;
+        box-shadow: inset 0 0 0 4px var(--card-bg, #17181c), inset 0 0 0 5px var(--qm-inset),
+            0 .55rem 1.6rem var(--qm-panel-shadow);
+    }
+    :is(.qm-soul-blueprint, .qm-today) .qm-ornate-panel::before,
+    :is(.qm-soul-blueprint, .qm-today) .qm-ornate-panel::after {
+        position: absolute;
+        z-index: 1;
+        width: 1.15rem;
+        height: 1.15rem;
+        content: '';
+        pointer-events: none;
+        border: solid var(--qm-corner);
+    }
+    :is(.qm-soul-blueprint, .qm-today) .qm-ornate-panel::before {
+        inset: .38rem auto auto .38rem;
+        border-width: 1px 0 0 1px;
+        border-top-left-radius: .48rem;
+    }
+    :is(.qm-soul-blueprint, .qm-today) .qm-ornate-panel::after {
+        inset: auto .38rem .38rem auto;
+        border-width: 0 1px 1px 0;
+        border-bottom-right-radius: .48rem;
+    }
+    :is(.qm-soul-blueprint, .qm-today) .qm-art-chapter {
+        border-color: var(--qm-trim);
+        box-shadow: 0 3px 0 var(--qm-inset);
+    }
+    :is(.qm-soul-blueprint, .qm-today) :focus-visible {
+        outline-color: var(--qm-corner);
+    }
+    .qm-soul-blueprint :is(#readingForm, #myReadingsSection):focus {
+        outline: 2px solid var(--qm-corner);
+        outline-offset: 2px;
+    }
+    .qm-soul-blueprint #readingForm.qm-ornate-panel {
+        padding: clamp(1.2rem, 5.5vw, 2.15rem);
+    }
+    .qm-soul-blueprint #readingForm .form-group input,
+    .qm-today #daily-form input {
+        border-color: var(--qm-trim) !important;
+        box-shadow: inset 0 1px 3px #0002;
+    }
+    .qm-soul-blueprint #readingForm .form-group input:focus,
+    .qm-today #daily-form input:focus-visible,
+    .qm-today #connections-form :is(input, select):focus-visible {
+        outline-color: var(--qm-corner);
+        border-color: var(--qm-corner) !important;
+    }
+
+    .qm-soul-blueprint #inputSection #submitBtn.qm-gold-button,
+    .qm-today :is(#daily-form, #connections-form) .qm-gold-button,
+    .qm-soul-blueprint .action-btn.qm-gold-button {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: .72rem;
+        min-height: 3.35rem;
+        padding: .7rem 1rem;
+        border: 1px solid #f2d19b;
+        border-radius: .65rem;
+        color: #21150d !important;
+        background: linear-gradient(115deg, #c5934e, #edd09a 38%, #d4a65b 67%, #be8842) !important;
+        box-shadow: inset 0 0 0 3px #6c411733, inset 0 1px 0 #fff3,
+            0 4px 0 #6e431d, 0 6px 17px #0b0b0e50;
+        font: 750 1rem/1.3 system-ui, sans-serif;
+        letter-spacing: .02em;
+        text-shadow: none;
+        cursor: pointer;
+        transition: background .16s ease, box-shadow .16s ease;
+    }
+    .qm-soul-blueprint #inputSection #submitBtn.qm-gold-button:focus-visible {
+        outline-color: var(--qm-corner);
+    }
+    :is(.qm-soul-blueprint, .qm-today) .qm-gold-button::before,
+    :is(.qm-soul-blueprint, .qm-today) .qm-gold-button::after {
+        content: '';
+        width: .46rem;
+        height: .46rem;
+        flex: 0 0 auto;
+        border: 1px solid #633918;
+        transform: rotate(45deg);
+    }
+    @media (hover: hover) {
+        :is(.qm-soul-blueprint, .qm-today) .qm-gold-button:not(:disabled):hover {
+            filter: brightness(1.08);
+            transform: none;
+        }
+    }
+    :is(.qm-soul-blueprint, .qm-today) .qm-gold-button:disabled { cursor: wait; }
+    .qm-soul-blueprint .qm-reading-actions a {
+        border-color: var(--qm-trim);
+        background: #34191f;
+    }
+    .qm-soul-blueprint .qm-reading-actions button,
+    .qm-soul-blueprint .nav-toggle-btn {
+        border-color: var(--qm-trim);
+    }
+    .qm-soul-blueprint #readingsContainer .section-header {
+        border-color: var(--qm-trim) !important;
+        background: linear-gradient(110deg, var(--qm-panel-wash), transparent 52%), var(--card-bg) !important;
+        box-shadow: inset 0 0 0 3px var(--card-bg), inset 0 0 0 4px var(--qm-inset);
+    }
+    .qm-soul-blueprint #readingsContainer .section-header .description {
+        color: var(--qm-muted) !important;
+    }
+    .qm-today #reading-date { color: var(--qm-gold); font-variant-numeric: tabular-nums; }
+    :is(.qm-soul-blueprint, .qm-today) .qm-bottom-nav { border-top-color: var(--qm-trim); }
+    :is(.qm-soul-blueprint, .qm-today) .qm-bottom-nav .qm-tab[aria-current] {
+        background: linear-gradient(150deg, #352125, #262327);
+        box-shadow: inset 0 0 0 1px var(--qm-inset);
+    }
+}
+
+/* Short transitions for new reading content. */
+.qm-read-next {
+    margin: .7rem auto .4rem;
+}
+.qm-read-next[hidden] { display: none; }
+.qm-return-tonight {
+    display: inline-block;
+    margin: 0 0 .7rem;
+    padding: .45rem 0;
+    color: var(--qm-champagne);
+}
+#evening-reflection { scroll-margin-top: 1rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes qm-reading-arrival {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes qm-art-arrival {
+        from { opacity: .72; }
+        to { opacity: 1; }
+    }
+    :is(.qm-soul-blueprint, .qm-moment, .qm-connections) .qm-art-hero .qm-art-backdrop {
+        animation: qm-art-arrival 480ms ease-out both;
+    }
+    .qm-soul-blueprint .reading-card.expanded .reading-card-body,
+    .qm-moment #reading:not([hidden]) > .qm-ornate-panel:first-child,
+    .qm-connections #comparison:not([hidden]) {
+        animation: qm-reading-arrival 210ms ease-out both;
+    }
+    .qm-soul-blueprint :is(.hero-progress-fill, .sticky-progress-bar .progress-fill) {
+        transition: width 260ms ease-out;
+    }
+}

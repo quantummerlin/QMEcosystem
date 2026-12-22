@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0E">
+<link rel="manifest" href="/beyond-the-veil/manifest.json?v=8">
+<meta name="description" content="A date-specific Beyond the Veil reading with personal numerology, lunar phase and natal transits.">
+<title>Today’s Clue | Beyond the Veil</title>
+<link rel="stylesheet" href="today.css?v=8">
+<link rel="stylesheet" href="/beyond-the-veil/quantum-merlin.css?v=16">
+<script src="/beyond-the-veil/bottom-nav.js?v=4" defer></script>
+<script src="/beyond-the-veil/calculations.js?v=54" defer></script>
+<script src="/beyond-the-veil/vendor/astronomy.browser.min.js" defer></script>
+<script src="/beyond-the-veil/ephemeris.js?v=4" defer></script>
+<script src="/beyond-the-veil/qm-profiles.js" defer></script>
+<script src="/beyond-the-veil/reading-storage.js?v=2" defer></script>
+<script src="synthesis.js?v=2" defer></script>
+<script src="../editions/tea-reference.js?v=4" defer></script>
+<script src="/beyond-the-veil/flip-card.js?v=1" defer></script>
+<script src="../edition.js?v=6" defer></script>
+<link rel="stylesheet" href="deep.css?v=2">
+<script src="deep-model.js?v=2" defer></script>
+<script src="companion.js?v=2" defer></script>
+<script src="deep-view.js?v=3" defer></script>
+<script src="today.js?v=24" defer></script>
+<link rel="stylesheet" href="/beyond-the-veil/edition.css?v=11">
+<link rel="stylesheet" href="/beyond-the-veil/flip-card.css?v=2">
+
+<link rel="icon" type="image/png" sizes="16x16" href="/beyond-the-veil/tea-favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/beyond-the-veil/tea-favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/beyond-the-veil/tea-favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/beyond-the-veil/icon-180.png?v=4">
+<meta property="og:title" id="og-title" content="Today’s Clue | Beyond the Veil">
+<meta property="og:description" id="og-description" content="A fresh reflection and tea suggestion for the day ahead.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantummerlin.com/beyond-the-veil/today/">
+<meta property="og:site_name" content="Beyond the Veil">
+<meta property="og:image" content="https://quantummerlin.com/beyond-the-veil/tea-share-time.jpg">
+<meta property="og:image:secure_url" content="https://quantummerlin.com/beyond-the-veil/tea-share-time.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Beyond the Veil – Look beyond the obvious. Discover another perspective.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Today’s Clue | Beyond the Veil">
+<meta name="twitter:description" content="A fresh reflection and tea suggestion for the day ahead.">
+<meta name="twitter:image" content="https://quantummerlin.com/beyond-the-veil/tea-share-time.jpg">
+<meta name="twitter:image:alt" content="Beyond the Veil – Look beyond the obvious. Discover another perspective.">
+</head>
+<body class="qm-has-bottom-nav qm-today qm-moment world-veil">
+    <header class="qm-art-hero"><img class="world-hero-scene" src="/beyond-the-veil/art/scene-today-720.webp" srcset="/beyond-the-veil/art/scene-today-720.webp 720w, /beyond-the-veil/art/scene-today-1440.webp 1440w" sizes="(max-width: 600px) 100vw, 650px" width="1440" height="810" alt="" loading="eager" decoding="async">
+        <div class="qm-art-copy">
+            <p class="brand">Beyond the Veil</p>
+            <h1>Today’s Clue</h1>
+            <p>A little perspective for the day ahead</p>
+        </div>
+        <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-today"></div></div>
+    </header>
+<main>
+    <a id="return-to-reading" href="/beyond-the-veil/" hidden>Back to Beyond the Veil</a>
+    <details id="profile-panel" open>
+    <summary id="profile-label">Your birth details</summary>
+    <form id="daily-form" class="qm-ornate-panel">
+        <p id="profile-source" hidden></p>
+        <p id="today-intro">Start with your birthday. You’ll get a theme for today, something to try and a question to come back to tonight.</p>
+        <label>Birth date <input name="birthDate" type="date" required></label>
+        <details id="settings">
+            <summary>Birth time and place (optional)</summary>
+            <div class="fields">
+                <label>Birth time <input name="birthTime" type="time"></label>
+                <label>Birthplace <input name="birthPlace" list="dailyBirthplaces" placeholder="City, country" autocomplete="off" aria-describedby="birth-place-note"></label>
+            </div>
+            <datalist id="dailyBirthplaces"></datalist>
+            <p id="birth-place-note">If you know both, add them to see how today’s sky relates to your birth chart.</p>
+        </details>
+        <button type="submit" class="qm-gold-button">Generate daily reading</button>
+        <p id="form-status" role="status"></p>
+    </form>
+    </details>
+    <div id="reading" hidden>
+        <section class="qm-ornate-panel" aria-labelledby="theme">
+            <p class="daily-essence-label">Daily Essence</p>
+            <p id="reading-date" aria-live="polite"></p>
+            <nav class="qm-day-date-nav" aria-label="Reading date">
+                <button type="button" id="daily-date-previous">‹ Previous</button>
+                <button type="button" id="daily-date-today">Today</button>
+                <button type="button" id="daily-date-next">Next ›</button>
+            </nav>
+            <h2 id="theme" tabindex="-1"></h2>
+            <p id="reflection" class="daily-prose"></p>
+            <h3>Try this today</h3>
+            <p id="action" class="daily-prose"></p>
+            <div class="daily-guidance-grid">
+                <div class="daily-guidance-card"><h3>What to watch for</h3><p id="watch-out" class="daily-prose"></p></div>
+                <div class="daily-guidance-card"><h3>Before making a decision</h3><p id="decision-check" class="daily-prose"></p></div>
+            </div>
+            <details class="daily-guidance-details" open>
+                <summary>What changed since yesterday?</summary><ul id="daily-changes"></ul>
+            </details>
+            <details class="daily-guidance-details" id="daily-sky" hidden>
+                <summary>Today’s sky in practice</summary><p id="daily-sky-note" class="daily-prose"></p>
+            </details>
+            <p class="reading-note">Use these as reflection prompts, not predictions. Base important choices on evidence, your circumstances and sound advice.</p>
+            <h3>Tonight, ask yourself</h3>
+            <p id="evening" class="daily-prose"></p>
+        </section>
+        <section class="tea-portrait" id="daily-tea" aria-label="Personal reflection today"></section>
+        <details class="qm-daily-full">
+            <summary>Explore your in-depth daily reading</summary>
+            <div id="deep-daily"></div>
+            <section class="qm-ornate-panel">
+                <h2>Where things meet</h2>
+                <p id="long-view" class="daily-prose"></p>
+                <p id="daily-background" class="daily-prose" hidden></p>
+                <p id="crossroads" class="daily-prose"></p>
+                <div id="second-theme" hidden>
+                    <h3 id="second-title"></h3>
+                    <p id="second-reading" class="daily-prose"></p>
+                </div>
+            </section>
+            <section class="qm-ornate-panel" aria-labelledby="encounters">
+                <h2 id="encounters">How to approach people today</h2>
+                <h3 id="draw-number"></h3>
+                <strong id="draw-dates"></strong>
+                <p id="draw-note" class="daily-prose"></p>
+                <h3 id="contrast-number"></h3>
+                <strong id="contrast-dates"></strong>
+                <p id="contrast-note" class="daily-prose"></p>
+                <details id="animal-pairings" hidden><summary>Your fixed Chinese zodiac context</summary>
+                    <h3 id="animal-heading"></h3>
+                    <p id="animal-ease" class="daily-prose"></p>
+                    <p id="animal-contrast" class="daily-prose"></p>
+                    <h3>When the clues disagree</h3>
+                    <p id="mixed-signals" class="daily-prose"></p>
+                </details>
+                <details>
+                    <summary>How to read these pairings</summary>
+                    <p id="encounter-method" class="daily-prose"></p>
+                    <p>The number pairings are Beyond the Veil’s own prompts for reflection. Someone’s birthday can’t tell you whether you’ll get along.</p>
+                    <p>We use Chinese New Year to find your birth animal. The two signs four places away on the wheel form a trio with yours. The one six places away sits opposite.</p>
+                    <p>Trust how someone treats you over any number or sign.</p>
+                </details>
+                <p><a href="/beyond-the-veil/connections/">Explore a connection</a></p>
+            </section>
+            <section id="lunar-reading" class="qm-ornate-panel" hidden>
+                <div class="qm-art-chapter">
+                    <div class="qm-art-backdrop" aria-hidden="true"><div class="qm-art-scene qm-art-sky"></div></div>
+                    <div class="qm-chapter-copy"><h2 id="moon-heading"></h2></div>
+                </div>
+                <p id="moon-note" class="daily-prose"></p>
+                <p id="contact" class="daily-prose"></p>
+            </section>
+            <section class="qm-ornate-panel">
+                <h2>Today’s affirmation</h2>
+                <p id="affirmation" class="daily-prose"></p>
+            </section>
+            <details class="qm-ornate-panel" id="outlook">
+                <summary>Your next seven days</summary>
+                <p>A numerology outlook based on your birthday cycle.</p>
+                <ul id="week-ahead" role="list"></ul>
+            </details>
+            <p class="reading-note">These are symbolic reflections. Keep what fits your day.</p>
+            <section class="qm-ornate-panel" aria-label="Personalise the reading">
+                <details>
+                    <summary>Choose a practical focus</summary>
+                    <label>Area of life
+                        <select id="daily-focus">
+                            <option value="">Open reflection</option>
+                            <option value="work">Work and business</option>
+                            <option value="money">Money</option>
+                            <option value="relationships">Relationships</option>
+                            <option value="family">Family</option>
+                            <option value="creativity">Creativity</option>
+                            <option value="wellbeing">Wellbeing</option>
+                            <option value="growth">Personal growth</option>
+                        </select>
+                    </label>
+                    <p id="focus-prompt" class="daily-prose" hidden></p>
+                </details>
+                <details>
+                    <summary>What shaped this reading?</summary>
+                    <ul id="synthesis-evidence"></ul>
+                    <p id="agreement" class="daily-prose" hidden></p>
+                </details>
+            </section>
+            <details id="calculations">
+                <summary>See the numbers and sky calculations</summary>
+                <h3>Numerology</h3>
+                <p id="personal"></p>
+                <p id="universal"></p>
+                <p id="cycle"></p>
+                <ul id="formulas"></ul>
+                <h3>Today’s sky</h3>
+                <p id="sky-time"></p>
+                <p id="phase"></p>
+                <details id="natal-details" hidden>
+                    <summary>Your natal placements</summary>
+                    <ul id="natal-placements"></ul>
+                </details>
+                <h3>Transits to natal planets</h3>
+                <p id="sky-status"></p>
+                <ul id="transits" hidden></ul>
+            </details>
+        </details>
+    </div>
+    <noscript><p>Enable JavaScript to calculate your reading on this device.</p></noscript>
+</main>
+    <nav class="qm-bottom-nav" aria-label="Beyond the Veil navigation">
+        <div class="qm-tab-bar">
+            <a class="qm-tab" href="/beyond-the-veil/today/" aria-label="Today: Today’s Clue" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span>Today</span></a>
+            <a class="qm-tab" href="/beyond-the-veil/#readingForm" aria-label="Blueprint: Beyond the Veil generator"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2.8-2-5.8-2.4-9-1v14c3.2-1.4 6.2-1 9 1 2.8-2 5.8-2.4 9-1V5c-3.2-1.4-6.2-1-9 1Zm0 0v14"/></svg><span>Blueprint</span></a>
+            <a class="qm-tab" href="/beyond-the-veil/#myReadingsSection" aria-label="My Readings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h12v16l-6-4-6 4z"/></svg><span>My Readings</span></a>
+            <a class="qm-tab" href="/beyond-the-veil/connections/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><circle cx="8.5" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5"/></svg><span>Connections</span></a>
+        </div>
+    </nav>
+<script src="/beyond-the-veil/world-effects.js?v=1" defer></script>
+</body>
+</html>

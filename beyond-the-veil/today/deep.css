@@ -1,0 +1,47 @@
+/* Layout only: retain each edition's approved palette and panel styling. */
+body.qm-moment #reading .deep-section{text-align:left;min-width:0;overflow-wrap:anywhere;margin:1rem 0}
+body.qm-moment #reading .deep-section h2{text-align:center;margin:0 0 .8rem}
+body.qm-moment #reading .deep-section h3{margin:1rem 0 .4rem;text-align:left}
+body.qm-moment #reading .deep-prose{line-height:1.6;text-align:left;margin:.6rem 0 1rem;white-space:normal}
+body.qm-moment #reading .deep-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+body.qm-moment #reading .deep-metric{padding:.85rem .45rem;text-align:center;border:1px solid currentColor;border-radius:.9rem;display:grid;gap:.2rem;min-width:0}
+body.qm-moment #reading .deep-metric strong{font-size:2rem;line-height:1.1}
+body.qm-moment #reading .deep-metric span{font-size:.85rem;font-weight:700}
+body.qm-moment #reading .deep-metric small{font-size:.78rem}
+body.qm-moment #reading .deep-row{display:grid;gap:.32rem;border-bottom:1px solid #8885;padding:.68rem 0;text-align:left;line-height:1.45}
+body.qm-moment #reading .deep-row:last-child{border-bottom:0}
+body.qm-moment #reading .deep-row span{font-size:.9rem;text-align:left}
+body.qm-moment #reading .deep-activation{padding:.75rem 0;border-bottom:1px solid #8885;display:grid;gap:.2rem}
+body.qm-moment #reading .deep-activation small{display:block;font-size:.88rem}
+body.qm-moment #reading .deep-activation p{margin:.25rem 0}
+body.qm-moment #reading .deep-priority{border:1px solid #8887;border-radius:.9rem;padding:1rem;margin:1rem 0;display:grid;gap:.6rem}
+body.qm-moment #reading .deep-priority select,body.qm-moment #reading .deep-priority input{font:inherit;min-width:0;width:100%;min-height:46px;margin:0;box-sizing:border-box}
+body.qm-moment #reading .deep-mission{display:flex;align-items:flex-start;gap:.7rem;padding:.8rem 0;text-align:left;min-height:44px;line-height:1.5}
+body.qm-moment #reading .deep-mission input{width:1.3rem;height:1.3rem;flex:none;margin:.18rem 0 0;accent-color:#d4a65b}
+body.qm-moment #reading .deep-count{font-weight:700}
+@media(min-width:680px){body.qm-moment #reading .deep-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Private companion: all colour inherits each edition's established theme. */
+body.qm-moment #reading .deep-headline{font-size:clamp(1.4rem,5vw,2.15rem);line-height:1.25;text-wrap:balance}
+body.qm-moment #reading .deep-profile-fields{display:grid;gap:.5rem;margin:1rem 0}
+body.qm-moment #reading .deep-profile-fields label,body.qm-moment #reading .deep-section>label{display:block;font-weight:650;margin-top:.4rem}
+body.qm-moment #reading .deep-profile-fields input,body.qm-moment #reading .deep-profile-fields select,body.qm-moment #reading .deep-section textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #9998;border-radius:.7rem;padding:.75rem;font:inherit;background:var(--qm-panel, #ffffff10);color:inherit;min-height:46px}
+body.qm-moment #reading .deep-section textarea{resize:vertical;margin:.5rem 0 1rem}
+body.qm-moment #reading .deep-section select option{color:#222;background:#fff}
+body.qm-moment #reading .deep-section .deep-mission{display:flex;align-items:flex-start;font-weight:500}
+body.qm-moment #reading .deep-action,body.qm-moment #reading .deep-clear,body.qm-moment #reading .deep-house-cell{border:1px solid currentColor;min-height:44px;background:transparent;color:inherit;border-radius:.8rem;padding:.65rem .85rem;font:inherit;font-weight:700;cursor:pointer}
+body.qm-moment #reading .deep-action{border-width:2px;margin:.4rem .4rem .4rem 0}
+body.qm-moment #reading .deep-clear{font-weight:500;font-size:.9rem;margin:.4rem 0}
+body.qm-moment #reading .deep-evidence{border:1px solid #9996;border-radius:.8rem;margin:1rem 0;padding:.65rem .8rem}
+body.qm-moment #reading .deep-local-status{font-size:.88rem;min-height:1.3em;margin:.4rem 0}
+body.qm-moment #reading .deep-lunar-meter{display:grid;gap:.55rem;padding:1rem 0}
+body.qm-moment #reading .deep-lunar-track{height:.65rem;border:1px solid #8888;background:#8882;border-radius:999px;overflow:hidden}
+body.qm-moment #reading .deep-lunar-fill{height:100%;border-radius:999px;background:currentColor;transition:width .45s ease}
+body.qm-moment #reading .deep-house-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin:1rem 0}
+body.qm-moment #reading .deep-house-cell{display:grid;align-content:center;gap:.18rem;padding:.5rem .2rem;min-width:0;text-align:center;overflow-wrap:anywhere;font-size:.8rem;border-color:#8887}
+body.qm-moment #reading .deep-house-cell strong{font-size:1.35rem;line-height:1}
+body.qm-moment #reading .deep-house-cell small{font-size:.7rem;font-weight:400}
+body.qm-moment #reading .deep-house-cell.is-active-house{border-color:currentColor}
+body.qm-moment #reading .deep-house-cell[aria-pressed=true]{outline:2px solid currentColor;outline-offset:2px;background:#8882}
+body.qm-moment #reading .deep-house-detail{padding:.8rem;border:1px solid #8887;border-radius:.8rem;text-align:left}
+@media(min-width:600px){body.qm-moment #reading .deep-house-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){body.qm-moment #reading .deep-lunar-fill{transition:none}}
