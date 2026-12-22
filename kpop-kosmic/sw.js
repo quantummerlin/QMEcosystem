@@ -1,9 +1,9 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'kpop-kosmic-soul-blueprint-v153';
+const CACHE_NAME = 'kpop-kosmic-soul-blueprint-v154';
 const ASSETS_TO_CACHE = [
     '/kpop-kosmic/band/',
     '/kpop-kosmic/band/index.html',
-    '/kpop-kosmic/band/band.css',
+    '/kpop-kosmic/band/band.css?v=2',
     '/kpop-kosmic/band/band-engine.js',
     '/kpop-kosmic/band/band-builder.js',
     '/kpop-kosmic/art/scene-connections-720.webp',
@@ -18,7 +18,7 @@ const ASSETS_TO_CACHE = [
     '/kpop-kosmic/world-effects.js?v=1',
     '/kpop-kosmic/editions/tea-reference.js?v=4',
     '/kpop-kosmic/art/tea-hero.webp',
-    '/kpop-kosmic/edition.css?v=11',
+    '/kpop-kosmic/edition.css?v=12',
     '/kpop-kosmic/',
     '/kpop-kosmic/index.html',
     '/kpop-kosmic/quantum-merlin.css?v=15',

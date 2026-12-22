@@ -17,7 +17,7 @@
     <meta name="robots" content="noindex, nofollow">
     
     <!-- PWA Meta Tags -->
-    <meta name="theme-color" content="#0B0B0E">
+    <meta name="theme-color" content="#0E111A">
 <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="K-pop Kosmic">
@@ -4917,7 +4917,7 @@
         .qm-highlights-browse { display: inline-block; padding: .55rem; color: var(--qm-champagne); }
         #fullReadingHeading { text-align: center; }
     </style>
-<link rel="stylesheet" href="/kpop-kosmic/edition.css?v=11">
+<link rel="stylesheet" href="/kpop-kosmic/edition.css?v=12">
 <link rel="stylesheet" href="/kpop-kosmic/flip-card.css?v=2">
 
 <link rel="icon" type="image/png" sizes="16x16" href="/kpop-kosmic/tea-favicon-16.png">
@@ -4941,7 +4941,7 @@
 <meta name="twitter:image" content="https://quantummerlin.com/kpop-kosmic/tea-share-time.jpg">
 <meta name="twitter:image:alt" content="K-pop Kosmic – Find your rhythm. Create your own era.">
 </head>
-<body class="qm-has-bottom-nav qm-soul-blueprint world-kpop">
+<body class="qm-has-bottom-nav qm-soul-blueprint world-kpop dark-theme">
     <!-- Welcome modal removed · Phase 2: users land directly on input form -->
 
     <!-- Loading Overlay -->
@@ -5013,7 +5013,7 @@
             <div class="qm-start-actions"><a class="kpop-band-link" href="/kpop-kosmic/band/">Build your dream group<small>Explore your group’s creative chemistry</small></a>
                 <a href="/kpop-kosmic/today/"><img class="world-card-image" src="/kpop-kosmic/art/scene-today-720.webp" srcset="/kpop-kosmic/art/scene-today-720.webp 720w, /kpop-kosmic/art/scene-today-1440.webp 1440w" sizes="(max-width: 600px) 120px, 400px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="world-card-copy"><strong>Today’s Rehearsal</strong><small>A fresh perspective for the day ahead.</small></span></a>
                 <a href="/kpop-kosmic/connections/"><img class="world-card-image" src="/kpop-kosmic/art/scene-connections-720.webp" srcset="/kpop-kosmic/art/scene-connections-720.webp 720w, /kpop-kosmic/art/scene-connections-1440.webp 1440w" sizes="(max-width: 600px) 120px, 400px" width="1440" height="810" alt="" loading="lazy" decoding="async"><span class="world-card-copy"><strong>Cosmic Chemistry</strong><small>Explore what makes two people click.</small></span></a>
-                <a href="#myReadingsSection">My portraits<small>Return to your saved readings.</small></a>
+                <a href="#myReadingsSection">My Readings<small>Return to your saved readings.</small></a>
             </div>
             <form class="input-form qm-ornate-panel" id="readingForm" tabindex="-1" aria-labelledby="start-reading-heading">
                 <div class="qm-reading-intro">
@@ -5091,8 +5091,7 @@
                 <a href="/kpop-kosmic/terms.html">Terms</a>
                 <span class="qm-divider" aria-hidden="true">·</span>
                 <a href="/kpop-kosmic/disclaimer.html">Disclaimer</a>
-                <span class="qm-divider" aria-hidden="true">·</span>
-                <button class="dark-toggle" type="button" data-color-toggle title="Toggle dark mode">Dark mode</button>
+                
             </div>
         </div>
     </section>
@@ -5271,8 +5270,7 @@
                     <a href="/kpop-kosmic/terms.html">Terms</a>
                     <span class="qm-divider" aria-hidden="true">·</span>
                     <a href="/kpop-kosmic/disclaimer.html">Disclaimer</a>
-                    <span class="qm-divider" aria-hidden="true">·</span>
-                    <button class="dark-toggle" type="button" data-color-toggle title="Toggle dark mode">Dark mode</button>
+                    
                 </div>
                 <p class="disclaimer" id="disclaimer">Created for personal insight and reflection. Every person is unique and will grow in their own beautiful way.</p>
             </footer>
@@ -5687,7 +5685,7 @@
                     button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
                 }
             }
-            apply(stored === 'dark');
+            apply(true);
             for (const button of buttons) {
                 button.addEventListener('click', () => {
                     const dark = !document.body.classList.contains('dark-theme');
@@ -11245,7 +11243,7 @@ Together, these three create a soul signature that is entirely unique to ${name}
             const themeColorMeta = document.querySelector('meta[name="theme-color"]');
             if (themeColorMeta) {
 
-                themeColorMeta.content = '#202721';
+                themeColorMeta.content = '#0E111A';
             }
             
         });

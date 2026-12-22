@@ -436,3 +436,88 @@ html.world-effects-on .world-halloween .world-hero-scene,html.world-effects-on .
 @media(prefers-reduced-motion:no-preference){html.world-effects-on .world-kpop .world-hero-scene{animation:world-glow 6s ease-in-out infinite}}
 
 body .kpop-band-link{display:block;margin:.8rem auto;padding:1rem;max-width:35rem;border:2px solid #f6c4e9;border-radius:12px;background:#20152d;color:#fff!important;text-align:center;font-weight:800;text-decoration:none}body .kpop-band-link small{display:block;color:#f6c4e9;font-weight:500;margin-top:.3rem}
+
+/* K-pop Kosmic Night Stage. Palette belongs only to this edition. */
+:root{color-scheme:dark;background:#0E111A!important;color:#F6F2FB;
+ --tea-paper:#0E111A;--tea-ink:#F6F2FB;--tea-surface:#191D2B;--tea-citrus:#F5B4E5;--tea-orange:#BFA5EA;--tea-berry:#252339;--tea-teal:#2B354C;--tea-mint:#202D3A;--tea-line:#465169;
+ --qm-obsidian:#0E111A;--qm-graphite:#252C3C;--qm-gold:#F5B4E5;--qm-champagne:#F6F2FB;--qm-crimson:#A84D83;--qm-trim:#465169;--qm-corner:#9AA9C8}
+html body:is(.qm-soul-blueprint,.qm-today,.tea-legal),html body.qm-soul-blueprint.dark-theme{
+ --background:#0E111A;--text:#F6F2FB;--text-light:#F6F2FB;--card-bg:#191D2B;--card-border:#465169;
+ --primary:#F5B4E5;--secondary:#92DFDE;--accent:#C6AFF1;--qm-raised:#252C3C;--qm-muted:#C9CBD9;
+ --qm-gold:#F5B4E5;--qm-champagne:#F6F2FB;--qm-trim:#465169;--qm-corner:#9AA9C8;--qm-panel:#191D2B;
+ --gold:#F5B4E5;--obsidian:#0E111A;--graphite:#465169;--qm-inset:transparent;
+ --primary-color:#4D365D;--secondary-color:#243E54;
+ background:#0E111A!important;color:#F6F2FB!important;color-scheme:dark
+}
+html body.qm-soul-blueprint #inputSection > .header.qm-art-hero,html body.qm-soul-blueprint #inputSection > .qm-welcome:has(#resumeReading[hidden]){
+ background:linear-gradient(155deg,#151927,#27243A)!important;border:1px solid #465169;color:#F6F2FB!important;border-radius:1.15rem}
+html body #inputSection .qm-welcome .qm-art-copy,html body #inputSection #brandName,html body #inputSection .qm-welcome .qm-art-copy :is(p,summary,.qm-welcome-sample,.qm-offline-guide){color:#F6F2FB!important}
+html body #inputSection .qm-welcome .qm-brand-name{color:#92DFDE!important}
+html body #inputSection .qm-welcome .qm-welcome-start,html body :is(.qm-gold-button,#submitBtn.qm-gold-button),html body.qm-today :is(#daily-form,#connections-form) .qm-gold-button,html body #firstVisitWelcome button{
+ background:#F5B4E5!important;color:#171322!important;border:1px solid #F5B4E5!important;border-radius:.7rem!important;box-shadow:none!important}
+html body :is(.qm-gold-button,.qm-welcome-start):hover{background:#FAD8F1!important;color:#171322!important}
+html body #firstVisitWelcome{background:#191D2B;color:#F6F2FB;border:1px solid #465169;border-top:4px solid #F5B4E5}
+html body #firstVisitWelcome::backdrop{background:#080A13c9}
+html body #firstVisitWelcome :is(h2,p,span){color:#F6F2FB!important}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a{
+ margin:0;max-width:none;width:100%;min-height:7.5rem;justify-content:center;display:flex;text-align:left;
+ border:1px solid #465169;border-radius:1rem;background:linear-gradient(135deg,#24283B,#191D2B)!important;color:#F6F2FB!important;
+ box-shadow:0 6px 20px #0003;transition:border-color .2s ease,background .2s ease
+}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions .kpop-band-link{border-color:#B67FAF;background:linear-gradient(135deg,#33263F,#201F31)!important}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a :is(strong,span){color:#F6F2FB!important}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a small{color:#D3CDDF!important;line-height:1.45}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a:hover{filter:none;border-color:#92DFDE}
+html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a:has(.world-card-image){display:grid;grid-template-columns:minmax(90px,34%) minmax(0,1fr);align-items:center;gap:.85rem;padding:.65rem;min-height:7.5rem}
+html body .qm-start-actions .world-card-image{height:100%;min-height:6rem;max-height:9rem;object-fit:cover;border-radius:.7rem}
+html body .qm-start-actions .world-card-copy{padding:.35rem .25rem .35rem 0}
+html body .qm-bottom-nav{background:#111521!important;border-top:1px solid #465169}
+html body .qm-bottom-nav .qm-tab{color:#DADAE7!important;border-radius:.6rem}
+html body .qm-bottom-nav .qm-tab span{color:inherit!important}
+html body .qm-bottom-nav .qm-tab[aria-current]{background:#303047!important;color:#F5B4E5!important;box-shadow:inset 0 0 0 1px #B67FAF}
+html body:is(.qm-soul-blueprint,.qm-today) .qm-ornate-panel{background:#191D2B!important;border-color:#465169!important}
+html body.qm-soul-blueprint :is(#readingForm,#myReadingsSection),html body.qm-today :is(#daily-form,#connections-form){border-top:3px solid #B67FAF!important}
+html body :is(input:not([type=checkbox]):not([type=radio]),select,textarea){color:#F6F2FB!important;background:#111521!important;border-color:#5A6780!important;color-scheme:dark}
+html body :is(input,textarea)::placeholder{color:#AEB4C7!important;opacity:1!important}
+html body select option,html body.qm-moment #reading .deep-section select option{color:#F6F2FB!important;background:#191D2B!important}
+html body .qm-art-hero,html body #resultsSection .results-header,html body.qm-today.qm-connections .qm-art-hero{
+ background:linear-gradient(145deg,#25283B,#191D2B)!important;border-color:#465169!important;color:#F6F2FB!important}
+html body.qm-today.qm-connections .qm-art-hero :is(h1,p){color:#F6F2FB!important}
+html body .qm-art-chapter{background:#25283B!important;border:1px solid #465169!important}
+html body #resultsSection :is(.tea-primary-actions,.qm-reading-actions) :is(a,button){background:#252C3C!important;color:#F6F2FB!important;border:1px solid #56627C!important;border-radius:.65rem!important}
+html body #resultsSection .tea-primary-actions :is(a,button){background:#F5B4E5!important;color:#171322!important;border-color:#F5B4E5!important}
+html body #resultsSection #readingNavToggle span{color:#F6F2FB!important}
+html body #resultsSection :is(.qm-brand-name,.tea-timing-details summary){color:#92DFDE!important}
+html body #resultsSection #sampleReadingBanner{background:#25283B!important;border-color:#56627C!important}
+html body #resultsSection #sampleReadingBanner a{color:#92DFDE!important}
+html body :is(#teaPortrait,#daily-tea,#comparison .tea-portrait),html body .tea-portrait{background:#191D2B!important;color:#F6F2FB!important;border:1px solid #465169!important}
+html body .tea-portrait :is(h2,h3,p,label,span),html body .tea-portrait .tea-card :is(p,span){color:#F6F2FB!important}
+html body .tea-portrait :is(.tea-meta,.tea-eyebrow){color:#92DFDE!important}
+html body .tea-card,html body .qm-flip-back .tea-card{background:#25283B!important;color:#F6F2FB!important;border:1px solid #56627C!important;border-radius:1rem!important}
+html body .qm-flip-front,html body .qm-flip-card:nth-child(even) .qm-flip-front{background:radial-gradient(circle at 50% 25%,#9175AD35,transparent 55%),linear-gradient(145deg,#303047,#161A29)!important;border-color:#B67FAF!important}
+html body .tea-chapter-ritual{background:#202D3A!important;border-left:3px solid #92DFDE;color:#F6F2FB}
+html body .tea-chapter-ritual :is(h3,p){color:#F6F2FB!important}
+html body.qm-soul-blueprint .big-three-item{background:#25283B!important;border:1px solid #465169!important;color:#F6F2FB!important}
+html body.qm-soul-blueprint .big-three-item:nth-child(2),html body.qm-soul-blueprint .big-three-item:nth-child(3){background:#25283B!important}
+html body.qm-soul-blueprint .big-three-item :is(.planet-name,.sign-name,.sign-desc,.planet-icon){color:#F6F2FB!important}
+html body.qm-today :is(.connection-profile,.connection-lens,.method,.qm-daily-full>summary,.connection-invite),html body.qm-today #reading .qm-daily-full>summary{background:#202D3A!important;color:#F6F2FB!important;border-color:#465169!important}
+html body.qm-today :is(.connection-note,#profile-note,#form-status){color:#C9CBD9!important}
+html body.qm-today .connection-secondary,html body.qm-today #share-panel summary,html body.qm-today #my-code{color:#92DFDE!important;background:#191D2B;border-color:#56627C}
+html body.qm-connections .connection-lead{background:linear-gradient(145deg,#25283B,#191D2B)!important}
+html body .kpop-band-link{background:#25283B;color:#F6F2FB!important;border-color:#B67FAF}
+html body .kpop-band-link small{color:#D3CDDF}
+html body #resumeReading:not([hidden]){background:#25283B!important;border:1px solid #56627C}
+html body #resumeReading span{color:#D3CDDF!important}
+html body .festive-mini-loader{background:#0E111Af5}
+html body .festive-mini-loader-box{background:#25283B;box-shadow:0 8px 0 #090C14}
+html body .world-motion-toggle{background:#25283B!important;color:#F6F2FB!important;border-color:#56627C!important}
+html body.tea-legal .header,html body.tea-legal .content-card{background:#191D2B!important;color:#F6F2FB!important}
+html body.tea-legal :is(h1,h2,h3,a){color:#F5B4E5!important}
+html body.tea-legal .back-link{background:#F5B4E5!important;color:#171322!important}
+html body :focus-visible{outline:3px solid #92DFDE!important;outline-offset:3px}
+@media(max-width:700px){html body.qm-soul-blueprint .qm-entry-content .qm-start-actions{grid-template-columns:1fr;gap:.7rem}html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a{min-height:6.4rem}html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a:has(.world-card-image){min-height:6.4rem}html body .qm-start-actions .world-card-image{min-height:5.3rem;max-height:7.8rem}}
+@media(prefers-reduced-motion:reduce){html body.qm-soul-blueprint .qm-entry-content .qm-start-actions a{transition:none}}
+html body.tea-legal footer{background:#111521!important;color:#C9CBD9!important}
+html body .tea-card a{background:#F5B4E5!important;color:#171322!important}
+html body #teaPortrait .tea-card a,html body #daily-tea .tea-card a,html body #comparison .tea-card a{color:#171322!important}
