@@ -79,3 +79,7 @@ Tested 384 card outputs including date-only readings and the five angles. Browse
 ## Full Blueprint | Identity v2
 Shared portrait and four chapter introductions use existing natal and numerology data. Inline Sun, Moon, horizon and Life Path icons open separate reflection prompts. No new storage, scores or requests. Sixteen Sun and Moon element pairings, twelve sign profiles and the existing Life Path library. Same name convention as the calculator, vowels AEIOU only for Soul Urge. Birth time or angle missing hides the Rising prompt. Missing time marks estimates.
 Tested 144 generated profiles, name changes, missing times and 97 Sun and Moon combinations. Remaining checks include physical mobile Safari, offline upgrade and print.
+
+## Full Blueprint | Hidden Patterns
+First chapter before numbered card collection. Keep stored IDs and read progress unchanged. Five placements grouped by traditional modality, ties explicit. No scoring. Interpretation library combines modality, shared Whole Sign house where available, Life Path and Expression. CSS dots with text counts, no external assets.
+Shared prose style uses centred text, sentence breaks and no em dashes. Test fixtures include decimals, titles, initials, missing time, missing letters and 144 charts. Check theme rendering, printed and offline copies and mobile Safari separately.

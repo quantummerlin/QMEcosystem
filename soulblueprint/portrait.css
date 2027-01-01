@@ -14,3 +14,21 @@
 .qm-stages [aria-current] strong{font-weight:800}
 .qm-application{padding-block:1rem;border-block:1px solid #d4a65b66}
 @media(max-width:390px){.qm-stages{grid-template-columns:1fr}}
+
+/* Keep prose centred without changing the geometry of diagrams or tables. */
+:is(#readingHighlights,#openingLetterBody,#readingsContainer,#readingClosing,#qm-hidden-patterns) :is(p,blockquote,li:not(.qm-stages li),h1,h2,h3,h4,h5,h6,summary,figcaption,dt,dd,.reading-content,.section-description,.result-value),
+#qm-hidden-patterns,.edition-reading-note {text-align:center!important}
+#readingsContainer .reading-content :is(ul,ol),#openingLetterBody ul{list-style-position:inside;padding-inline:0}
+#qm-hidden-patterns{max-width:36rem;line-height:1.75;margin:1.25rem auto 2rem;padding:1.25rem .75rem;border-block:1px solid #D4A65B77;overflow-wrap:anywhere}
+#qm-hidden-patterns h3{font:500 clamp(1.6rem,5vw,2rem)/1.2 Georgia,serif;margin:.25rem auto 1rem}
+#qm-hidden-patterns h4{font-size:1.1rem;margin:1.4rem auto .5rem}
+#qm-hidden-patterns p{margin:.65rem auto;text-wrap:pretty;color:inherit}
+#qm-hidden-patterns summary{cursor:pointer;line-height:1.5;padding:1rem .25rem;font-weight:600}
+#qm-hidden-patterns figure{margin:1.5rem auto;max-width:27rem}
+#qm-hidden-patterns figcaption{font-size:.92rem;line-height:1.5;margin-top:.75rem}
+.qm-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;font-size:clamp(.85rem,3vw,1rem);line-height:1.4}
+.qm-modes span{display:flex;justify-content:center;gap:4px;margin:.65rem 0}
+.qm-modes i{width:10px;height:10px;box-sizing:border-box;border-radius:50%;border:1px solid currentColor}
+.qm-modes i.filled{background:#D4A65B;border-color:#735020}
+.qm-modes small{font-size:.94em}
+@media(max-width:360px){.qm-modes{grid-template-columns:1fr;gap:1rem}.qm-modes span{margin:.25rem auto}}

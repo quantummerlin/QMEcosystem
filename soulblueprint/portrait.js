@@ -98,22 +98,73 @@ function choices(r){
  ['Knowing when to pause','Personal Year '+n.personalYear,'When you focus on '+themes[n.personalYear]+', what tends to take longer than you expected? Pick a stopping point before you start.']
  ];
 }
+// Use only the five personal placements. A tie remains a tie.
+const modes=[
+ ['Starting','Cardinal','You might be the person who turns a conversation into a first attempt.','When someone mentions a problem, how often do you volunteer before you know what they need?','Ask what has already been tried before offering to take the lead.'],
+ ['Staying','Fixed','Remember something you kept working on after the excitement wore off. How much of its value came from showing up again?','When does one more improvement become a way of putting off the moment someone else sees it?','Give someone a working version and watch where they need help.'],
+ ['Adapting','Mutable','Recall a plan that fell apart. What did you find a way to save?','When you make a plan work for everyone else, which part of your original idea tends to disappear?','Name one thing you want to keep before agreeing to a change.']
+];
+const pathFocus={
+ 1:[0,'choose the direction yourself'],2:[2,'make room for a second voice'],3:[0,'give an idea a voice'],
+ 4:[1,'build a dependable routine'],5:[2,'try a different route'],6:[1,'care for someone consistently'],
+ 7:[1,'stay with a difficult question'],8:[0,'decide where your time goes'],9:[2,'let go of work that is ready to share'],
+ 11:[0,'put a first impression into words'],22:[1,'build something others can rely on'],33:[2,'adapt a lesson to the learner']
+};
+function patterns(r,m=model(r)){
+ const personal=bodies.slice(0,5).map(b=>m.all.find(x=>x.body===b));
+ const n=r.numerology,focus=pathFocus[n.lifePath];
+ if(personal.some(x=>!x)||!focus)return '';
+ const groups=modes.map((_,i)=>personal.filter(x=>signs.indexOf(x.sign)%3===i));
+ const max=Math.max(...groups.map(g=>g.length));
+ const leaders=[0,1,2].filter(i=>groups[i].length===max);
+ const i=leaders[0],tie=leaders.length>1,other=leaders[1];
+ const action=['begin','keep going','change course'];
+ const places=personal.map(x=>x.house);
+ const shared=m.exact&&places.find(h=>areas[h]&&places.filter(v=>v===h).length>=3);
+ const setting=shared?'Think about '+areas[shared]+' (House '+shared+').':'Think of a project you cared about enough to finish.';
+ const title=tie?['','When to begin and when to keep going','When to change the plan'][other]:
+ ['The first step and the next one','Knowing when it is ready','What to keep when plans change'][i];
+ const story=tie?'Your chart gives equal space to two themes. Think of a time you had to decide whether to '+action[i]+' or '+action[other]+'. What helped you choose?':modes[i][2];
+ const symbol='Life Path '+n.lifePath+' invites you to '+focus[1]+'. ';
+ const bridge=tie?(leaders.includes(focus[0])?'Would that favour one of those two choices?':'What happens if you give yourself a third option?'):
+ focus[0]===i?['What happens after you have made the first move?','How do you recognise the point where persistence has done its job?','Which parts of the plan can change without losing the reason you started?'][i]:
+ [['','Starting can be exciting. Which small promise will still make sense on a busy day?','What if the best first move is to leave the decision open?'],
+ ['How much time does an old commitment leave for a new choice?','','What would count as finished if someone needed it tomorrow?'],
+ ['While you weigh the options, who ends up choosing the direction?','Which small routine would give you more freedom to improvise?','']][i][focus[0]];
+ const blind=tie?'It can be easy to switch between two familiar responses. When would it help to '+action[[0,1,2].find(v=>!leaders.includes(v))]+' instead?':modes[i][3];
+ const trial=tie?modes[[0,1,2].find(v=>!leaders.includes(v))][4]:modes[i][4];
+ const guide=themes[n.expression]?'Expression '+n.expression+' suggests '+themes[n.expression]+'. '+sentence(acts[n.expression]):sentence(acts[n.lifePath]);
+ const chart=groups.map((g,j)=>'<div><strong>'+modes[j][0]+'</strong><span aria-hidden="true">'+[0,1,2,3,4].map(v=>'<i'+(v<g.length?' class="filled"':'')+'></i>').join('')+'</span><small>'+g.length+' of 5</small></div>').join('');
+ const why=groups.map((g,j)=>g.length?para(modes[j][1]+' signs suggest '+modes[j][0].toLowerCase()+'. '+new Intl.ListFormat('en-AU').format(g.map(x=>x.body+' in '+x.sign))+'.'):'').join('');
+ return '<h3>Your Hidden Patterns</h3><h4>'+title+'</h4>'+para(setting+' '+story)+
+ '<figure><div class="qm-modes">'+chart+'</div><figcaption>'+(m.exact?'Birth chart':'Estimated from your birth date')+' · Each filled dot counts one placement.</figcaption></figure>'+
+ para(symbol+bridge)+'<h4>A possible blind spot</h4>'+para(blind)+'<h4>Try it once</h4>'+para(trial+' '+guide)+
+ '<details><summary>What shaped this pattern?</summary>'+para('Astrology groups signs by how they approach change. The dots count the Sun, Moon, Mercury, Venus and Mars. They do not measure your personality.')+why+para('Life Path comes from your birth date.'+(themes[n.expression]?' Expression uses the letters of the name you entered.':'')+' The connections are symbolic. Keep what fits your experience.')+'</details>';
+}
+function proseParts(value){
+ const clean=value.replace(/[ \t]*\u2014[ \t]*/g,' · ');
+ const parts=clean.split(/(?<=[.!?])\s+(?=[A-Z0-9“‘"'])/g);
+ const result=[];
+ for(const part of parts){
+  if(result.length&&/(?:\b(?:Mr|Ms|Mrs|Dr|St|Prof)|\b[A-Z])\.$/.test(result[result.length-1]))result[result.length-1]+=' '+part;
+  else result.push(part);
+ }
+ return result;
+}
 function lines(scope){
- const split=/(?<=[.!?])\s+(?=[A-Z“‘])/g;
- for(const p of scope.querySelectorAll('p')){
-  if(p.closest('svg,button,pre,code,.calc-note'))continue;
-  const walker=document.createTreeWalker(p,4),nodes=[];
-  while(walker.nextNode())nodes.push(walker.currentNode);
-  for(const node of nodes){
-   const parts=node.data.split(split);
-   if(parts.length<2)continue;
-   const frag=document.createDocumentFragment();
-   parts.forEach((part,i)=>{
-    if(i)frag.append(/(?:\b(?:Mr|Ms|Mrs|Dr|St|Prof)|\b[A-Z])\.$/.test(parts[i-1])?' ':document.createElement('br'));
-    frag.append(part);
-   });
-   node.replaceWith(frag);
-  }
+ const walk=document.createTreeWalker(scope,4),nodes=[];
+ while(walk.nextNode()){
+  const node=walk.currentNode,el=node.parentElement;
+  if(!node.data.trim()||el.closest('svg,button,pre,code,script,style,input,textarea,.calc-note,[contenteditable],#openingName'))continue;
+  if(/[.!?]\s|\u2014/.test(node.data))nodes.push(node);
+ }
+ for(const node of nodes){
+  const prose=node.parentElement.closest('p,li,dd,blockquote,figcaption,.reading-content,.section-description');
+  const parts=prose?proseParts(node.data):[node.data.replace(/[ \t]*\u2014[ \t]*/g,' · ')];
+  if(parts.length===1){if(parts[0]!==node.data)node.data=parts[0];continue}
+  const frag=document.createDocumentFragment();
+  parts.forEach((part,i)=>{if(i)frag.append(document.createElement('br'));frag.append(part)});
+  node.replaceWith(frag);
  }
 }
 // Sign-specific prompts for three different situations, in zodiac order.
@@ -189,6 +240,8 @@ function identity(r){
 function render(r){
  const m=model(r),a=r.astrology;
  const portrait=identity(r);
+ const chapter=document.getElementById('qm-hidden-patterns');
+ if(chapter){chapter.innerHTML=patterns(r,m);chapter.hidden=!chapter.innerHTML;}
  document.getElementById('qm-portrait').innerHTML=portrait.html+para(m.opening)+para(m.decision)+para(m.action)+graph(m)+angle(m.closest)+integration(r)+timeline(r,m);
  const letter=document.querySelector('#openingLetterBody p');
  if(letter)letter.textContent='As you read, look for a time when '+themes[r.numerology.lifePath]+' helped you. Can you remember a time when a different approach worked better?';
@@ -220,9 +273,9 @@ function render(r){
   }
   if(idea){const p=document.createElement('p');p.className='qm-application';p.textContent=idea;content.prepend(p)}
  }
- for(const id of ['readingHighlights','openingLetterBody','readingsContainer','readingClosing']){
+ for(const id of ['qm-hidden-patterns','readingHighlights','openingLetterBody','readingsContainer','readingClosing']){
   const root=document.getElementById(id);if(root)lines(root);
  }
 }
-return {identity,model,render,graph,signature,choices,integration,timeline,angle};
+return {patterns,proseParts,identity,model,render,graph,signature,choices,integration,timeline,angle};
 })();

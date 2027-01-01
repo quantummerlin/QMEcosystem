@@ -52,3 +52,23 @@ for(let i=0;i<144;i++){
  pairs.add(x.html.split('</h3>')[0]);
 }
 console.log('144 identity checks passed across',pairs.size,'Sun and Moon combinations')
+const tallies=new Set()
+for(let i=0;i<144;i++){
+ const d=new Date(Date.UTC(1970,0,1+i*71)).toISOString().slice(0,10)
+ const profile=calc({birthDate:d,birthTime:i%3?'13:30':'',name:i%4?'Alex Brown':'李明'})
+ const result=P.patterns(profile)
+ assert.equal((result.match(/class="filled"/g)||[]).length,5)
+ const counts=Array.from(result.matchAll(/(\d) of 5/g),x=>+x[1])
+ assert.equal(counts.reduce((x,y)=>x+y),5)
+ assert.equal(result.includes('equal space'),counts.filter(x=>x===2).length===2)
+ tallies.add(counts.join())
+ assert.doesNotMatch(result,/undefined|NaN|\u2014/)
+ if(!profile.input.birthTime){assert.match(result,/Estimated/);assert.doesNotMatch(result,/House \d/)}
+ assert.equal(result,P.patterns(profile))
+}
+assert.match(P.patterns(r),/House 9/)
+assert.match(P.patterns(r),/5 of 5/)
+assert.equal(P.patterns(r,{all:[]}), '')
+assert.deepEqual(Array.from(P.proseParts('Dr. A. Brown measured 0.04°. What changed? 3 things.')),['Dr. A. Brown measured 0.04°.','What changed?','3 things.'])
+assert.equal(P.proseParts('One \u2014 two')[0],'One · two')
+console.log('144 pattern checks passed',tallies.size,'distributions and typography passed')
