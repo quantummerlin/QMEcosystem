@@ -33,3 +33,20 @@ Pending before release: full app handoff, invalid/empty forms, adjacent dates, d
 ## Adult edition rollout
 
 This release supersedes the initial branch-only plan. soulblueprint, christmas, beyond-the-veil, hero-within, kpop-kosmic, tea, football, halloween, cinnamon share the illustrated daily controller, profile adapter, narrative, visuals and companion UI. Theme storage prefixes are preserved, including steeped for tea. All nine calendar and ephemeris source hashes match. Squishy keeps its separate child interface and the same birthday calculator. For future editions use the shared URLs and service worker allowlist from an adult edition, keeping the edition's own assets. Verification on physical iOS devices and offline installation remains outstanding.
+
+## Standing editorial standard for Quantum Merlin and future themes
+
+Write for an adult who is meeting the subject for the first time.
+Use words a ten-year-old could follow and examples that respect adult experience.
+Start with what the idea means, show where it might come up today and give one manageable choice.
+Put each new sentence on a fresh line.
+Explain unfamiliar terms in context and keep the full method available beneath the reading.
+Treat symbols as invitations to reflect. Never infer private circumstances.
+Give the opening, checklist and journal different jobs.
+Check consecutive dates and different profiles for repeated advice, confusing language and assumptions.
+Test with a new reader by asking them to explain the main idea and name one thing they could do.
+
+### Plain language release
+Shared adult story, book and decision guide updated. No data, artwork or calculation changes.
+Automated checks cover reading order, journal storage, calendar boundaries and dated readings.
+Independent reader feedback and small-screen device review remain open.

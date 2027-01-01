@@ -42,7 +42,7 @@ function render(container,model,profile){
  else house.append(p('Add a recognised birthplace and valid birth time to calculate your houses. No house placements have been assumed.'));
  const practice=mkSection('Your decision compass','Use these questions alongside evidence and your circumstances, not as predictions.');
  const compass=synthesis.compass;
- for(const [heading,body] of [['What deserves attention',compass.priority],['What to watch for',compass.watch],['Before deciding',compass.check],['A practical boundary',compass.limit]]){title(practice,heading);practice.append(p(body));}
+ for(const [heading,body] of [['What to watch for',compass.watch],...(context.constraint==='none'?[['A practical boundary',compass.limit]]:[['Before deciding',compass.check]])]){title(practice,heading);practice.append(p(body));}
  const life=el('details',null,'qm-ornate-panel deep-section');life.id='deep-life-profile';life.open=!context.goal;life.append(el('summary','Your private life profile'),p('Optional. Choose what you want the reading to consider. The app only uses details you enter here.'));
  const editor=el('div',null,'deep-profile-fields');
  function selectField(id,label,options,value){const l=el('label',label);l.htmlFor=id;const select=el('select');select.id=id;for(const [k,t] of Object.entries(options)){const opt=el('option',t);opt.value=k;select.append(opt)}select.value=value;editor.append(l,select);return select}
@@ -60,14 +60,14 @@ function render(container,model,profile){
  life.append(editor,rememberLabel,apply,clear,status,el('small','Saved only in this browser when remembering is enabled. No account, AI service or sharing. Clearing browser data removes it. Profiles are separated by edition and birth details.'));
  const areas=mkSection('Areas of life');for(const [k,label] of Object.entries(QMCompanion.areas)){title(areas,label);areas.append(p(model.domains[k]));}
  const shadow=mkSection('A strength and its shadow');shadow.append(p('Your invitation: '+model.intro),p('Watch for: '+model.shadow),p(model.check));
- const missions=mkSection('Three small missions','Optional actions for your real circumstances.');
+ const missions=mkSection('Three things to try','Pick just one if that’s enough today.');
  const count=el('p',null,'deep-count');count.setAttribute('aria-live','polite');
  const missionStatus=el('p',null,'deep-local-status');missionStatus.setAttribute('role','status');
  function tally(){count.textContent=synthesis.missions.filter(m=>day.completed.includes(m.id)).length+' of '+synthesis.missions.length+' completed'}
  function saveDay(){const ok=store.setDay(model.date,day);missionStatus.textContent=ok?(store.remembered?'Progress saved on this device.':'Progress kept for this page session.'):'Progress kept for this session; browser storage was unavailable.';tally();return ok}
  missions.append(count);synthesis.missions.forEach(m=>{const row=el('label',null,'deep-mission'),box=el('input');box.type='checkbox';box.checked=day.completed.includes(m.id);box.addEventListener('change',()=>{day.completed=box.checked?[...day.completed,m.id]:day.completed.filter(x=>x!==m.id);saveDay()});row.append(box,el('span',m.text));missions.append(row);});tally();missions.append(missionStatus);
  const rituals={tea:'Make a cup of tea you enjoy. Notice the aroma and warmth before returning to your next task.',christmas:'Take a quiet moment with festive lights or a favourite seasonal memory.',halloween:'Find a comfortable quiet spot. Let your imagination wander without needing to solve anything.',football:'Take a brief pause before your next activity. Notice what your body actually needs.',cinnamon:'Enjoy a familiar comforting scent or a warm drink, if you like.'};
- const ritual=mkSection('A moment for yourself');ritual.append(p(rituals[edition]||'Take a few quiet minutes with a drink or a familiar relaxing activity.'),p(synthesis.ritual));
+ const ritual=mkSection('A moment for yourself');ritual.append(p(rituals[edition]||'Take a few quiet minutes with a drink or a familiar relaxing activity.'),p(context.interest?synthesis.ritual:'What would you like to remember about today?'));
  const journal=mkSection('Your daily journal');journal.append(p(synthesis.compare),el('h3','Evening reflection'),p(synthesis.evening));
  function journalField(id,label,value,max,placeholder){const l=el('label',label);l.htmlFor=id;const field=el('textarea');field.id=id;field.value=value;field.maxLength=max;field.rows=4;field.placeholder=placeholder;journal.append(l,field);return field}
  const reflection=journalField('deep-journal-reflection','What did you notice today?',day.reflection,1200,'Your own words, if you want to write.');

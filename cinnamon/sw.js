@@ -1,6 +1,6 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'cinnamon-soul-blueprint-v162';
-const SHARED_DAILY=["/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=2","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=2","/soulblueprint/today/book.js?v=2","/soulblueprint/today/deep-view.js?v=4","/soulblueprint/today/today.js?v=26"];
+const CACHE_NAME = 'cinnamon-soul-blueprint-v163';
+const SHARED_DAILY=["/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=2","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=3","/soulblueprint/today/book.js?v=3","/soulblueprint/today/deep-view.js?v=5","/soulblueprint/today/today.js?v=26"];
 const ASSETS_TO_CACHE = [
     ...SHARED_DAILY,
     '/cinnamon/art/scene-today-720.webp',

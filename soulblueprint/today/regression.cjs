@@ -48,6 +48,7 @@ const page=new Element('div');
 model.book=a;
 env.QMDeepDailyView.render(page,model,profile);
 assert.equal(ids.theme.textContent,'Between Two Chapters');
+const order=page.children.map(x=>x.textContent); assert.ok(order.indexOf('Your Numerological Journey') < order.indexOf('Your Astrological Landscape') && order.indexOf('Your Astrological Landscape') < order.indexOf('Chinese Astrology'));assert.equal(page.children[order.indexOf('Chinese Astrology')+1].className,'animals');
 assert.ok(!page.all.some(x=>/undefined|NaN/.test(x.textContent)));
 const find=t=>page.all.find(x=>x.textContent===t);
 const field=page.all.find(x=>x.id==='deep-journal-reflection');field.value='A saved note';
@@ -60,6 +61,7 @@ for(let i=0;i<12;i++){
  const model=env.QMDeepDaily.build({cycles:cc,profile:other,observations:obs});
  model.book=C.build(cc,other,obs);
  env.QMDeepDailyView.render(page,model,other);titles.add(ids.theme.textContent);
+ const story=env.QMStory(model.book,model,{});assert.ok(!story.insight.includes(story.question));assert.notEqual(story.lesson,story.quote);assert.ok(page.children.findIndex(x=>x.textContent==="Your Message for Today") < page.children.findIndex(x=>x.className==="six"));
  assert.ok(!page.all.some(x=>/undefined|NaN/.test(x.textContent)));
 }
 assert.ok(titles.size>=9);

@@ -11,21 +11,21 @@ window.QMBook=({container,model:m,profile,context,store,day,synthesis,life,missi
  by('opening').textContent='“'+S.quote+'”';
  const snap=grid(['Personal Year','Personal Month','Personal Day','Universal Year','Universal Month','Universal Day'].map((x,i)=>[x,a.nums[i]]),'six');
  const pair=el('div',null,'animals');
- for(const [label,v] of [['Birth year',n.lunar],['Day pillar',t.day]])if(v){const x=el('figure');x.append(art(I.animal(v)),el('small',label),el('figcaption',v.label));pair.append(x)}
+ for(const [label,v] of [['Birth year',n.lunar],['Selected day',t.day]])if(v){const x=el('figure');x.append(art(I.animal(v)),el('small',label),el('figcaption',v.label));pair.append(x)}
  container.className='book';
- container.append(snap);
- if(m.sky)container.append(el('p','Sun in '+a.now[0].sign+' · '+m.sky.phase+' in '+m.sky.moonSign,'skyline'));
- container.append(heading('Your Message for Today'),p(S.frame),p(S.bridge),p(S.insight),heading('Your Numerological Journey'));
- if(S.frame!==S.journey)container.append(p(S.journey));
+ container.append(heading('Your Message for Today'),p(S.frame),p(S.bridge),p(S.insight),
+ heading('Your Numerological Journey'),
+ p('Your Personal Year starts on your birthday. Universal numbers use the calendar, so everyone shares them on this date. Use these themes to think through a choice. They cannot tell you what will happen.'),p(S.journey),snap);
+ if(String(a.nums[3]).includes('/'))container.append(p('Why two numbers? In '+a.nums[3]+', the first is a special number in numerology. Adding its digits gives the second number, which we use for the month.'));
  const threads=el('div',null,'threads');
- for(const [label,value] of [['Year',m.yearTheme],['Month',m.monthTheme],['Day',m.dayTheme],['Shared day',m.universalTheme]]){const x=el('div');x.append(el('small',label),el('strong',value));threads.append(x)}
+ for(const [label,value] of [['Year',m.yearTheme],['Month',m.monthTheme],['Day',m.dayTheme],['Universal day',m.universalTheme]]){const x=el('div');x.append(el('small',label),el('strong',value));threads.append(x)}
  container.append(threads);
  const progress=el('progress');progress.max=a.duration;progress.value=a.duration-a.left;progress.setAttribute('aria-label','Birthday year elapsed');
  const seq=el('div',null,'sequence');
  for(let i=1;i<=9;i++){const x=el('span',i);if(i===reduceToSingleDigit(c.personalYear,false))x.setAttribute('aria-current','step');seq.append(x)}
  container.append(p('Personal Year '+c.personalYear+' · '+m.yearTheme+' · '+Math.floor(progress.value*100/progress.max)+'% complete'),progress,el('small',c.cycleStart+' to '+c.cycleEnd+' · '+a.left+' days until your birthday'),seq);
  const values=[['Life Path',m.life],['Birthday',calculateBirthdayNumber(profile.birthDate)],...a.names];
- container.append(grid(values,'roots'),p(m.pattern));
+ const roots=fold('Your birth numbers and life stages',p('Life Path uses your full birth date. Birthday uses just the day of the month.'),grid(values,'roots'),p(m.pattern));
  const debt=calculateKarmicDebt(profile.birthDate,profile.name||'');
  if(debt.hasDebt)integrity.append(p('Traditional karmic numbers in the birthday or name reduction chains · '+debt.numbers.join(', ')+'. These are symbolic associations and carry no judgement.'));
  if(m.ascendant&&a.birth.length){
@@ -37,32 +37,52 @@ window.QMBook=({container,model:m,profile,context,store,day,synthesis,life,missi
  const spans=['0–'+end,(end+1)+'–'+(end+9),(end+10)+'–'+(end+18),(end+19)+'+'];
  const periods=grid(['first','second','third','fourth'].map((k,i)=>['Age '+spans[i],pin[k]+' / '+ch[k]]),'periods');
  periods.children[['first','second','third','fourth'].indexOf(c.activePeriod)].setAttribute('aria-current','step');
- container.append(el('h3','Pinnacle / Challenge'),periods);
+ roots.append(el('h3','Pinnacle / Challenge'),p('Read each pair from left to right. The first number represents a theme to explore at that age. The second suggests a skill to practise.'),periods);container.append(roots);
  container.append(heading('Your Astrological Landscape'));
  if(m.sky){
+ container.append(p(S.skyIdea),p('Sun in '+a.now[0].sign+' · Moon in '+m.sky.moonSign));
  const symbols='☉☽☿♀♂♃♄♅♆♇';
  const key=el('div',null,'planet-key');
  for(const [i,x] of a.now.entries()){
  const item=el('div');item.append(el('strong',symbols[i]+' '+x.body),el('small','♈♉♊♋♌♍♎♏♐♑♒♓'[Math.floor(x.longitude/30)]+' '+x.sign+' '+x.degree.toFixed(2)+'°'));key.append(item);
  }
  const phase=el('progress');phase.max=360;phase.value=a.angle;phase.setAttribute('aria-label','Lunar elongation through cycle');
- container.append(art(I.moon(a.angle),'moon'),p(m.sky.phase+' · '+(m.sky.illumination==null?'illumination unavailable':m.sky.illumination+'% illuminated at local noon')),phase,el('small',a.angle.toFixed(1)+'° from new Moon along the zodiac'));
- const close=m.aspects[0];if(close)container.append(p(close.transiting+' '+close.aspect+' natal '+close.natal+' · '+close.orb.toFixed(2)+'° orb'),p(close.reflection));
- container.append(art(I.wheel(a,m.aspects)),el('small','Tropical zodiac · Gold for today'+(a.birth.length?' · Cyan for birth · Crimson for listed aspects':'')+'. Nearby planets can overlap. Expand the tables for individual positions.'));
- container.append(key);if(a.retro.length)container.append(p('Apparent retrograde motion at noon · '+a.retro.join(', ')));
- if(m.houses.length)container.append(p(m.ascendant+' rising · '+m.houses[0].planets.join(' and ')+' in house '+m.houses[0].house+'. '+m.houses[0].reflection));
- container.append(fold('Planetary positions, contacts and houses',celestial,activation,house));
+ container.append(art(I.moon(a.angle),'moon'),p(m.sky.phase+' · '+(m.sky.illumination==null?'illumination unavailable':m.sky.illumination+'% illuminated at local noon')),phase,el('small','The bar tracks the cycle from one new moon to the next.'));
+ const close=m.aspects[0];
+ const themes={Sun:'what you want',Moon:'what helps you feel at home',Mercury:'how you explain things',Venus:'what you value',Mars:'where you put your effort',Jupiter:'what you want to learn',Saturn:'what you have promised',Uranus:'what you want to change',Neptune:'what you imagine',Pluto:'what you are ready to leave behind'};
+ if(close){
+ const first=themes[close.transiting],second=themes[close.natal];
+ const contrast=['square','opposition'].includes(close.aspect);
+ if(first&&second)container.append(p('The closest angle we found links today’s '+close.transiting+' with the position of '+close.natal+' when you were born. '+(first===second?'Think about '+first+'. Has that changed over the past year?':contrast?'If '+first+' and '+second+' pull you in different directions, what could wait?':'How could '+first+' support '+second+'?')));
+ }
+ const chart=fold('Explore your sky chart and planets',art(I.wheel(a,m.aspects)),p('Gold shows the sky today.'+(a.birth.length?' Cyan shows the sky at birth. Crimson lines mark angles between the two charts.':'')+' Use the list when symbols overlap.'),key,el('small',a.angle.toFixed(1)+'° from new Moon along the zodiac'));
+ if(close)chart.append(p(close.transiting+' '+close.aspect+' natal '+close.natal+' · '+close.orb.toFixed(2)+'° orb. The orb tells you how far the angle is from exact.'));
+ if(a.retro.length)chart.append(p('These planets appear to move backwards when seen from Earth. '+a.retro.join(', ')+'.'));
+ if(m.houses.length)chart.append(p(m.ascendant+' rising · '+m.houses[0].planets.join(' and ')+' in house '+m.houses[0].house+'. '+m.houses[0].reflection));
+ chart.append(celestial,activation,house);container.append(chart);
  }else container.append(p('Sky positions unavailable for this date.'));
- container.append(heading('Chinese Astrology'),pair,p(S.link));
+ container.append(heading('Chinese Astrology'),pair,p(n.lunar?'The first animal comes from your birth year in the Chinese lunar calendar. The second belongs to the day you chose.':'This animal belongs to the day you chose.'),p(S.link));
  const table=el('table');for(const row of [['Pillar','Birth','Selected date'],...['year','month','day','hour'].map(k=>[k[0].toUpperCase()+k.slice(1),n[k]?.label||'Unavailable',k==='hour'?'Omitted':t[k]?.label||'Unavailable'])]){
  const tr=el('tr');row.forEach((v,i)=>tr.append(el(i&&table.children.length?'td':'th',v)));table.append(tr)}
- container.append(table);
+ const pillars=fold('Your Four Pillars and Five Elements',p('Each pillar pairs an element with an animal. This chart uses the Sun to mark years and months, so the year can differ from the lunar calendar above. Missing birth details can leave some entries blank.'),table);
  const offset=(QMCalendar.elements.indexOf(t.day.element)-QMCalendar.elements.indexOf(n.day.element)+5)%5;
- const action=['shares your element. What would benefit from a second pass?','is generated by your element. Where would sharing your work help someone else?','is controlled by your element. Which limit would make the task manageable?','traditionally controls your element. What constraint deserves a closer look?','traditionally nourishes your element. What support could you accept today?'][offset];
- container.append(p('Your Day Master is '+n.day.master+'. Today’s '+t.day.master+' '+action),art(I.elements(n.day.element)),el('small','Gold arrows generate · Cyan arrows control · ✦ Day Master'));
- if(t.term)container.append(p('Solar term · '+t.term+(t.lunar?' · Lunar year of the '+t.lunar.animal:'')+(t.lunar?.month?' · Month '+t.lunar.month+', day '+t.lunar.day:'')));
+ const action=['shares your element. What would you like to check again?','is generated by your element. Where would sharing your work help someone else?','is controlled by your element. Which limit would make the task manageable?','traditionally controls your element. Which rule makes your task harder?','traditionally nourishes your element. What support could you accept today?'][offset];
+ pillars.append(p('Your Day Master combines the element of the day you were born with Yin or Yang. Yours is '+n.day.master+'. Today’s '+t.day.master+' '+action),art(I.elements(n.day.element)),el('small','Gold arrows generate · Cyan arrows control · ✦ Day Master'));
+ container.append(pillars);if(t.term)pillars.append(p('Solar term · '+t.term+(t.lunar?' · Lunar year of the '+t.lunar.animal:'')+(t.lunar?.month?' · Month '+t.lunar.month+', day '+t.lunar.day:'')));
  if(n.term)integrity.append(p('Birth solar term · '+n.term+'. Civil birth zone · '+profile.birthZone+'.'));
- container.append(heading('Career, Purpose and Abundance'),p(m.domains.work),p(m.domains.decisions),p(m.domains.creativity),heading('Relationships and Emotional Wellbeing'),p(m.domains.relationships),heading('Physical Wellbeing and Personal Balance'),p(m.domains.wellbeing),heading('Today’s Symbolic Archetypes'),art(I.seal(c.personalDay,S.card),'moon'),el('h3',m.archetype+' · '+S.card),p('Personal Day '+c.personalDay+' corresponds to '+S.card+' in the Rider–Waite–Smith sequence. This is a numerical correspondence.'),p(S.lesson===S.quote?m.intro:S.lesson),fold('A strength and its shadow',shadow),heading('Practical Guidance for Today'),missions,fold('Before making a decision',practice,ritual),life,heading('Question for Reflection'),p(S.question));
+ // Keep the examples separate from the actions people can tick off.
+ const examples=[null,
+ ['A blank page is easier to face once it has a heading. Give your first draft a working title.','Someone may be waiting for an invitation. Suggest a time for a walk or a chat.','Choose a starting point small enough for a busy day, like a stretch while the kettle boils.'],
+ ['If a job keeps coming back for changes, ask what a finished version needs to include.','A short reply can mean many things. A gentle “Have I caught you at a busy time?” leaves room for an honest answer.','If you usually work through lunch, see if someone can cover for you while you take a break.'],
+ ['If a plan feels vague, show someone an example of the result you have in mind.','Instead of a quick thank you, name the moment that made your day easier.','Put on a song you love and move in whatever way feels comfortable.'],
+ ['When a task keeps getting interrupted, leave yourself a note about where to pick it up.','If “later” means different things to you, agree on a time to talk.','Give yourself a few minutes between finishing work and starting the next job at home.'],
+ ['Try a different order for two routine tasks. Which order feels easier?','If you always catch up by text, try a voice message.','Take a different route on a familiar walk if it feels safe. Notice one thing you usually miss.'],
+ ['Before taking on another job, check whether someone has already offered to do it.','Try asking, “Would you like me to stay while you do it?”','Leave one part of your evening free from doing things for other people.'],
+ ['If a decision depends on a number someone quoted, check where it came from.','Let a pause sit for a moment. A friend may still be finding the words.','Try eating the first few bites of a meal without a screen. Notice the taste.'],
+ ['Include the time it takes to prepare and clean up when you decide if a job will fit.','You can offer part of what someone asks for. “I have ten minutes now” gives them a clear choice.','If your calendar is full, choose something that can move before you try to squeeze more in.'],
+ ['A short handover can close a job. Tell the next person what is done and where to find it.','If an old plan no longer works, let the other person know so they can plan too.','Give the day a clear ending. Put your work out of sight when you finish.']
+ ][c.personalDay];
+ container.append(heading('Career, Purpose and Abundance'),p(examples[0]),heading('Relationships and Emotional Wellbeing'),p(examples[1]),heading('Physical Wellbeing and Personal Balance'),p(examples[2]),heading('Today’s Symbolic Archetypes'),art(I.seal(c.personalDay,S.card),'moon'),el('h3',m.archetype+' · '+S.card),p(S.lesson),p('This card has the same number as your Personal Day, '+c.personalDay+', in the Rider–Waite–Smith tarot deck. We match it by number each day.'),fold('A strength and its shadow',shadow),heading('Practical Guidance for Today'),missions,fold('Before making a decision',practice,ritual),life,heading('Question for Reflection'),p(S.question));
  life.open=false;
  const exportBtn=el('button','Export saved journal','deep-action');exportBtn.type='button';
  exportBtn.onclick=()=>{const blob=new Blob([JSON.stringify(store.state.days,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),link=el('a');link.href=url;link.download='soul-journal-'+m.date+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
