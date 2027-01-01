@@ -12,29 +12,50 @@
     const form = document.getElementById('daily-form');
     const fields = form.elements;
     const byId = id => document.getElementById(id);
-    const sentenceSegmenter = typeof Intl.Segmenter === 'function'
-        ? new Intl.Segmenter('en-AU', { granularity: 'sentence' }) : null;
-
-    function readingLines(text) {
-        // Older Safari needs a fallback for sentence breaks. Keep common abbreviations together.
-        const lines = sentenceSegmenter
-            ? Array.from(sentenceSegmenter.segment(text), part => part.segment.trim())
-            : text.trim().replace(/([.!?][”"’']?)\s+(?=[“"'‘(]*[A-Z])/g, '$1\n').split('\n');
-        const grouped = [];
-        for (const line of lines) {
-            const previous = grouped[grouped.length - 1];
-            if (previous && /(?:\b(?:Mr|Mrs|Ms|Dr|Prof|St|vs|etc)\.|\b(?:e\.g|i\.e)\.|\b[A-Z]\.)$/i.test(previous)) {
-                grouped[grouped.length - 1] += ' ' + line;
-            } else if (line) {
-                grouped.push(line);
-            }
-        }
-        return grouped.join('\n');
+    // Format only displayed prose. Keep the original model and saved journal untouched.
+    function sentenceLines(text) {
+        return text.replace(/([.!?][”"’')\]]*)[ \t]+(?=\S)/gu, (match, end, index) => {
+            const before = text.slice(0, index + 1);
+            if (/(?:\b(?:Mr|Mrs|Ms|Dr|Prof|St|vs|e\.g|i\.e|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.)$/i.test(before) || /(?:^|\s)[A-Z]\.$/.test(before)) return match;
+            if (/\b(?:a|p)\.m\.$/i.test(before) && /^[a-z]/.test(text.slice(index+match.length))) return match;
+            return end + '\n';
+        });
     }
+
+    function formatText(node) {
+        const host = node.parentElement;
+        if (!host || !host.closest('p,blockquote,li,small,figcaption,.deep-mission span,.deep-row span,.deep-house-detail,.daily-prose,.tea-portrait') ||
+            host.closest('textarea,select,input,svg,script,style,[contenteditable],#reader,#reading-date')) return;
+        const lines = sentenceLines(node.data);
+        if (!lines.includes('\n') || !/[.!?][”"’')\]]*\n/.test(lines)) return;
+        const fragment = document.createDocumentFragment();
+        lines.split('\n').forEach((line,i)=>{
+            if(i) fragment.append(document.createElement('br'));
+            fragment.append(document.createTextNode(line));
+        });
+        node.replaceWith(fragment);
+    }
+    function formatProse(root) {
+        if (root.nodeType===3) return formatText(root);
+        const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+        const nodes=[];
+        while(walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(formatText);
+    }
+    const readingRoot=byId('reading');
+    formatProse(readingRoot);
+    new MutationObserver(records=>{
+        const changed=new Set();
+        for(const record of records){
+            if(record.type==='characterData') changed.add(record.target);
+            else for(const node of record.addedNodes) changed.add(node);
+        }
+        for(const node of changed) if(readingRoot.contains(node)) formatProse(node);
+    }).observe(readingRoot,{childList:true,subtree:true,characterData:true});
 
     function set(id, value) {
         const element = byId(id);
-        element.textContent = element.classList.contains('daily-prose') ? readingLines(value) : value;
+        element.textContent = value;
     }
     const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
     // Each Personal Day has three scenes. Rotate the scene on successive nine-day cycles.
