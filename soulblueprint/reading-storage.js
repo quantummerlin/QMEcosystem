@@ -30,7 +30,9 @@
         try { return JSON.parse(source.getItem(key)); } catch { return null; }
     }
 
-    const handoffKey = 'sb-today-profile';
+    const world = rootPath();
+    function rootPath(){return typeof location==='undefined'?'soulblueprint':location.pathname.split('/')[1]}
+    const handoffKey = (world==='soulblueprint'?'':(world==='tea'?'steeped':world)+'-')+'sb-today-profile';
     function passToToday(userData, readingId) {
         try {
             sessionStorage.setItem(handoffKey, JSON.stringify({ userData, readingId }));
@@ -118,7 +120,7 @@ function install(){
   picker(form,'Use saved birth details',apply);
   const pending=take('/'+slug+'/');if(location.hash==='#shared-profile'){if(pending){apply(pending);const status=document.getElementById('draftStatus');if(status)status.textContent='Birth details loaded from the shared library. Review, then generate your reading.';}history.replaceState(history.state,'',location.pathname+location.search+'#readingForm');form.scrollIntoView({block:'start',behavior:'instant'});form.focus({preventScroll:true});}
  }
- if(daily){picker(daily,'Use saved birth details',p=>{for(const k of ['birthDate','birthTime','birthPlace'])input(daily.elements[k],p[k]);const details=document.getElementById('settings');if(details&&(p.birthTime||p.birthPlace))details.open=true;});}
+ if(daily){picker(daily,'Use saved birth details',p=>{input(daily.elements.readerName,p.name);for(const k of ['birthDate','birthTime','birthPlace'])input(daily.elements[k],p[k]);const details=document.getElementById('settings');if(details&&(p.birthTime||p.birthPlace))details.open=true;});}
  if(connections){for(const [prefix,title] of [['b','Load second person'],['a','Load first person']])picker(connections,title,p=>{for(const [key,suffix] of Object.entries({name:'Name',birthDate:'Date',birthTime:'Time',birthPlace:'Place'}))input(connections.elements[prefix+suffix],p[key]);});}
 }
 root.QMBirthLibrary={normalise,list,stage,take,identity,caption};

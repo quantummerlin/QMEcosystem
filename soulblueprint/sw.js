@@ -1,6 +1,11 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v153';
+const CACHE_NAME = 'soul-blueprint-v154';
 const ASSETS_TO_CACHE = [
+    '/soulblueprint/today/cycles.js?v=1',
+    '/soulblueprint/today/illustrations.js?v=1',
+    '/soulblueprint/today/story.js?v=1',
+    '/soulblueprint/today/book.js?v=1',
+    '/soulblueprint/today/book.css?v=1',
     '/soulblueprint/',
     '/soulblueprint/index.html',
     '/soulblueprint/quantum-merlin.css?v=15',
@@ -11,10 +16,10 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/today/',
     '/soulblueprint/today/today.css?v=8',
     '/soulblueprint/today/synthesis.js?v=2',
-    '/soulblueprint/today/today.js?v=24',
+    '/soulblueprint/today/today.js?v=25',
     '/soulblueprint/today/deep-model.js?v=2',
-    '/soulblueprint/today/deep-view.js?v=3',
-    '/soulblueprint/today/companion.js?v=2',
+    '/soulblueprint/today/deep-view.js?v=4',
+    '/soulblueprint/today/companion.js?v=3',
     '/soulblueprint/today/deep.css?v=2',
     '/js/qm-profiles.js',
     '/soulblueprint/bottom-nav.js?v=2',
@@ -25,6 +30,7 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/art/enchanted-gateway.webp',
     '/soulblueprint/art/celestial-scenes.webp',
     '/soulblueprint/reading-storage.js?v=2',
+    '/soulblueprint/reading-storage.js?v=3',
     '/soulblueprint/reading-backup.js?v=1',
     '/soulblueprint/view.html',
     '/soulblueprint/calculations.js',

@@ -1,0 +1,35 @@
+# A Moment Today | Release record
+
+## Roadmap and decisions
+
+1. Tested in Node. Keep the existing birthday calculator, local Astronomy Engine, local civil noon, handoff and companion store. Retain the familiar short reading, weekly outlook and extra controls in a disclosure after the continuous reading. No replacement of the lifetime report, other themes or master emblem.
+2. Implemented but unverified in browsers. Date picker, profile name handoff, local journal metadata and JSON export, illustrated reading, chart labels, reduced-motion rules and service worker precache update. Storage remains opt-in, with the existing key based on edition and birth details. People with identical details in the same edition share that key. Legacy journal entries retain their original fields.
+3. Release gate. Run the device checklist below, resolve failures and review the art before promotion. This is a review branch.
+4. Planned. Expand editorial variants and exact repetition checks across a month, give individual crowded planets keyboard-accessible labels, add dated retrograde station periods, validate more boundary cases and inventory the full lifetime report before adding any further systems.
+
+## Calculation conventions
+
+- Birthdays use the local civil date and a 28 February anniversary in ordinary years. The end date is inclusive. Remaining days are measured to the next birthday. The nine positions use reduced roots. The display preserves master 11, 22 or 33 for the year, including the universal root alongside the master. Personal and universal months and days use single digits. The optional calendar mode is not selected. Names use the existing Latin alphabet calculator. Pinnacles and challenges follow the shared inclusive age boundaries.
+- Civil day index is (Gregorian JDN + 49) modulo 60 with Jia Zi at zero. Local midnight starts the day. Clock hours use two-hour branches from 23:00, with no apparent solar time adjustment. Missing or ambiguous data suppress uncertain pillars. Solar longitude starts the year at 315 degrees and solar months every 30 degrees. Solar terms use 15 degrees. Today's year and month are sampled at local noon. Traditional animal pairs, trios and oppositions are branch relationships, not scores.
+- Lunar New Year uses the existing table first. ICU dates can disagree, especially near midnight. Lunar month/day is suppressed if the related year or astronomical new Moon day conflicts. Unverified outside the shared table. No lunar month is used to set the BaZi month.
+- Tropical geocentric positions at local noon. Natal comparison requires a resolved time and zone. Whole Sign houses require coordinates. Major aspects within two degrees. Retrograde status is the signed difference over one hour, not station timing. Four principal phases have a one-degree window. Remaining intervals use waxing or waning crescent or gibbous. The wheel is sign-oriented, not horizon-oriented. The Moon is schematic, not a local sky orientation.
+- Benchmark 00:00 UTC is a separate regression reference. Melbourne noon is 01:00 UTC in January. Compare only like instants.
+- Reference checks: https://www.hko.gov.hk/tc/gts/astron2027/files/2027cal02.pdf , https://pillarwise.io/bazi-chart/1981/05/03 , https://www.zodiacrune.com/bazi/hour-pillars/wei/ , https://mingpan.co/almanac/2027-01-01 .
+
+## Interpretation and artwork inventory
+
+- Operational baseline: calculations.js, ephemeris.js, reading-storage.js, synthesis.js, deep-model.js, companion.js and deep-view.js. Daily library covers work, choices, connection, creativity, balance, house prompts and lunar contacts. Birth-report libraries for planetary, aspect, house, numerology and animal readings remain separate. Full 73-section content audit is partial.
+- Partially supported: cycles.js supplies Chinese pillars and timing, story.js combines daily priorities, annual transitions, branch interactions, solar element and aspect tension. Tarot uses the Rider–Waite–Smith daily 1 through 9 correspondence. No random draw.
+- Implemented but unverified visually: illustrations.js has 12 original branch-animal paths, 22 Major Arcana line motifs indexed 0–21, a continuous Moon, Five Element diagram and two-ring aspect wheel. Only nine Major Arcana motifs are used in daily readings. Sign and planet symbols are font glyphs. Existing enchanted-gateway.webp and celestial-scenes.webp are referenced by shared CSS. No external image generation or remote runtime requests added.
+- Planned: individual illustrated Western signs, planets, numerological and master-number artwork, broader landscapes, separate elements and phase exports, paired variations and a richer synthesis graphic. Current line motifs are not full paintings.
+- Awaiting validated data and reviewed conventions: additional traditions and Gold Miner imports. Require source, attribution, licence, unique ID, review date, tags, supported convention, version, plain text and duplicate checks before accepting new material. No automated import or new Vedic, Human Design, Gene Keys, Mayan, Celtic, Ki or I Ching calculations.
+
+## Test record and backlog
+
+Run node soulblueprint/today/regression.cjs. Tests cover the supplied calendar and sky references, age transitions, leap anniversaries, DST gaps and overlaps, solar term boundary, lunar new year, angular orbs, title diversity, two profiles, journal metadata and opt-in storage via a test adapter. A minimal DOM stub checks rendering logic, not layout. Twelve consecutive titles are distinct for the fixture. Some annual and domain prompts still recur. No independent second ephemeris comparison has been performed.
+
+Pending before release: full app handoff, invalid/empty forms, adjacent dates, daylight rollover, real journal export and reload, older entries, profile switching, actual offline reinstall and cache upgrade, iOS Safari, Android, desktop, 320–430px widths and zoom, font fallback, contrast, keyboard and screen reader, reduced motion, broken images, chart collisions and performance. Review consecutive prose, not just titles. No public release or cross-theme rollout recorded.
+
+## Adult edition rollout
+
+This release supersedes the initial branch-only plan. soulblueprint, christmas, beyond-the-veil, hero-within, kpop-kosmic, tea, football, halloween, cinnamon share the illustrated daily controller, profile adapter, narrative, visuals and companion UI. Theme storage prefixes are preserved, including steeped for tea. All nine calendar and ephemeris source hashes match. Squishy keeps its separate child interface and the same birthday calculator. For future editions use the shared URLs and service worker allowlist from an adult edition, keeping the edition's own assets. Verification on physical iOS devices and offline installation remains outstanding.

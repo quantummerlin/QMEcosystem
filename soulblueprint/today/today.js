@@ -1,8 +1,10 @@
 (() => {
     'use strict';
+    const edition = location.pathname.split('/')[1];
+    const prefix = edition === 'soulblueprint' ? '' : (edition === 'tea' ? 'steeped' : edition) + '-';
 
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/soulblueprint/sw.js').catch(error => {
+        navigator.serviceWorker.register('/'+edition+'/sw.js').catch(error => {
             console.warn('Soul Blueprint offline setup failed.', error);
         });
     }
@@ -420,7 +422,7 @@
 };
     let focusDay = null;
     const focus = byId('daily-focus');
-    const focusKey = 'qm-today-focus';
+    const focusKey = prefix+'qm-today-focus';
     function updateFocus() {
         const prompt = focusDay && focusPrompts[focus.value]?.[focusDay - 1] || '';
         set('focus-prompt', prompt ? 'Personal Day ' + focusDay + ' · A practical action\n' + prompt : '');
@@ -472,7 +474,7 @@
             if (observations.sky) {
                 try {
                     const previousSky = window.QMEphemeris.sky({}, yesterday, zone);
-                    const before = previousSky.current.find(p => p.body === 'Moon');
+                    previousSky.phase=QMCalendar.phase(previousSky.phaseAngle);const before = previousSky.current.find(p => p.body === 'Moon');
                     const now = observations.sky.current.find(p => p.body === 'Moon');
                     if (before && now) lines.push('Moon: ' + before.sign + ' ' + before.degree.toFixed(1) + '° → ' + now.sign + ' ' + now.degree.toFixed(1) + '° at local noon.');
                     if (previousSky.phase !== observations.sky.phase) lines.push('Lunar phase: ' + previousSky.phase + ' → ' + observations.sky.phase + '.');
@@ -584,7 +586,7 @@
         }
 
         try {
-            const lastReading = readJSON('lastReading');
+            const lastReading = readJSON(prefix+'lastReading');
             if (lastReading?.birthDate) {
                 return {
                     name: lastReading.name,
@@ -634,9 +636,9 @@
         let sky;
         try {
             sky = window.QMEphemeris.sky({}, date, zone);
-            observations.sky = sky;
+            sky.phase=QMCalendar.phase(sky.phaseAngle); observations.sky = sky;
             set('sky-time', 'Local noon in ' + zone + ' (' + sky.timestamp + ').');
-            set('phase', 'Nearest of eight lunar phases · ' + sky.phase + ' (' + sky.phaseAngle.toFixed(1) + '°)');
+            set('phase', 'Lunar phase · ' + sky.phase + ' (' + sky.phaseAngle.toFixed(1) + '°)');
         } catch {
             set('sky-status', 'The sky calculation was unavailable for this date and time zone.');
             return observations;
@@ -703,7 +705,7 @@
             timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
         });
         set('reading-date', prettyDate.format(new Date(date + 'T12:00:00Z')));
-        viewDate = date; followsToday = date === localToday;
+        byId('pick').value=date;byId('pick').min=birthDate;viewDate = date; followsToday = date === localToday;
         byId('daily-date-previous').disabled = date <= birthDate;
         byId('daily-date-today').disabled = followsToday;
         set('personal', 'Personal Year ' + cycles.personalYear + ' · Month ' + cycles.personalMonth + ' · Day ' + cycles.personalDay);
@@ -715,14 +717,18 @@
             'Personal Day · ' + cycles.calculation.dayFormula
         ]);
         const observations = showSky({ birthDate, birthTime: fields.birthTime.value, birthZone }, date, zone);
-        writeDay(cycles, observations, birthDate);
+        const dailyStory = writeDay(cycles, observations, birthDate);
+        if(byId('daily-tea') && window.WhiteLabelEdition?.renderDaily){
+            try { WhiteLabelEdition.renderDaily(byId('daily-tea'), { ...cycles, dailyStory }); }
+            catch(error){console.warn('Edition activity unavailable',error);byId('daily-tea').replaceChildren();}
+        }
         focusDay = cycles.personalDay;
         updateFocus();
         writeChanges(cycles, observations, birthDate, zone);
         try {
-            const detailsProfile = { birthDate, birthTime: fields.birthTime.value, birthPlace, birthZone };
+            const detailsProfile = { name:fields.readerName.value.trim(), birthDate, birthTime: fields.birthTime.value, birthPlace, birthZone };
             const deep = window.QMDeepDaily.build({ cycles, profile: detailsProfile, observations });
-            window.QMDeepDailyView.render(byId('deep-daily'), deep, detailsProfile);
+            deep.book=QMCalendar.build(cycles,detailsProfile,observations);window.QMDeepDailyView.render(byId('deep-daily'), deep, detailsProfile);
         } catch (error) {
             console.warn('Detailed daily reading unavailable.', error);
             byId('deep-daily').textContent = 'The detailed reading is unavailable. Your daily essentials are still available below.';
@@ -738,6 +744,8 @@
     }
 
     const profile = savedProfile();
+    fields.readerName.value=profile.name||'';
+    byId('pick').onchange=e=>{const f=e.target;if(f.value&&f.validity.valid)renderReading(new Date(),true,f.value);else f.value=viewDate};
     byId('daily-date-previous').addEventListener('click', () => { if (viewDate) renderReading(new Date(), true, shiftDate(viewDate, -1)); });
     byId('daily-date-next').addEventListener('click', () => { if (viewDate) renderReading(new Date(), true, shiftDate(viewDate, 1)); });
     byId('daily-date-today').addEventListener('click', () => renderReading(new Date(), true));
@@ -763,7 +771,7 @@
     });
     const returnLink = byId('return-to-reading');
     if (handoff?.readingId) {
-        returnLink.href = '/soulblueprint/#resume-reading';
+        returnLink.href = '/'+edition+'/#resume-reading';
         returnLink.hidden = false;
     }
     if (profile.birthDate && fields.birthDate.value && fields.birthDate.validity.valid) {
@@ -772,6 +780,7 @@
     }
     form.addEventListener('submit', event => {
         event.preventDefault();
-        renderReading(new Date());
+        if(window.WhiteLabelEdition?.reveal && edition!=='tea') WhiteLabelEdition.reveal(edition==='christmas'?'Preparing today’s spark':'Preparing your daily reflection',()=>renderReading(new Date()),form);
+        else renderReading(new Date());
     });
 })();

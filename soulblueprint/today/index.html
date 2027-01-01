@@ -17,13 +17,18 @@
 <script src="/soulblueprint/vendor/astronomy.browser.min.js" defer></script>
 <script src="/soulblueprint/ephemeris.js?v=4" defer></script>
 <script src="/js/qm-profiles.js" defer></script>
-<script src="/soulblueprint/reading-storage.js?v=2" defer></script>
+<script src="/soulblueprint/reading-storage.js?v=3" defer></script>
 <script src="synthesis.js?v=2" defer></script>
 <link rel="stylesheet" href="deep.css?v=2">
 <script src="deep-model.js?v=2" defer></script>
-<script src="companion.js?v=2" defer></script>
-<script src="deep-view.js?v=3" defer></script>
-<script src="today.js?v=24" defer></script>
+<script src="companion.js?v=3" defer></script>
+<link rel="stylesheet" href="book.css?v=1">
+<script src="cycles.js?v=1" defer></script>
+<script src="illustrations.js?v=1" defer></script>
+<script src="story.js?v=1" defer></script>
+<script src="book.js?v=1" defer></script>
+<script src="deep-view.js?v=4" defer></script>
+<script src="today.js?v=25" defer></script>
 </head>
 <body class="qm-has-bottom-nav qm-today qm-moment">
     <header class="qm-art-hero">
@@ -41,7 +46,7 @@
     <form id="daily-form" class="qm-ornate-panel">
         <p id="profile-source" hidden></p>
         <p id="today-intro">Start with your birthday. You’ll get a theme for today, something to try and a question to come back to tonight.</p>
-        <label>Birth date <input name="birthDate" type="date" required></label>
+        <label>Name (optional) <input name="readerName" maxlength="100" autocomplete="off"></label><label>Birth date <input name="birthDate" type="date" required></label>
         <details id="settings">
             <summary>Birth time and place (optional)</summary>
             <div class="fields">
@@ -57,14 +62,16 @@
     </details>
     <div id="reading" hidden>
         <section class="qm-ornate-panel" aria-labelledby="theme">
-            <p class="daily-essence-label">Daily Essence</p>
+            
             <p id="reading-date" aria-live="polite"></p>
             <nav class="qm-day-date-nav" aria-label="Reading date">
                 <button type="button" id="daily-date-previous">‹ Previous</button>
                 <button type="button" id="daily-date-today">Today</button>
                 <button type="button" id="daily-date-next">Next ›</button>
             </nav>
-            <h2 id="theme" tabindex="-1"></h2>
+            <label class="pick">Choose date <input id="pick" type="date"></label><p id="reader"></p><h2 id="theme" tabindex="-1"></h2><blockquote id="opening"></blockquote></section>
+<div id="deep-daily"></div>
+<details class="qm-daily-full"><summary>Daily essentials and seven-day outlook</summary><section>
             <p id="reflection" class="daily-prose"></p>
             <h3>Try this today</h3>
             <p id="action" class="daily-prose"></p>
@@ -82,9 +89,7 @@
             <h3>Tonight, ask yourself</h3>
             <p id="evening" class="daily-prose"></p>
         </section>
-        <details class="qm-daily-full">
-            <summary>Explore your in-depth daily reading</summary>
-            <div id="deep-daily"></div>
+        
             <section class="qm-ornate-panel">
                 <h2>Where things meet</h2>
                 <p id="long-view" class="daily-prose"></p>

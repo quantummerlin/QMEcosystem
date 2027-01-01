@@ -1,6 +1,8 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'steeped-soul-blueprint-v153';
+const CACHE_NAME = 'steeped-soul-blueprint-v160';
+const SHARED_DAILY=["/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=1","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=1","/soulblueprint/today/book.js?v=1","/soulblueprint/today/deep-view.js?v=4","/soulblueprint/today/today.js?v=25"];
 const ASSETS_TO_CACHE = [
+    ...SHARED_DAILY,
     '/tea/edition.js?v=6',
     '/tea/flip-card.js?v=1',
     '/tea/flip-card.css?v=2',
@@ -119,7 +121,7 @@ self.addEventListener('fetch', (event) => {
     
     const url = new URL(event.request.url);
     
-    if (!url.pathname.startsWith('/tea/')) return;
+    if (!url.pathname.startsWith('/tea/') && !SHARED_DAILY.includes(url.pathname+url.search)) return;
 
     // Special handling for API calls to get reading data
     if (url.pathname.includes('/api/get-reading')) {

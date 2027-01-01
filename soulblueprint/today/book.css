@@ -1,0 +1,44 @@
+body.qm-moment #reading .book{max-width:42rem;margin:0 auto 2rem;text-align:left;line-height:1.75;overflow-wrap:anywhere;color:#efe8db}
+#reading .book>h2{font:400 clamp(1.55rem,5vw,2.1rem)/1.2 Georgia,serif;color:#f0cb91;margin:2rem 0 .9rem;border-top:1px solid #d4a65b55;padding-top:1.6rem;text-align:left}
+#reading .book>p{margin:0 0 1rem;text-align:left;font-size:1.04rem}
+#reading .book details{margin:1rem 0;padding:.65rem 0}
+#reading .book summary{cursor:pointer;color:#e6bf80}
+#reading .book .qm-ornate-panel{background:transparent;box-shadow:none;border:none;padding:.4rem 0;text-align:left}
+#reading .book .qm-ornate-panel:before,#reading .book .qm-ornate-panel:after{display:none}
+#reading .book .six,#reading .roots,#reading .periods,#reading .sequence,#reading .animals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;gap:.3rem;margin:1.15rem 0}
+#reading .book .six>div,#reading .roots>div,#reading .periods>div{border-bottom:1px solid #3a4248;padding:.55rem 0}
+#reading .book small{color:#cfc8bd;font-size:.8rem;line-height:1.35;display:block}
+#reading .book .six strong,#reading .roots strong{font:400 1.75rem Georgia,serif;color:#ecc98e;display:block;margin-top:.3rem}
+#reading .periods{grid-template-columns:repeat(4,minmax(0,1fr))}
+#reading .sequence{grid-template-columns:repeat(9,minmax(0,1fr));gap:1px}
+#reading [aria-current=step]{background:#9e0f1e;color:white;border-radius:.35rem}
+#reading [aria-current=step] small{color:white}
+#reading .animals{grid-template-columns:1fr 1fr}
+#reading .animals figure{margin:0}
+#reading .figure,#reading .moon{width:min(100%,340px);margin:.7rem auto;color:#eaca94}
+#reading .animals .figure{max-width:108px}
+#reading .moon{width:80px}
+#reading .book svg{display:block;width:100%;height:auto}
+#reading .book progress{display:block;width:100%;height:.65rem;accent-color:#d4a65b;margin:.7rem 0}
+#reading .book table{width:100%;table-layout:fixed;font-size:.87rem;text-align:left;border-collapse:collapse}
+#reading .book th:first-child{width:21%}
+#reading .book td,#reading .book th{border-bottom:1px solid #3a4248;padding:.45rem .2rem}
+#reading blockquote{margin:1.3rem auto;font:italic 1.18rem/1.6 Georgia,serif;color:#f2d5a6;text-align:center}
+#reading .pick{display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+#reading #pick{width:auto;max-width:100%;font-size:1rem}
+#reading #reader{overflow-wrap:anywhere;margin:1rem auto .25rem}
+@media(prefers-reduced-motion:no-preference){#reading .book .figure{animation:qmReveal .55s ease-out}@keyframes qmReveal{from{opacity:.35}to{opacity:1}}}
+@media(max-width:400px){#reading .book .six small{font-size:.73rem}#reading .book .periods small{font-size:.7rem}}
+#reading .threads,#reading .planet-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem auto 1.5rem}
+#reading .threads>div{padding:.5rem .65rem;border-left:2px solid #d4a65b;background:linear-gradient(90deg,#d4a65b12,transparent)}
+#reading .threads>div:nth-child(even){border-color:#80b2bb}
+#reading .planet-key>div{padding:.3rem .1rem;border-bottom:1px solid #3a4248}
+#reading .planet-key strong,#reading .threads strong{font-size:.95rem;font-weight:500;color:#f0d6ac}
+
+body.qm-today #reading .book,body.qm-today #reading .book>p{color:var(--text,#efe8db)}
+body.qm-today #reading .book :is(h2,h3,summary,strong,.figure,.moon),body.qm-today #reading blockquote{color:var(--qm-gold,#eaca94)}
+body.qm-today #reading .book small{color:var(--qm-muted,#cfc8bd)}
+body.qm-today #reading .book [aria-current=step] small{color:white}
+body.qm-today #reading .book .figure:has(svg[viewBox="0 0 300 300"]){background:#15191c;border-radius:50%;color:#f4d69c;padding:5px}
+body.qm-today #reading .book .deep-section{color:var(--text,#efe8db)}
+body.qm-today #reading .book .deep-section :is(p,label){color:inherit}
