@@ -29,3 +29,8 @@ body.qm-moment #reading .book{max-width:42rem;margin:0 auto 2rem;text-align:left
 #reading #reader{overflow-wrap:anywhere;margin:1rem auto .25rem}
 @media(prefers-reduced-motion:no-preference){#reading .book .figure{animation:qmReveal .55s ease-out}@keyframes qmReveal{from{opacity:.35}to{opacity:1}}}
 @media(max-width:400px){#reading .book .six small{font-size:.73rem}#reading .book .periods small{font-size:.7rem}}
+#reading .threads,#reading .planet-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem auto 1.5rem}
+#reading .threads>div{padding:.5rem .65rem;border-left:2px solid #d4a65b;background:linear-gradient(90deg,#d4a65b12,transparent)}
+#reading .threads>div:nth-child(even){border-color:#80b2bb}
+#reading .planet-key>div{padding:.3rem .1rem;border-bottom:1px solid #3a4248}
+#reading .planet-key strong,#reading .threads strong{font-size:.95rem;font-weight:500;color:#f0d6ac}
