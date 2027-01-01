@@ -1,6 +1,6 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'kpop-kosmic-soul-blueprint-v170';
-const SHARED_DAILY=['/soulblueprint/portrait.css?v=2','/soulblueprint/portrait.js?v=4','/soulblueprint/chapters.js?v=3',"/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=2","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=3","/soulblueprint/today/book.js?v=3","/soulblueprint/today/deep-view.js?v=5","/soulblueprint/today/today.js?v=26"];
+const CACHE_NAME = 'kpop-kosmic-soul-blueprint-v171';
+const SHARED_DAILY=['/soulblueprint/portrait.css?v=2','/soulblueprint/portrait.js?v=4','/soulblueprint/chapters.js?v=3',"/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=2","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=3","/soulblueprint/today/book.js?v=4","/soulblueprint/today/deep-view.js?v=5","/soulblueprint/today/today.js?v=26"];
 const ASSETS_TO_CACHE = [
     ...SHARED_DAILY,
     '/kpop-kosmic/art/stage-hero-480.webp',
@@ -56,9 +56,9 @@ const ASSETS_TO_CACHE = [
     '/kpop-kosmic/reading-backup.js?v=1',
     '/kpop-kosmic/view.html',
     '/kpop-kosmic/calculations.js',
-    '/kpop-kosmic/calculations.js?v=54',
+    '/kpop-kosmic/calculations.js?v=55',
     '/kpop-kosmic/vendor/astronomy.browser.min.js',
-    '/kpop-kosmic/ephemeris.js?v=4',
+    '/kpop-kosmic/ephemeris.js?v=5',
     '/kpop-kosmic/readings.js?v=51',
     '/kpop-kosmic/house-readings.js?v=51',
     '/kpop-kosmic/deep-house-readings.js?v=51',

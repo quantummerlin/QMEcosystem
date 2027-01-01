@@ -5290,8 +5290,8 @@
     <script src="/football/flip-card.js?v=1"></script>
 <script src="edition.js?v=6"></script>
     <script src="/football/vendor/astronomy.browser.min.js"></script>
-    <script src="/football/ephemeris.js?v=4"></script>
-    <script src="calculations.js?v=54"></script>
+    <script src="/football/ephemeris.js?v=5"></script>
+    <script src="calculations.js?v=55"></script>
     <script src="readings.js?v=51"></script>
     <script src="house-readings.js?v=51"></script>
     <script src="deep-house-readings.js?v=51"></script>
@@ -5919,7 +5919,7 @@
             document.getElementById('natalTimingNote').textContent = timing
                 ? (timing.exact ? (readings.astrology.houses
                     ? 'Natal planets use your birth time and Whole Sign houses.'
-                    : 'Natal planets use your birth time. Houses need a recognised birthplace.') + ' Black Moon Lilith is approximate.'
+                    : 'Natal planets use your birth time. Houses need a recognised birthplace.') + (readings.astrology.lilith ? ' Lilith uses the mean lunar apogee.' : ' Lilith unavailable.')
                     : 'Planet signs and lunar points use a date-only estimate. Add a birth time and recognised birthplace for chart angles and houses.')
                 : 'Planet signs use legacy estimates in this reading.';
             
@@ -6316,7 +6316,7 @@
                 config.readingTitles.moonPhase,
                 `${moonPhase.name} ${deepMoonPhase ? `- ${deepMoonPhase.title}` : ''}`,
                 deepMoonPhase ? deepMoonPhase.gifts.slice(0, 4) : (moonPhaseReading ? moonPhaseReading.keywords : []),
-                moonPhaseContent,
+                (readings.astrology.natalTiming?.exact && Number.isFinite(moonPhase.phaseAngle) ? '<p>'+moonPhase.illumination+' illuminated at birth · '+moonPhase.phaseAngle.toFixed(2)+'°</p>'+(moonPhase.name==='Waning Crescent'&&moonPhase.phaseAngle>=315?'<p>The final eighth of the cycle is also called the Balsamic Moon.</p>':'') : '') + moonPhaseContent,
                 deepMoonPhase ? deepMoonPhase.gifts : (moonPhaseReading ? moonPhaseReading.strengths : []),
                 deepMoonPhase ? deepMoonPhase.shadows : (moonPhaseReading ? moonPhaseReading.challenges : [])
             ));
@@ -6518,38 +6518,36 @@
                 []
             ));
             
-            // Black Moon Lilith - Enhanced with deep readings
-            const lilith = readings.astrology.lilith || { name: 'Aries' };
-            const lilithReading = LILITH_SIGN_READINGS ? LILITH_SIGN_READINGS[lilith.name] : null;
-            const deepLilith = typeof DEEP_LILITH_READINGS !== 'undefined' ? DEEP_LILITH_READINGS[lilith.name] : null;
-            
-            // Build comprehensive Lilith content
-            let lilithContent = '';
-            if (deepLilith) {
-                lilithContent = `<p><strong>${deepLilith.hook.replace(/this soul/gi, userData.name)}</strong></p>\n\n`;
-                lilithContent += `<em>Suppressed Power:</em> ${deepLilith.suppressedPower.replace(/this soul|this child/gi, userData.name)}\n\n`;
-                lilithContent += `<em>How It Manifests:</em> ${deepLilith.howItManifests.replace(/this soul|this child/gi, userData.name)}\n\n`;
-                lilithContent += `<em>Shadow Work:</em> ${deepLilith.shadowWork.replace(/this soul|this child/gi, userData.name)}\n\n`;
-                lilithContent += `<em>Reclaimed Gift:</em> ${deepLilith.reclaimedGift.replace(/this soul|this child/gi, userData.name)}\n\n`;
-                lilithContent += `<em>Sexual Expression:</em> ${deepLilith.sexualExpression.replace(/this soul|this child/gi, userData.name)}\n\n`;
-                lilithContent += `<em>In Relationships:</em> ${deepLilith.relationships.replace(/this soul|this child/gi, userData.name)}\n\n`;
-                lilithContent += `<em>Spiritual Meaning:</em> ${deepLilith.spiritualMeaning.replace(/this soul|this child/gi, userData.name)}\n\n`;
-                lilithContent += `<p><strong>Affirmation:</strong> <em>"${deepLilith.affirmation}"</em></p>`;
-            } else if (lilithReading) {
-                lilithContent = lilithReading.reading;
-            } else {
-                lilithContent = `Lilith in ${lilith.name} reveals inner strength waiting to blossom.`;
+            // The existing card slot stays in place even without a timed chart.
+            const lilith = readings.astrology.lilith;
+            const methods = readings.astrology.lilithMethods || [];
+            const describeApogee = row => {
+                const placement = row.sign + ' ' + (Math.floor(row.degree*100)/100).toFixed(2) + '°' + (row.house ? ' · House ' + row.house : '');
+                const links = row.links.map(x => '<p>' + x.body + ' · ' + x.name + ' · ' + x.orb.toFixed(2) + '° from exact</p>').join('');
+                return '<h4>' + row.label + ' · ' + placement + '</h4>' + (links || '<p>No major natal aspect within 2°.</p>');
+            };
+            const prompts = ['taking the lead','keeping a familiar routine','asking a difficult question','making time for home','showing work you care about','deciding what is good enough','negotiating a fair agreement','keeping something private','exploring an unfamiliar idea','setting a long term goal','disagreeing with a group','making space for imagination'];
+            let lilithContent = lilith && methods.length ? '<div class="qm-map">' +
+                '<p>Black Moon Lilith marks the far end of the Moon’s orbit.</p>' +
+                '<p>We use the mean position for this reflection.</p>' + describeApogee(methods[0]) +
+                '<p>Think of a time you held back from ' + prompts[Math.floor(lilith.longitude / 30)] + '.</p>' +
+                '<p>What would you have chosen if you had felt free to disagree?</p>' +
+                '<details><summary>Compare the three methods</summary>' +
+                '<p>Mean follows the slow movement of the lunar orbit, projected onto the zodiac.</p>' +
+                methods.slice(1).map(row=>describeApogee(row)+'<p>'+(row.label.startsWith('True')?'True uses the Moon’s position and speed at birth to fit an instantaneous orbit.':'Interpolated uses the Moon’s longitude at four nearby passages through apogee.')+'</p>').join('') +
+                (methods.length<3?'<p>One or more methods are unavailable.</p>':'') +
+                '<p>These are different definitions of a calculated point.</p><p>The word True describes a method and does not guarantee greater accuracy.</p>' +
+                '<p>Positions use the tropical zodiac and local Astronomy Engine data.</p><p>Whole Sign houses appear when the birth location is known.</p><p>Aspect distances use a 2° limit.</p></details></div>' :
+                '<p>Black Moon Lilith is unavailable for this reading.</p><p>Check the birth time and time zone.</p>';
+            if(lilith && typeof DEEP_LILITH_READINGS !== 'undefined'){
+                const story=DEEP_LILITH_READINGS[lilith.name];
+                if(story){
+                    const fields=['hook','suppressedPower','howItManifests','shadowWork','reclaimedGift','sexualExpression','relationships','spiritualMeaning','affirmation'];
+                    lilithContent += '<details><summary>Traditional reflection on '+lilith.name+'</summary>'+fields.filter(k=>story[k]).map(k=>'<p>'+story[k].replace(/this soul|this child/gi,'this person')+'</p>').join('')+'</details>';
+                }
             }
-            
-            celestialSection.appendChild(createReadingCard(
-                'Lilith - Hidden Strength',
-                deepLilith ? `${lilith.name} - ${deepLilith.archetype}` : lilith.name,
-                deepLilith ? [deepLilith.archetype] : (lilithReading ? lilithReading.keywords : ['Strength', 'Independence', 'Authenticity']),
-                lilithContent,
-                [],
-                []
-            ));
-            
+            celestialSection.appendChild(createReadingCard('Black Moon Lilith',lilith ? 'Mean · '+lilith.name : 'Position unavailable',[],lilithContent,[],[]));
+
             // Uranus - Revolutionary Energy
             const deepUranus = typeof DEEP_URANUS_READINGS !== 'undefined' ? DEEP_URANUS_READINGS[uranusSign.name] : null;
             

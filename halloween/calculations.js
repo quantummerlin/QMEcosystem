@@ -1105,25 +1105,6 @@ function calculateChiron(birthDate) {
     return ZODIAC_SIGNS[signIndex];
 }
 
-function calculateLilith(birthDate) {
-    // Black Moon Lilith (Mean Lunar Apogee) - 8.85 year cycle
-    // Lilith moves ~40.7 degrees per year (prograde)
-    
-    // Reference: Jan 1, 2000 Lilith was at approximately 265 degrees (Sagittarius)
-    // Verified against Swiss Ephemeris
-    const refDate = new Date('2000-01-01T00:00:00Z');
-    const refLongitude = 265; // Sagittarius
-    
-    const daysSinceRef = (new Date(birthDate) - refDate) / (1000 * 60 * 60 * 24);
-    const lilithDailyMotion = 0.1114; // degrees per day
-    
-    let longitude = refLongitude + (daysSinceRef * lilithDailyMotion);
-    longitude = ((longitude % 360) + 360) % 360;
-    
-    const signIndex = Math.floor(longitude / 30);
-    return ZODIAC_SIGNS[signIndex];
-}
-
 function calculateMidheaven(birthDate, birthTime, location = 'default', birthOffset) {
     if (!birthTime) {
         return { name: 'Unknown', note: 'Birth time required' };
@@ -1649,7 +1630,8 @@ function calculateAllReadings(userData, temporalOptions = {}) {
     const northNode = lunar ? point(lunar.northNode) : calculateNorthNode(birthDate);
     const southNode = lunar ? point(lunar.southNode) : calculateSouthNode(northNode);
     const chiron = natal ? null : calculateChiron(birthDate);
-    const lilith = lunar ? point(lunar.meanApogee) : calculateLilith(birthDate);
+    const lilithMethods = natal?.exact && ephemeris.blackMoon ? ephemeris.blackMoon(birthInstant,natal.current,angles?.ascendant) : [];
+    const lilith = point(lilithMethods[0]?.longitude);
     const midheaven = natal ? point(angles?.midheaven) || { name: 'Unknown' }
         : calculateMidheaven(birthDate, birthTime, location);
     const imumCoeli = Number.isFinite(midheaven.longitude) ? point((midheaven.longitude + 180) % 360) : null;
@@ -1763,7 +1745,7 @@ function calculateAllReadings(userData, temporalOptions = {}) {
             northNodeHouse,
             southNodeHouse,
             chiron,
-            lilith,
+            lilith, lilithMethods,
             midheaven,
             imumCoeli,
             descendant,
@@ -1816,3 +1798,4 @@ if (typeof module !== 'undefined' && module.exports) {
         // ... export all functions
     };
 }
+

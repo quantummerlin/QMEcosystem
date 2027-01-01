@@ -1,10 +1,10 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v164';
+const CACHE_NAME = 'soul-blueprint-v165';
 const ASSETS_TO_CACHE = ['/soulblueprint/portrait.css?v=2','/soulblueprint/portrait.js?v=4','/soulblueprint/chapters.js?v=3',
     '/soulblueprint/today/cycles.js?v=1',
     '/soulblueprint/today/illustrations.js?v=1',
     '/soulblueprint/today/story.js?v=3',
-    '/soulblueprint/today/book.js?v=3',
+    '/soulblueprint/today/book.js?v=4',
     '/soulblueprint/today/book.css?v=2',
     '/soulblueprint/',
     '/soulblueprint/index.html',
@@ -34,9 +34,9 @@ const ASSETS_TO_CACHE = ['/soulblueprint/portrait.css?v=2','/soulblueprint/portr
     '/soulblueprint/reading-backup.js?v=1',
     '/soulblueprint/view.html',
     '/soulblueprint/calculations.js',
-    '/soulblueprint/calculations.js?v=54',
+    '/soulblueprint/calculations.js?v=55',
     '/soulblueprint/vendor/astronomy.browser.min.js',
-    '/soulblueprint/ephemeris.js?v=4',
+    '/soulblueprint/ephemeris.js?v=5',
     '/soulblueprint/readings.js?v=51',
     '/soulblueprint/house-readings.js?v=51',
     '/soulblueprint/deep-house-readings.js?v=51',

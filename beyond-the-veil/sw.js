@@ -1,6 +1,6 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'beyond-the-veil-soul-blueprint-v170';
-const SHARED_DAILY=['/soulblueprint/portrait.css?v=2','/soulblueprint/portrait.js?v=4','/soulblueprint/chapters.js?v=3',"/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=2","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=3","/soulblueprint/today/book.js?v=3","/soulblueprint/today/deep-view.js?v=5","/soulblueprint/today/today.js?v=26"];
+const CACHE_NAME = 'beyond-the-veil-soul-blueprint-v171';
+const SHARED_DAILY=['/soulblueprint/portrait.css?v=2','/soulblueprint/portrait.js?v=4','/soulblueprint/chapters.js?v=3',"/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=2","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=3","/soulblueprint/today/book.js?v=4","/soulblueprint/today/deep-view.js?v=5","/soulblueprint/today/today.js?v=26"];
 const ASSETS_TO_CACHE = [
     ...SHARED_DAILY,
     '/beyond-the-veil/casebook/',
@@ -48,9 +48,9 @@ const ASSETS_TO_CACHE = [
     '/beyond-the-veil/reading-backup.js?v=1',
     '/beyond-the-veil/view.html',
     '/beyond-the-veil/calculations.js',
-    '/beyond-the-veil/calculations.js?v=54',
+    '/beyond-the-veil/calculations.js?v=55',
     '/beyond-the-veil/vendor/astronomy.browser.min.js',
-    '/beyond-the-veil/ephemeris.js?v=4',
+    '/beyond-the-veil/ephemeris.js?v=5',
     '/beyond-the-veil/readings.js?v=51',
     '/beyond-the-veil/house-readings.js?v=51',
     '/beyond-the-veil/deep-house-readings.js?v=51',

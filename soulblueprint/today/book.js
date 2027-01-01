@@ -47,7 +47,58 @@ window.QMBook=({container,model:m,profile,context,store,day,synthesis,life,missi
  const item=el('div');item.append(el('strong',symbols[i]+' '+x.body),el('small','♈♉♊♋♌♍♎♏♐♑♒♓'[Math.floor(x.longitude/30)]+' '+x.sign+' '+x.degree.toFixed(2)+'°'));key.append(item);
  }
  const phase=el('progress');phase.max=360;phase.value=a.angle;phase.setAttribute('aria-label','Lunar elongation through cycle');
- container.append(art(I.moon(a.angle),'moon'),p(m.sky.phase+' · '+(m.sky.illumination==null?'illumination unavailable':m.sky.illumination+'% illuminated at local noon')),phase,el('small','The bar tracks the cycle from one new moon to the next.'));
+ let comparison;
+ try{comparison=window.QMEphemeris.resonance(profile,m.date,m.zone)}catch{}
+ if(comparison?.birth){
+ const {birth:b,current:q,match,days,returnAt,gap}=comparison;
+ container.append(heading('Your Lunar Resonance'));
+ const moons=el('div',null,'animals');
+ for(const [label,x] of [['At birth',b],['Local noon',q]]){
+  const figure=el('figure');
+  const theta=Math.acos(Math.max(-1,Math.min(1,1-x.lit/50)))*180/Math.PI;
+  figure.append(el('strong',label),art(I.moon(x.phaseAngle<180?theta:360-theta),'moon'),el('figcaption',x.phase),el('small',x.lit.toFixed(2)+'% lit'));
+  moons.append(figure);
+ }
+ container.append(moons,phase,el('small','The bar follows the selected day’s lunar cycle.'));
+ const balsamic=x=>x.phase==='Waning Crescent'&&x.phaseAngle>=315;
+ if(balsamic(b))container.append(p('You were born in the last eighth of the lunar cycle.'),p('In astrology this is called the Balsamic Moon.'));
+ const same=match==='same';
+ container.append(p(same?'The two Moons share a broad phase.':match==='opposite'?'These phases sit on opposite sides of the lunar cycle.':'These two phases mark different parts of the lunar cycle.'),
+ p('At noon the two phase angles are '+gap.toFixed(2)+'° apart.'));
+ if(returnAt){
+  const clock=new Intl.DateTimeFormat('en-AU',{timeZone:m.zone,day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(Math.round(Date.parse(returnAt)/60000)*60000));
+  container.append(el('h3',days===0?'Phase return on this date':'Phase return in '+days+(days===1?' day':' days')),p(clock+' · '+m.zone));
+ }
+ const dayActions=['','start one small piece','ask someone what would be helpful','explain one idea in your own words','write a short list of steps','try a different approach','offer one specific kindness','check the detail you are least sure of','choose a limit on your time','finish one loose end'];
+ const waning=q.phaseAngle>180;
+ const repeat=reduceToSingleDigit(m.life,false)===reduceToSingleDigit(c.personalYear,false);
+ const d=dayActions[c.personalDay];
+ const invitation=match==='opposite'?'What would happen if you tried the opposite of your usual first move?':
+ same&&waning&&c.personalYear===9?'What have you learnt enough about to share with someone else?':
+ same&&waning?'Which unfinished task could you leave a little lighter than you found it?':
+ same?'Which familiar way of starting would help you today?':
+ waning?'What could you simplify before you take on anything else?':'What is worth giving a little more time to grow?';
+ container.append(p('Life Path '+m.life+' · Personal Year '+c.personalYear+' · Personal Month '+c.personalMonth+' · Personal Day '+c.personalDay),
+ p(repeat?'Your Life Path and year share a root number, bringing the theme of '+m.yearTheme.toLowerCase()+' into focus.':'Your year suggests '+m.yearTheme.toLowerCase()+' while your month suggests '+m.monthTheme.toLowerCase()+'.'),
+ p(invitation));
+ if(d)container.append(p('For Personal Day '+c.personalDay+', try to '+d+'.'));
+ const more=fold('How the Moons compare',p('At birth · '+b.phaseAngle.toFixed(2)+'° · '+b.zone),p('At noon · '+q.phaseAngle.toFixed(2)+'° · '+m.zone),
+ p('A phase return is the moment the angle from Sun to Moon repeats.'),p('The search starts with the selected local date and includes morning returns.'),p('The countdown counts calendar days.'),p('The drawings show the lit fraction in a fixed orientation.'),p('The reflection is symbolic.'));
+ if(days===0)more.append(p('The return falls on this date even if it occurs before noon.'));
+ if(balsamic(b))more.append(p('Balsamic here means a waning crescent in the final 45° before a new Moon.'));
+ if(c.personalYear===9&&c.personalMonth===1)container.append(p('As one chapter closes, Personal Month 1 offers a small beginning.'),p('What could someone else start with the help of what you have already finished?'));
+ container.append(more);
+ const apogee=window.QMEphemeris.lunarPoints(new Date(b.timestamp)).meanApogee;
+ const contacts=window.QMEphemeris.transits([{body:'Mean Black Moon Lilith',longitude:apogee}],a.now);
+ if(contacts.length){
+  const contact=contacts[0];
+  container.append(fold('A connection with natal Lilith',p(contact.transiting+' · '+contact.aspect+' · '+contact.orb.toFixed(2)+'° from exact'),
+   p('This is the closest major angle within 2° of your natal Mean Black Moon Lilith at local noon.'),
+   p('As a reflection on independence, where would you like to say what you want more clearly?')));
+ }
+ }else{
+ container.append(art(I.moon(a.angle),'moon'),p(m.sky.phase+' · '+(m.sky.illumination==null?'illumination unavailable':m.sky.illumination+'% illuminated at local noon')),phase,el('small','The bar tracks the cycle from one new moon to the next.'),p('A birth time and time zone are needed to compare lunar phases.'));
+ }
  const close=m.aspects[0];
  const themes={Sun:'what you want',Moon:'what helps you feel at home',Mercury:'how you explain things',Venus:'what you value',Mars:'where you put your effort',Jupiter:'what you want to learn',Saturn:'what you have promised',Uranus:'what you want to change',Neptune:'what you imagine',Pluto:'what you are ready to leave behind'};
  if(close){
@@ -92,3 +143,4 @@ window.QMBook=({container,model:m,profile,context,store,day,synthesis,life,missi
  const note=fold('Calculation transparency',p('Personal Years start on your birthday. A 29 February birthday uses 28 February in ordinary years. The calendar-year alternative in the shared engine is unused here. Personal Years retain 11, 22 and 33. Universal Years show master values beside their reduced roots. Months and days use roots. Name values count A to Z only.'),p('The shared Lunar New Year table takes priority over device calendars. Lunar month and day appear when the device calendar agrees with the calculated new Moon day in China. BaZi uses apparent solar longitude, changing years at 315° and months every 30° thereafter. The 24 terms span 15° each. Days change at civil midnight. Hours use the recorded local clock, without a solar time correction. Uncertain pillars are omitted.'),p('Sky reference · '+m.zone+' at noon. The four principal phases use a 1° window and intervening phases follow elongation. Retrograde motion compares longitudes 30 minutes either side of noon.'),personal,why,integrity);
  container.append(fold('Soul Journal',journal),note,heading('Today’s Intention'),p(S.intention),el('blockquote',S.closing));
 };
+

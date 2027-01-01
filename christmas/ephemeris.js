@@ -123,12 +123,91 @@ function populateBirthplaces(list) {
     }));
 }
 
-function lunarPhase(at) {
-    const angle = root.Astronomy.MoonPhase(at);
-    const names = ['New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous', 'Full Moon', 'Waning Gibbous', 'Last Quarter', 'Waning Crescent'];
-    return { phase: names[Math.round(angle / 45) % 8], phaseAngle: angle };
+function phaseName(degrees) {
+    const a=normalize(degrees),q=Math.round(a/90);
+    return Math.abs(90*q-a)<=1 ? ['New Moon','First Quarter','Full Moon','Last Quarter'][q%4]
+      : ['Waxing Crescent','Waxing Gibbous','Waning Gibbous','Waning Crescent'][Math.floor(a/90)];
 }
-
+function lunarPhase(at) {
+    const A=root.Astronomy, phaseAngle=A.MoonPhase(at);
+    return {phase:phaseName(phaseAngle),phaseAngle,lit:100*A.Illumination('Moon',at).phase_fraction};
+}
+// At local noon compare elongations. Search from before the start of the
+// civil day so a morning return is still shown in the afternoon.
+function resonance(profile,date,zone){
+    const A=root.Astronomy, birth=natal(profile), noon=instant(date,'12:00',zone);
+    const current=lunarPhase(noon);
+    if(!birth)return {current};
+    const gap=Math.abs(normalize(current.phaseAngle-birth.phaseAngle+180)-180);
+    const match=current.phase===birth.phase?'same':phaseName(birth.phaseAngle+180)===current.phase?'opposite':'different';
+    const fmt=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
+    const civil=d=>{const p=Object.fromEntries(fmt.formatToParts(d).map(v=>[v.type,v.value]));return p.year+'-'+p.month+'-'+p.day};
+    const result={birth,current,match,gap};
+    try{
+        let search=new Date(+noon-36*3600000);
+        for(let i=0;i<2;i++){
+            const hit=A.SearchMoonPhase(birth.phaseAngle,search,34)?.date;
+            if(!hit)break;
+            const day=civil(hit);
+            if(day>=date){
+                if(Math.abs(normalize(A.MoonPhase(hit)-birth.phaseAngle+180)-180)<0.001){
+                    result.returnAt=hit.toISOString();
+                    result.days=(Date.parse(day)-Date.parse(date))/86400000;
+                }
+                break;
+            }
+            search=new Date(+hit+86400000);
+        }
+    }catch{/* A comparison remains useful without a solved return. */}
+    return result;
+}
+// Model-specific interpolation of geocentric apogee longitudes. Unwrap
+// about the lower bracket before interpolating four events across Aries.
+function interpolatedApogee(at){
+    const A=root.Astronomy,points=[];
+    let apsis=A.SearchLunarApsis(new Date(+at-68*86400000));
+    for(let k=0;k<12;k++){
+        if(apsis.kind===A.ApsisKind.Apocenter){
+            const x=apsis.time.date;
+            points.push({x:+x,y:A.Ecliptic(A.GeoMoon(apsis.time)).elon});
+            if(points.length>=4&&points[points.length-2].x>+at)break;
+        }
+        apsis=A.NextLunarApsis(apsis);
+    }
+    const j=points.findIndex(p=>p.x>+at);
+    if(j<2||j+1>=points.length)return null;
+    const batch=points.slice(j-2,j+2),base=batch[1].y;
+    return normalize(base+batch.reduce((sum,p)=>sum+(normalize(p.y-base+180)-180)*
+        batch.reduce((w,q)=>p===q?w:w*(+at-q.x)/(p.x-q.x),1),0));
+}
+function blackMoon(at,positions,ascendant){
+    const A=root.Astronomy;
+    const rows=[];
+    const add=(label,lon)=>{
+        if(!Number.isFinite(lon))return;
+        const index=Math.floor(lon/30),links=[];
+        for(const b of positions){
+            const sep=Math.abs(normalize(lon-b.longitude+180)-180);
+            for(const [angle,name] of [[0,'conjunction'],[60,'sextile'],[90,'square'],[120,'trine'],[180,'opposition']]){
+                const orb=Math.abs(sep-angle);
+                if(orb<=2)links.push({body:b.body,orb,name});
+            }
+        }
+        const house=Number.isFinite(ascendant)?1+(index-Math.floor(ascendant/30)+12)%12:null;
+        rows.push({label,longitude:lon,sign:signs[index],degree:lon%30,house,links:links.sort((a,b)=>a.orb-b.orb)});
+    };
+    add('Mean',lunarPoints(at).meanApogee);
+    try{
+        // Eccentricity vector e = (v cross h)/mu - r/|r|. Apogee lies opposite e.
+        const state=A.RotateState(A.Rotation_EQJ_ECT(at),A.GeoMoonState(at));
+        const r=[state.x,state.y,state.z],v=[state.vx,state.vy,state.vz];
+        const mu=A.MassProduct('Earth')+A.MassProduct('Moon');
+        const e=cross(v,cross(r,v)).map((x,i)=>x/mu-r[i]/Math.hypot(...r));
+        if(Math.hypot(...e)>1e-8)add('True (osculating)',degreesOf(-e[1],-e[0]));
+    }catch{}
+    try{add('Interpolated',interpolatedApogee(at))}catch{}
+    return rows;
+}
 function natal(profile, { allowApproximate = false } = {}) {
     const zone = birthZoneFor(profile);
     const hasTime = Boolean(profile.birthTime && zone);
@@ -176,7 +255,7 @@ function readingNatal(profile, zodiac, moonPhases) {
     ]));
     const moonPhase = {
         ...moonPhases.find(entry => entry.name === data.phase),
-        name: data.phase,
+        name: data.phase, phaseAngle:data.phaseAngle, illumination:data.lit.toFixed(2)+"%",
         dayInCycle: (data.phaseAngle / 360 * 29.53058867).toFixed(1)
     };
     return { ...data, placements, moonPhase, location: birthLocation(profile.birthPlace) };
@@ -239,9 +318,14 @@ function lunarPoints(at) {
     const northNode = degreesOf(pole[0], -pole[1]);
     const t = A.MakeTime(at).tt / 36525;
     // Mean lunar perigee, Meeus Astronomical Algorithms ch. 47, plus 180°.
-    const meanApogee = normalize(263.3532465 + t*(4069.0137287 + t*(-0.01032 + t*(-1/80053 + t/18999000))));
+    const longitude = normalize(263.3532465 + t*(4069.0137287 + t*(-0.01032 + t*(-1/80053 + t/18999000))));
+    // Project the mean lunar orbit to the ecliptic of date.
+    const node=normalize(125.0445479+t*(-1934.1362891+t*(0.0020754+t*(1/467441-t/60616000))));
+    const u=(longitude-node)*radians;
+    const meanApogee=normalize(node+degreesOf(Math.sin(u)*Math.cos(5.145396*radians),Math.cos(u)));
     return { northNode, southNode: normalize(northNode + 180), meanApogee };
 }
 
-root.QMEphemeris = { instant, chart, transits, sky, natal, birthZoneFor, birthLocation, populateBirthplaces, readingNatal, birthInputIssue, chartAngles, lunarPoints };
+root.QMEphemeris = { resonance, phaseName, blackMoon, instant, chart, transits, sky, natal, birthZoneFor, birthLocation, populateBirthplaces, readingNatal, birthInputIssue, chartAngles, lunarPoints };
 })(globalThis);
+

@@ -1,6 +1,6 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'steeped-soul-blueprint-v170';
-const SHARED_DAILY=['/soulblueprint/portrait.css?v=2','/soulblueprint/portrait.js?v=4','/soulblueprint/chapters.js?v=3',"/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=2","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=3","/soulblueprint/today/book.js?v=3","/soulblueprint/today/deep-view.js?v=5","/soulblueprint/today/today.js?v=26"];
+const CACHE_NAME = 'steeped-soul-blueprint-v171';
+const SHARED_DAILY=['/soulblueprint/portrait.css?v=2','/soulblueprint/portrait.js?v=4','/soulblueprint/chapters.js?v=3',"/soulblueprint/reading-storage.js?v=3","/soulblueprint/today/companion.js?v=3","/soulblueprint/today/book.css?v=2","/soulblueprint/today/cycles.js?v=1","/soulblueprint/today/illustrations.js?v=1","/soulblueprint/today/story.js?v=3","/soulblueprint/today/book.js?v=4","/soulblueprint/today/deep-view.js?v=5","/soulblueprint/today/today.js?v=26"];
 const ASSETS_TO_CACHE = [
     ...SHARED_DAILY,
     '/tea/edition.js?v=6',
@@ -35,9 +35,9 @@ const ASSETS_TO_CACHE = [
     '/tea/reading-backup.js?v=1',
     '/tea/view.html',
     '/tea/calculations.js',
-    '/tea/calculations.js?v=54',
+    '/tea/calculations.js?v=55',
     '/tea/vendor/astronomy.browser.min.js',
-    '/tea/ephemeris.js?v=4',
+    '/tea/ephemeris.js?v=5',
     '/tea/readings.js?v=51',
     '/tea/house-readings.js?v=51',
     '/tea/deep-house-readings.js?v=51',
