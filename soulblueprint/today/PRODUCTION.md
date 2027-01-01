@@ -75,3 +75,7 @@ Node tests cover 90 profiles, six roles, ties, missing times, separate name and 
 Eight adult chapters reuse existing card positions. Compare each timed longitude to the Sun, Moon, Mercury, Venus and Mars excluding itself. Select the lowest absolute orb using calculateAspect (8 degree maximum). No extra aspect cards or stored data changes. Missing timing uses sign estimates only.
 Artwork inventory adds a shared inline SVG, two concentric longitude rings with 30 degree ticks. Interpretation inventory adds eight stories, twelve sign approaches, four exercises per planet and five symbolic angle prompts.
 Tested 384 card outputs including date-only readings and the five angles. Browser review, print and offline upgrades remain on the checklist alongside the identity library and reader feedback.
+
+## Full Blueprint | Identity v2
+Shared portrait and four chapter introductions use existing natal and numerology data. Inline Sun, Moon, horizon and Life Path icons open separate reflection prompts. No new storage, scores or requests. Sixteen Sun and Moon element pairings, twelve sign profiles and the existing Life Path library. Same name convention as the calculator, vowels AEIOU only for Soul Urge. Birth time or angle missing hides the Rising prompt. Missing time marks estimates.
+Tested 144 generated profiles, name changes, missing times and 97 Sun and Moon combinations. Remaining checks include physical mobile Safari, offline upgrade and print.

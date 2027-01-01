@@ -116,23 +116,88 @@ function lines(scope){
   }
  }
 }
+// Sign-specific prompts for three different situations, in zodiac order.
+const identityTraits=[
+ ['Initiative','choosing your own starting point','a short burst of movement','suggesting a first move'],
+ ['Steadiness','building something that lasts','a familiar rhythm you can count on','taking time to get your bearings'],
+ ['Curiosity','finding a fresh way to explain things','talking it through with someone','asking a question that gets people talking'],
+ ['Belonging','making a place feel like home','time with someone you trust','making sure nobody feels left out'],
+ ['Expression','putting your own stamp on a project','hearing what someone genuinely enjoyed','sharing something you are excited about'],
+ ['Usefulness','making a tricky task easier','putting one small thing in order','noticing a practical detail others missed'],
+ ['Fairness','finding a solution both people can live with','a calm conversation without interruptions','making space for a second opinion'],
+ ['Depth','understanding what lies behind a choice','privacy before you talk about a feeling','listening for what has yet to be said'],
+ ['Discovery','exploring a question beyond your usual world','a change of scene','bringing a bigger possibility into the conversation'],
+ ['Direction','turning a distant goal into something reachable','a clear plan for what comes next','clarifying what everyone is working towards'],
+ ['Independence','trying an idea that challenges a familiar rule','space to think in your own way','asking why the group does things this way'],
+ ['Imagination','giving an idea a form others can feel','quiet time with music or a story','picking up on the mood in the room']
+];
+// Sun element by Moon element. A concrete situation for each pairing.
+const pairings=[
+ ['A new challenge might lift your spirits as well as spark your interest. How do you tell excitement from a promise you want to keep?',
+ 'You might love a bold start and still want a predictable evening. Which routine would make a new adventure easier?',
+ 'A quick yes can come before you have talked the idea through. Who could help you hear your own doubts?',
+ 'You might want to go first and still need reassurance. What would you like someone to say before you begin?'],
+ ['You may want a reliable result but feel better once something is in motion. What could you try without changing the whole plan?',
+ 'A familiar way of doing things can feel comforting long after it stops being useful. If you were starting again, which part would you keep?',
+ 'A plan may look solid on paper and still leave you wanting a conversation. Whose question could change one detail?',
+ 'A practical solution can leave a feeling untouched. When did you last want someone to listen before offering a fix?'],
+ ['Talking through every option might leave you restless. Which one could you try before the next conversation?',
+ 'You can enjoy exploring possibilities and still crave a firm arrangement. What needs to be settled by tonight?',
+ 'Another perspective can bring relief or simply add another choice. What would count as enough information?',
+ 'An explanation may make sense before it feels right. What do you notice when you give yourself a quiet evening to decide?'],
+ ['You might care deeply about how someone feels and still want to act quickly. What could you ask before jumping in?',
+ 'A small reliable gesture can say something that is hard to put into words. Which one would you welcome on a difficult day?',
+ 'You might sense a change in the room and want to talk about it straight away. How could you check your impression gently?',
+ 'When someone shares a worry, their mood can linger. What helps you tell their feelings apart from your own?']
+];
+function identity(r){
+ const a=r.astrology,n=r.numerology,timed=!!a.natalTiming?.exact;
+ const index=k=>signs.indexOf(a[k+'Sign']?.name);
+ const s=index('sun'),m=index('moon'),u=timed?index('rising'):-1;
+ if(s<0||m<0)return {html:'',notes:{}};
+ const sun=identityTraits[s],moon=identityTraits[m],rise=identityTraits[u];
+ const label=(name,i)=>name+' in '+signs[i]+(timed?'':' (estimated)');
+ const house=k=>timed&&areas[a.planetHouses?.[k]];
+ const question=(k,otherwise)=>house(k)?'Think about '+house(k)+' (House '+a.planetHouses[k]+').':otherwise;
+ const path=themes[n.lifePath],urge=themes[n.soulUrge],outer=themes[n.personality];
+ const notes={
+ sun:question('sun','Think of a decision you made without asking for advice.')+' If '+sun[1]+' mattered most, which option would you choose?'+(path?' Life Path '+n.lifePath+' adds the theme of '+path+'. Would that change your choice?':''),
+ moon:(house('moon')?'After a demanding day, what helps you unwind when it comes to '+house('moon')+' (House '+a.planetHouses.moon+')?':'Think back to the end of a difficult day.')+' Would '+moon[2]+' help you feel more settled?'+(urge?' Your Soul Urge '+n.soulUrge+' brings up '+urge+'. Is that something you want in the moment or only once you have had time to rest?':''),
+ 'life-path':path?'Think of a time when '+path+' felt worthwhile. Did it give you a chance to '+acts[n.lifePath]+'?'+(themes[r.temporal.activePinnacle]?' Your current Pinnacle '+r.temporal.activePinnacle+' highlights '+themes[r.temporal.activePinnacle]+'. '+(n.lifePath===r.temporal.activePinnacle?'Where does that familiar theme deserve a fresh approach?':'How would you make room for both this week?'):''):''
+ };
+ if(rise) notes.rising='Imagine joining a group for the first time. Would you start by '+rise[3]+'?'+(outer?' In name numerology, Personality '+n.personality+' points to '+outer+'.':'')+' Ask someone what they noticed first and what took longer to discover.';
+ const brief={
+ sun:'Think of two things you could do with a free afternoon. Which would give you more of a chance to focus on '+sun[1]+'?',
+ moon:'Imagine that afternoon follows a hard week. Would you still choose the same thing or make room for '+moon[2]+'?'+(urge?' Your Soul Urge '+n.soulUrge+' uses the vowels in the name you entered. Would '+urge+' feel restful or like another job?':''),
+ rising:rise?'You arrive somewhere new. If you begin by '+rise[3]+', would anyone guess that you might also appreciate '+moon[2]+'?':'',
+ 'life-path':'Your birth date gives Life Path '+n.lifePath+'. Its theme is '+path+'. Where have you chosen that even when nobody asked you to?'
+ };
+ const glyphs=[
+ '<circle cx="24" cy="24" r="8"/><path d="M24 7v5m0 24v5M7 24h5m24 0h5M12 12l4 4m16 16 4 4M12 36l4-4m16-16 4-4"/>',
+ '<path d="M29 10a15 15 0 1 0 9 22A16 16 0 0 1 29 10Z"/><path d="M34 14v8m-4-4h8"/>',
+ '<path d="M7 28h34M14 28a10 10 0 0 1 20 0M24 7v6m-14 1 4 4m24-4-4 4M14 34h20M20 39h8"/>',
+ '<path d="M24 6l13 18-13 18-13-18Z M24 15l6 9-6 9-6-9Z"/>'
+ ];
+ const entries=[['sun',label('Sun',s),'What matters to you'],['moon',label('Moon',m),'What helps you settle'],['rising',rise?'Rising · '+signs[u]:'','How you meet people'],['life-path',path?'Life Path '+n.lifePath:'','What you keep returning to']];
+ const rows=entries.map(([key,name,hint],i)=>!name?'':'<details style="margin:0;border:0;padding:0"><summary style="padding:.65rem 0;line-height:1.4"><svg aria-hidden="true" viewBox="0 0 48 48" width="44" height="44" style="display:block;margin:0 auto .35rem" fill="none" stroke="#D4A65B" stroke-width="1.8" stroke-linecap="round"><circle cx="24" cy="24" r="23" fill="#0B0B0E" stroke="#4C7F8E"/>'+glyphs[i]+'</svg>'+esc(name)+'<small style="display:block;font-weight:400">'+hint+'</small></summary>'+para(brief[key])+'</details>').filter(Boolean);
+ const join='<div aria-hidden="true" style="margin:auto;width:1px;height:1.1rem;background:#D4A65B"></div>';
+ const shared=s===m?'Your Sun and Moon share '+signs[s]+'.':elements[s%4]===elements[m%4]?'Your Sun and Moon both fall in '+elements[s%4]+' signs.':'Your Sun brings '+elements[s%4]+' and your Moon brings '+elements[m%4]+'.';
+ const overview=timed?shared+' '+pairings[s%4][m%4]:'The Sun and Moon are estimated from your birth date. A birth time and place help confirm the Moon and Rising sign.';
+ const link=rise?'If your first instinct is to '+['take the lead','pause and look around','ask a question','welcome someone','share your enthusiasm','notice what needs doing','invite another view','listen closely','suggest a new direction','clarify the goal','challenge an old rule','read the room'][u]+', how could you use that to help with '+(path||sun[1])+'?':'';
+ return {html:'<section class="qm-identity" aria-label="Your personality at a glance"><h3>'+esc(s===m?sun[0]+' in two parts of your life':sun[0]+' and '+moon[0].toLowerCase())+'</h3>'+para(overview)+para('Open a symbol to explore a question from your reading.')+rows.join(join)+(link?para(link):'')+'</section>',notes};
+}
 function render(r){
  const m=model(r),a=r.astrology;
- document.getElementById('qm-portrait').innerHTML=para(m.opening)+para(m.decision)+para(m.action)+graph(m)+angle(m.closest)+integration(r)+timeline(r,m);
+ const portrait=identity(r);
+ document.getElementById('qm-portrait').innerHTML=portrait.html+para(m.opening)+para(m.decision)+para(m.action)+graph(m)+angle(m.closest)+integration(r)+timeline(r,m);
  const letter=document.querySelector('#openingLetterBody p');
  if(letter)letter.textContent='As you read, look for a time when '+themes[r.numerology.lifePath]+' helped you. Can you remember a time when a different approach worked better?';
  for(const key of ['sun','moon','rising','life-path']){
   const card=document.querySelector('#readingsContainer [data-highlight="'+key+'"] .reading-content');
   if(!card)continue;
-  const p=document.createElement('p'),z=a[key+'Sign'];
-  if(key==='life-path')p.textContent='Your Life Path points to '+themes[r.numerology.lifePath]+'. Your current Pinnacle points to '+themes[r.temporal.activePinnacle]+'. '+(r.numerology.lifePath===r.temporal.activePinnacle?'Where has this theme come up more than once?':'Where could you make room for both this week?');
-  else {
-   const entry=style[signs.indexOf(z?.name)];
-   if(!entry)continue;
-   const subject={sun:'what matters to you',moon:'what helps you feel settled',rising:'how you approach something new'}[key];
-   const question={sun:'When has that helped you make a difficult choice?',moon:'When you have had a hard day, does that help or would you prefer a break from it?',rising:'Ask a friend whether they noticed this when you first met.'};
-   p.textContent='Think about '+subject+'. '+z.name+' brings up the idea of '+entry[0]+'. '+question[key];
-  }
+  if(!portrait.notes[key])continue;
+  const p=document.createElement('p');
+  p.textContent=portrait.notes[key];
   p.className='qm-application';
   card.prepend(p);
  }
@@ -159,5 +224,5 @@ function render(r){
   const root=document.getElementById(id);if(root)lines(root);
  }
 }
-return {model,render,graph,signature,choices,integration,timeline,angle};
+return {identity,model,render,graph,signature,choices,integration,timeline,angle};
 })();

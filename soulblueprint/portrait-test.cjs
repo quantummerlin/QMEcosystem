@@ -31,3 +31,24 @@ assert.notDeepEqual(moved.all.map(p=>p.house),m.all.map(p=>p.house))
 assert.equal(P.graph(m),P.graph(P.model(calc())))
 assert.equal(P.model(calc({birthTime:'',birthPlace:'',birthZone:''})).exact,false)
 console.log('Time, place, name, birthday transitions and missing time passed')
+const pairs=new Set(),identity=P.identity(r);
+assert.match(identity.html,/Sun and Moon share Taurus/);
+assert.match(identity.html,/Rising · Virgo/);
+assert.match(identity.notes.sun,/House 9/);
+assert.notEqual(identity.notes.moon,identity.notes.sun);
+assert.notEqual(identity.html,P.identity(other).html);
+assert.equal(P.identity(calc()).html,identity.html);
+assert.equal(P.identity(calc({birthTime:'',birthPlace:'',birthZone:''})).notes.rising,undefined);
+assert.doesNotMatch(P.identity(calc({birthTime:''})).html,/Rising ·|House [0-9]|Sun and Moon share/);
+assert.doesNotMatch(P.identity(calc({name:'李明'})).html,/Soul Urge|undefined/);
+for(let i=0;i<144;i++){
+ const d=new Date(Date.UTC(1984,0,1+i*13)).toISOString().slice(0,10);
+ const result=calc({birthDate:d,name:i%2?'Aly Brown':'<script>Ann'});
+ const x=P.identity(result);
+ assert.equal((x.html.match(/<details/g)||[]).length,4);
+ assert.doesNotMatch(JSON.stringify(x),/NaN|undefined|<script>|\[object/);
+ assert.match(x.html,/Life Path /);
+ assert.ok(Object.values(x.notes).every(v=>!x.html.includes(v)));
+ pairs.add(x.html.split('</h3>')[0]);
+}
+console.log('144 identity checks passed across',pairs.size,'Sun and Moon combinations')
