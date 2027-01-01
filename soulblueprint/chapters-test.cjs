@@ -1,0 +1,30 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const env={Intl,console,Date};env.window=env;vm.createContext(env);
+for(const file of ['calculations','vendor/astronomy.browser.min','ephemeris','life-pattern-readings','chapters'])vm.runInContext(fs.readFileSync(__dirname+'/'+file+'.js','utf8'),env,{filename:file});
+const lib=env.LIFE_PATTERN_SYSTEMS;
+function check(name, birthDate, time='13:30',targetDate='2027-01-01'){
+ const r=env.calculateAllReadings({name,birthDate,birthTime:time,birthPlace:time?'Abu Dhabi, UAE':'',birthZone:time?'Asia/Dubai':''},{targetDate,timeZone:'Australia/Melbourne'});
+ const sections=env.QMChapters.build(r,lib);
+ const loc=lib.calculateLocationStrategy(r),oldName=lib.calculateNameAnalysis(name),bio=lib.calculateBiologicalTiming(r),cog=lib.calculateCognitiveTendencies(r);
+ const expected=[5+Number(!!cog.synthesis),oldName?3+Number(!!oldName.firstVowel.letter)+Number(!!oldName.synthesis):0,Number(!!bio.currentPhase)+Number(!!bio.saturnReturn.reading),loc.hasMC?Object.values(loc.zones).filter(z=>z.data).length+[loc.driveAlignment,loc.rootAlignment,loc.powerAlignment].filter(Boolean).length:0].filter(Boolean);
+ assert.deepEqual(Array.from(sections,s=>s.rows.length),expected);
+ const sentences=sections[0].rows.flatMap(row=>row[2].split(/(?<=[.!?])\s+/)).filter(line=>line.length>25);
+ assert.equal(new Set(sentences).size,sentences.length);
+ const text=JSON.stringify(sections);
+ assert.doesNotMatch(text,/NaN|undefined|\/100|Peak Performance|<script|Very Strong|\[object Object\]/);
+ assert.equal(text,JSON.stringify(env.QMChapters.build(r,lib)));
+ if(!time)assert.ok(!sections.some(s=>s.id==='location-strategy'));
+ return sections;
+}
+for(let i=0;i<45;i++)check(['Alex Brown','Yvonne Lee','Rhys','A','Li Wei','<script>','李明','Ana María'][i%8],new Date(Date.UTC(1970+i,i%12,i%28+1)).toISOString().slice(0,10),i%2?'':'13:30');
+const a=check('Alex Brown','1981-05-03'),b=check('Jamie Lee','1981-05-03');
+assert.notDeepEqual(a[1],b[1]);assert.deepEqual(a[0],b[0]);assert.deepEqual(a[3],b[3]);
+assert.match(JSON.stringify(check('Alex Brown','1981-05-03','13:30','2027-05-03')),/0 days passed · 366 days/);
+assert.match(JSON.stringify(check('Alex Brown','2000-02-29','13:30','2027-02-28')),/0 days passed · 366 days/);
+console.log('Chapters passed',a.map(x=>x.rows.length));
+const y=check('Rhys','1994-11-09');
+assert.match(JSON.stringify(y[1]),/counts Y as a consonant/);
+assert.doesNotMatch(JSON.stringify(y[1]),/First vowel of the first name · Y/);
+assert.equal((a[1].rows.find(row=>row[0]==='Your name in numbers')[2].match(/<meter /g)||[]).length,3);
+assert.notDeepEqual(a[0],check('Alex Brown','1994-11-09')[0]);
+assert.match(JSON.stringify(check('Alex Brown','1981-05-03','13:30','2027-05-02')),/1 day until/);

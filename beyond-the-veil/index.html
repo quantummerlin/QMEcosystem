@@ -5283,6 +5283,7 @@
     <script>window.SB_PRO = true; // All features are free.</script>
     <link rel="stylesheet" href="/soulblueprint/portrait.css?v=1">
     <script src="/soulblueprint/portrait.js?v=1"></script>
+    <script src="/soulblueprint/chapters.js?v=1"></script>
     <script src="config.js?v=55"></script>
     <script src="editions/tea-reference.js?v=4"></script>
     <script src="/beyond-the-veil/flip-card.js?v=1"></script>
@@ -8660,177 +8661,10 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                         container.appendChild(archWrapper);
                     }
 
-                    // --- 10C: COGNITIVE TENDENCIES ---
-                    const cogTend = LIFE_PATTERN_SYSTEMS.calculateCognitiveTendencies(readings);
-                    if (cogTend) {
-                        const cogWrapper = document.createElement('div');
-                        cogWrapper.className = 'reading-section';
-                        const cogSection = createCustomSection('cognitive-tendencies', '', 'Cognitive Tendencies', 'How you think, decide and process the world · derived from your Mercury, Mars, Saturn and life path');
-                        
-                        // Build each tendency as a card
-                        const tendencyOrder = [
-                            { key: 'riskTolerance', title: 'Risk Tolerance Profile' },
-                            { key: 'authorityResponse', title: 'Authority Response Pattern' },
-                            { key: 'innovationBias', title: 'Innovation vs Optimization Bias' },
-                            { key: 'socialOrientation', title: 'Social Processing Style' },
-                            { key: 'peakDecade', title: 'Peak Performance Timing' }
-                        ];
-                        
-                        tendencyOrder.forEach(t => {
-                            const data = cogTend[t.key];
-                            if (data) {
-                                // Build intensity and source info
-                                let intensityLabel = data.intensity >= 4 ? 'Very Strong' : (data.intensity >= 2 ? 'Strong' : 'Moderate');
-                                let enrichedDesc = data.description;
-                                
-                                // Add sources if available
-                                if (data.sources && data.sources.length > 0) {
-                                    enrichedDesc += '\n\n<strong>Key Influences:</strong> ' + data.sources.join(' · ');
-                                }
-                                
-                                cogSection.appendChild(createReadingCard(
-                                    t.title,
-                                    data.label + ' (' + intensityLabel + ')',
-                                    [data.label, intensityLabel],
-                                    enrichedDesc,
-                                    [],
-                                    []
-                                ));
-                            }
-                        });
-                        
-                        // Cross-dimension synthesis card
-                        if (cogTend.synthesis) {
-                            cogSection.appendChild(createReadingCard(
-                                'Cognitive Synthesis',
-                                'How your thinking dimensions interact',
-                                ['Integration', 'Cross-Pattern', 'Meta-Profile'],
-                                'When we look at how your cognitive dimensions interact · not just each one in isolation · a more nuanced picture emerges:\n\n' + cogTend.synthesis,
-                                [],
-                                []
-                            ));
-                        }
-                        
-                        cogWrapper.appendChild(cogSection);
-                        container.appendChild(cogWrapper);
-                    }
-
-                    // --- 10D: NAME ANALYSIS ---
-                    const nameAnalysis = LIFE_PATTERN_SYSTEMS.calculateNameAnalysis(userData.name);
-                    if (nameAnalysis) {
-                        const nameWrapper = document.createElement('div');
-                        nameWrapper.className = 'reading-section';
-                        const nameSection = createCustomSection('name-analysis', '', 'Name Analysis', 'The phonetic, linguistic and energetic signature encoded in your name');
-                        
-                        // Cornerstone
-                        nameSection.appendChild(createReadingCard(
-                            'Cornerstone · The Letter ' + nameAnalysis.cornerstone.letter,
-                            nameAnalysis.cornerstone.trait,
-                            ['First Impression', 'Initiative Style', 'Opening Energy'],
-                            'The cornerstone is the first letter of your name · it shapes how you approach new situations and how others perceive you at first contact.\n\n' + nameAnalysis.cornerstone.description,
-                            [],
-                            []
-                        ));
-                        
-                        // Capstone
-                        nameSection.appendChild(createReadingCard(
-                            'Capstone · The Letter ' + nameAnalysis.capstone.letter,
-                            nameAnalysis.capstone.trait || 'How you complete what you start',
-                            ['Completion Style', 'Follow-Through', 'Closing Energy'],
-                            'The capstone is the last letter of your first name · it reveals how you finish projects, close chapters and bring things to completion.\n\n' + nameAnalysis.capstone.reading,
-                            [],
-                            []
-                        ));
-                        
-                        // First Vowel
-                        if (nameAnalysis.firstVowel.letter) {
-                            nameSection.appendChild(createReadingCard(
-                                'First Vowel · ' + nameAnalysis.firstVowel.letter,
-                                nameAnalysis.firstVowel.trait,
-                                ['Inner Nature', 'Emotional Core', 'Hidden Self'],
-                                'The first vowel in your name reveals your inner nature · the private self that operates beneath the public personality.\n\n' + nameAnalysis.firstVowel.description,
-                                [],
-                                []
-                            ));
-                        }
-                        
-                        // Phonetic Impact Scores
-                        const ph = nameAnalysis.phonetics;
-                        const barHTML = function(label, score, emoji) {
-                            return `<div style="margin:0.4em 0"><strong>${emoji} ${label}:</strong> <span style="display:inline-block;width:${Math.min(score,100)}%;max-width:200px;height:8px;background:linear-gradient(90deg,var(--accent-color,#FFD700),var(--primary-color,#FF69B4));border-radius:4px;vertical-align:middle"></span> <strong>${score}/100</strong></div>`;
-                        };
-                        const phoneticHTML = barHTML('Dominance', ph.dominance, '') +
-                            barHTML('Warmth', ph.warmth, '') +
-                            barHTML('Authority', ph.authority, '') +
-                            barHTML('Approachability', ph.approachability, '') +
-                            barHTML('Memorability', ph.memorability, '') +
-                            barHTML('Brand Strength', ph.brandStrength, '');
-                        
-                        nameSection.appendChild(createReadingCard(
-                            'Phonetic Impact Profile',
-                            'How your name sounds to others · before they even know you',
-                            ['Sound Psychology', 'First Impressions', 'Name Power'],
-                            'Research in phonosemantics shows that the sounds in your name create unconscious impressions. Hard consonants project authority; soft consonants project warmth; vowel ratios affect approachability. Here\'s how your name scores:\n\n' + phoneticHTML,
-                            [],
-                            []
-                        ));
-                        
-                        // Name Synthesis (cornerstone + capstone interaction)
-                        if (nameAnalysis.synthesis) {
-                            nameSection.appendChild(createReadingCard(
-                                'Name Arc: ' + nameAnalysis.cornerstone.letter + ' ? ' + nameAnalysis.capstone.letter,
-                                nameAnalysis.nameProfile || 'Your Name\'s Energetic Signature',
-                                ['Start-to-Finish Arc', 'Name Psychology', nameAnalysis.nameProfile || 'Profile'],
-                                'The interaction between how your name begins (cornerstone) and how it ends (capstone) creates an arc · a sonic journey that shapes how people experience you from first contact to lasting impression.\n\n' + nameAnalysis.synthesis,
-                                [],
-                                []
-                            ));
-                        }
-                        
-                        nameWrapper.appendChild(nameSection);
-                        container.appendChild(nameWrapper);
-                    }
-
-                    // --- 10E: BIOLOGICAL TIMING ---
-                    const bioTiming = LIFE_PATTERN_SYSTEMS.calculateBiologicalTiming(readings);
-                    if (bioTiming) {
-                        const bioWrapper = document.createElement('div');
-                        bioWrapper.className = 'reading-section';
-                        const bioSection = createCustomSection('biological-timing', '', 'Biological Timing & Saturn Return', 'Where you are in the universal lifecycle · and what the data says about what comes next');
-                        
-                        // Saturn Return card
-                        if (bioTiming.saturnReturn.reading) {
-                            const sr = bioTiming.saturnReturn.reading;
-                            bioSection.appendChild(createReadingCard(
-                                sr.title,
-                                'Saturn in ' + bioTiming.saturnReturn.saturnSign,
-                                sr.keywords,
-                                sr.reading + '\n\n' + bioTiming.saturnReturn.context,
-                                sr.strengths || [],
-                                sr.challenges || []
-                            ));
-                        }
-                        
-                        // Current biological phase
-                        if (bioTiming.currentPhase) {
-                            const phase = bioTiming.currentPhase;
-                            let phaseExtra = '';
-                            if (bioTiming.yearsToNextTransition) {
-                                phaseExtra = `\n\nYou are approximately ${bioTiming.yearsToNextTransition} year${bioTiming.yearsToNextTransition !== 1 ? 's' : ''} from your next major biological transition point (age ${bioTiming.nextTransitionAge}).`;
-                            }
-                            bioSection.appendChild(createReadingCard(
-                                phase.title + ' (Age ' + phase.ageRange + ')',
-                                'Your current position in the human lifecycle',
-                                phase.keywords,
-                                phase.description + phaseExtra,
-                                [],
-                                []
-                            ));
-                        }
-                        
-                        bioWrapper.appendChild(bioSection);
-                        container.appendChild(bioWrapper);
-                    }
+                    // Use existing conditional chapter slots to preserve progress.
+                    const chapters=window.QMChapters ? QMChapters.build(readings,LIFE_PATTERN_SYSTEMS) : [];
+                    const mountChapter=chapter=>QMChapters.mount(chapter,container,createCustomSection,createReadingCard);
+                    chapters.filter(chapter=>chapter.id!=='location-strategy').forEach(mountChapter);
 
                     // --- 10F: LIFE PATTERN PROBABILITY WINDOWS ---
                     if(window.QMPortrait){
@@ -8844,65 +8678,7 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                         container.appendChild(wrapper);
                     }
 
-                    // --- 10G: LOCATION STRATEGY ---
-                    const locStrategy = LIFE_PATTERN_SYSTEMS.calculateLocationStrategy(readings);
-                    if (locStrategy && locStrategy.hasMC) {
-                        const locWrapper = document.createElement('div');
-                        locWrapper.className = 'reading-section';
-                        const locSection = createCustomSection('location-strategy', '', 'Location Strategy', 'Where on Earth your chart suggests the strongest alignment for career, relationships, lifestyle and growth');
-                        
-                        Object.entries(locStrategy.zones).forEach(([key, zone]) => {
-                            if (zone.data) {
-                                const citiesList = zone.data.regions.join(' · ');
-                                const zoneText = zone.explanation + '\n\n<strong>Resonant Locations:</strong> ' + citiesList + '\n\n<strong>Environmental Energy:</strong> ' + zone.data.energy;
-                                locSection.appendChild(createReadingCard(
-                                    zone.title,
-                                    zone.subtitle,
-                                    [zone.sign, ...zone.data.themes.split(', ').slice(0, 3)],
-                                    zoneText,
-                                    [],
-                                    []
-                                ));
-                            }
-                        });
-                        
-                        if (locStrategy.powerAlignment) {
-                            locSection.appendChild(createReadingCard(
-                                'Career-Identity Power Alignment',
-                                'Your career and identity axes share an element',
-                                ['Rare Alignment', 'Amplified Impact'],
-                                locStrategy.powerAlignment,
-                                [],
-                                []
-                            ));
-                        }
-                        
-                        if (locStrategy.driveAlignment) {
-                            locSection.appendChild(createReadingCard(
-                                'Drive-Career Alignment',
-                                'Your competitive energy naturally fuels your career path',
-                                ['Mars-MC Alignment', 'Amplified Drive'],
-                                locStrategy.driveAlignment,
-                                [],
-                                []
-                            ));
-                        }
-                        
-                        if (locStrategy.rootAlignment) {
-                            locSection.appendChild(createReadingCard(
-                                'Emotional-Home Alignment',
-                                'Your heart and your roots want the same thing',
-                                ['Moon-IC Alignment', 'Deep Belonging'],
-                                locStrategy.rootAlignment,
-                                [],
-                                []
-                            ));
-                        }
-                        
-                        locWrapper.appendChild(locSection);
-                        container.appendChild(locWrapper);
-                    }
-
+                    chapters.filter(chapter=>chapter.id==='location-strategy').forEach(mountChapter);
                 } catch(e) {
                     console.warn('Life Pattern Systems error:', e);
                 }

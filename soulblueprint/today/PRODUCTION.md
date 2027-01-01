@@ -58,3 +58,9 @@ The stages come from the existing birthday-based cycles. The name convention use
 Replaced fixed event likelihoods with eight reflective readings in the same position.
 Run node soulblueprint/portrait-test.cjs to compare dates and isolate changes to spelling, time and location.
 Remaining review includes deeper legacy interpretation libraries, printed exports, offline upgrades and independent comprehension tests.
+
+## Full reading | Deeper chapters
+The shared chapters.js library replaces the old thinking scores, phonetic ratings, biological forecasts and city rankings in adult readings. Legacy objects determine which slots appear so saved card order can be retained. No new external assets.
+The name bars show counts of letters. The timeline uses elapsed civil days in the existing birthday cycle. Interpretations are prompts for personal experiments.
+Tested in Node with chapters-test.cjs across 45 birth dates, missing times, alternative spellings, birthday boundaries and a leap birthday. Check section counts, non-repetition and the name chart before editing these chapters.
+Outstanding work includes independent comprehension testing, offline upgrade tests, export checks and review of the older archetype and relationship libraries.
