@@ -30,6 +30,7 @@ const ASSETS_TO_CACHE = [
     '/soulblueprint/art/enchanted-gateway.webp',
     '/soulblueprint/art/celestial-scenes.webp',
     '/soulblueprint/reading-storage.js?v=2',
+    '/soulblueprint/reading-storage.js?v=3',
     '/soulblueprint/reading-backup.js?v=1',
     '/soulblueprint/view.html',
     '/soulblueprint/calculations.js',
