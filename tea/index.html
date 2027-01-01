@@ -5155,7 +5155,7 @@
             <!-- Opening Letter -->
             <section id="readingHighlights" class="qm-ornate-panel" aria-labelledby="highlightsHeading" tabindex="-1" hidden>
                 <h2 id="highlightsHeading">Your highlights</h2>
-                <p>Start with the placements and numbers that anchor your reading.</p>
+                <p>Use these patterns as questions. Keep what fits your experience.</p><div id="qm-portrait"></div>
                 <dl id="highlightsSnapshot"></dl>
                 <p id="highlightsTiming" hidden></p>
                 <details id="highlightsCloser">
@@ -5281,6 +5281,8 @@
     
     <!-- Scripts with cache bust -->
     <script>window.SB_PRO = true; // All features are free.</script>
+    <link rel="stylesheet" href="/soulblueprint/portrait.css?v=1">
+    <script src="/soulblueprint/portrait.js?v=1"></script>
     <script src="config.js?v=55"></script>
     <script src="editions/tea-reference.js?v=4"></script>
     <script src="/tea/flip-card.js?v=1"></script>
@@ -5935,6 +5937,7 @@
             
             // Build Reading Closing Summary
             buildReadingClosing(userData, readings);
+            if(window.QMPortrait) QMPortrait.render(readings);
 
             
             updateProgressDisplay();
@@ -6097,7 +6100,7 @@
                     <span class="sub-section-arrow" aria-hidden="true"></span>
                 </div>
                 <div class="sub-section-body">
-                    ${generateIntegrationSynthesis(userData.name, sunSign, moonSign, readings.numerology.lifePath)}
+                    ${window.QMPortrait ? QMPortrait.integration(readings) : ''}
                 </div>
             `;
             celestialSection.appendChild(integrationEl);
@@ -8616,18 +8619,10 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                         }
                         
                         // Element & Modality Balance
-                        const eb = idComp.elementBalance;
-                        const mb = idComp.modalityBalance;
-                        const balanceText = `<div class="blueprint-grid" style="margin-top:0.5em"><div class="blueprint-category"><h4>Element Balance</h4><div class="blueprint-items"><div class="blueprint-item">Fire: ${eb.Fire.toFixed(1)}</div><div class="blueprint-item">Earth: ${eb.Earth.toFixed(1)}</div><div class="blueprint-item">Air: ${eb.Air.toFixed(1)}</div><div class="blueprint-item">Water: ${eb.Water.toFixed(1)}</div></div></div><div class="blueprint-category"><h4>Modality Balance</h4><div class="blueprint-items"><div class="blueprint-item">Cardinal: ${mb.Cardinal.toFixed(1)}</div><div class="blueprint-item">Fixed: ${mb.Fixed.toFixed(1)}</div><div class="blueprint-item">Mutable: ${mb.Mutable.toFixed(1)}</div></div></div></div>`;
                         idSection.appendChild(createReadingCard(
-                            'Elemental & Modal Signature',
-                            'The raw energetic makeup of your chart',
-                            ['Balance', 'Elements', 'Modalities'],
-                            'Your chart\'s element and modality distribution reveals the energetic raw material underlying your operating style. Higher numbers indicate stronger influence.\n\n' + balanceText,
-                            [],
-                            []
+                            'Starting, staying and adapting', 'How the ten positions group together',
+                            ['Elements', 'Change'], window.QMPortrait ? QMPortrait.signature(readings) : 'Open your highlights to explore the chart.', [], []
                         ));
-                        
                         idWrapper.appendChild(idSection);
                         container.appendChild(idWrapper);
                     }
@@ -8838,69 +8833,15 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     }
 
                     // --- 10F: LIFE PATTERN PROBABILITY WINDOWS ---
-                    const probWindows = LIFE_PATTERN_SYSTEMS.calculateProbabilityWindows(readings);
-                    if (probWindows) {
-                        const probWrapper = document.createElement('div');
-                        probWrapper.className = 'reading-section';
-                        const probSection = createCustomSection('probability-windows', '', 'Life Pattern Probability Windows', 'Symbolic age and cycle reflections. These do not predict the probability or timing of life events.');
-                        
-                        // Personal year context card
-                        if (probWindows.personalYearContext) {
-                            probSection.appendChild(createReadingCard(
-                                'Current Timing Context',
-                                'Personal Year ' + readings.numerology.personalYear,
-                                ['Timing', 'Current Cycle', 'Annual Energy'],
-                                probWindows.personalYearContext,
-                                [],
-                                []
-                            ));
+                    if(window.QMPortrait){
+                        const wrapper=document.createElement('div');
+                        wrapper.className='reading-section';
+                        const part=createCustomSection('probability-windows','','Choices in everyday life','Use your birth chart and current life stage to explore a choice. These questions cannot predict events.');
+                        for(const [title,source,idea] of QMPortrait.choices(readings)){
+                            part.appendChild(createReadingCard(title,source,[],idea,[],[]));
                         }
-                        
-                        // Each probability category
-                        Object.entries(probWindows.windows).forEach(([key, cat]) => {
-                            let windowText = '';
-                            
-                            // Chart-based personalization (unique to this person's chart)
-                            if (cat.chartInsight) {
-                                windowText += '<strong>Your Chart Profile:</strong>\n' + cat.chartInsight + '\n\n';
-                            }
-                            
-                            if (cat.active.length > 0) {
-                                windowText += '<strong style="color:var(--primary-color,#FF69B4)">ACTIVE NOW:</strong>\n';
-                                cat.active.forEach(w => {
-                                    windowText += ` <strong>Age ${w.age}</strong> (${w.probability}) · ${w.reason}\n`;
-                                });
-                                windowText += '\n';
-                            }
-                            if (cat.upcoming.length > 0) {
-                                windowText += '<strong>Upcoming Windows:</strong>\n';
-                                cat.upcoming.forEach(w => {
-                                    windowText += ` <strong>Age ${w.age}</strong> (~${w.yearsUntil} years away, ${w.probability}) · ${w.reason}\n`;
-                                });
-                                windowText += '\n';
-                            }
-                            if (cat.passed.length > 0) {
-                                windowText += '<em>Past windows: ';
-                                windowText += cat.passed.map(w => `Age ${w.age}`).join(', ');
-                                windowText += '</em>\n';
-                            }
-                            if (!windowText) windowText = 'Your primary windows for this category are still approaching.';
-                            
-                            const modLabel = cat.personalModifier > 2 ? 'Amplified' : (cat.personalModifier < -2 ? 'Dampened' : 'Baseline');
-                            const statusKeywords = cat.active.length > 0 ? ['Active Window', modLabel] : (cat.upcoming.length > 0 ? ['Upcoming', modLabel] : ['Completed Cycle', modLabel]);
-                            
-                            probSection.appendChild(createReadingCard(
-                                cat.icon + ' ' + cat.title,
-                                cat.active.length > 0 ? 'Window Active Now' : (cat.upcoming.length > 0 ? '~' + cat.upcoming[0].yearsUntil + ' years until next window' : 'Past peak windows'),
-                                statusKeywords,
-                                windowText,
-                                [],
-                                []
-                            ));
-                        });
-                        
-                        probWrapper.appendChild(probSection);
-                        container.appendChild(probWrapper);
+                        wrapper.appendChild(part);
+                        container.appendChild(wrapper);
                     }
 
                     // --- 10G: LOCATION STRATEGY ---
@@ -10704,78 +10645,6 @@ setTimeout(() => { btn.textContent = '\\ud83d\\udccb Copy prompt'; btn.classList
         // INTEGRATION SYNTHESIS
         // ============================================
 
-        function generateIntegrationSynthesis(name, sunSign, moonSign, lifePathNum) {
-            const sunEl = sunSign.element;
-            const moonEl = moonSign.element;
-            const lp = lifePathNum;
-
-            const sunDescriptions = {
-                'Fire': 'a radiant, courageous identity that expresses itself through action, passion and inspiring others',
-                'Earth': 'a grounded, purposeful identity that expresses itself through building, reliability and tangible achievement',
-                'Air': 'a curious, communicative identity that expresses itself through ideas, connection and mental exploration',
-                'Water': 'a deep, intuitive identity that expresses itself through feeling, empathy and emotional intelligence'
-            };
-            const moonDescriptions = {
-                'Fire': 'an emotional world that needs freedom, passion and immediate expression to feel alive',
-                'Earth': 'an emotional world that finds security through stability, routine and physical presence',
-                'Air': 'an emotional world that processes feelings through thought, conversation and mental distance',
-                'Water': 'an emotional world of extraordinary depth, sensitivity and fluid intuitive knowing'
-            };
-            const lpMissions = {
-                1: 'pioneer new paths and develop true self-reliance',
-                2: 'build bridges between people and master the art of partnership',
-                3: 'express creative gifts and teach the world about joy',
-                4: 'create lasting foundations and master disciplined effort',
-                5: 'embrace freedom, change and the full spectrum of experience',
-                6: 'nurture, heal and take responsibility for those in their care',
-                7: 'seek truth, develop wisdom and understand the deeper nature of reality',
-                8: 'build material mastery and learn the wise use of power',
-                9: 'serve humanity and let go of everything that no longer serves',
-                11: 'hold a higher vision and inspire through spiritual intuition',
-                22: 'build systems and structures that serve humanity at scale',
-                33: 'embody unconditional love and guide others through compassionate wisdom'
-            };
-            const elementSynergies = {
-                'Fire-Fire': 'This double-fire pattern means emotional life and public self are both powered by the same fuel · passion, momentum and presence. The invitation is to ensure this fire has depth beneath its heat.',
-                'Fire-Earth': 'The Fire Sun and Earth Moon create a productive tension: the world sees boldness and initiative, while inside there is a quiet need for stability and tangible proof. When these two work together, they produce someone who both dreams and delivers.',
-                'Fire-Air': 'The Fire Sun and Air Moon make for a naturally expressive, communicative presence. Ideas ignite quickly and feelings translate into words with ease. The shadow is a tendency to stay in the bright and verbal, avoiding the quieter depths.',
-                'Fire-Water': 'The Fire Sun and Water Moon combination holds great intensity · the outer self is confident and action-oriented, while the inner world is rich with feeling and sometimes turbulence. Integrating these two is the central work.',
-                'Earth-Fire': 'The Earth Sun and Fire Moon create a fascinating paradox: the world sees someone steady and reliable, while emotionally there is a need for excitement, expression and aliveness. This combination tends to surprise people once they are trusted.',
-                'Earth-Earth': 'Double Earth means both the public self and the inner world are anchored in the material, the practical and the enduring. What you see is what you get · but the depth beneath that constancy is profound.',
-                'Earth-Air': 'The Earth Sun and Air Moon bring together the tangible and the conceptual. There is a gift here for translating complex ideas into practical forms that people can actually use.',
-                'Earth-Water': 'The Earth Sun and Water Moon create someone who is deeply nurturing without appearing overtly emotional. Stable on the outside, oceanic on the inside · this combination holds enormous capacity for care.',
-                'Air-Fire': 'The Air Sun and Fire Moon make for someone whose mind sparks brilliance and whose emotions burn bright. Enthusiasm is genuine and communication is magnetic. The growth edge is developing patience with the slower rhythms of life.',
-                'Air-Earth': 'The Air Sun and Earth Moon create a thinker who is also a builder. Ideas don\'t stay abstract · there\'s an inner drive to make them real, useful and lasting.',
-                'Air-Air': 'Double Air makes for one of the most intellectually alive combinations · the public self engages through ideas and the emotional self also finds comfort in understanding and language. True depth comes through learning to trust feeling before it is explained.',
-                'Air-Water': 'The Air Sun and Water Moon navigate between thought and feeling constantly. This creates profound empathic intelligence. The integration work is allowing emotion to be expressed directly rather than always being translated first.',
-                'Water-Fire': 'The Water Sun and Fire Moon creates a visionary who feels deeply but is driven to act on those feelings. The outer self may appear mysterious or contained; internally there is more fire than most people expect.',
-                'Water-Earth': 'The Water Sun and Earth Moon combination builds slowly and loves deeply. The outer self is perceptive and private; the emotional world needs safety, steadiness and physical comfort to open fully.',
-                'Water-Air': 'The Water Sun and Air Moon navigates between two very different ways of knowing · deep intuitive knowing and sharp intellectual analysis. The gift is emotional intelligence that can be clearly articulated.',
-                'Water-Water': 'Double Water creates oceanic depth across both the public self and private inner world. Perception is extraordinary. The essential work is developing the boundaries that allow this sensitivity to be a gift rather than a burden.'
-            };
-
-            const sunDesc = sunDescriptions[sunEl] || 'a distinctive identity with its own unique signature';
-            const moonDesc = moonDescriptions[moonEl] || 'an inner emotional world with its own distinct needs';
-            const lpMission = lpMissions[lp] || `walk a Life Path ${lp} journey of growth and discovery`;
-            const synergy = elementSynergies[`${sunEl}-${moonEl}`] || 'a unique interplay between outer identity and inner emotional life';
-
-            return `<div style="padding: 4px 0 8px;">
-<p style="font-size:1.05rem;line-height:1.75;margin-bottom:14px;">
-<strong>${name}</strong> carries <strong>Sun in ${sunSign.name}</strong> · ${sunDesc} · alongside a <strong>Moon in ${moonSign.name}</strong>, which means ${moonDesc}. Running through all of it is a <strong>Life Path ${lp}</strong> · a soul-level mission to ${lpMission}.
-</p>
-<p style="font-size:1rem;line-height:1.75;margin-bottom:14px;padding:14px 18px;background:rgba(102,126,234,0.06);border-left:3px solid var(--primary);border-radius:0 10px 10px 0;">
-${synergy}
-</p>
-<p style="font-size:0.97rem;line-height:1.75;color:var(--text-secondary,#555);">
-Together, these three create a soul signature that is entirely unique to ${name}. The readings below give each element its full depth · but they all point back to this same central pattern. Return here whenever the detail feels overwhelming.
-</p>
-</div>`;
-        }
-
-        // ============================================
-        // READING CLOSING SUMMARY
-        // ============================================
-        
         function buildReadingClosing(userData, readings) {
             const closingContainer = document.getElementById('readingClosing');
             if (!closingContainer) return;

@@ -1,0 +1,16 @@
+#qm-portrait,.qm-map,.qm-application{max-width:36rem;margin:1.6rem auto;text-align:center;line-height:1.75;overflow-wrap:anywhere}
+#qm-portrait p,.qm-map p,.reading-content p.qm-application{color:inherit;text-align:center;line-height:1.75;text-wrap:pretty;margin:1rem auto}
+#qm-portrait h3,.qm-map h3{margin:2rem 0 .8rem;font:500 clamp(1.35rem,4vw,1.75rem)/1.25 Georgia,serif}
+#qm-portrait details,.qm-map details{margin:1rem auto;padding:.5rem 0;border-block:1px solid #d4a65b66}
+#qm-portrait summary,.qm-map summary{padding:.6rem;cursor:pointer;font-weight:600}
+.qm-count,.qm-position{display:grid;align-items:center;gap:.6rem;grid-template-columns:4.7em minmax(0,1fr) 1.4em;margin:1rem 0 0}
+.qm-position{grid-template-columns:1fr 1.6fr}
+.qm-map small{font-size:.92rem;line-height:1.5;display:block}
+.qm-track{background:#81818138;height:.65rem;border-radius:1rem;overflow:hidden}
+.qm-track i{background:linear-gradient(90deg,#4c7f8e,#d4a65b);display:block;height:100%}
+.qm-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:.65rem;list-style:none;margin:1rem auto}
+.qm-stages li{padding:.65rem .28rem;border-top:2px solid #4c7f8e;border-radius:.25rem;display:grid;gap:.3rem;line-height:1.5}
+.qm-stages [aria-current]{border-color:#d4a65b;background:#d4a65b1c}
+.qm-stages [aria-current] strong{font-weight:800}
+.qm-application{padding-block:1rem;border-block:1px solid #d4a65b66}
+@media(max-width:390px){.qm-stages{grid-template-columns:1fr}}

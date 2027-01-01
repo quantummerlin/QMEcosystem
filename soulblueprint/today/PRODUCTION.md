@@ -50,3 +50,11 @@ Test with a new reader by asking them to explain the main idea and name one thin
 Shared adult story, book and decision guide updated. No data, artwork or calculation changes.
 Automated checks cover reading order, journal storage, calendar boundaries and dated readings.
 Independent reader feedback and small-screen device review remain open.
+
+## Full reading | Personalised portrait
+All nine adult editions use portrait.js and portrait.css. No new external assets.
+The bars count each of the ten placements once. The house grouping and closest major angle use the seven bodies available in the shared house and aspect calculations.
+The stages come from the existing birthday-based cycles. The name convention uses A E I O U as vowels.
+Replaced fixed event likelihoods with eight reflective readings in the same position.
+Run node soulblueprint/portrait-test.cjs to compare dates and isolate changes to spelling, time and location.
+Remaining review includes deeper legacy interpretation libraries, printed exports, offline upgrades and independent comprehension tests.
