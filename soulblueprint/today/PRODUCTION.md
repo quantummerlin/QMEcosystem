@@ -69,3 +69,9 @@ Outstanding work includes independent comprehension testing, offline upgrade tes
 Adult full readings use chapters.js v2. Existing slots now read the calculator’s venusSign and marsSign. The archetype adapter maps northNode to northNodeSign. Correcting that input can change the roles shown in an existing reading. An expandable list shows which inputs added weight. Tied scores are disclosed. These are symbolic associations.
 Six Life Blueprints use birth placements and numerology to suggest practical experiments. For missing time the career chapter uses the Sun and signs are labelled as estimates. No new assets or storage keys.
 Node tests cover 90 profiles, six roles, ties, missing times, separate name and placement changes and the Mercury and Venus example. Remaining work includes reader feedback, offline updates, print and the older planet and identity libraries.
+
+## Full Blueprint | Planet chapters v3
+
+Eight adult chapters reuse existing card positions. Compare each timed longitude to the Sun, Moon, Mercury, Venus and Mars excluding itself. Select the lowest absolute orb using calculateAspect (8 degree maximum). No extra aspect cards or stored data changes. Missing timing uses sign estimates only.
+Artwork inventory adds a shared inline SVG, two concentric longitude rings with 30 degree ticks. Interpretation inventory adds eight stories, twelve sign approaches, four exercises per planet and five symbolic angle prompts.
+Tested 384 card outputs including date-only readings and the five angles. Browser review, print and offline upgrades remain on the checklist alongside the identity library and reader feedback.

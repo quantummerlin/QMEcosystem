@@ -268,5 +268,97 @@ function synthesis(r){
  p(meaning)+p('Your number adds the theme of '+voice[0]+'. Pick something you know well and '+voice[2]+'.')+p('Give someone a chance to try it without your help. Where did they hesitate? Change just that part of the explanation.')]
  ]};
 }
-return {build,mount,relationships,archetypes,synthesis};
+// Planet chapters use the same aspect rules as the natal calculator.
+// Keep the outer planets connected to a personal placement.
+const lenses={
+ Sun:'what you want to stand for',Moon:'what helps you feel safe',
+ Mercury:'how you explain an idea',Venus:'what feels worth choosing',Mars:'how you take action',
+ Jupiter:'where you want to grow',Saturn:'what you can sustain',Uranus:'what you want to change',
+ Neptune:'what you imagine',Pluto:'what you find hard to release'
+};
+const planetStories={
+ Mercury:['How you make an idea clear','Think of the last time someone looked puzzled halfway through your explanation.','explain a difficult idea','What did the other person understand well enough to explain back to you?'],
+ Venus:['The gestures that matter','Remember a small kindness that stayed with you long after the day was over.','show someone they matter','Which part of that gesture would you love to receive again?'],
+ Mars:['The moment you act','Bring to mind a task you kept putting off until something finally got you moving.','get a stalled project moving','What was the smallest action that changed the rest of the day?'],
+ Jupiter:['How you find room to grow','Think of a chance you almost turned down because you had never done anything like it.','learn something unfamiliar','What would you try for a week before signing up for a year?'],
+ Saturn:['The promises you can keep','Picture a busy week when even a small promise was hard to keep.','keep a commitment','What is the smallest version of that promise you could keep even then?'],
+ Uranus:['The rule you would change','Think of a familiar task that still takes twice as long as it needs to.','change an old routine','Which part could you change for one day without disrupting anyone else?'],
+ Neptune:['When a hope becomes a plan','Picture something you would love to make real.','give a dream a shape','Which detail could you check with someone who has already tried it?'],
+ Pluto:['What you are ready to hand over','Think of something you still look after because you have always done it.','share responsibility','What would you happily let someone else do their own way?']
+};
+const styles=[
+ ['taking the lead','trying your first idea before asking for help','Who might need a little longer to catch up?'],
+ ['going at a steady pace','building on something familiar','Is familiarity helping you or keeping you stuck?'],
+ ['curiosity','talking through more than one possibility','Which idea deserves a second look before you move on?'],
+ ['a sense of belonging','starting with someone you trust','Have you left room for your own needs too?'],
+ ['creative confidence','putting a little of your own style into it','Would you still choose this if nobody saw the result?'],
+ ['careful attention','fixing the smallest snag first','How will you know when it works well enough?'],
+ ['fairness','finding out what each person would prefer','Have you said what you would prefer?'],
+ ['looking beneath the surface','naming the part you usually keep to yourself','What could you ask directly instead of guessing?'],
+ ['exploration','borrowing an idea from outside your usual world','Which detail might change when you try it here?'],
+ ['planning ahead','choosing a finish line and working backwards','Is the original deadline still useful?'],
+ ['independent thinking','questioning the usual way of doing things','What is worth keeping from the old way?'],
+ ['imagination','picturing the experience from someone else’s side','How could you check whether your picture fits their experience?']
+];
+const bridges={
+ Conjunction:'can be easy to treat as one thing. What changes if you consider them separately?',
+ Sextile:'may help each other with a little practice. Where could you deliberately bring them together?',
+ Square:'may pull you in different directions. Which needs attention first?',
+ Trine:'may come together so easily that you overlook the effort involved. When did the two last work well together?',
+ Opposition:'can feel like competing needs. What would give each a turn?'
+};
+function natalLink(a,body){
+ if(!a.natalTiming?.exact||typeof calculateAspect!=='function')return null;
+ const place=b=>a[b.toLowerCase()+'Sign'];
+ const valid=s=>signs.includes(s?.name)&&Number.isFinite(s.longitude)&&s.longitude>=0&&s.longitude<360;
+ const here=place(body);
+ if(!valid(here))return null;
+ const others=Object.keys(lenses).slice(0,5);
+ return others.filter(b=>b!==body&&valid(place(b))).map(b=>calculateAspect(here,place(b),body,b))
+ .filter(Boolean).sort((x,y)=>x.orb-y.orb)[0]||null;
+}
+function dial(a,x){
+ const first=x.planet1,second=x.planet2;
+ const pos=b=>a[b.toLowerCase()+'Sign'];
+ const turn=b=>'rotate('+pos(b).longitude+' 120 120)';
+ const label=b=>b+' in '+pos(b).name;
+ const desc=label(first)+' and '+label(second)+' · '+x.aspect+' · '+x.angle.toFixed(2)+'° apart';
+ const ticks=Array.from({length:12},(_,i)=>'<path transform="rotate('+i*30+' 120 120)" d="M120 14v24"/>').join('');
+ return '<figure style="margin:1.25em auto;max-width:26em"><svg role="img" aria-label="'+desc+'" viewBox="0 0 240 240" style="display:block;width:100%;max-width:15rem;margin:auto">'+
+ '<circle cx="120" cy="120" r="117" fill="#0B0B0E"/><g stroke="#59656a" fill="none"><circle cx="120" cy="120" r="101"/><circle cx="120" cy="120" r="86"/>'+ticks+'</g>'+
+ '<g transform="'+turn(first)+'"><path d="M120 19V50" stroke="#D4A65B"/><circle cx="120" cy="19" r="6" fill="#D4A65B"/></g>'+
+ '<g transform="'+turn(second)+'"><path d="M120 34V50" stroke="#a3d1da"/><path d="M120 26l7 8-7 8-7-8Z" fill="#a3d1da"/></g>'+
+ '<g text-anchor="middle" fill="#f1dfbd" style="font-family:Georgia,serif"><text x="120" y="118" font-size="26">'+x.angle.toFixed(2)+'°</text><text x="120" y="143" font-size="16">'+x.aspect+'</text></g></svg>'+
+ '<figcaption>● '+label(first)+' · outer ring<br>◆ '+label(second)+' · inner ring</figcaption></figure>'+
+ '<details><summary>How to read the rings</summary>'+p('Each mark is 30° from the next.<br>Both rings start at Aries at the top and run clockwise.<br>The number in the middle is the shorter angle between the two positions.')+
+ p('This '+x.aspect.toLowerCase()+' is '+x.orb.toFixed(2)+'° from the exact angle.<br>We compare the Sun, Moon, Mercury, Venus and Mars, skipping the planet itself.<br>We show the closest match to a major angle within 8°.')+'</details>';
+}
+function planet(r,body){
+ const a=r.astrology,s=a[body.toLowerCase()+'Sign']?.name,i=signs.indexOf(s);
+ if(i<0||!Object.prototype.hasOwnProperty.call(planetStories,body))return null;
+ const [title,scene,action,ask]=planetStories[body], [quality,method,check]=styles[i];
+ const link=natalLink(a,body),far=['Uranus','Neptune','Pluto'].includes(body);
+ const lead=far?'Many people born around the same time share this sign.<br>':'';
+ let html=p(scene)+p(lead+'In astrology, '+body+' represents '+lenses[body]+' and '+s+' suggests '+quality+'.<br>When you want to '+action+', does '+method+' help?');
+ if(link){
+  const b=link.planet2;
+  const thought=body==='Mercury'&&b==='Venus'&&link.aspect==='Conjunction'?
+   'A beautifully worded explanation can feel clear even when a step is missing.<br>Try sketching the idea, then ask someone to use the sketch without your help.<br>Where do they pause?':
+   cap(lenses[body])+' and '+lenses[b]+' '+bridges[link.aspect].replace('. ','.<br>');
+  html+=dial(a,link)+p(thought);
+ }
+ const practice={
+ Mercury:['Show the first step live.','Use an object the other person already knows.','Ask for their version in one sentence.','Start with a story about a time you felt the same way.'],
+ Venus:['Invite someone to try something new with you.','Notice a small job you could take off their hands.','Tell them exactly what you appreciated.','Ask whether they want company or some time alone.'],
+ Mars:['Give the first attempt five minutes.','Put the tools out before you stop for the night.','Tell someone what you plan to start with.','Begin somewhere you can make mistakes in private.'],
+ Jupiter:['Try one session as a beginner.','Borrow the equipment before buying it.','Talk to somebody who stopped halfway through.','Notice which part you keep imagining afterwards.'],
+ Saturn:['Protect a short stretch of time for it.','Choose a routine you can manage on a tiring day.','Agree on what counts as enough.','Leave room for a difficult day.'],
+ Uranus:['Run one quick trial.','Compare the time each method takes.','Ask who still needs the old step.','Find out who might miss the familiar way.'],
+ Neptune:['Make a rough first version.','List the materials you already have.','Describe the idea to someone who will ask hard questions.','Write down the feeling you hope the experience will create.'],
+ Pluto:['Offer someone the lead on a small task.','Agree on one result and leave the method open.','Ask which decisions they would like to own.','Notice what you miss when you step back.']
+ };
+ html+=p(practice[body][i%4]+'<br><strong>'+ask+'</strong>'+(body==='Mercury'?'<br>'+check:''));
+ return [title,body+' in '+s+(a.natalTiming?.exact?'':' · Estimated sign'),[],'<div class="qm-planet" style="text-align:center">'+html+'</div>',[],[]];
+}
+return {build,mount,relationships,archetypes,synthesis,planet};
 })();

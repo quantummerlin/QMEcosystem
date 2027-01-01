@@ -5283,7 +5283,7 @@
     <script>window.SB_PRO = true; // All features are free.</script>
     <link rel="stylesheet" href="/soulblueprint/portrait.css?v=1">
     <script src="/soulblueprint/portrait.js?v=1"></script>
-    <script src="/soulblueprint/chapters.js?v=2"></script>
+    <script src="/soulblueprint/chapters.js?v=3"></script>
     <script src="config.js?v=55"></script>
     <script src="editions/tea-reference.js?v=4"></script>
     <script src="/tea/flip-card.js?v=1"></script>
@@ -6343,14 +6343,14 @@
                 mercuryContent = mercuryReading ? mercuryReading.reading.replace(/this placement/gi, `This placement for ${userData.name}`) : `Mercury in ${mercurySign.name} influences communication and thinking style.`;
             }
             
-            celestialSection.appendChild(createReadingCard(
+            celestialSection.appendChild(createReadingCard(...(window.QMChapters?.planet?.(readings, 'Mercury') || [
                 config.readingTitles.mercurySign,
                 `${mercurySign.name}${deepMercury ? ` - ${deepMercury.title}` : ''}`,
                 mercuryReading ? mercuryReading.keywords : ['Communication', 'Thinking', 'Learning'],
                 mercuryContent,
                 mercuryReading ? mercuryReading.strengths : [],
                 mercuryReading ? mercuryReading.challenges : []
-            ));
+            ])));
             
             // Venus Sign (venusSign already declared in blueprint section)
             const venusReading = VENUS_SIGN_READINGS ? VENUS_SIGN_READINGS[venusSign.name] : null;
@@ -6375,14 +6375,14 @@
                 venusContent = venusReading ? venusReading.reading.replace(/this placement/gi, `This placement for ${userData.name}`) : `Venus in ${venusSign.name} influences love and relationships.`;
             }
             
-            celestialSection.appendChild(createReadingCard(
+            celestialSection.appendChild(createReadingCard(...(window.QMChapters?.planet?.(readings, 'Venus') || [
                 config.readingTitles.venusSign,
                 `${venusSign.name}${deepVenus ? ` - ${deepVenus.title}` : ''}`,
                 venusReading ? venusReading.keywords : ['Love', 'Beauty', 'Values'],
                 venusContent,
                 venusReading ? venusReading.strengths : [],
                 venusReading ? venusReading.challenges : []
-            ));
+            ])));
             
             // Mars Sign (marsSign already declared in blueprint section)
             const marsReading = MARS_SIGN_READINGS ? MARS_SIGN_READINGS[marsSign.name] : null;
@@ -6407,14 +6407,14 @@
                 marsContent = marsReading ? marsReading.reading.replace(/this placement/gi, `This placement for ${userData.name}`) : `Mars in ${marsSign.name} influences energy and drive.`;
             }
             
-            celestialSection.appendChild(createReadingCard(
+            celestialSection.appendChild(createReadingCard(...(window.QMChapters?.planet?.(readings, 'Mars') || [
                 config.readingTitles.marsSign,
                 `${marsSign.name}${deepMars ? ` - ${deepMars.title}` : ''}`,
                 marsReading ? marsReading.keywords : ['Energy', 'Drive', 'Action'],
                 marsContent,
                 marsReading ? marsReading.strengths : [],
                 marsReading ? marsReading.challenges : []
-            ));
+            ])));
             
             // Jupiter Sign (jupiterSign already declared in blueprint section)
             const jupiterReading = JUPITER_SIGN_READINGS ? JUPITER_SIGN_READINGS[jupiterSign.name] : null;
@@ -6441,14 +6441,14 @@
                 jupiterContent = jupiterReading ? jupiterReading.reading.replace(/this placement/gi, `This placement for ${userData.name}`) : `Jupiter in ${jupiterSign.name} influences luck and expansion.`;
             }
             
-            celestialSection.appendChild(createReadingCard(
+            celestialSection.appendChild(createReadingCard(...(window.QMChapters?.planet?.(readings, 'Jupiter') || [
                 config.readingTitles.jupiterSign,
                 `${jupiterSign.name}${deepJupiter ? ` - ${deepJupiter.title}` : ''}`,
                 jupiterReading ? jupiterReading.keywords : ['Luck', 'Growth', 'Expansion'],
                 jupiterContent,
                 jupiterReading ? jupiterReading.strengths : [],
                 jupiterReading ? jupiterReading.challenges : []
-            ));
+            ])));
             
             // Saturn Sign (saturnSign already declared in blueprint section)
             const saturnReading = SATURN_SIGN_READINGS ? SATURN_SIGN_READINGS[saturnSign.name] : null;
@@ -6475,14 +6475,14 @@
                 saturnContent = saturnReading ? saturnReading.reading.replace(/this placement/gi, `This placement for ${userData.name}`) : `Saturn in ${saturnSign.name} indicates life lessons and areas of mastery.`;
             }
             
-            celestialSection.appendChild(createReadingCard(
+            celestialSection.appendChild(createReadingCard(...(window.QMChapters?.planet?.(readings, 'Saturn') || [
                 config.readingTitles.saturnSign,
                 `${saturnSign.name}${deepSaturn ? ` - ${deepSaturn.title}` : ''}`,
                 saturnReading ? saturnReading.keywords : ['Lessons', 'Discipline', 'Mastery'],
                 saturnContent,
                 saturnReading ? saturnReading.strengths : [],
                 saturnReading ? saturnReading.challenges : []
-            ));
+            ])));
             
             // Chiron - Enhanced with deep readings
             const chiron = readings.astrology.chiron;
@@ -6568,14 +6568,14 @@
                 uranusContent = `Uranus in ${uranusSign.name} brings revolutionary energy and innovative thinking.`;
             }
             
-            celestialSection.appendChild(createReadingCard(
+            celestialSection.appendChild(createReadingCard(...(window.QMChapters?.planet?.(readings, 'Uranus') || [
                 'Uranus - Innovation & Change',
                 deepUranus ? `${uranusSign.name} - ${deepUranus.archetype}` : uranusSign.name,
                 deepUranus ? [deepUranus.archetype] : ['Innovation', 'Revolution', 'Freedom'],
                 uranusContent,
                 [],
                 []
-            ));
+            ])));
             
             // Neptune - Mystical Realm
             const deepNeptune = typeof DEEP_NEPTUNE_READINGS !== 'undefined' ? DEEP_NEPTUNE_READINGS[neptuneSign.name] : null;
@@ -6596,14 +6596,14 @@
                 neptuneContent = `Neptune in ${neptuneSign.name} influences spirituality, dreams and creative imagination.`;
             }
             
-            celestialSection.appendChild(createReadingCard(
+            celestialSection.appendChild(createReadingCard(...(window.QMChapters?.planet?.(readings, 'Neptune') || [
                 'Neptune - Dreams & Spirituality',
                 deepNeptune ? `${neptuneSign.name} - ${deepNeptune.archetype}` : neptuneSign.name,
                 deepNeptune ? [deepNeptune.archetype] : ['Dreams', 'Spirituality', 'Creativity'],
                 neptuneContent,
                 [],
                 []
-            ));
+            ])));
             
             // Pluto - Transformation
             const deepPluto = typeof DEEP_PLUTO_READINGS !== 'undefined' ? DEEP_PLUTO_READINGS[plutoSign.name] : null;
@@ -6625,14 +6625,14 @@
                 plutoContent = `Pluto in ${plutoSign.name} reveals transformative power and capacity for deep change.`;
             }
             
-            celestialSection.appendChild(createReadingCard(
+            celestialSection.appendChild(createReadingCard(...(window.QMChapters?.planet?.(readings, 'Pluto') || [
                 'Pluto - Transformation & Power',
                 deepPluto ? `${plutoSign.name} - ${deepPluto.archetype}` : plutoSign.name,
                 deepPluto ? [deepPluto.archetype] : ['Transformation', 'Power', 'Rebirth'],
                 plutoContent,
                 [],
                 []
-            ));
+            ])));
             
             // ============================================
             // STELLIUM DETECTION (3+ planets in same sign)

@@ -67,3 +67,32 @@ assert.deepEqual(api.synthesis(benchmark).rows[0],api.synthesis(renamed).rows[0]
 assert.notDeepEqual(api.relationships(benchmark).love,api.relationships({...benchmark,astrology:{...benchmark.astrology,marsSign:{name:'Virgo'}}}).love);
 assert.notDeepEqual(api.relationships(benchmark).partner,api.relationships({...benchmark,astrology:{...benchmark.astrology,venusSign:{name:'Cancer'}}}).partner);
 console.log('Isolated name, Venus, Mars and birth-chart benchmark passed');
+const bodies=['Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune','Pluto'];
+const angles=new Set();
+for(let i=0;i<48;i++){
+ const result=getReading({birthDate:new Date(Date.UTC(1960+i,i%12,1+i%27)).toISOString().slice(0,10),birthTime:i%3?'13:30':''});
+ for(const body of bodies){
+  const card=api.planet(result,body),html=card[3];
+  assert.deepEqual(card,api.planet(result,body));
+  assert.doesNotMatch(html,/NaN|undefined|\[object/);
+  if(!result.astrology.natalTiming?.exact){assert.doesNotMatch(html,/svg|°/);assert.match(card[1],/Estimated/)}
+  else{
+   const lon=b=>result.astrology[b.toLowerCase()+'Sign'].longitude;
+   const distances=['Sun','Moon','Mercury','Venus','Mars'].filter(b=>b!==body).map(b=>{
+    const delta=Math.abs(lon(b)-lon(body)),angle=Math.min(delta,360-delta);
+    return {b,angle,orb:Math.min(...[0,60,90,120,180].map(v=>Math.abs(v-angle)))}
+   }).sort((l,r)=>l.orb-r.orb);
+   const best=distances[0];
+   if(best.orb>8)assert.doesNotMatch(html,/svg/);
+   else{
+    assert.ok(html.includes(best.angle.toFixed(2)+'° apart'));
+    assert.ok(html.includes('rotate('+lon(best.b)+' 120 120)'));
+    angles.add(html.match(/· (\w+) · [\d.]+° apart/)[1]);
+   }
+  }
+ }
+}
+assert.equal(angles.size,5);
+assert.match(api.planet(benchmark,'Mercury')[3],/0\.04° apart/);
+assert.equal(new Set(bodies.map(b=>api.planet(benchmark,b)[3].split('<strong>')[1].split('</strong>')[0])).size,8);
+console.log('384 planet cards, five aspect types, unknown times and benchmark passed');
