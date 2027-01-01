@@ -30,7 +30,9 @@
         try { return JSON.parse(source.getItem(key)); } catch { return null; }
     }
 
-    const handoffKey = 'sb-today-profile';
+    const world = rootPath();
+    function rootPath(){return typeof location==='undefined'?'soulblueprint':location.pathname.split('/')[1]}
+    const handoffKey = (world==='soulblueprint'?'':(world==='tea'?'steeped':world)+'-')+'sb-today-profile';
     function passToToday(userData, readingId) {
         try {
             sessionStorage.setItem(handoffKey, JSON.stringify({ userData, readingId }));

@@ -1,8 +1,10 @@
 (() => {
     'use strict';
+    const edition = location.pathname.split('/')[1];
+    const prefix = edition === 'soulblueprint' ? '' : (edition === 'tea' ? 'steeped' : edition) + '-';
 
     if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('/soulblueprint/sw.js').catch(error => {
+        navigator.serviceWorker.register('/'+edition+'/sw.js').catch(error => {
             console.warn('Soul Blueprint offline setup failed.', error);
         });
     }
@@ -420,7 +422,7 @@
 };
     let focusDay = null;
     const focus = byId('daily-focus');
-    const focusKey = 'qm-today-focus';
+    const focusKey = prefix+'qm-today-focus';
     function updateFocus() {
         const prompt = focusDay && focusPrompts[focus.value]?.[focusDay - 1] || '';
         set('focus-prompt', prompt ? 'Personal Day ' + focusDay + ' · A practical action\n' + prompt : '');
@@ -584,7 +586,7 @@
         }
 
         try {
-            const lastReading = readJSON('lastReading');
+            const lastReading = readJSON(prefix+'lastReading');
             if (lastReading?.birthDate) {
                 return {
                     name: lastReading.name,
@@ -715,7 +717,11 @@
             'Personal Day · ' + cycles.calculation.dayFormula
         ]);
         const observations = showSky({ birthDate, birthTime: fields.birthTime.value, birthZone }, date, zone);
-        writeDay(cycles, observations, birthDate);
+        const dailyStory = writeDay(cycles, observations, birthDate);
+        if(byId('daily-tea') && window.WhiteLabelEdition?.renderDaily){
+            try { WhiteLabelEdition.renderDaily(byId('daily-tea'), { ...cycles, dailyStory }); }
+            catch(error){console.warn('Edition activity unavailable',error);byId('daily-tea').replaceChildren();}
+        }
         focusDay = cycles.personalDay;
         updateFocus();
         writeChanges(cycles, observations, birthDate, zone);
@@ -765,7 +771,7 @@
     });
     const returnLink = byId('return-to-reading');
     if (handoff?.readingId) {
-        returnLink.href = '/soulblueprint/#resume-reading';
+        returnLink.href = '/'+edition+'/#resume-reading';
         returnLink.hidden = false;
     }
     if (profile.birthDate && fields.birthDate.value && fields.birthDate.validity.valid) {
@@ -774,6 +780,7 @@
     }
     form.addEventListener('submit', event => {
         event.preventDefault();
-        renderReading(new Date());
+        if(window.WhiteLabelEdition?.reveal && edition!=='tea') WhiteLabelEdition.reveal(edition==='christmas'?'Preparing today’s spark':'Preparing your daily reflection',()=>renderReading(new Date()),form);
+        else renderReading(new Date());
     });
 })();

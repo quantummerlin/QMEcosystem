@@ -34,3 +34,11 @@ body.qm-moment #reading .book{max-width:42rem;margin:0 auto 2rem;text-align:left
 #reading .threads>div:nth-child(even){border-color:#80b2bb}
 #reading .planet-key>div{padding:.3rem .1rem;border-bottom:1px solid #3a4248}
 #reading .planet-key strong,#reading .threads strong{font-size:.95rem;font-weight:500;color:#f0d6ac}
+
+body.qm-today #reading .book,body.qm-today #reading .book>p{color:var(--text,#efe8db)}
+body.qm-today #reading .book :is(h2,h3,summary,strong,.figure,.moon),body.qm-today #reading blockquote{color:var(--qm-gold,#eaca94)}
+body.qm-today #reading .book small{color:var(--qm-muted,#cfc8bd)}
+body.qm-today #reading .book [aria-current=step] small{color:white}
+body.qm-today #reading .book .figure:has(svg[viewBox="0 0 300 300"]){background:#15191c;border-radius:50%;color:#f4d69c;padding:5px}
+body.qm-today #reading .book .deep-section{color:var(--text,#efe8db)}
+body.qm-today #reading .book .deep-section :is(p,label){color:inherit}
