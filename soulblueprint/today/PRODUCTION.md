@@ -64,3 +64,8 @@ The shared chapters.js library replaces the old thinking scores, phonetic rating
 The name bars show counts of letters. The timeline uses elapsed civil days in the existing birthday cycle. Interpretations are prompts for personal experiments.
 Tested in Node with chapters-test.cjs across 45 birth dates, missing times, alternative spellings, birthday boundaries and a leap birthday. Check section counts, non-repetition and the name chart before editing these chapters.
 Outstanding work includes independent comprehension testing, offline upgrade tests, export checks and review of the older archetype and relationship libraries.
+
+## Full reading | Relationships, archetypes and Life Blueprints
+Adult full readings use chapters.js v2. Existing slots now read the calculator’s venusSign and marsSign. The archetype adapter maps northNode to northNodeSign. Correcting that input can change the roles shown in an existing reading. An expandable list shows which inputs added weight. Tied scores are disclosed. These are symbolic associations.
+Six Life Blueprints use birth placements and numerology to suggest practical experiments. For missing time the career chapter uses the Sun and signs are labelled as estimates. No new assets or storage keys.
+Node tests cover 90 profiles, six roles, ties, missing times, separate name and placement changes and the Mercury and Venus example. Remaining work includes reader feedback, offline updates, print and the older planet and identity libraries.

@@ -1,6 +1,6 @@
 // Soul Blueprint - Service Worker
-const CACHE_NAME = 'soul-blueprint-v159';
-const ASSETS_TO_CACHE = ['/soulblueprint/portrait.css?v=1','/soulblueprint/portrait.js?v=1','/soulblueprint/chapters.js?v=1',
+const CACHE_NAME = 'soul-blueprint-v160';
+const ASSETS_TO_CACHE = ['/soulblueprint/portrait.css?v=1','/soulblueprint/portrait.js?v=1','/soulblueprint/chapters.js?v=2',
     '/soulblueprint/today/cycles.js?v=1',
     '/soulblueprint/today/illustrations.js?v=1',
     '/soulblueprint/today/story.js?v=3',

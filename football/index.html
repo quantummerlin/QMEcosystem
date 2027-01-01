@@ -5283,7 +5283,7 @@
     <script>window.SB_PRO = true; // All features are free.</script>
     <link rel="stylesheet" href="/soulblueprint/portrait.css?v=1">
     <script src="/soulblueprint/portrait.js?v=1"></script>
-    <script src="/soulblueprint/chapters.js?v=1"></script>
+    <script src="/soulblueprint/chapters.js?v=2"></script>
     <script src="config.js?v=55"></script>
     <script src="editions/tea-reference.js?v=4"></script>
     <script src="/football/flip-card.js?v=1"></script>
@@ -6969,45 +6969,20 @@ When integrated, this configuration produces someone with unusual range and dept
             // ============================================
             // LOVE BLUEPRINT SYNTHESIS
             // ============================================
-            if (readings.astrology.loveBlueprint && typeof generateLoveBlueprint === 'function') {
-                const lb = readings.astrology.loveBlueprint;
-                const blueprint = generateLoveBlueprint(lb.venus, lb.mars, lb.house7);
-                
-                const blueprintHeader = document.createElement('div');
-                blueprintHeader.className = 'section-divider';
-                blueprintHeader.innerHTML = '<h3>Love Blueprint</h3><p>How they\'ll love, desire and attract throughout life</p>';
-                celestialSection.appendChild(blueprintHeader);
-                
-                celestialSection.appendChild(createReadingCard(
-                    blueprint.title,
-                    blueprint.subtitle,
-                    blueprint.keywords,
-                    blueprint.synthesis.replace(/this little one/gi, userData.name).replace(/they/gi, 'they').replace(/their/gi, 'their'),
-                    [`Their heart speaks: ${blueprint.essence}`, `They naturally attract: ${blueprint.attracted}`],
-                    []
-                ));
-                
-                // Add expanded Relationship Style analysis
-                if (typeof analyzeRelationshipStyle === 'function') {
-                    const relStyle = analyzeRelationshipStyle(readings);
-                    if (relStyle && relStyle.sections.length > 0) {
-                        relStyle.sections.forEach(section => {
-                            let relContent = section.content.replace(/\n\n/g, '</p><p>');
-                            celestialSection.appendChild(createReadingCard(
-                                section.subtitle,
-                                'Relationship Style Analysis',
-                                ['Love Style', 'Attraction Patterns', 'Partnership'],
-                                relContent,
-                                [],
-                                []
-                            ));
-                        });
-                    }
-                }
+            const bond = window.QMChapters?.relationships?.(readings);
+            const appendBond=([title,source,body])=>celestialSection.appendChild(createReadingCard(title,source,[],body,[],[]));
+            if(bond && readings.astrology.loveBlueprint){
+                const header=document.createElement('div');
+                header.className='section-divider';
+                header.innerHTML='<h3>Love Blueprint</h3><p>Care, comfort and honest conversations</p>';
+                celestialSection.appendChild(header);
+                appendBond(bond.love);
+                // Preserve the Moon and Descendant slots in the existing navigation.
+                appendBond(bond.comfort);
+                if(readings.astrology.descendant?.name && readings.astrology.descendant.name!=='Unknown')appendBond(bond.conversation);
             }
-            
             // ============================================
-            // PART OF FORTUNE
+                    // PART OF FORTUNE
             // ============================================
             if (readings.astrology.partOfFortune && PART_OF_FORTUNE_READINGS) {
                 const fortuneSign = readings.astrology.partOfFortune;
@@ -7424,35 +7399,16 @@ When integrated, this configuration produces someone with unusual range and dept
             }
             
             // ============================================
-            // ADVANCED ANALYSIS: IDEAL PARTNER PROFILE
-            // ============================================
-            if (typeof analyzeIdealPartner === 'function') {
-                const partnerProfile = analyzeIdealPartner(readings);
-                
-                if (partnerProfile && partnerProfile.sections.length > 0) {
-                    const partnerHeader = document.createElement('div');
-                    partnerHeader.className = 'section-divider';
-                    partnerHeader.innerHTML = '<h3>Ideal Partner Profile</h3><p>The relationship blueprint encoded in your chart</p>';
-                    celestialSection.appendChild(partnerHeader);
-                    
-                    let partnerContent = '';
-                    partnerProfile.sections.forEach(section => {
-                        partnerContent += `<p><strong>${section.title}</strong><br>${section.content}</p>`;
-                    });
-                    
-                    celestialSection.appendChild(createReadingCard(
-                        'Relationship Blueprint',
-                        'Who you attract and what you need in partnership',
-                        ['Partnership', 'Love', 'Compatibility', 'Attraction'],
-                        partnerContent,
-                        ['Deep self-awareness in relationships'],
-                        ['Remember that real people are more than their chart']
-                    ));
-                }
+            // Partnership reflection, including for readers with no recorded birth time.
+            if(bond){
+                const header=document.createElement('div');
+                header.className='section-divider';
+                header.innerHTML='<h3>Relationships</h3><p>What you give and what you welcome</p>';
+                celestialSection.appendChild(header);
+                appendBond(bond.partner);
             }
-            
             // ============================================
-            // ADVANCED ANALYSIS: CHART TENSIONS
+                    // ADVANCED ANALYSIS: CHART TENSIONS
             // ============================================
             if (typeof analyzeChartTensions === 'function') {
                 const chartTensions = analyzeChartTensions(readings);
@@ -8472,112 +8428,10 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
             // ============================================
             // SECTION 9: LIFE SYNTHESIS - Major Life Blueprints
             // ============================================
-            if (typeof SYNTHESIS_READINGS !== 'undefined') {
-                const synthesisSectionWrapper = document.createElement('div');
-                synthesisSectionWrapper.className = 'reading-section';
-                const synthesisSection = createCustomSection(
-                    'synthesis',
-                    '',
-                    'Life Blueprints',
-                    `Deep synthesis of ${userData.name}'s cosmic design across key life areas`
-                );
+            if(window.QMChapters?.synthesis){
+                QMChapters.mount(QMChapters.synthesis(readings),container,createCustomSection,createReadingCard);
                 
-                const chartData = {
-                    sunSign: readings.astrology.sunSign.name,
-                    moonSign: readings.astrology.moonSign.name,
-                    risingSign: readings.astrology.risingSign.name || 'Unknown',
-                    mercurySign: readings.astrology.mercurySign.name,
-                    venusSign: readings.astrology.venusSign.name,
-                    marsSign: readings.astrology.marsSign.name,
-                    jupiterSign: readings.astrology.jupiterSign.name,
-                    saturnSign: readings.astrology.saturnSign.name,
-                    northNode: readings.astrology.northNode.name,
-                    midheaven: readings.astrology.midheaven?.name,
-                    lifePath: readings.numerology.lifePath,
-                    destiny: readings.numerology.destiny,
-                    name: userData.name
-                };
-                
-                // Career Blueprint
-                if (SYNTHESIS_READINGS.career && typeof SYNTHESIS_READINGS.career.generate === 'function') {
-                    const careerBlueprint = SYNTHESIS_READINGS.career.generate(chartData);
-                    synthesisSection.appendChild(createReadingCard(
-                        careerBlueprint.title,
-                        `Career & Purpose Blueprint`,
-                        careerBlueprint.keywords,
-                        careerBlueprint.reading,
-                        careerBlueprint.strengths || [],
-                        careerBlueprint.watchFor || []
-                    ));
-                }
-                
-                // Spiritual Blueprint
-                if (SYNTHESIS_READINGS.spiritual && typeof SYNTHESIS_READINGS.spiritual.generate === 'function') {
-                    const spiritualBlueprint = SYNTHESIS_READINGS.spiritual.generate(chartData);
-                    synthesisSection.appendChild(createReadingCard(
-                        spiritualBlueprint.title,
-                        `Spiritual Path Blueprint`,
-                        spiritualBlueprint.keywords,
-                        spiritualBlueprint.reading,
-                        spiritualBlueprint.gifts || [],
-                        spiritualBlueprint.practices || []
-                    ));
-                }
-                
-                // Shadow Blueprint
-                if (SYNTHESIS_READINGS.shadow && typeof SYNTHESIS_READINGS.shadow.generate === 'function') {
-                    const shadowBlueprint = SYNTHESIS_READINGS.shadow.generate(chartData);
-                    synthesisSection.appendChild(createReadingCard(
-                        shadowBlueprint.title,
-                        `Shadow Work Blueprint`,
-                        shadowBlueprint.keywords,
-                        shadowBlueprint.reading,
-                        shadowBlueprint.integration || [],
-                        shadowBlueprint.patterns || []
-                    ));
-                }
-                
-                // Money Blueprint
-                if (SYNTHESIS_READINGS.money && typeof SYNTHESIS_READINGS.money.generate === 'function') {
-                    const moneyBlueprint = SYNTHESIS_READINGS.money.generate(chartData);
-                    synthesisSection.appendChild(createReadingCard(
-                        moneyBlueprint.title,
-                        `Abundance Blueprint`,
-                        moneyBlueprint.keywords,
-                        moneyBlueprint.reading,
-                        moneyBlueprint.strengths || [],
-                        moneyBlueprint.growth || []
-                    ));
-                }
-                
-                // Health & Wellness Blueprint
-                if (SYNTHESIS_READINGS.health && typeof SYNTHESIS_READINGS.health.generate === 'function') {
-                    const healthBlueprint = SYNTHESIS_READINGS.health.generate(chartData);
-                    synthesisSection.appendChild(createReadingCard(
-                        healthBlueprint.title,
-                        `Wellness & Vitality`,
-                        healthBlueprint.keywords,
-                        healthBlueprint.reading,
-                        healthBlueprint.strengths || [],
-                        healthBlueprint.watchFor || []
-                    ));
-                }
-                
-                // Communication & Learning Blueprint
-                if (SYNTHESIS_READINGS.communication && typeof SYNTHESIS_READINGS.communication.generate === 'function') {
-                    const commBlueprint = SYNTHESIS_READINGS.communication.generate(chartData);
-                    synthesisSection.appendChild(createReadingCard(
-                        commBlueprint.title,
-                        `Communication & Learning`,
-                        commBlueprint.keywords,
-                        commBlueprint.reading,
-                        commBlueprint.strengths || [],
-                        commBlueprint.tips || []
-                    ));
-                }
-                
-                synthesisSectionWrapper.appendChild(synthesisSection);
-                container.appendChild(synthesisSectionWrapper);
+                    
             }
             
             // Add AdSense slot (disabled)
@@ -8629,38 +8483,9 @@ ${_showParentContent ? '<em>Parenting Guidance:</em> ' + deepLifePath.parentGuid
                     }
 
                     // --- 10B: ARCHETYPAL ROLE ---
-                    const archRole = LIFE_PATTERN_SYSTEMS.calculateArchetypalRole(readings);
-                    if (archRole && archRole.reading) {
-                        const archWrapper = document.createElement('div');
-                        archWrapper.className = 'reading-section';
-                        const archSection = createCustomSection('archetypal-role', '', 'Your Natural Role', 'When all your chart data overlaps, you naturally fit into one of six core roles');
-                        
-                        const ar = archRole.reading;
-                        archSection.appendChild(createReadingCard(
-                            'Primary Role: ' + ar.title,
-                            ar.subtitle,
-                            ar.keywords,
-                            ar.reading,
-                            ar.strengths || [],
-                            ar.challenges || []
-                        ));
-                        
-                        if (archRole.secondaryReading) {
-                            const sr2 = archRole.secondaryReading;
-                            archSection.appendChild(createReadingCard(
-                                'Shadow Role: ' + sr2.title,
-                                sr2.subtitle,
-                                ['Secondary', ...sr2.keywords.slice(0, 2)],
-                                'Your secondary role activates when your primary role is blocked, overwhelmed, or not the right fit for the situation. Think of it as your backup operating system.\n\n' + sr2.reading,
-                                sr2.strengths || [],
-                                sr2.challenges || []
-                            ));
-                        }
-                        
-                        archWrapper.appendChild(archSection);
-                        container.appendChild(archWrapper);
+                    if(window.QMChapters?.archetypes){
+                        QMChapters.mount(QMChapters.archetypes(readings,LIFE_PATTERN_SYSTEMS),container,createCustomSection,createReadingCard);
                     }
-
                     // Use existing conditional chapter slots to preserve progress.
                     const chapters=window.QMChapters ? QMChapters.build(readings,LIFE_PATTERN_SYSTEMS) : [];
                     const mountChapter=chapter=>QMChapters.mount(chapter,container,createCustomSection,createReadingCard);
