@@ -146,7 +146,7 @@ function proseParts(value){
  const parts=clean.split(/(?<=[.!?])\s+(?=[A-Z0-9“‘"'])/g);
  const result=[];
  for(const part of parts){
-  if(result.length&&/(?:\b(?:Mr|Ms|Mrs|Dr|St|Prof)|\b[A-Z])\.$/.test(result[result.length-1]))result[result.length-1]+=' '+part;
+  if(result.length&&!/(?:· |are )[AEIOU]\.$/.test(result[result.length-1])&&/(?:\b(?:Mr|Ms|Mrs|Dr|St|Prof)|\b[A-Z])\.$/.test(result[result.length-1]))result[result.length-1]+=' '+part;
   else result.push(part);
  }
  return result;
@@ -155,7 +155,7 @@ function lines(scope){
  const walk=document.createTreeWalker(scope,4),nodes=[];
  while(walk.nextNode()){
   const node=walk.currentNode,el=node.parentElement;
-  if(!node.data.trim()||el.closest('svg,button,pre,code,script,style,input,textarea,.calc-note,[contenteditable],#openingName'))continue;
+  if(!node.data.trim()||el.closest('svg,button,pre,code,script,style,input,textarea,[contenteditable],#openingName'))continue;
   if(/[.!?]\s|\u2014/.test(node.data))nodes.push(node);
  }
  for(const node of nodes){
