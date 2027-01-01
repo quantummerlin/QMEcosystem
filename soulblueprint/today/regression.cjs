@@ -64,3 +64,28 @@ for(let i=0;i<12;i++){
 }
 assert.ok(titles.size>=9);
 console.log('Rendered with and without sky, journal saved, unique titles over 12 days:',titles.size);
+const saved=new Map();
+const device={getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v),removeItem:k=>saved.delete(k)};
+const local=env.QMCompanion.createStore(device,'test',profile);
+assert.equal(saved.size,0);
+local.remember();local.setDay(date,{...journal,completed:['done']});
+assert.equal(JSON.parse(saved.get(local.key)).days[date].reading.title,'Between Two Chapters');
+assert.equal(JSON.parse(saved.get(local.key)).days[date].completed[0],'done');
+local.forget();assert.equal(saved.size,0);
+for(const [angle,label] of [[0,'New Moon'],[90,'First Quarter'],[180,'Full Moon'],[270,'Last Quarter'],[359.9,'New Moon']])assert.equal(C.phase(angle),label);
+assert.equal(E.instant(date,'12:00',zone).toISOString(),'2027-01-01T01:00:00.000Z');
+assert.equal(E.instant('2027-07-01','12:00',zone).toISOString(),'2027-07-01T02:00:00.000Z');
+assert.equal(calc('2027-02-01').personalMonth,2);
+assert.equal(calc('2027-02-01').personalDay,3);
+assert.equal(C.pillars('2027-02-04','','Asia/Shanghai').month,undefined);
+const spring=env.Astronomy.SearchSunLongitude(315,new Date('2027-02-01'),6).date;
+assert.equal(C.solar(new Date(+spring-60000)).year.animal,'Horse');
+assert.equal(C.solar(new Date(+spring+60000)).year.animal,'Goat');
+const named={name:'Alex',birthDate:'2000-02-29'},cc=cycles(named.birthDate,date);
+assert.equal(C.build(cc,named,{}).names.length,3);
+const namedModel=env.QMDeepDaily.build({cycles:cc,profile:named,observations:{}});
+namedModel.book=C.build(cc,named,{});
+env.QMDeepDailyView.render(page,namedModel,named);
+assert.equal(ids.reader.textContent,'Alex');
+assert.equal(C.build(cc,named,{}).natal.hour,undefined);
+console.log('Passed calendar boundaries, storage adapter and second profile');
