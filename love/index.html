@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-AU">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>A Moment in Love | Quantum Merlin</title>
+  <meta
+    name="description"
+    content="Explore your love blueprint, compare two birth charts and choose a daily conversation or private reflection. Free for singles and couples."
+  />
+  <meta property="og:title" content="A Moment in Love · Quantum Merlin" />
+  <meta
+    property="og:image"
+    content="https://quantummerlin.com/love/share.jpg"
+  />
+  <meta name="theme-color" content="#0b0b0e" />
+  <link rel="manifest" href="manifest.webmanifest" /><link
+    rel="icon"
+    href="icon192.png"
+  /><link rel="apple-touch-icon" href="icon192.png" />
+  <link rel="stylesheet" href="love.css" />
+  <header>
+    <a href="/">QUANTUM MERLIN</a
+    ><img
+      src="moons.webp"
+      alt="Two moons in intertwined gold orbits above a still lake"
+    />
+    <h1>A Moment in Love</h1>
+    <p>Discover yourself.<br />Understand each other.<br />Grow together.</p>
+  </header>
+  <main>
+    <form id="start">
+      <label>Where are you in your story?<select id="journey"></select></label>
+      <div id="people"></div>
+      <label id="pairLabel"
+        ><input type="checkbox" id="pair" /> Include another person with their
+        permission</label
+      >
+      <div id="other" hidden></div>
+      <label
+        ><input type="checkbox" id="remember" /> Remember these details on this
+        device</label
+      >
+      <button class="gold">Open my reading</button>
+      <p>
+        Free to use without an account.<br />Birth details stay in this browser.
+      </p>
+    </form>
+    <nav hidden>
+      <button>Today</button><button>Blueprint</button><button>Connection</button
+      ><button>Journal</button><button>Details</button>
+    </nav>
+    <article tabindex="-1"></article>
+    <p id="status" role="status"></p>
+    <footer>
+      <a href="/soulblueprint/">Soul Blueprint</a> ·
+      <a href="/soulblueprint/today/">A Moment Today</a>
+      <p>
+        Only you can say what feels right.<br />Charts offer symbols for
+        reflection.<br />They cannot reveal feelings, fidelity or the future.
+      </p>
+      <button id="clear">Clear saved Love data</button>
+    </footer>
+  </main>
+  <script src="/js/qm-profiles.js"></script>
+  <script src="/soulblueprint/calculations.js"></script>
+  <script src="/soulblueprint/vendor/astronomy.browser.min.js"></script>
+  <script src="/soulblueprint/ephemeris.js"></script>
+  <script src="/soulblueprint/today/cycles.js"></script>
+  <script src="library.js"></script>
+  <script src="love.js"></script>
+</html>
