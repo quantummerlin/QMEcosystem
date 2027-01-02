@@ -17,3 +17,7 @@ First public build at /love/. Preserve /loveblueprint/, the lifetime report, sha
 1. Before Valentine's promotion, test real devices, refine daily copy and add consent-based gift presentation and a larger date library.
 2. Extend synthesis with both people's voluntary answers, deeper planetary examples, cross-edition journal handoff and further editorial review. Keep the full lifetime reading accessible separately.
 3. Validate demand for standalone calculators. Start with Moon, Venus and Life Path. Maintain specialist priority over themed editions. Next specialist projects are Grow, parenting Together and Purpose.
+
+## Synastry update
+Supersedes the initial no-score and timed-only decisions for comparison. alignment.js reuses Love Blueprint orb limits, with separate attraction and harmony rules disclosed in the app. Date-only estimates sample noon UTC and exclude fast or time-sensitive points. Only mean Lilith contributes. City lookup enables angles and Whole Sign overlays. No new graphic assets.
+Passed alignment-test.cjs and Chromium 320px date-only and timed pair layouts with disclosures expanded. Further work includes sensitivity testing across unknown times, physical devices and privacy-reviewed dating cards.

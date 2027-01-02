@@ -62,7 +62,13 @@
   remember.checked = !!saved;
   pair.checked = !!saved?.profiles?.[1];
   function fill(id, p = {}) {
-    for (const k of ["name", "birthDate", "birthTime", "birthZone"])
+    for (const k of [
+      "name",
+      "birthDate",
+      "birthTime",
+      "birthZone",
+      "birthPlace",
+    ])
       $("#" + id + k).value = p[k] || "";
   }
   for (const [id, el] of [
@@ -89,7 +95,9 @@
       id +
       'birthTime"></label><label>Birth time zone<input list="zones" placeholder="Australia/Melbourne" id="' +
       id +
-      'birthZone"></label></details>';
+      'birthZone"></label><label>Birth city for houses (optional)<input list="cities" id="' +
+      id +
+      'birthPlace"></label></details>';
     fill(id, saved?.profiles?.[id === "a" ? 0 : 1]);
   }
   form.insertAdjacentHTML(
@@ -111,9 +119,22 @@
       name: p.displayName || p.name,
       birthDate: p.dob,
       birthTime: p.tob,
+      birthPlace: p.pob,
       birthZone: p.timezone,
     });
     status.textContent = "Please check your imported details.";
+  };
+  const cities = document.createElement("datalist");
+  cities.id = "cities";
+  form.append(cities);
+  for (const [key, v] of Object.entries(LOCATIONS))
+    if (key !== "default") cities.append(new Option(v.name, v.name));
+  $("#compare").onclick = () => {
+    if (!+choice.value || +choice.value >= 7) choice.value = "1";
+    pair.checked = true;
+    toggle();
+    form.querySelectorAll("details").forEach((d) => (d.open = true));
+    $("#aname").focus();
   };
   function toggle() {
     const solo = +choice.value >= 7 || +choice.value === 0;
@@ -126,7 +147,13 @@
   toggle();
   function input(id) {
     const p = {};
-    for (const k of ["name", "birthDate", "birthTime", "birthZone"])
+    for (const k of [
+      "name",
+      "birthDate",
+      "birthTime",
+      "birthZone",
+      "birthPlace",
+    ])
       p[k] = $("#" + id + k).value.trim();
     return p;
   }
@@ -334,6 +361,7 @@
       v = b.pillars.lunar;
     let html =
       heading +
+      LoveSky.view(a, b) +
       block(
         a.name + " &amp; " + b.name,
         "Life Paths " + a.path + " and " + b.path,
@@ -356,7 +384,7 @@
       );
     if (!a.planets || !b.planets)
       return (
-        html + lines("Synastry needs both recorded times and birth time zones.")
+        html + lines("The detailed wheel needs both recorded times and birth time zones.")
       );
     const contacts = E.transits(
       [...a.planets, ...a.points],
@@ -368,7 +396,7 @@
       html +
       wheel(a, b) +
       lines(
-        "Major aspects within 2° of exact alignment.<br>Read each pair in the same order as the names above.",
+        "Close-up view of major aspects within 2° of exact alignment.<br>Read each pair in the same order as the names above.",
       ) +
       (contacts.length
         ? contacts
@@ -509,7 +537,7 @@
       form.querySelectorAll("details").forEach((d) => (d.open = true));
       return;
     }
-    show(0);
+    show(pair.checked ? 2 : 0);
     if (remember.checked || saved) {
       const next = remember.checked ? { stage, profiles } : null;
       if (save("profiles", next)) saved = next;

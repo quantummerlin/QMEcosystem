@@ -1,8 +1,10 @@
-const cache = "qm-love-v1",
+const cache = "qm-love-v2",
   urls = [
     "./",
     "love.css",
     "love.js",
+    "alignment.js",
+    "/loveblueprint/synastry.js",
     "library.js",
     "manifest.webmanifest",
     "icon192.png",

@@ -180,3 +180,20 @@ article {
     }
   }
 }
+.match {
+  background:
+    linear-gradient(#0b0b0e66, #200d16 74%),
+    url(moons.webp) center top/100% auto no-repeat;
+  padding-top: 32%;
+}
+.duo {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.duo strong {
+  display: block;
+  font: 2rem Georgia;
+  color: var(--gold);
+}

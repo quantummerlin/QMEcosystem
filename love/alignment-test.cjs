@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
+const ctx=vm.createContext({});vm.runInContext(fs.readFileSync(__dirname+'/../loveblueprint/synastry.js','utf8'),ctx);
+const {score,gap}=vm.runInContext(fs.readFileSync(__dirname+'/alignment.js','utf8')+';LoveSky',ctx);
+assert.equal(gap(359,1),2);
+assert.equal(score({Venus:0},{Mars:90})[1].value,100);
+assert.equal(score({Moon:0},{Moon:90})[0].value,0);
+assert.equal(score({Moon:0},{Moon:95})[0].value,null);
+assert.equal(score({Moon:0},{Moon:120})[0].value,100);
+assert.equal(score({},{})[1].value,null);
+const a={Moon:40,Mars:80,Venus:22,Sun:82},b={Moon:160,Mars:23,Venus:82,Sun:102};
+assert.deepEqual(score(a,b).map(r=>r.value),score(b,a).map(r=>r.value));
